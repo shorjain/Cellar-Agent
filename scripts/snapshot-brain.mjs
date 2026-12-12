@@ -6,6 +6,7 @@ const DATA = new URL("../data/", import.meta.url);
 const store = JSON.parse(await readFile(new URL("store.json", DATA), "utf8"));
 process.env.DEMO_TODAY ||= store.cash_as_of;
 const { brain, dataSources } = await import("../shared/brain/index.js");
+const { addDays } = await import("../shared/brain/util.js");
 const b = await brain({ nowMin: 11 * 60 });
 const at = new Date().toISOString();
 const ds = dataSources(b);
@@ -17,7 +18,7 @@ const out = {
     sample: true, generated_at: at, today: b.today, starting_balance: b.startingCash, daily_opex: b.store.daily_opex,
     cushion: b.store.daily_opex * b.store.cushion_days, fixed_outflows: b.fixed.filter((f) => f.date <= b.cash.end),
     days: b.cash.days, low_point: b.cash.low_point, low_point_45: b.cash.low_point_45,
-    invoices: open.filter((i) => i.due_on <= b.cash.end), later: open.filter((i) => i.due_on > b.cash.end), cards: b.cards, data_sources: ds,
+    invoices: [...b.invoices.filter((i) => i.status === "paid" && i.due_on >= addDays(b.today, -14)), ...open.filter((i) => i.due_on <= b.cash.end)], later: open.filter((i) => i.due_on > b.cash.end), cards: b.cards, data_sources: ds,
   },
   "suggest_order.json": { sample: true, generated_at: at, today: b.today, ...b.order, card: b.cards.find((c) => c.type === "order") || null },
   "agent_cards.json": b.cards,
