@@ -43,7 +43,7 @@ export default function Feed() {
   };
 
   return (
-    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-24 pt-6">
+    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="grid h-9 w-9 place-items-center rounded-full bg-wine-800 font-display text-lg text-cream-50">C</span>
@@ -128,7 +128,7 @@ export default function Feed() {
       )}
 
       {toast && (
-        <div role="status" className="fixed inset-x-4 bottom-6 z-50 mx-auto max-w-lg rounded-2xl bg-wine-950 px-5 py-4 text-base text-cream-50 shadow-lg">
+        <div role="status" className="fixed inset-x-4 bottom-20 z-50 mx-auto max-w-lg rounded-2xl bg-wine-950 px-5 py-4 text-base text-cream-50 shadow-lg">
           {toast}
         </div>
       )}
@@ -142,7 +142,6 @@ function ScheduledInvoices({ invoices }) {
   return (
     <section className="mt-10">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">New invoices from your approvals</h2>
-      <p className="mt-1 text-sm text-muted">Due 30 days after delivery (NY SLA). I'll pay each one on its due date.</p>
       <ul className="mt-3 divide-y divide-cream-300 rounded-2xl border border-cream-300 bg-cream-50">
         {sorted.map((i) => (
           <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-3">

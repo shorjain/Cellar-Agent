@@ -1,7 +1,9 @@
-// Scaffold router. ENG2 owns /src: replace Feed with the real agent feed.
+// Router: path-based screens + bottom tab bar.
 import { useEffect, useState } from "react";
 import Feed from "./pages/Feed.jsx";
+import Cash from "./pages/Cash.jsx";
 import Debug from "./pages/Debug.jsx";
+import TabBar from "./components/TabBar.jsx";
 
 export function navigate(to) {
   history.pushState({}, "", to);
@@ -16,5 +18,10 @@ export default function App() {
     return () => window.removeEventListener("popstate", on);
   }, []);
   if (path.startsWith("/debug")) return <Debug />;
-  return <Feed />;
+  return (
+    <>
+      {path.startsWith("/cash") ? <Cash /> : <Feed />}
+      <TabBar path={path} />
+    </>
+  );
 }

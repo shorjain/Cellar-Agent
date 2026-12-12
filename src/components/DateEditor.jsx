@@ -1,4 +1,4 @@
-// Edit for payment cards (pick the pay date, never after the 30-day due date)
+// Edit for payment cards (pick the pay date, never after the due date)
 // and cash-guard cards (how long to hold non-essential reorders).
 import { useState } from "react";
 import { Sheet } from "./OrderEditor.jsx";
@@ -18,8 +18,8 @@ export default function DateEditor({ card, onSave, onClose }) {
     <Sheet title={isPayment ? "Change pay date" : "Adjust the plan"} onClose={onClose}>
       <p className="text-base text-muted">
         {isPayment
-          ? `${p.invoice.supplier} invoice ${p.invoice.id}. NY law: it must be paid by ${fmtDay(max)} or the store goes on the delinquent list (COD only).`
-          : `Hold non-essential reorders until this date so cash stays above zero through the low point on ${fmtDay(p.low_point.date)}.`}
+          ? `${p.invoice.supplier} · ${p.invoice.id} · due ${fmtDay(max)}`
+          : `Cash is lowest on ${fmtDay(p.low_point.date)}.`}
       </p>
       <label className="mt-5 block text-xs font-semibold uppercase tracking-wide text-muted">
         {isPayment ? "Pay on" : "Hold reorders until"}

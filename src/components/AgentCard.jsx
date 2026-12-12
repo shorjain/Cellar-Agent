@@ -88,7 +88,7 @@ function Details({ card }) {
         <Fact label="Supplier" value={inv.supplier} />
         <Fact label="Invoice" value={inv.id} />
         <Fact label="Delivered" value={fmtDay(inv.delivered_on)} />
-        <Fact label="Due (30-day rule)" value={`${fmtDay(inv.due_on)} · ${left < 0 ? `${-left}d late` : `${left}d left`}`}
+        <Fact label="Due" value={`${fmtDay(inv.due_on)} · ${left < 0 ? `${-left}d late` : `${left}d left`}`}
           warn={left <= 3} />
         {p.pay_on && <Fact label="You chose to pay on" value={fmtDay(payOn)} />}
       </dl>
