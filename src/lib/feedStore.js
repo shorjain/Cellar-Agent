@@ -7,6 +7,9 @@ import { invoicesFromOrder } from "./orders.js";
 const KEY = "cellar.feed.v1";
 const EMPTY = { cards: {}, invoices: [], invoiceStatus: {} };
 
+/** Read-only snapshot for other screens (cash, pay) */
+export const loadFeedState = () => load();
+
 function load() {
   try {
     return { ...EMPTY, ...JSON.parse(localStorage.getItem(KEY) || "{}") };
