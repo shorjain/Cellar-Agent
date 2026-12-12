@@ -88,7 +88,10 @@ if (errs.length) throw new Error("TrendSignal validation failed:\n" + errs.slice
 if (!signals.length) {
   await progress.done("no pages fetched; kept previous trend_signals.json");
 } else {
-  await writeFile(new URL("trend_signals.json", DATA), JSON.stringify(signals, null, 2) + "\n");
+  // keep competitor signals (scrape-competitors.mjs owns those), replace the web-trend ones
+  let prev = [];
+  try { prev = (await load("trend_signals.json")).filter((t) => t.source === "competitor"); } catch {}
+  await writeFile(new URL("trend_signals.json", DATA), JSON.stringify([...signals.map((s) => ({ ...s, source: "web" })), ...prev], null, 2) + "\n");
   await writeFile(new URL("trend_sources.json", DATA), JSON.stringify({ scraped_at: now, pages: docs.map(({ text, ...d }) => ({ ...d, chars: text.length })) }, null, 1) + "\n");
   await progress.done(`${signals.length} trend signals from ${docs.length} pages`);
 }

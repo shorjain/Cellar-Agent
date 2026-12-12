@@ -103,3 +103,47 @@ test("brandMentions finds catalog brands", () => {
   const s = brandMentions(docs, [{ sku: "SPK-002", name: "Pierre Péters Cuvée de Réserve Blanc de Blancs NV", category: "sparkling" }, { sku: "APR-001", name: "Aperol 750ml", category: "aperitif" }]);
   assert.deepEqual(s.map((x) => [x.sku, x.score]), [["SPK-002", 0.4]]);
 });
+
+import { parseShopifyProducts, parseUSW, parseShopifyGrid, matchCompetitor } from "../string/parse.mjs";
+test("parseShopifyProducts: distributor, last_sold, new arrival, size, sold out, skips gift cards", () => {
+  const json = { products: [
+    { title: "Cocchi, Vermouth di Torino Red", handle: "cocchi", vendor: "Haus Alpenz (MHW) [HAU]", product_type: "Spirit", created_at: "2018-06-21T00:00:00Z", tags: ["last_sold:2026-12-11", "Size: 750ml"], variants: [{ price: "21.99", available: true, compare_at_price: "24.99" }] },
+    { title: "Cazin 2023 Cour-Cheverny", handle: "cazin", vendor: "David Bowler Wines", product_type: "White", created_at: "2026-12-12T14:32:04-05:00", tags: [], variants: [{ price: "31.99", available: false }] },
+    { title: "Gift Card", handle: "gift-card", vendor: "Flatiron", product_type: "Gift Card", tags: [], variants: [{ price: "50.00", available: true }] },
+  ] };
+  const r = parseShopifyProducts(json, { store: "X", base: "https://x.com", asOf: "2026-12-12T20:00:00Z" });
+  assert.equal(r.length, 2);
+  assert.deepEqual([r[0].distributor, r[0].last_sold, r[0].size, r[0].on_sale, r[0].new_arrival], ["Haus Alpenz (MHW) [HAU]", "2026-12-11", "750ml", { was: 24.99 }, false]);
+  assert.deepEqual([r[1].category, r[1].available, r[1].new_arrival, r[1].url], ["wine_white", false, true, "https://x.com/products/cazin"]);
+});
+test("parseUSW: name, size, price, sale price, type", () => {
+  const md = `| [![Anaia - Malbec 2022 (750)](https://www.unionsquarewines.com/thumb/a.jpg)](https://www.unionsquarewines.com/wines/Anaia-Malbec-2022-w1 "x") |  | [Anaia - Malbec 2022 (750ml) ](https://www.unionsquarewines.com/wines/Anaia-Malbec-2022-w1)<br>![Red Wine](https://www.unionsquarewines.com/images/sites/red.png)<br>~Original price: $16.99~ On Sale **$14.99** Qty: Add to Cart |
+| [![Agua Magica (200)](https://www.unionsquarewines.com/thumb/b.jpg)](https://www.unionsquarewines.com/spirits/Agua-w2 "x") |  | [Agua Magica - Mezcal Joven Ensamble (200ml) ](https://www.unionsquarewines.com/spirits/Agua-w2)<br>[Our price](https://www.unionsquarewines.com/spirits/Agua-w2) **$26.99** Qty: Add to Cart |`;
+  const r = parseUSW(md, { page: "/staff-picks/" });
+  assert.deepEqual(r.map((x) => [x.name, x.size, x.price, x.on_sale, x.category, x.staff_pick]), [
+    ["Anaia - Malbec 2022", "750ml", 14.99, { was: 16.99 }, "wine_red", true],
+    ["Agua Magica - Mezcal Joven Ensamble", "200ml", 26.99, null, "spirits", true],
+  ]);
+});
+test("parseShopifyGrid ignores nav, reads rank/price/stock", () => {
+  const md = `[Vilmart NV
+$72.99](https://nyc.flatiron-wines.com/products/vilmart)
+Sort by:
+[![Beringer 2015](https://cdn.shopify.com/x.jpg)](https://nyc.flatiron-wines.com/products/beringer-2015)
+[Beringer 2015](https://nyc.flatiron-wines.com/products/beringer-2015)
+Regular price $149.99
+$149.99
+Only 1 left!
+[![Zind 2001](https://cdn.shopify.com/y.jpg)](https://nyc.flatiron-wines.com/products/zind-2001)
+[Zind 2001](https://nyc.flatiron-wines.com/products/zind-2001)
+Regular price $119.99`;
+  assert.deepEqual(parseShopifyGrid(md, "nyc.flatiron-wines.com").map((x) => [x.rank, x.name, x.price, x.left]), [[1, "Beringer 2015", 149.99, 1], [2, "Zind 2001", 119.99, null]]);
+});
+test("matchCompetitor needs every distinguishing word and the same size/vintage", () => {
+  const ours = { name: "Billecart-Salmon Brut Rosé NV" };
+  assert.ok(!matchCompetitor(ours, { name: 'Billecart-Salmon, Champagne "Le Reserve", NV', size: "750ml" }));
+  assert.ok(matchCompetitor(ours, { name: "Billecart-Salmon, Champagne Brut Rosé, NV", size: "750ml" }));
+  assert.ok(!matchCompetitor(ours, { name: "Billecart-Salmon Brut Rosé NV", size: "1.5L" }));
+  assert.ok(!matchCompetitor({ name: "Marcarini Barolo La Serra 2019" }, { name: "Marcarini Barolo La Serra 2018", size: "750ml" }));
+  assert.ok(matchCompetitor({ name: "Campari 750ml" }, { name: "Campari, Bitter", size: "750ml" }));
+});

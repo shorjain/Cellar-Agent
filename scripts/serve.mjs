@@ -12,7 +12,7 @@ for (const f of ["state", "orders", "member", "checkout", "whop-webhook", "vendo
   routes[m.config.path] = m.default;
 }
 // Cellar Agent endpoints (no config.path -> served at the Netlify default URL)
-for (const f of ["forecast", "suggest-order", "cash", "string-progress"]) {
+for (const f of ["forecast", "suggest-order", "cash", "string-progress", "string-competitors"]) {
   const m = await import(join(root, "netlify/functions", f + ".js"));
   routes["/.netlify/functions/" + f] = m.default;
 }

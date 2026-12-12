@@ -1,0 +1,2153 @@
+{
+ "sample": false,
+ "scraped_at": "2026-12-12T22:29:03.587Z",
+ "stores": {
+  "chambers": {
+   "store": "Chambers Street Wines",
+   "area": "Tribeca",
+   "products": 2951,
+   "sold_out_pct": 78,
+   "on_sale": 57,
+   "new_arrivals": 897,
+   "categories": {
+    "wine_red": {
+     "n": 2004,
+     "median_price": 99.99,
+     "sold_out": 1659,
+     "new": 639,
+     "sold_last_3d": 0
+    },
+    "wine_white": {
+     "n": 590,
+     "median_price": 59.99,
+     "sold_out": 408,
+     "new": 173,
+     "sold_last_3d": 0
+    },
+    "rose": {
+     "n": 24,
+     "median_price": 33.99,
+     "sold_out": 14,
+     "new": 2,
+     "sold_last_3d": 0
+    },
+    "sparkling": {
+     "n": 196,
+     "median_price": 129.99,
+     "sold_out": 140,
+     "new": 62,
+     "sold_last_3d": 0
+    },
+    "spirits": {
+     "n": 13,
+     "median_price": 54.99,
+     "sold_out": 3,
+     "new": 2,
+     "sold_last_3d": 0
+    },
+    "aperitif": {
+     "n": 9,
+     "median_price": 29.99,
+     "sold_out": 0,
+     "new": 3,
+     "sold_last_3d": 0
+    },
+    "beer": {
+     "n": 15,
+     "median_price": 42.99,
+     "sold_out": 4,
+     "new": 2,
+     "sold_last_3d": 0
+    }
+   }
+  },
+  "flatiron": {
+   "store": "Flatiron Wines & Spirits",
+   "area": "Flatiron",
+   "products": 2947,
+   "sold_out_pct": 32,
+   "on_sale": 53,
+   "new_arrivals": 270,
+   "categories": {
+    "wine_red": {
+     "n": 1184,
+     "median_price": 79.99,
+     "sold_out": 394,
+     "new": 171,
+     "sold_last_3d": 195
+    },
+    "wine_white": {
+     "n": 1056,
+     "median_price": 45.99,
+     "sold_out": 380,
+     "new": 75,
+     "sold_last_3d": 132
+    },
+    "rose": {
+     "n": 38,
+     "median_price": 29.99,
+     "sold_out": 1,
+     "new": 2,
+     "sold_last_3d": 8
+    },
+    "sparkling": {
+     "n": 407,
+     "median_price": 89.99,
+     "sold_out": 158,
+     "new": 10,
+     "sold_last_3d": 60
+    },
+    "spirits": {
+     "n": 239,
+     "median_price": 37.99,
+     "sold_out": 2,
+     "new": 9,
+     "sold_last_3d": 64
+    },
+    "aperitif": {
+     "n": 2,
+     "median_price": 38.99,
+     "sold_out": 1,
+     "new": 0,
+     "sold_last_3d": 0
+    },
+    "beer": {
+     "n": 17,
+     "median_price": 28.99,
+     "sold_out": 8,
+     "new": 1,
+     "sold_last_3d": 2
+    }
+   }
+  },
+  "usw": {
+   "store": "Union Square Wines",
+   "area": "Union Square",
+   "products": 98,
+   "sold_out_pct": 0,
+   "on_sale": 9,
+   "new_arrivals": 8,
+   "categories": {
+    "wine_red": {
+     "n": 30,
+     "median_price": 54.99,
+     "sold_out": 0,
+     "new": 1,
+     "sold_last_3d": 0
+    },
+    "wine_white": {
+     "n": 32,
+     "median_price": 22.99,
+     "sold_out": 0,
+     "new": 6,
+     "sold_last_3d": 0
+    },
+    "rose": {
+     "n": 4,
+     "median_price": 10.989999999999998,
+     "sold_out": 0,
+     "new": 0,
+     "sold_last_3d": 0
+    },
+    "sparkling": {
+     "n": 25,
+     "median_price": 29.99,
+     "sold_out": 0,
+     "new": 1,
+     "sold_last_3d": 0
+    },
+    "spirits": {
+     "n": 3,
+     "median_price": 59.99,
+     "sold_out": 0,
+     "new": 0,
+     "sold_last_3d": 0
+    },
+    "aperitif": {
+     "n": 0,
+     "median_price": null,
+     "sold_out": 0,
+     "new": 0,
+     "sold_last_3d": 0
+    },
+    "beer": {
+     "n": 0,
+     "median_price": null,
+     "sold_out": 0,
+     "new": 0,
+     "sold_last_3d": 0
+    }
+   }
+  }
+ },
+ "price_positioning": [
+  {
+   "category": "wine_red",
+   "ours": 43.99,
+   "chambers": 99.99,
+   "flatiron": 79.99,
+   "usw": 54.99
+  },
+  {
+   "category": "wine_white",
+   "ours": 40.99,
+   "chambers": 59.99,
+   "flatiron": 44.99,
+   "usw": 22.99
+  },
+  {
+   "category": "rose",
+   "ours": 23.49,
+   "chambers": 29.99,
+   "flatiron": 29.99,
+   "usw": 19.49
+  },
+  {
+   "category": "sparkling",
+   "ours": 79.99,
+   "chambers": 127.99,
+   "flatiron": 83.99,
+   "usw": 36.99
+  },
+  {
+   "category": "spirits",
+   "ours": 58.99,
+   "chambers": 53.99,
+   "flatiron": 42.99,
+   "usw": 59.99
+  },
+  {
+   "category": "aperitif",
+   "ours": 24.99,
+   "chambers": 27.99,
+   "flatiron": 38.99,
+   "usw": null
+  },
+  {
+   "category": "beer",
+   "ours": 13.99,
+   "chambers": 42.99,
+   "flatiron": 28.99,
+   "usw": null
+  }
+ ],
+ "price_matches": [
+  {
+   "sku": "SPK-002",
+   "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "our_price": 79.99,
+   "store": "Flatiron Wines & Spirits",
+   "their_name": "Pierre Peters, Champagne Brut Blanc de Blancs 'Cuvee de Reserve', NV",
+   "their_price": 79.99,
+   "diff": 0,
+   "on_sale": false,
+   "available": true,
+   "last_sold": "2026-12-11",
+   "url": "https://nyc.flatiron-wines.com/products/pierre-peters-cuvee-de-reserve-blanc-de-blancs-nv-750ml"
+  },
+  {
+   "sku": "SPR-001",
+   "name": "Buffalo Trace Bourbon 750ml",
+   "our_price": 34.99,
+   "store": "Flatiron Wines & Spirits",
+   "their_name": "Buffalo Trace, Bourbon",
+   "their_price": 39.99,
+   "diff": -5,
+   "on_sale": false,
+   "available": true,
+   "last_sold": "2026-12-11",
+   "url": "https://nyc.flatiron-wines.com/products/buffalo-trace-bourbon"
+  },
+  {
+   "sku": "SPR-004",
+   "name": "Lagavulin 16 Year 750ml",
+   "our_price": 109.99,
+   "store": "Flatiron Wines & Spirits",
+   "their_name": "Lagavulin, Single Malt Scotch, 16 Year",
+   "their_price": 104.99,
+   "diff": 5,
+   "on_sale": false,
+   "available": true,
+   "last_sold": "2026-12-04",
+   "url": "https://nyc.flatiron-wines.com/products/lagavulin-single-malt-scotch-16-year"
+  },
+  {
+   "sku": "APR-001",
+   "name": "Aperol 750ml",
+   "our_price": 27.99,
+   "store": "Flatiron Wines & Spirits",
+   "their_name": "Aperol, Aperitivo",
+   "their_price": 27.99,
+   "diff": 0,
+   "on_sale": false,
+   "available": true,
+   "last_sold": "2026-12-11",
+   "url": "https://nyc.flatiron-wines.com/products/aperol-aperitivo"
+  },
+  {
+   "sku": "APR-002",
+   "name": "Campari 750ml",
+   "our_price": 34.99,
+   "store": "Flatiron Wines & Spirits",
+   "their_name": "Campari, Bitter",
+   "their_price": 37.99,
+   "diff": -3,
+   "on_sale": false,
+   "available": true,
+   "last_sold": "2026-12-10",
+   "url": "https://nyc.flatiron-wines.com/products/campari-bitter"
+  },
+  {
+   "sku": "APR-003",
+   "name": "Cocchi Americano 750ml",
+   "our_price": 23.99,
+   "store": "Flatiron Wines & Spirits",
+   "their_name": "Cocchi, Americano",
+   "their_price": 23.99,
+   "diff": 0,
+   "on_sale": false,
+   "available": true,
+   "last_sold": "2026-12-03",
+   "url": "https://nyc.flatiron-wines.com/products/cocchi-americano"
+  }
+ ],
+ "distributors": [
+  {
+   "distributor": "Skurnik",
+   "products": 786,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 149,
+    "sparkling": 196,
+    "wine_white": 386,
+    "aperitif": 3,
+    "rose": 5,
+    "spirits": 43,
+    "beer": 4
+   }
+  },
+  {
+   "distributor": "Polaner",
+   "products": 495,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "rose": 6,
+    "wine_white": 112,
+    "wine_red": 219,
+    "sparkling": 146,
+    "beer": 7,
+    "other": 5
+   }
+  },
+  {
+   "distributor": "David Bowler",
+   "products": 212,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_white": 112,
+    "wine_red": 76,
+    "sparkling": 15,
+    "other": 2,
+    "spirits": 3,
+    "beer": 3,
+    "rose": 1
+   }
+  },
+  {
+   "distributor": "Vom Boden",
+   "products": 125,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "sparkling": 11,
+    "wine_white": 102,
+    "wine_red": 10,
+    "rose": 2
+   }
+  },
+  {
+   "distributor": "Grand Cru",
+   "products": 103,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 48,
+    "sparkling": 10,
+    "wine_white": 44,
+    "rose": 1
+   }
+  },
+  {
+   "distributor": "Acker Merrall & Condit",
+   "products": 94,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 85,
+    "wine_white": 8,
+    "rose": 1
+   }
+  },
+  {
+   "distributor": "Southern Glazers Wines & Spirits",
+   "products": 87,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "spirits": 77,
+    "sparkling": 1,
+    "wine_red": 7,
+    "wine_white": 2
+   }
+  },
+  {
+   "distributor": "Fruit of the Vines",
+   "products": 64,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "other": 3,
+    "sparkling": 5,
+    "wine_red": 22,
+    "wine_white": 29,
+    "rose": 5
+   }
+  },
+  {
+   "distributor": "Rosenthal",
+   "products": 58,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 41,
+    "wine_white": 15,
+    "sparkling": 1,
+    "rose": 1
+   }
+  },
+  {
+   "distributor": "IPO",
+   "products": 57,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_white": 34,
+    "wine_red": 16,
+    "sparkling": 5,
+    "rose": 2
+   }
+  },
+  {
+   "distributor": "Weygandt-Metzler",
+   "products": 52,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_red": 42,
+    "wine_white": 10
+   }
+  },
+  {
+   "distributor": "Wilson Daniels (MHW)",
+   "products": 51,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 25,
+    "sparkling": 7,
+    "wine_white": 17,
+    "rose": 2
+   }
+  },
+  {
+   "distributor": "Zev Rovine",
+   "products": 49,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_white": 23,
+    "wine_red": 19,
+    "rose": 2,
+    "sparkling": 2,
+    "spirits": 3
+   }
+  },
+  {
+   "distributor": "Grandi Bottiglie",
+   "products": 49,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 49
+   }
+  },
+  {
+   "distributor": "Rosenthal Wine Merchant",
+   "products": 46,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_white": 10,
+    "wine_red": 35,
+    "sparkling": 1
+   }
+  },
+  {
+   "distributor": "Kermit Lynch",
+   "products": 46,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_white": 22,
+    "wine_red": 20,
+    "spirits": 2,
+    "sparkling": 1,
+    "rose": 1
+   }
+  },
+  {
+   "distributor": "Wildman",
+   "products": 44,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 21,
+    "wine_white": 15,
+    "spirits": 6,
+    "sparkling": 2
+   }
+  },
+  {
+   "distributor": "Zachy's",
+   "products": 43,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "sparkling": 2,
+    "wine_red": 41
+   }
+  },
+  {
+   "distributor": "Winebow",
+   "products": 40,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_white": 15,
+    "spirits": 8,
+    "rose": 1,
+    "wine_red": 14,
+    "sparkling": 2
+   }
+  },
+  {
+   "distributor": "T. Edward",
+   "products": 40,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "sparkling": 3,
+    "wine_white": 9,
+    "wine_red": 14,
+    "spirits": 14
+   }
+  },
+  {
+   "distributor": "Fleet Street Wine Merchants",
+   "products": 38,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_red": 15,
+    "wine_white": 16,
+    "sparkling": 7
+   }
+  },
+  {
+   "distributor": "Empire Merchants",
+   "products": 36,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "spirits": 32,
+    "sparkling": 2,
+    "rose": 1,
+    "wine_white": 1
+   }
+  },
+  {
+   "distributor": "De Maison East",
+   "products": 35,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "sparkling": 7,
+    "wine_red": 13,
+    "wine_white": 11,
+    "spirits": 3,
+    "beer": 1
+   }
+  },
+  {
+   "distributor": "Weygandt",
+   "products": 35,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 14,
+    "wine_white": 20,
+    "sparkling": 1
+   }
+  },
+  {
+   "distributor": "DNS (T. Elen)",
+   "products": 30,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_white": 22,
+    "wine_red": 8
+   }
+  },
+  {
+   "distributor": "TWINS Bordeaux, America [FOV]",
+   "products": 29,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 23,
+    "wine_white": 3,
+    "sparkling": 3
+   }
+  },
+  {
+   "distributor": "Coeur Wines (T. Elen)",
+   "products": 28,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "sparkling": 5,
+    "wine_red": 19,
+    "wine_white": 4
+   }
+  },
+  {
+   "distributor": "MFW Wine Company (T. Elen)",
+   "products": 28,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 6,
+    "wine_white": 17,
+    "rose": 1,
+    "sparkling": 3,
+    "spirits": 1
+   }
+  },
+  {
+   "distributor": "Not specified",
+   "products": 26,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_red": 11,
+    "beer": 7,
+    "wine_white": 4,
+    "other": 2,
+    "sparkling": 2
+   }
+  },
+  {
+   "distributor": "Transatlantic Bubbles",
+   "products": 26,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "sparkling": 25,
+    "wine_red": 1
+   }
+  },
+  {
+   "distributor": "GK Selections [GKS]",
+   "products": 26,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "sparkling": 5,
+    "wine_red": 4,
+    "wine_white": 16,
+    "rose": 1
+   }
+  },
+  {
+   "distributor": "Vintus",
+   "products": 24,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 4,
+    "sparkling": 6,
+    "wine_white": 5,
+    "spirits": 9
+   }
+  },
+  {
+   "distributor": "Haus Alpenz (MHW)",
+   "products": 23,
+   "stores": [
+    "Chambers Street Wines",
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "other": 3,
+    "aperitif": 5,
+    "spirits": 12,
+    "wine_red": 2,
+    "wine_white": 1
+   }
+  },
+  {
+   "distributor": "Louis/Dressner",
+   "products": 23,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_red": 12,
+    "wine_white": 6,
+    "other": 4,
+    "rose": 1
+   }
+  },
+  {
+   "distributor": "Regal Wine",
+   "products": 23,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_red": 13,
+    "wine_white": 10
+   }
+  },
+  {
+   "distributor": "Field Blend",
+   "products": 23,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_red": 3,
+    "wine_white": 20
+   }
+  },
+  {
+   "distributor": "Corkhoarder",
+   "products": 22,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_white": 14,
+    "sparkling": 8
+   }
+  },
+  {
+   "distributor": "Canopy",
+   "products": 22,
+   "stores": [
+    "Flatiron Wines & Spirits"
+   ],
+   "categories": {
+    "wine_white": 5,
+    "wine_red": 13,
+    "sparkling": 4
+   }
+  },
+  {
+   "distributor": "T Edward",
+   "products": 21,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_white": 5,
+    "wine_red": 14,
+    "spirits": 2
+   }
+  },
+  {
+   "distributor": "GK Selections (FOV)",
+   "products": 19,
+   "stores": [
+    "Chambers Street Wines"
+   ],
+   "categories": {
+    "wine_white": 12,
+    "wine_red": 3,
+    "sparkling": 4
+   }
+  }
+ ],
+ "chambers_collections": [
+  {
+   "title": "\"La Petite Empreinte\" and Light Reds for Spring and Summer!",
+   "handle": "la-petite-empreinte-and-light-reds-for-spring-and-summer",
+   "products_count": 19
+  },
+  {
+   "title": "10 Champagnes Under $60",
+   "handle": "10-champagnes-under-60",
+   "products_count": 12
+  },
+  {
+   "title": "1950s",
+   "handle": "1950s",
+   "products_count": 101
+  },
+  {
+   "title": "1960s",
+   "handle": "1960s",
+   "products_count": 441
+  },
+  {
+   "title": "1970s",
+   "handle": "1970s",
+   "products_count": 758
+  },
+  {
+   "title": "1980s",
+   "handle": "1980s",
+   "products_count": 904
+  },
+  {
+   "title": "1990s",
+   "handle": "vintage-range-1990s",
+   "products_count": 1698
+  },
+  {
+   "title": "20% Off! Last Cases, Rosés, Clos de Vougeot (?) and More!",
+   "handle": "20-off-last-cases-roses-clos-de-vougeot-and-more",
+   "products_count": 33
+  },
+  {
+   "title": "2000s",
+   "handle": "2000s",
+   "products_count": 3638
+  },
+  {
+   "title": "2010s",
+   "handle": "2010s",
+   "products_count": 8215
+  },
+  {
+   "title": "2018 Bourgueils from Stéphane Guion!",
+   "handle": "2018-bourgueils-from-stephane-guion",
+   "products_count": 10
+  },
+  {
+   "title": "2020s",
+   "handle": "2020s",
+   "products_count": 5798
+  },
+  {
+   "title": "2021 & 2022 Northern Rhône: Levet, Lionnet, Gilles and More!",
+   "handle": "2021-2022-northern-rhone-levet-lionnet-gilles-and-more",
+   "products_count": 12
+  },
+  {
+   "title": "2021 and 2022 Burgundies from Sylvie Esmonin!",
+   "handle": "sylvie-esmonin",
+   "products_count": 8
+  },
+  {
+   "title": "2021 Trediberri and Giulia Negri, and other favorite Piedmont wines!",
+   "handle": "2021-trediberri-and-giulia-negri-and-select-promotion",
+   "products_count": 8
+  },
+  {
+   "title": "2022 Baudry \"La Croix Boissée\" plus Guion, Chevalerie, Raffault and More!",
+   "handle": "2022-baudry-la-croix-boissee-guion-chevalerie-and-raffault",
+   "products_count": 22
+  },
+  {
+   "title": "2022 Pepiere \"Clisson\" and Returning Favorites",
+   "handle": "2022-pepiere-clisson-and-returning-favorites",
+   "products_count": 19
+  },
+  {
+   "title": "2022 Saint Romain Blanc from Henri & Gilles Buisson",
+   "handle": "2022-saint-romain-blanc-from-henri-gilles-buisson",
+   "products_count": 4
+  },
+  {
+   "title": "2022's From Petit-Roy",
+   "handle": "2022s-from-petit-roy",
+   "products_count": 4
+  },
+  {
+   "title": "2023 Domaine Pierre Gonon",
+   "handle": "2023-domaine-pierre-gonon",
+   "products_count": 2
+  },
+  {
+   "title": "2023 Fanny Sabre Bourgogne Blanc!",
+   "handle": "2023-fanny-sabre-bourgogne-blanc",
+   "products_count": 1
+  },
+  {
+   "title": "2023s from Bernhard Huber plus New Spatburgunder Arrivals",
+   "handle": "2023s-from-bernhard-huber-plus-new-spatburgunder-arrivals",
+   "products_count": 12
+  },
+  {
+   "title": "2023s from Sylvie Esmonin are here!",
+   "handle": "2023s-from-sylvie-esmonin-are-here",
+   "products_count": 5
+  },
+  {
+   "title": "2024 Buisson Bourgogne Blanc and Rouge",
+   "handle": "2024-buisson-bourgogne-blanc-and-rouge",
+   "products_count": 2
+  },
+  {
+   "title": "2024 Domaine Pierre Gonon!",
+   "handle": "2024-domaine-pierre-gonon",
+   "products_count": 2
+  },
+  {
+   "title": "2025s from Domaine Chapel- On Sale!",
+   "handle": "2025s-from-domaine-chapel-on-sale",
+   "products_count": 2
+  },
+  {
+   "title": "2025s from Julian Haart and Weiser-Künstler",
+   "handle": "2025s-from-julian-haart-and-weiser-kunstler",
+   "products_count": 6
+  },
+  {
+   "title": "2026 Labor Day Weekend Blowout - 15% off",
+   "handle": "2026-labor-day-weekend-blowout-15-off",
+   "products_count": 166
+  },
+  {
+   "title": "24th Annual Real Rosé Closeout 20% Off! Spring is Here?",
+   "handle": "24th-annual-real-rose-closeout-20-off-spring-is-here",
+   "products_count": 17
+  },
+  {
+   "title": "24th Annual Thanksgiving Parade of Wines!",
+   "handle": "24th-annual-thanksgiving-day-parade-of-wines",
+   "products_count": 51
+  },
+  {
+   "title": "3/16/24 - Philippe Delmee & Domaine Mathoauns",
+   "handle": "3-16-24-philippe-delmee-domaine-mathoauns",
+   "products_count": 11
+  },
+  {
+   "title": "3/24/24 - New Arrivals from Champagne Andre Beaufort",
+   "handle": "3-24-24-new-arrivals-from-champagne-andre-beaufort",
+   "products_count": 1
+  },
+  {
+   "title": "3/4/24 - Kenny Likitprakong",
+   "handle": "3-4-24-kenny-likitprakong",
+   "products_count": 9
+  },
+  {
+   "title": "4/15/24 - 2019 Domaine de la Chevalerie Bourgueil \"Noms D'Oiseaux\"",
+   "handle": "2019-domaine-de-la-chevalerie-bourgueil-noms-doiseaux-a-great-cabernet-franc-an-amazing-value",
+   "products_count": 4
+  },
+  {
+   "title": "4/18/24 - Domaine Guion New Arrivals",
+   "handle": "4-18-24-domaine-guion-new-arrivals",
+   "products_count": 4
+  },
+  {
+   "title": "4/20/24 - New Arrivals from Christian Ducroux",
+   "handle": "4-20-24-christian-ducroux",
+   "products_count": 3
+  },
+  {
+   "title": "4/23/24 - New Arrivals - Graine Sauvage, Peira Levada, and Thomas Finot",
+   "handle": "4-23-24-new-arrivals-graine-sauvage-peira-levada-and-thomas-finot",
+   "products_count": 23
+  },
+  {
+   "title": "4/26/24 - 2022s from Nico Carmarans!",
+   "handle": "4-26-24-2022s-from-nico-carmarans",
+   "products_count": 3
+  },
+  {
+   "title": "4/27/24 - New Arrivals: Our Best Value Rosé plus Northern Rhone Favorites, Loire Whites and Jurançon!",
+   "handle": "4-27-24-new-arrivals-our-best-value-rose-plus-northern-rhone-favorites-loire-whites-and-jurancon",
+   "products_count": 20
+  },
+  {
+   "title": "4/8/24 - Champions of Chenin: Domaine Bellivière, Domaine Vincent Carême, Domaine Pinon",
+   "handle": "4-8-24-champions-of-chenin-domaine-belliviere-domaine-vincent-careme-domaine-pinon",
+   "products_count": 8
+  },
+  {
+   "title": "5/11/24 - Nanclares y Prieto",
+   "handle": "65-11-12nanclares-y-prieto",
+   "products_count": 7
+  },
+  {
+   "title": "5/2/24 - A Chasselas Duo and upcoming events at CSW and our favorite restaurant, Chambers NYC",
+   "handle": "5-2-24-a-chasselas-duo-and-upcoming-events-at-csw-and-our-favorite-restaurant-chambers-nyc",
+   "products_count": 2
+  },
+  {
+   "title": "5/20/24 - The Soulful Wines of Elian Da Ros and Sandrine Farrugia from the Côtes-du-Marmandais!",
+   "handle": "5-20-24-elian-da-ros",
+   "products_count": 7
+  },
+  {
+   "title": "5/26- Clos du Gravillas and Domaine de Lorient",
+   "handle": "5-26-clos-du-gravillas-and-domaine-de-lorient",
+   "products_count": 11
+  },
+  {
+   "title": "5/28 - Clos des Vignes du Maynes - New Arrivals",
+   "handle": "5-28-clos-des-vignes-du-maynes-new-arrivals",
+   "products_count": 7
+  },
+  {
+   "title": "5/3/24 - The Beautiful 2022s from Stéphane Magnien in Morey-Saint-Denis",
+   "handle": "the-beautiful-2022s-from-stephane-magnien-in-morey-saint-denis",
+   "products_count": 11
+  },
+  {
+   "title": "6 Champagnes under $65",
+   "handle": "6-champagnes-under-65",
+   "products_count": 7
+  },
+  {
+   "title": "6/3/24 - Old Rioja",
+   "handle": "6-3-24-old-rioja",
+   "products_count": 8
+  },
+  {
+   "title": "6/4/24 Barbecue Burgundies",
+   "handle": "6-4-24-barbecue-burgundies",
+   "products_count": 18
+  },
+  {
+   "title": "6/6/24 - A handful of Tissot!",
+   "handle": "6-6-24-a-handful-of-tissot",
+   "products_count": 5
+  },
+  {
+   "title": "7 Champagnes under $70",
+   "handle": "7-champagnes-under-70",
+   "products_count": 7
+  },
+  {
+   "title": "7 Champagnes under $70 !",
+   "handle": "7-champagnes-under-75",
+   "products_count": 8
+  },
+  {
+   "title": "A Bereche Family Affair",
+   "handle": "a-bereche-family-affair",
+   "products_count": 8
+  },
+  {
+   "title": "A Continuation of Greatness: Vollenweider",
+   "handle": "vollenweider-2024-and-2025",
+   "products_count": 8
+  },
+  {
+   "title": "A great value Vouvray from Vincent Careme, a profound Tavel from Chateau de Manissy, and more... for Spring & Summer enjoyment!",
+   "handle": "a-great-value-vouvray-from-vincent-careme-a-profound-tavel-from-chateau-de-manissy-and-more-for-spring-summer-enjoyment",
+   "products_count": 14
+  },
+  {
+   "title": "A Love Letter to 2024 German Riesling Feat: Haart, Schaefer and more!",
+   "handle": "a-love-letter-to-2024-german-riesling-feat-haart-schaefer-and-more",
+   "products_count": 14
+  },
+  {
+   "title": "A Marathon of New York Wines",
+   "handle": "a-marathon-of-new-york-wines",
+   "products_count": 15
+  },
+  {
+   "title": "A Mini Fête du Champagne: Bérèche, Marie-Courtin, and Agrapart",
+   "handle": "a-mini-fete-du-champagne-marie-courtin-and-bereche",
+   "products_count": 11
+  },
+  {
+   "title": "A Provence state of mind",
+   "handle": "a-provence-state-of-mind",
+   "products_count": 3
+  },
+  {
+   "title": "A Similar Tale of Two Volnay Producers",
+   "handle": "volnay",
+   "products_count": 8
+  },
+  {
+   "title": "A Very Great Chinon! (and more Loire reds, of course)",
+   "handle": "a-very-great-chinon-and-more-loire-reds-of-course",
+   "products_count": 15
+  },
+  {
+   "title": "Abruzzo",
+   "handle": "abruzzo",
+   "products_count": 7
+  },
+  {
+   "title": "Abruzzo",
+   "handle": "abruzzo-1",
+   "products_count": 13
+  },
+  {
+   "title": "Adventures on the Portuguese Wine Trail: A Selection of Favorites from a Recent Journey",
+   "handle": "adventures-on-the-portuguese-wine-trail-a-selection-of-favorites-from-a-recent-journey",
+   "products_count": 10
+  },
+  {
+   "title": "Agrapart, Laval, Courtin and More!",
+   "handle": "agrapart-laval-courtin-and-more",
+   "products_count": 15
+  },
+  {
+   "title": "Albariño Time",
+   "handle": "albarino-time",
+   "products_count": 2
+  },
+  {
+   "title": "Alentejo",
+   "handle": "alentejo",
+   "products_count": 9
+  },
+  {
+   "title": "Alexandre Hote's fantastic 2023 Tavel and more!",
+   "handle": "alexandre-hotes-fantastic-2023-tavel-and-more",
+   "products_count": 5
+  },
+  {
+   "title": "Algarve",
+   "handle": "algarve",
+   "products_count": 0
+  },
+  {
+   "title": "Aligote",
+   "handle": "aligote",
+   "products_count": 7
+  },
+  {
+   "title": "Aligoté",
+   "handle": "aligote-1",
+   "products_count": 10
+  },
+  {
+   "title": "Aligoté: The Burgundy all the Cool Kids are Drinking",
+   "handle": "aligote-arrivals",
+   "products_count": 9
+  },
+  {
+   "title": "All that Sparkles",
+   "handle": "all-that-sparkles",
+   "products_count": 27
+  },
+  {
+   "title": "All things Catalan",
+   "handle": "all-things-catalan",
+   "products_count": 31
+  },
+  {
+   "title": "Alpine Avalanche",
+   "handle": "alpine-avalanche",
+   "products_count": 22
+  },
+  {
+   "title": "Alsace",
+   "handle": "alsace",
+   "products_count": 18
+  },
+  {
+   "title": "Altesse",
+   "handle": "altesse",
+   "products_count": 1
+  },
+  {
+   "title": "Alto Piemonte",
+   "handle": "alto-piemonte",
+   "products_count": 14
+  },
+  {
+   "title": "Alto Piemonte - Villa Guelpa and others",
+   "handle": "top-of-the-rock-amazing-value-across-alto-piemonte",
+   "products_count": 6
+  },
+  {
+   "title": "Amaro",
+   "handle": "amaro",
+   "products_count": 7
+  },
+  {
+   "title": "Amazing New Arrivals from Emrich-Schönleber! ",
+   "handle": "emrich-schonleber-2024s",
+   "products_count": 10
+  },
+  {
+   "title": "Amazing Value White Burgundy from  Saint-Aubin!",
+   "handle": "jerome-fornerot",
+   "products_count": 6
+  },
+  {
+   "title": "An Abundance of Albarino From Nanclares y Prieto and Bodegas Albamar",
+   "handle": "an-abundance-of-albarino-from-nanclares-y-prieto-and-bodegas-albamar",
+   "products_count": 13
+  },
+  {
+   "title": "An Array of New Wines From Spain And Portugal! Featuring Victoria Torres Pecis, Veronica Ortega, and More",
+   "handle": "new-arrivals-and-returning-favorites-from-iberia-featuring-victoria-torres-pecis-veronica-ortega-and-more",
+   "products_count": 17
+  },
+  {
+   "title": "An Impressive 2023 lineup from Arnaud Baillot!",
+   "handle": "arnaud-baillot",
+   "products_count": 7
+  },
+  {
+   "title": "An Ode to Oregon Gamay: The Color Collector",
+   "handle": "the-color-collector",
+   "products_count": 5
+  },
+  {
+   "title": "Andalucia",
+   "handle": "andalucia",
+   "products_count": 1
+  },
+  {
+   "title": "Andrea Sottimano's Beautiful Barbaresco!",
+   "handle": "sottimano-2025",
+   "products_count": 13
+  },
+  {
+   "title": "Anjou",
+   "handle": "anjou",
+   "products_count": 12
+  },
+  {
+   "title": "Anjou, Jasnières and Chinon: La Ferme du Mont Benault, Closel, Roche Bleue and Baudry!",
+   "handle": "anjou-and-jasnieres-la-ferme-du-mont-benault-closel-roche-bleue-and-more",
+   "products_count": 19
+  },
+  {
+   "title": "Another Argentina - Part I",
+   "handle": "another-argentina-part-i",
+   "products_count": 10
+  },
+  {
+   "title": "Aosta Valley Gems featuring Grosjean, Ermes Pavese, and Nadir Cuneaz!",
+   "handle": "aosta-valley-gems-featuring-grosjean-ermes-pavese-and-nadir-cuneaz",
+   "products_count": 7
+  },
+  {
+   "title": "Aperitivo",
+   "handle": "aperitivo",
+   "products_count": 9
+  },
+  {
+   "title": "Argentina",
+   "handle": "argentina",
+   "products_count": 3
+  },
+  {
+   "title": "arlaud",
+   "handle": "arlaud",
+   "products_count": 2
+  },
+  {
+   "title": "Armagnac",
+   "handle": "armagnac",
+   "products_count": 0
+  },
+  {
+   "title": "Arneis",
+   "handle": "arneis",
+   "products_count": 1
+  },
+  {
+   "title": "Arnot-Roberts",
+   "handle": "arnot-roberts-1",
+   "products_count": 11
+  },
+  {
+   "title": "Arnot-Roberts 2023 Trousseau and More!",
+   "handle": "arnot-roberts",
+   "products_count": 5
+  },
+  {
+   "title": "Australia/New Zealand/South Africa",
+   "handle": "australia-new-zealand-south-africa",
+   "products_count": 0
+  },
+  {
+   "title": "Austria",
+   "handle": "austria",
+   "products_count": 22
+  },
+  {
+   "title": "Austrian Reds and Roses for Summer!",
+   "handle": "austrian-reds-and-roses-for-summer",
+   "products_count": 6
+  },
+  {
+   "title": "Austrian Tasting at Freddy's Tribeca",
+   "handle": "austrian-tasting-at-freddys-tribeca",
+   "products_count": 2
+  },
+  {
+   "title": "Autumn Austrian Red Wines",
+   "handle": "autumn-austrian-red-wines",
+   "products_count": 9
+  },
+  {
+   "title": "Auvergne",
+   "handle": "auvergne",
+   "products_count": 8
+  },
+  {
+   "title": "Aveyron",
+   "handle": "aveyron",
+   "products_count": 0
+  },
+  {
+   "title": "Awesome Anjou Wines from Domaine Cady",
+   "handle": "awesome-anjou-wines-from-domaine-cady",
+   "products_count": 11
+  },
+  {
+   "title": "Back by popular demand:  Henri & Gilles Buisson Bourgogne Blanc and Rouge!",
+   "handle": "back-by-popular-demand-henri-gilles-buisson-bourgogne-blanc-and-rouge",
+   "products_count": 2
+  },
+  {
+   "title": "Baden",
+   "handle": "baden",
+   "products_count": 2
+  },
+  {
+   "title": "Baga",
+   "handle": "baga",
+   "products_count": 2
+  },
+  {
+   "title": "Bairrada",
+   "handle": "bairrada",
+   "products_count": 1
+  },
+  {
+   "title": "Bandol",
+   "handle": "bandol",
+   "products_count": 1
+  },
+  {
+   "title": "Banyuls",
+   "handle": "banyuls",
+   "products_count": 4
+  },
+  {
+   "title": "Barbaresco",
+   "handle": "barbaresco",
+   "products_count": 45
+  },
+  {
+   "title": "Barbera",
+   "handle": "barbera",
+   "products_count": 6
+  },
+  {
+   "title": "Bardolino",
+   "handle": "bardolino",
+   "products_count": 1
+  },
+  {
+   "title": "Barolo",
+   "handle": "barolo",
+   "products_count": 68
+  },
+  {
+   "title": "Basilicata",
+   "handle": "basilicata",
+   "products_count": 1
+  },
+  {
+   "title": "Basque Attack! New Arrivals from Domaine Apatia, Luis Moya Tortosa, Makatzak and More!",
+   "handle": "basque-attack-new-arrivals-from-domaine-apatia-luis-moya-tortosa-makatzak-and-more",
+   "products_count": 14
+  },
+  {
+   "title": "Baudry \"Croix Boissée\" and \"Mollières\" On Sale! Plus Pépière and Landron...",
+   "handle": "baudry-croix-boissee-and-mollieres-on-sale-plus-pepiere-and-landron",
+   "products_count": 10
+  },
+  {
+   "title": "Baudry Domaine 2022 and Great Value Chinons from Patrick Lambert!",
+   "handle": "baudry-domaine-2022-and-great-value-chinons-from-patrick-lambert",
+   "products_count": 5
+  },
+  {
+   "title": "Beaufort and Friends! Organic and Biodynamic Champagnes to welcome the Fall",
+   "handle": "beaufort-and-friends-9-20-24",
+   "products_count": 19
+  },
+  {
+   "title": "Beaujolais",
+   "handle": "beaujolais",
+   "products_count": 23
+  },
+  {
+   "title": "Beaujolais for the Holidays, 2009 - 2025!",
+   "handle": "beaujolais-for-the-holidays-2009-2025",
+   "products_count": 32
+  },
+  {
+   "title": "Beaujolais Season",
+   "handle": "beaujolais-season",
+   "products_count": 26
+  },
+  {
+   "title": "Beaujolais: Superb 2024s from Desvignes, plus Chapel, Bouland, Descombes, Foillard and More!",
+   "handle": "beaujolais-superb-2024s-from-desvignes-plus-chapel-bouland-descombes-foillard-and-more",
+   "products_count": 28
+  },
+  {
+   "title": "Beaumes de Venise",
+   "handle": "beaumes-de-venise",
+   "products_count": 0
+  },
+  {
+   "title": "Beautiful 2020 Barolos of Fratelli Alessandria",
+   "handle": "beautiful-2020-barolos-of-fratelli-alessandria",
+   "products_count": 9
+  },
+  {
+   "title": "Beautiful Burgundies from Céline Perrin!",
+   "handle": "beautiful-burgundies-from-celine-perrin",
+   "products_count": 8
+  },
+  {
+   "title": "Beautiful Burgundies from Domaine Rapet, Pere et Fils!",
+   "handle": "beautiful-burgundies-from-domaine-rapet-pere-et-6",
+   "products_count": 11
+  },
+  {
+   "title": "Beck-Hartweg and Laurent Barth",
+   "handle": "beck-hartweg-and-laurent-barth",
+   "products_count": 11
+  },
+  {
+   "title": "Beira Interior",
+   "handle": "beira-interior",
+   "products_count": 0
+  },
+  {
+   "title": "Belargus, and Loire Chenins We Love!",
+   "handle": "belargus-and-other-loire-chenins-we-love",
+   "products_count": 20
+  },
+  {
+   "title": "Best Etna Rosso Under $50!",
+   "handle": "best-etna-rosso-under-50",
+   "products_count": 6
+  },
+  {
+   "title": "Best Value Burgundies - On Sale 20% Off! -sale has ended",
+   "handle": "best-value-red-burgundies-on-sale-20-off",
+   "products_count": 16
+  },
+  {
+   "title": "Best Value Burgundies!",
+   "handle": "best-value-burgundies",
+   "products_count": 51
+  },
+  {
+   "title": "Best Values from France: 15% Off! -Sale has ended",
+   "handle": "best-values-from-france-15-off",
+   "products_count": 24
+  },
+  {
+   "title": "Big Bottles for Big Parties",
+   "handle": "big-bottles-for-big-parties",
+   "products_count": 81
+  },
+  {
+   "title": "Bits and Bobs",
+   "handle": "bits-and-bobs",
+   "products_count": 9
+  },
+  {
+   "title": "Blanc de Blancs Champagne for all Occassions!",
+   "handle": "blanc-de-blancs",
+   "products_count": 9
+  },
+  {
+   "title": "Blaufrankisch",
+   "handle": "blaufrankisch",
+   "products_count": 5
+  },
+  {
+   "title": "Bordeaux",
+   "handle": "bordeaux",
+   "products_count": 35
+  },
+  {
+   "title": "Bordeaux and Southwest Enter Fall 2025",
+   "handle": "bordeaux-and-southwest-enter-fall-2025",
+   "products_count": 19
+  },
+  {
+   "title": "Bordeaux Biologiques!",
+   "handle": "bordeaux-biologiques",
+   "products_count": 26
+  },
+  {
+   "title": "Bordeaux: Biodynamic, Organic and Delicious!",
+   "handle": "bordeaux-biodynamic-organic-and-delicious",
+   "products_count": 30
+  },
+  {
+   "title": "Bourbon",
+   "handle": "bourbon",
+   "products_count": 4
+  },
+  {
+   "title": "Bourgeuil",
+   "handle": "bourgeuil",
+   "products_count": 12
+  },
+  {
+   "title": "Bourgueil Part 2: Stéphane Guion! (Plus Great Muscadet and Sancerre!)",
+   "handle": "bourgueil-part-2-stephane-guion-plus-great-muscadet-and-sancerre",
+   "products_count": 13
+  },
+  {
+   "title": "Bourgueil, Part One: Domaine de la Chevalerie!",
+   "handle": "bourgueil-part-one-domaine-de-la-chevalerie",
+   "products_count": 9
+  },
+  {
+   "title": "Bourgueil: New Arrivals from Domaine de la Chevalerie and Stéphane Guion!",
+   "handle": "bourgueil-new-arrivals-from-domaine-de-la-chevalerie-and-stephane-guion",
+   "products_count": 15
+  },
+  {
+   "title": "Brachetto",
+   "handle": "brachetto",
+   "products_count": 0
+  },
+  {
+   "title": "Brand New Champagne to New York: Alexis Leconte",
+   "handle": "alexis-leconte",
+   "products_count": 5
+  },
+  {
+   "title": "Brandy, Eau-de-Vie, Grappa",
+   "handle": "brandy-eau-de-vie-grappa",
+   "products_count": 0
+  },
+  {
+   "title": "Breathtaking wines from Sicily's highest vineyards!",
+   "handle": "breathtaking-wines-from-sicilys-highest-vineyards",
+   "products_count": 14
+  },
+  {
+   "title": "Bring on the Aligote!",
+   "handle": "bring-on-the-aligote",
+   "products_count": 11
+  },
+  {
+   "title": "Brovia 2022s",
+   "handle": "brovia",
+   "products_count": 11
+  },
+  {
+   "title": "Bruna",
+   "handle": "bruna",
+   "products_count": 10
+  },
+  {
+   "title": "Brunello Bonanza",
+   "handle": "brunello-bonanza",
+   "products_count": 12
+  },
+  {
+   "title": "Bubbles Just In Time for New Years!",
+   "handle": "bubbles-just-in-time-for-new-years",
+   "products_count": 18
+  },
+  {
+   "title": "Buisson Bourgogne Blanc & Bourgogne Rouge",
+   "handle": "buisson-bourgogne-blanc-bourgogne-rouge",
+   "products_count": 2
+  },
+  {
+   "title": "Burgenland",
+   "handle": "burgenland",
+   "products_count": 10
+  },
+  {
+   "title": "Burgundies that are  Anything but Entry Level",
+   "handle": "burgundies-that-are-anything-but-entry-level",
+   "products_count": 11
+  },
+  {
+   "title": "Burgundy",
+   "handle": "burgundy",
+   "products_count": 183
+  },
+  {
+   "title": "Burgundy Pre-Arrivals: Rateau, Lafouge, Langoureau and More!",
+   "handle": "burgundy-pre-arrivals-15-off-rateau-lafouge-langoureau-and-more-1",
+   "products_count": 20
+  },
+  {
+   "title": "Burgundy Warehouse Clearance! -sale has ended",
+   "handle": "burgundy-warehouse-clearance",
+   "products_count": 14
+  },
+  {
+   "title": "Burgundy Weekend: New Arrivals and Best Values!",
+   "handle": "burgundy-weekend-new-arrivals-and-best-values",
+   "products_count": 27
+  },
+  {
+   "title": "Burgundy: Duroche, Boisson, PYCM, and Bachelet!",
+   "handle": "burgundy-duroche-boisson-pycm-and-bachelet",
+   "products_count": 26
+  },
+  {
+   "title": "Cab Season: Corison, Ridge, Dunn, and More!",
+   "handle": "cabernet-all-stars-corison-ridge-dunn-and-more",
+   "products_count": 15
+  },
+  {
+   "title": "Cabernet Franc",
+   "handle": "cabernet-franc",
+   "products_count": 52
+  },
+  {
+   "title": "Cabernet Franc-Tastic! New Arrivals from Baudry, Chevalerie, Guion, Coulaine and More!",
+   "handle": "cabernet-franc-tastic-new-arrivals-from-baudry-chevalerie-guion-coulaine-and-more",
+   "products_count": 19
+  },
+  {
+   "title": "Cabernet Sauvignon",
+   "handle": "cabernet-sauvignon",
+   "products_count": 25
+  },
+  {
+   "title": "Calabria",
+   "handle": "calabria",
+   "products_count": 0
+  },
+  {
+   "title": "Cali New Arrivals from BXT, Ceritas, Sandlands and More!",
+   "handle": "cali-new-arrivals-from-bxt-ceritas-sandlands-and-more",
+   "products_count": 26
+  },
+  {
+   "title": "California",
+   "handle": "california",
+   "products_count": 46
+  },
+  {
+   "title": "California Grenache, Syrah, Mourvedre and More!",
+   "handle": "california-grenache-syrah-mourvedre-and-more",
+   "products_count": 15
+  },
+  {
+   "title": "Calvados",
+   "handle": "calvados",
+   "products_count": 1
+  },
+  {
+   "title": "Cameron - New arrivals Fall 2026",
+   "handle": "cameron-new-arrivals-and-tasting-at-freddys",
+   "products_count": 10
+  },
+  {
+   "title": "Campania",
+   "handle": "campania",
+   "products_count": 14
+  },
+  {
+   "title": "Canary Islands",
+   "handle": "canary-islands-mallorca",
+   "products_count": 2
+  },
+  {
+   "title": "Canary Row: Introducing Bodega Hermanos Mesa and a Deep Discount on Envinate",
+   "handle": "canary-row-introducing-bodega-hermanos-mesa-and-a-deep-discount-on-envinate",
+   "products_count": 8
+  },
+  {
+   "title": "Carignan",
+   "handle": "carignan",
+   "products_count": 13
+  },
+  {
+   "title": "Carnuntum",
+   "handle": "carnuntum",
+   "products_count": 5
+  },
+  {
+   "title": "Casa Los Frailes Plus Rioja, Portuguese Wines, and More",
+   "handle": "introducing-casa-los-frailes-plus-rioja-portuguese-wines-and-more-copy",
+   "products_count": 24
+  },
+  {
+   "title": "Cascina delle Rose",
+   "handle": "cascina-delle-rose-1",
+   "products_count": 10
+  },
+  {
+   "title": "Castilla y Leon",
+   "handle": "castilla-y-leon",
+   "products_count": 9
+  },
+  {
+   "title": "Catalunya",
+   "handle": "catalunya",
+   "products_count": 9
+  },
+  {
+   "title": "Cellar Roundup April 2024",
+   "handle": "cellar-roundup-april-2024",
+   "products_count": 56
+  },
+  {
+   "title": "Central Coast",
+   "handle": "central-coast",
+   "products_count": 1
+  },
+  {
+   "title": "Central/South America",
+   "handle": "central-south-america",
+   "products_count": 4
+  },
+  {
+   "title": "Cha-bliss - Summer Chablis Sale -sale has ended",
+   "handle": "cha-bliss-summer-chablis-sale",
+   "products_count": 17
+  },
+  {
+   "title": "Chablis",
+   "handle": "chablis",
+   "products_count": 11
+  },
+  {
+   "title": "Chambers Street Mixed Cases",
+   "handle": "chambers-street-mixed-cases",
+   "products_count": 11
+  },
+  {
+   "title": "Champagne",
+   "handle": "champagne",
+   "products_count": 72
+  },
+  {
+   "title": "Champagne & Sparkling Wines for New Year's Eve!",
+   "handle": "champagne-sparkling-wines-for-new-years-eve",
+   "products_count": 49
+  },
+  {
+   "title": "Champagne André Beaufort",
+   "handle": "champagne-andre-beaaufort",
+   "products_count": 11
+  },
+  {
+   "title": "Champagne André Beaufort 1999 - 2021! (10/19)",
+   "handle": "champagne-andre-beaufort-1999-2021-10-19",
+   "products_count": 19
+  },
+  {
+   "title": "Champagne André Beaufort, 1997 – 2021 - Last of Stock",
+   "handle": "champagne-andre-beaufort-1997-2021-last-of-stock",
+   "products_count": 1
+  },
+  {
+   "title": "Champagne Chavost Paradoxe",
+   "handle": "champagne-chavost-paradoxe",
+   "products_count": 2
+  },
+  {
+   "title": "Champagne Mouzon-Leroux... and some special pricing on vintage releases from Andre Beaufort",
+   "handle": "champagne-mouzon-leroux",
+   "products_count": 12
+  },
+  {
+   "title": "Champagne Suenen - Fall 2024 Release",
+   "handle": "champagne-suenen-fall-2024-release",
+   "products_count": 10
+  },
+  {
+   "title": "Chantal Lescure 2021",
+   "handle": "chantal-lescure-2021s",
+   "products_count": 4
+  },
+  {
+   "title": "Chantal Lescure: Meursault to Vougeot!",
+   "handle": "chantal-lescure-meursault-to-vougeot",
+   "products_count": 17
+  },
+  {
+   "title": "Chardonnay",
+   "handle": "chardonnay",
+   "products_count": 142
+  },
+  {
+   "title": "Chassagne Excellence from Jean-Marc Pillot",
+   "handle": "chassagne-greatness-from-jean-marc-pillot",
+   "products_count": 4
+  },
+  {
+   "title": "Chateau Le Puy Emilien Library Offer",
+   "handle": "chateau-le-puy-emilien-library-offer",
+   "products_count": 8
+  },
+  {
+   "title": "Chateauneuf du Pape",
+   "handle": "chateauneuf-du-pape",
+   "products_count": 11
+  },
+  {
+   "title": "Chenin Blanc",
+   "handle": "chenin-blanc",
+   "products_count": 41
+  },
+  {
+   "title": "Chenin Weekend - Batardiere 24s and Roche Aux Moines 23",
+   "handle": "marie-lise-thomas-batardiere-2024-release",
+   "products_count": 8
+  },
+  {
+   "title": "Chenin, Cab Franc and Pineau D'Aunis 9/24",
+   "handle": "chenin-cab-franc-and-pineau-daunis-9-24",
+   "products_count": 17
+  },
+  {
+   "title": "Chenin, Chenin, Chenin - Jan. 2026 edition",
+   "handle": "chenin-chenin-chenin-jan-2026-edition",
+   "products_count": 21
+  },
+  {
+   "title": "Chenin: New Arrivals from Pinon, Chidaine, Closel and More!",
+   "handle": "chenin-new-arrivals-from-pinon-chidaine-closel-and-more",
+   "products_count": 21
+  },
+  {
+   "title": "Chepika and Nathan K.",
+   "handle": "chepika-and-nathan-k",
+   "products_count": 5
+  },
+  {
+   "title": "Chevalerie Rides Again!",
+   "handle": "chevalerie-rides-again",
+   "products_count": 10
+  },
+  {
+   "title": "Chevalerie! \"New\" Chinon! Congratulations Pascaline!",
+   "handle": "chevalerie-new-chinon-congratulations-pascaline",
+   "products_count": 9
+  },
+  {
+   "title": "Cheverny",
+   "handle": "cheverny",
+   "products_count": 2
+  },
+  {
+   "title": "Cheverny 6/17/24",
+   "handle": "cheverny-6-17-24",
+   "products_count": 14
+  },
+  {
+   "title": "Chianti",
+   "handle": "chianti",
+   "products_count": 3
+  },
+  {
+   "title": "Chianti & Co",
+   "handle": "chianti-co",
+   "products_count": 10
+  },
+  {
+   "title": "Chianti in the Clouds",
+   "handle": "chianti-in-the-clouds",
+   "products_count": 13
+  },
+  {
+   "title": "Chignin Bergeron",
+   "handle": "chignin-bergeron",
+   "products_count": 0
+  },
+  {
+   "title": "Chile",
+   "handle": "chile",
+   "products_count": 2
+  },
+  {
+   "title": "Chinato",
+   "handle": "chinato",
+   "products_count": 1
+  },
+  {
+   "title": "Chinon",
+   "handle": "chinon",
+   "products_count": 7
+  },
+  {
+   "title": "Christian and Thibaut Ducroux 2025 \"Prologue!\"",
+   "handle": "christian-and-thibaut-ducroux-2025-prologue",
+   "products_count": 1
+  },
+  {
+   "title": "Christian and Thibaut Ducroux, 2022 - 2024!",
+   "handle": "christian-and-thibaut-ducroux-2022-2024",
+   "products_count": 5
+  },
+  {
+   "title": "Cider",
+   "handle": "cider",
+   "products_count": 7
+  },
+  {
+   "title": "Ciliegiolo",
+   "handle": "ciliegiolo",
+   "products_count": 0
+  },
+  {
+   "title": "Cinsault",
+   "handle": "cinsault",
+   "products_count": 14
+  },
+  {
+   "title": "Clos Cibonne 2024",
+   "handle": "clos-cibonne-2024",
+   "products_count": 2
+  },
+  {
+   "title": "Clos de la Roilette 2022/2023!",
+   "handle": "clos-de-la-roilette-2022-2023",
+   "products_count": 6
+  },
+  {
+   "title": "Clos du Gravillas and Champagne André Beaufort",
+   "handle": "clos-du-gravillas-and-champagne-andre-beaufort",
+   "products_count": 11
+  },
+  {
+   "title": "Clos du Gravillas is Back, plus Tessier and Peybonhomme",
+   "handle": "clos-du-gravillas-is-back-with-tessier-and-peybonhomme-15-off-through-sunday",
+   "products_count": 17
+  },
+  {
+   "title": "Coche-Dury: Often Imitated, Never Duplicated",
+   "handle": "coche-dury",
+   "products_count": 9
+  },
+  {
+   "title": "Cognac",
+   "handle": "cognac",
+   "products_count": 1
+  },
+  {
+   "title": "Collection Recap Austria - 10% off 3 bottles or More!",
+   "handle": "collection-recap-austria-10-off-3-bottles-or-more",
+   "products_count": 40
+  },
+  {
+   "title": "Colli Piacentini",
+   "handle": "colli-piacentini",
+   "products_count": 0
+  },
+  {
+   "title": "Colli Tortonesi",
+   "handle": "colli-tortonesi",
+   "products_count": 19
+  },
+  {
+   "title": "Condrieu",
+   "handle": "condrieu",
+   "products_count": 2
+  },
+  {
+   "title": "Cornas",
+   "handle": "cornas",
+   "products_count": 2
+  },
+  {
+   "title": "Cornelissen Fall 2025",
+   "handle": "cornelissen-fall-2025",
+   "products_count": 4
+  },
+  {
+   "title": "Cornucopia of New Arrivals from Piedmont",
+   "handle": "cornucopia-of-new-arrivals-from-piedmont",
+   "products_count": 16
+  },
+  {
+   "title": "Corpinnat",
+   "handle": "corpinnat",
+   "products_count": 1
+  },
+  {
+   "title": "COS",
+   "handle": "cos",
+   "products_count": 5
+  },
+  {
+   "title": "Costieres de Nimes",
+   "handle": "costieres-de-nimes",
+   "products_count": 0
+  },
+  {
+   "title": "Cote Chalonnaise",
+   "handle": "cote-chalonnaise",
+   "products_count": 2
+  },
+  {
+   "title": "Cote de Beaune",
+   "handle": "cote-de-beaune",
+   "products_count": 47
+  },
+  {
+   "title": "Cote de Nuits",
+   "handle": "cote-de-nuits",
+   "products_count": 35
+  },
+  {
+   "title": "Cote de Nuits-Villages Excellence with Antoine Lienhardt and Jean-Marc Millot ",
+   "handle": "cote-de-nuits-villages-antoine-lienhardt-and-jean-marc-millot",
+   "products_count": 10
+  },
+  {
+   "title": "Côte de Nuits vs. Côte de Beaune Red Burgundy",
+   "handle": "cote-de-nuits-vs-cote-de-beaune-red-burgundy",
+   "products_count": 10
+  },
+  {
+   "title": "Âmevive",
+   "handle": "amevive",
+   "products_count": 5
+  }
+ ],
+ "flatiron_best_sellers": [],
+ "signals": [
+  {
+   "category": "wine_white",
+   "score": -0.13,
+   "reason": "Flatiron Wines sold 132 different wine white bottles in the last 3 days: 29% of what sold vs 35% of their shelf",
+   "source_url": "https://nyc.flatiron-wines.com/collections/all-wines?sort_by=best-selling",
+   "source": "competitor",
+   "scraped_at": "2026-12-12T22:29:03.587Z"
+  },
+  {
+   "category": "spirits",
+   "score": 0.3,
+   "reason": "Flatiron Wines sold 64 different spirits bottles in the last 3 days: 14% of what sold vs 9% of their shelf",
+   "source_url": "https://nyc.flatiron-wines.com/collections/all-wines?sort_by=best-selling",
+   "source": "competitor",
+   "scraped_at": "2026-12-12T22:29:03.587Z"
+  },
+  {
+   "category": "sparkling",
+   "sku": "SPK-002",
+   "score": 0.3,
+   "reason": "Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11",
+   "source_url": "https://nyc.flatiron-wines.com/products/pierre-peters-cuvee-de-reserve-blanc-de-blancs-nv-750ml",
+   "source": "competitor",
+   "scraped_at": "2026-12-12T22:29:03.587Z"
+  },
+  {
+   "category": "spirits",
+   "sku": "SPR-001",
+   "score": 0.3,
+   "reason": "Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11",
+   "source_url": "https://nyc.flatiron-wines.com/products/buffalo-trace-bourbon",
+   "source": "competitor",
+   "scraped_at": "2026-12-12T22:29:03.587Z"
+  },
+  {
+   "category": "aperitif",
+   "sku": "APR-001",
+   "score": 0.3,
+   "reason": "Flatiron Wines & Spirits sold Aperol 750ml on 2026-12-11",
+   "source_url": "https://nyc.flatiron-wines.com/products/aperol-aperitivo",
+   "source": "competitor",
+   "scraped_at": "2026-12-12T22:29:03.587Z"
+  },
+  {
+   "category": "aperitif",
+   "sku": "APR-002",
+   "score": 0.3,
+   "reason": "Flatiron Wines & Spirits sold Campari 750ml on 2026-12-10",
+   "source_url": "https://nyc.flatiron-wines.com/products/campari-bitter",
+   "source": "competitor",
+   "scraped_at": "2026-12-12T22:29:03.587Z"
+  }
+ ],
+ "headlines": [
+  "Flatiron Wines & Spirits sells Lagavulin 16 Year 750ml for $104.99, $5 under your $109.99",
+  "You're $5 cheaper than Flatiron Wines & Spirits on Buffalo Trace Bourbon 750ml",
+  "You're $3 cheaper than Flatiron Wines & Spirits on Campari 750ml",
+  "Flatiron Wines sold 64 different spirits bottles in the last 3 days: 14% of what sold vs 9% of their shelf",
+  "Flatiron Wines sold 132 different wine white bottles in the last 3 days: 29% of what sold vs 35% of their shelf",
+  "Your typical wine red is $44 vs $80 at Flatiron and $100 at Chambers St (you're the value option)",
+  "Your typical aperitif is $25 vs $39 at Flatiron and $28 at Chambers St (you're the value option)"
+ ]
+}
