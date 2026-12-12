@@ -93,7 +93,7 @@ function Details({ card }) {
         <Fact label="Delivered" value={fmtDay(inv.delivered_on)} />
         <Fact label="Due" value={`${fmtDay(inv.due_on)} · ${left < 0 ? `${-left}d late` : `${left}d left`}`}
           warn={left <= 3} />
-        {p.pay_on && <Fact label="You chose to pay on" value={fmtDay(payOn)} />}
+        {card.edited && p.pay_on && <Fact label="You chose to pay on" value={fmtDay(payOn)} />}
       </dl>
     );
   }
@@ -122,6 +122,16 @@ function Details({ card }) {
       <ul className="mt-3 space-y-2">
         {p.headlines.map((h, i) => <li key={i} className="rounded-xl bg-cream-100 px-3 py-2 text-base leading-snug">{h}</li>)}
       </ul>
+    );
+  }
+  if (p.match) {
+    const m = p.match;
+    return (
+      <div className="mt-4 flex gap-6 rounded-xl bg-cream-100 p-3 text-sm">
+        <Fact label={m.store?.split(" ")[0] || "Them"} value={usd(m.their_price, true)} />
+        <Fact label="You" value={usd(m.our_price, true)} />
+        {m.url && <a className="self-end text-wine-700 underline" href={m.url} target="_blank" rel="noreferrer">their listing</a>}
+      </div>
     );
   }
   if (card.type === "trend" && p.signal) {

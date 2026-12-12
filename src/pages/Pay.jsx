@@ -10,6 +10,8 @@ import { usd, fmtDay } from "../lib/format.js";
 export default function Pay() {
   const [cash, setCash] = useState(null);
   const [bounceNext, setBounceNext] = useState(false);
+  const [showLater, setShowLater] = useState(false);
+  const [showPaid, setShowPaid] = useState(false);
   const pay = usePay();
   useEffect(() => { cellar.cash().then(setCash); }, []);
 
@@ -17,7 +19,9 @@ export default function Pay() {
   const failed = invoices.filter((i) => i.status === "failed");
   const queue = invoices.filter((i) => i.status !== "paid" && i.status !== "failed").sort((a, b) => a.due_on.localeCompare(b.due_on));
   const paid = invoices.filter((i) => i.status === "paid").sort((a, b) => b.due_on.localeCompare(a.due_on));
-  const dueSoon = queue.filter((i) => i.left <= 7).reduce((s, i) => s + i.amount, 0);
+  const soon = queue.filter((i) => i.left <= 7 || i.transfer);
+  const later = queue.filter((i) => !soon.includes(i));
+  const dueSoon = soon.reduce((s, i) => s + i.amount, 0);
 
   const approve = async (inv, opts = {}) => {
     await pay.approve(inv, { ...opts, ...(bounceNext ? { simulate: "fail" } : {}) });
@@ -38,7 +42,7 @@ export default function Pay() {
         <section className="mt-6">
           <div className="text-sm font-medium text-muted">Due in the next 7 days</div>
           <div className="text-5xl font-bold">{usd(dueSoon)}</div>
-          <div className="mt-1 text-base text-muted">{queue.length} invoice{queue.length === 1 ? "" : "s"} to pay</div>
+          <div className="mt-1 text-base text-muted">{soon.length} invoice{soon.length === 1 ? "" : "s"} this week · {later.length} later</div>
         </section>
       )}
 
@@ -57,15 +61,41 @@ export default function Pay() {
       ))}
 
       <section className="mt-6 space-y-3">
-        {queue.map((i) => <InvoiceRow key={i.id} inv={i} onPay={() => approve(i)} />)}
+        {soon.map((i) => <InvoiceRow key={i.id} inv={i} onPay={() => approve(i)} />)}
         {cash && queue.length === 0 && failed.length === 0 && <p className="text-lg text-muted">Everything is paid.</p>}
       </section>
+
+      {later.length > 0 && (
+        <section className="mt-8">
+          <button onClick={() => setShowLater(!showLater)} aria-expanded={showLater}
+            className="flex h-12 w-full items-center justify-between text-sm font-semibold uppercase tracking-wide text-muted">
+            <span>Later · {later.length} invoices · {usd(later.reduce((s, i) => s + i.amount, 0))}</span>
+            <span aria-hidden>{showLater ? "−" : "+"}</span>
+          </button>
+          {showLater && (
+            <ul className="divide-y divide-cream-300 rounded-2xl border border-cream-300 bg-cream-50">
+              {later.map((i) => (
+                <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-3">
+                  <div className="min-w-0">
+                    <div className="truncate font-medium">{i.supplier}</div>
+                    <div className="text-sm text-muted">Due {fmtDay(i.due_on)} · {i.left}d{i.reminder ? ` · ${i.reminder.text}` : ""}</div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-3">
+                    <span className="font-semibold tabular-nums">{usd(i.amount)}</span>
+                    <button onClick={() => approve(i)} className="h-11 rounded-lg border-2 border-wine-800 px-3 text-sm font-semibold text-wine-800 active:bg-wine-50">Pay</button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       {paid.length > 0 && (
         <section className="mt-10">
           <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">Paid</h2>
           <ul className="mt-3 divide-y divide-cream-300 rounded-2xl border border-cream-300 bg-cream-50">
-            {paid.map((i) => (
+            {(showPaid ? paid : paid.slice(0, 5)).map((i) => (
               <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-3">
                 <div className="min-w-0">
                   <div className="truncate font-medium">{i.supplier}</div>
@@ -80,6 +110,11 @@ export default function Pay() {
               </li>
             ))}
           </ul>
+          {paid.length > 5 && (
+            <button onClick={() => setShowPaid(!showPaid)} className="mt-2 h-11 w-full rounded-xl text-sm font-semibold text-wine-800 active:bg-cream-200">
+              {showPaid ? "Show fewer" : `Show all ${paid.length} paid`}
+            </button>
+          )}
         </section>
       )}
 

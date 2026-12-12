@@ -2,7 +2,7 @@
 // (new order invoices lower the balance from their due date on; approved payments update status).
 
 /** Cushion: two days of operating expenses. Below it a day is "short". */
-export const cushionOf = (cash) => Math.round((cash.daily_opex || 0) * 2);
+export const cushionOf = (cash) => cash.cushion ?? Math.round((cash.daily_opex || 0) * 2);
 
 export function projectCash(cash, feed = { invoices: [], invoiceStatus: {} }) {
   const statusOf = (inv) => feed.invoiceStatus?.[inv.id] || inv.status;
@@ -24,7 +24,7 @@ export function projectCash(cash, feed = { invoices: [], invoiceStatus: {} }) {
   });
 
   const low = days.reduce((m, d) => (d.balance < m.balance ? d : m), days[0]);
-  const later = created.filter((i) => last && i.due_on > last);
+  const later = [...(cash.later || []), ...created.filter((i) => last && i.due_on > last)].sort((a, b) => a.due_on.localeCompare(b.due_on));
   return { days, low, cushion: cushionOf(cash), later };
 }
 

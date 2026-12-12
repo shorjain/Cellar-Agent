@@ -49,7 +49,7 @@ export default function Cash() {
 
           <Card title="Bank balance">
             <CashChart days={view.days} cushion={view.cushion} selected={day} onSelect={setDay} />
-            <p className="mt-1 text-xs text-muted">Cushion = 2 days of expenses ({usd(view.cushion)}).</p>
+            <p className="mt-1 text-xs text-muted">Cushion = {cash.daily_opex ? `${Math.round(view.cushion / cash.daily_opex)} days of expenses` : "safety buffer"} ({usd(view.cushion)}).</p>
           </Card>
 
           <Card title="Bills">
@@ -74,7 +74,7 @@ export default function Cash() {
                 <span className="text-lg font-bold">{usd(fsel.revenue)}</span>
               </div>
               <div className="mt-1 text-sm text-muted">
-                Walk-in {usd(fsel.walkin)} · Online {usd(fsel.online)} · {fsel.weather.precip_prob}% rain · {fsel.weather.temp}°F
+                Walk-in {usd(fsel.walkin)} · Online {usd(fsel.online)}{fsel.private ? ` · Private ${usd(fsel.private)}` : ""} · {fsel.weather.precip_prob}% rain · {fsel.weather.temp}°F
               </div>
               <div className="mt-1 text-sm">{fsel.why}</div>
             </div>
