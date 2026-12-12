@@ -1,0 +1,1749 @@
+{
+ "sample": false,
+ "scraped_at": "2026-12-12T22:17:52.209Z",
+ "wholesale_ratio": 0.67,
+ "skus": [
+  {
+   "sku": "RED-001",
+   "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+   "our_price": 34.99,
+   "offers": [
+    {
+     "seller": "Wine Exchange",
+     "price_per_btl": 45.99,
+     "location": "NY",
+     "source_url": "https://wineexchangebkn.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "greatneckliquor.com",
+     "price_per_btl": 44.99,
+     "location": "NY",
+     "source_url": "https://greatneckliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine Decider",
+     "price_per_btl": 35.31,
+     "location": "US",
+     "source_url": "https://winedecider.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "winelegend.com",
+     "price_per_btl": 29.99,
+     "location": "US",
+     "source_url": "https://winelegend.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "The Wine House",
+     "price_per_btl": 34.99,
+     "location": "US",
+     "source_url": "https://winehouse.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "21st and Vine Wine and Spirits",
+     "price_per_btl": 34.99,
+     "location": "NY",
+     "detail": "NY: New York City",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/dom+faiveley+pinot+noir+bourgogne+rouge+burgundy+france/2022/usa-ny"
+    },
+    {
+     "seller": "Some Good Wine",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "detail": "NY: New York City",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/dom+faiveley+pinot+noir+bourgogne+rouge+burgundy+france/2022/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 40,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/dom+faiveley+pinot+noir+bourgogne+rouge+burgundy+france/2022/usa-ny",
+   "nyc_low": 34.99,
+   "nyc_median": 40,
+   "n_offers": 7,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "RED-002",
+   "name": "Château de Pez Saint-Estèphe 2019",
+   "our_price": 69.99,
+   "offers": [
+    {
+     "seller": "Ramirez Liquor",
+     "price_per_btl": 44.99,
+     "location": "US",
+     "source_url": "https://ramirezliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 34,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Mel & Rose",
+     "price_per_btl": 54.99,
+     "location": "US",
+     "source_url": "https://melandrose.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "bostonwe.com",
+     "price_per_btl": 49.99,
+     "location": "US",
+     "source_url": "https://bostonwe.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 52,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 31,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Saratoga Wine Exchange",
+     "price_per_btl": 44.66,
+     "location": "NY",
+     "detail": "NY: Ballston Lake",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/de+pez+st+estephe+medoc+bordeaux+france/2019/usa-ny"
+    },
+    {
+     "seller": "Wine Cellarage",
+     "price_per_btl": 80.16,
+     "location": "NY",
+     "detail": "NY: Bronx",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/de+pez+st+estephe+medoc+bordeaux+france/2019/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 56,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/de+pez+st+estephe+medoc+bordeaux+france/2019/usa-ny",
+   "nyc_low": 44.66,
+   "nyc_median": 56,
+   "n_offers": 8,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "RED-003",
+   "name": "Ridge Three Valleys Zinfandel 2022",
+   "our_price": 34.99,
+   "offers": [
+    {
+     "seller": "East Village Wines & Spirits",
+     "price_per_btl": 29.98,
+     "location": "NY",
+     "source_url": "https://eastvillagewines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "boweryandvine.com",
+     "price_per_btl": 34.99,
+     "location": "NY",
+     "source_url": "https://boweryandvine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Shop Banquet",
+     "price_per_btl": 36,
+     "location": "US",
+     "source_url": "https://shopbanquet.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Spectrum Wine",
+     "price_per_btl": 31.98,
+     "location": "US",
+     "source_url": "https://spectrumwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Fresh Direct",
+     "price_per_btl": 50,
+     "location": "US",
+     "source_url": "https://freshdirect.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Gillette Wine & Spirits",
+     "price_per_btl": 32.99,
+     "location": "US",
+     "source_url": "https://gillettewine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "stillwaterwarehouse.com",
+     "price_per_btl": 33,
+     "location": "US",
+     "source_url": "https://stillwaterwarehouse.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "georgetownwineandspirits.com",
+     "price_per_btl": 29.99,
+     "location": "NY",
+     "source_url": "https://georgetownwineandspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine Cellarage",
+     "price_per_btl": 23.99,
+     "location": "NY",
+     "detail": "NY: Bronx",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/ridge+three+valley+red+sonoma+county+north+coast+california+usa/2022/usa-ny"
+    },
+    {
+     "seller": "Saratoga Wine Exchange",
+     "price_per_btl": 36,
+     "location": "NY",
+     "detail": "NY: Ballston Lake",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/ridge+three+valley+red+sonoma+county+north+coast+california+usa/2022/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 34,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/ridge+three+valley+red+sonoma+county+north+coast+california+usa/2022/usa-ny",
+   "nyc_low": 23.99,
+   "nyc_median": 31.99,
+   "n_offers": 10,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "RED-004",
+   "name": "Marcarini Barolo La Serra 2019",
+   "our_price": 84.99,
+   "offers": [
+    {
+     "seller": "London Market SF",
+     "price_per_btl": 97.99,
+     "location": "US",
+     "source_url": "https://londonmarketsf.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Prince Wine Store",
+     "price_per_btl": 127.5,
+     "location": "US",
+     "source_url": "https://princewinestore.com.au",
+     "via": "string_search"
+    },
+    {
+     "seller": "Beacon Wine",
+     "price_per_btl": 109.99,
+     "location": "NY",
+     "source_url": "https://beaconwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 67,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 69,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Fine Wine House",
+     "price_per_btl": 82.99,
+     "location": "US",
+     "source_url": "https://finewinehouse.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 84,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/marcarini+la+serra+docg+barolo+piemonte+italy/2019/usa-ny",
+   "nyc_low": 84,
+   "nyc_median": 97,
+   "n_offers": 6,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "RED-005",
+   "name": "Felsina Chianti Classico 2021",
+   "our_price": 27.99,
+   "offers": [
+    {
+     "seller": "somegoodwine.com",
+     "price_per_btl": 34.99,
+     "location": "NY",
+     "source_url": "https://somegoodwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 40,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine Library",
+     "price_per_btl": 28.99,
+     "location": "US",
+     "source_url": "https://winelibrary.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 57.99,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "City Wine Merchant",
+     "price_per_btl": 24,
+     "location": "NY",
+     "detail": "NY: Buffalo",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/felsina+beradenga+docg+chianti+cls+tuscany+italy/2021/usa-ny"
+    },
+    {
+     "seller": "Maison Brondeau Wine & Spirits",
+     "price_per_btl": 33.98,
+     "location": "NY",
+     "detail": "NY: White Plains",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/felsina+beradenga+docg+chianti+cls+tuscany+italy/2021/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 32,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/felsina+beradenga+docg+chianti+cls+tuscany+italy/2021/usa-ny",
+   "nyc_low": 24,
+   "nyc_median": 32.99,
+   "n_offers": 6,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "RED-006",
+   "name": "Catena Malbec 2022",
+   "our_price": 22.99,
+   "offers": [
+    {
+     "seller": "odysseywine.com",
+     "price_per_btl": 27.99,
+     "location": "NY",
+     "source_url": "https://odysseywine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 21,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "corkandbarrelnyc.com",
+     "price_per_btl": 22.99,
+     "location": "NY",
+     "source_url": "https://corkandbarrelnyc.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 25,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/catena+malbec+mendoza+argentina/2022/usa-ny",
+   "nyc_low": 21,
+   "nyc_median": 23.99,
+   "n_offers": 3,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "RED-007",
+   "name": "Domaine Tempier Bandol Rouge 2020",
+   "our_price": 64.99,
+   "offers": [
+    {
+     "seller": "Domaine Franey",
+     "price_per_btl": 75,
+     "location": "NY",
+     "source_url": "https://domainefraney.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Westchester Wine",
+     "price_per_btl": 50,
+     "location": "NY",
+     "source_url": "https://westchesterwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "harrisonwinevault.com",
+     "price_per_btl": 94.99,
+     "location": "NY",
+     "source_url": "https://harrisonwinevault.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 105,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "MOORESTOWN SUPER BUY RITE",
+     "price_per_btl": 41.81,
+     "location": "US",
+     "source_url": "https://moorestownbuyrite.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 67,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 75,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 70,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/dom+tempier+bandol+provence+france/2020/usa-ny",
+   "nyc_low": 50,
+   "nyc_median": 72.5,
+   "n_offers": 7,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "WHT-001",
+   "name": "William Fèvre Chablis 2023",
+   "our_price": 36.99,
+   "offers": [
+    {
+     "seller": "Vins Rare",
+     "price_per_btl": 34,
+     "location": "US",
+     "source_url": "https://vinsrare.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 48,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 43,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Plum Market",
+     "price_per_btl": 52,
+     "location": "US",
+     "source_url": "https://plummarket.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 43,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Saratoga Wine Exchange",
+     "price_per_btl": 33.27,
+     "location": "NY",
+     "detail": "NY: Ballston Lake",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/william+fevre+chablis+burgundy+france/2023/usa-ny"
+    },
+    {
+     "seller": "WineTransit.com Premium Wine & Spirits",
+     "price_per_btl": 34.95,
+     "location": "NY",
+     "detail": "NY: Buffalo",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/william+fevre+chablis+burgundy+france/2023/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 43,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/william+fevre+chablis+burgundy+france/2023/usa-ny",
+   "nyc_low": 33.27,
+   "nyc_median": 43,
+   "n_offers": 7,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "WHT-002",
+   "name": "Cloudy Bay Sauvignon Blanc 2024",
+   "our_price": 31.99,
+   "offers": [
+    {
+     "seller": "The Barrel Tap",
+     "price_per_btl": 44.99,
+     "location": "US",
+     "source_url": "https://thebarreltap.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "nycwineandspirits.com",
+     "price_per_btl": 39.53,
+     "location": "NY",
+     "source_url": "https://nycwineandspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Total Wine",
+     "price_per_btl": 34.99,
+     "location": "US",
+     "source_url": "https://totalwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 33,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "East Village Wines & Spirits",
+     "price_per_btl": 29,
+     "location": "NY",
+     "source_url": "https://eastvillagewines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "oakandbarrelnyc.com",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "source_url": "https://oakandbarrelnyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 33,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 34,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/cloudy+bay+sauv+blanc+marlborough+new+zealand/2024/usa-ny",
+   "nyc_low": 29,
+   "nyc_median": 34,
+   "n_offers": 7,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "WHT-003",
+   "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+   "our_price": 26.99,
+   "offers": [
+    {
+     "seller": "Harrods",
+     "price_per_btl": 32,
+     "location": "US",
+     "source_url": "https://harrods.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 27,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/dr+loosen+treppchen+riesling+kabinett+erdner+mosel+germany/2022/usa-ny",
+   "nyc_low": 27,
+   "nyc_median": 29.5,
+   "n_offers": 1,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "WHT-004",
+   "name": "Domaine Leflaive Mâcon-Verzé 2022",
+   "our_price": 56.99,
+   "offers": [
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 69.98,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "vintage38greendale.com",
+     "price_per_btl": 79.99,
+     "location": "US",
+     "source_url": "https://vintage38greendale.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 93,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Gourmet Hunters",
+     "price_per_btl": 64.54,
+     "location": "US",
+     "source_url": "https://gourmethunters.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 118,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 112,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Parcelle Wine",
+     "price_per_btl": 61,
+     "location": "NY",
+     "source_url": "https://parcellewine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 95,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 77,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/dom+leflaive+macon+verze+maconnais+burgundy+france/2022/usa-ny",
+   "nyc_low": 61,
+   "nyc_median": 77,
+   "n_offers": 8,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "WHT-005",
+   "name": "Txomin Etxaniz Getariako Txakolina 2023",
+   "our_price": 24.99,
+   "offers": [
+    {
+     "seller": "septemberwines.com",
+     "price_per_btl": 24.99,
+     "location": "NY",
+     "source_url": "https://septemberwines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 21,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Jax Beverage Superstore",
+     "price_per_btl": 20.99,
+     "location": "US",
+     "source_url": "https://jaxspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 20,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "georgetownwineandspirits.com",
+     "price_per_btl": 21.99,
+     "location": "NY",
+     "source_url": "https://georgetownwineandspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 23,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "bottleking.com",
+     "price_per_btl": 15.99,
+     "location": "NY",
+     "source_url": "https://bottleking.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Bartow Total Liquors",
+     "price_per_btl": 20.99,
+     "location": "NY",
+     "detail": "NY: Bronx",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/txomin+etxaniz+chacoli+getariako+txakolina+pais+vasco+spain/2023/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 22,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/txomin+etxaniz+chacoli+getariako+txakolina+pais+vasco+spain/2023/usa-ny",
+   "nyc_low": 15.99,
+   "nyc_median": 21.49,
+   "n_offers": 8,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "ROS-001",
+   "name": "Château d'Esclans Whispering Angel 2024",
+   "our_price": 24.99,
+   "offers": [
+    {
+     "seller": "The Liquor Store.com",
+     "price_per_btl": 19.99,
+     "location": "NY",
+     "source_url": "https://theliquorstore.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "longswines.com",
+     "price_per_btl": 24.95,
+     "location": "NY",
+     "source_url": "https://longswines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "WineOnlineDelivery",
+     "price_per_btl": 49.99,
+     "location": "US",
+     "source_url": "https://wineonlinedelivery.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Peter's Discount Liquor",
+     "price_per_btl": 26.99,
+     "location": "NY",
+     "source_url": "https://shop.petersliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "All Star Wine & Spirits",
+     "price_per_btl": 19.5,
+     "location": "NY",
+     "detail": "NY: Latham",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/d+esclans+whispering+angel+rose+cote+de+provence+france/2024/usa-ny"
+    },
+    {
+     "seller": "Acker Merrall & Condit Retail",
+     "price_per_btl": 23.98,
+     "location": "NY",
+     "detail": "NY: New York City",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/d+esclans+whispering+angel+rose+cote+de+provence+france/2024/usa-ny"
+    },
+    {
+     "seller": "21st and Vine Wine and Spirits",
+     "price_per_btl": 23.98,
+     "location": "NY",
+     "detail": "NY: New York City",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/d+esclans+whispering+angel+rose+cote+de+provence+france/2024/usa-ny"
+    },
+    {
+     "seller": "GetWineOnline.com",
+     "price_per_btl": 24.99,
+     "location": "NY",
+     "detail": "NY: New Rochelle",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/d+esclans+whispering+angel+rose+cote+de+provence+france/2024/usa-ny"
+    },
+    {
+     "seller": "Maison Brondeau Wine & Spirits",
+     "price_per_btl": 25,
+     "location": "NY",
+     "detail": "NY: White Plains",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/d+esclans+whispering+angel+rose+cote+de+provence+france/2024/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 26,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/d+esclans+whispering+angel+rose+cote+de+provence+france/2024/usa-ny",
+   "nyc_low": 19.5,
+   "nyc_median": 24.95,
+   "n_offers": 9,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "ROS-002",
+   "name": "Domaine Tempier Bandol Rosé 2024",
+   "our_price": 54.99,
+   "offers": [
+    {
+     "seller": "Liquors Inc.",
+     "price_per_btl": 34.99,
+     "location": "US",
+     "source_url": "https://liquorsinc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 47.95,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "SommPicks",
+     "price_per_btl": 57,
+     "location": "US",
+     "source_url": "https://sommpicks.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "bedfordspirits.com",
+     "price_per_btl": 64.99,
+     "location": "NY",
+     "source_url": "https://bedfordspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Columbus Circle Wine and Spirits",
+     "price_per_btl": 74.99,
+     "location": "NY",
+     "source_url": "https://columbuscirclewine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Saratoga Wine Exchange",
+     "price_per_btl": 50,
+     "location": "NY",
+     "detail": "NY: Ballston Lake",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/dom+tempier+rose+bandol+provence+france/2024/usa-ny"
+    },
+    {
+     "seller": "Saratoga Wine Exchange",
+     "price_per_btl": 53.56,
+     "location": "NY",
+     "detail": "NY: Ballston Lake",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/dom+tempier+rose+bandol+provence+france/2024/usa-ny"
+    },
+    {
+     "seller": "Wine Cellarage",
+     "price_per_btl": 55.99,
+     "location": "NY",
+     "detail": "NY: Bronx",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/dom+tempier+rose+bandol+provence+france/2024/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 65,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/dom+tempier+rose+bandol+provence+france/2024/usa-ny",
+   "nyc_low": 47.95,
+   "nyc_median": 55.99,
+   "n_offers": 8,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "ROS-003",
+   "name": "Château Minuty M Rosé 2024",
+   "our_price": 22.99,
+   "offers": [
+    {
+     "seller": "michaeltownewines.com",
+     "price_per_btl": 23.99,
+     "location": "NY",
+     "source_url": "https://michaeltownewines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "liquor island Grand Island NY",
+     "price_per_btl": 23.99,
+     "location": "NY",
+     "source_url": "https://liquorislandwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "hammontonbuyrite.com",
+     "price_per_btl": 19.99,
+     "location": "US",
+     "source_url": "https://hammontonbuyrite.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Todt Hill Liquor Store",
+     "price_per_btl": 28.59,
+     "location": "NY",
+     "source_url": "https://todthillliquors.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "bigwongliquor.com",
+     "price_per_btl": 21.99,
+     "location": "NY",
+     "source_url": "https://bigwongliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "bayparkwayliquors.com",
+     "price_per_btl": 21.99,
+     "location": "NY",
+     "source_url": "https://bayparkwayliquors.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "WineTransit.com Premium Wine & Spirits",
+     "price_per_btl": 21.98,
+     "location": "NY",
+     "detail": "NY: Buffalo",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/minuty+m+rose+cote+de+provence+france/2024/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 22,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/minuty+m+rose+cote+de+provence+france/2024/usa-ny",
+   "nyc_low": 21.98,
+   "nyc_median": 22,
+   "n_offers": 7,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPK-001",
+   "name": "Veuve Clicquot Yellow Label Brut NV",
+   "our_price": 69.99,
+   "offers": [
+    {
+     "seller": "ngwineliquor.com",
+     "price_per_btl": 59.99,
+     "location": "NY",
+     "source_url": "https://ngwineliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "hudsonbuyrite.com",
+     "price_per_btl": 58.99,
+     "location": "US",
+     "source_url": "https://hudsonbuyrite.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "West Street Wine & Spirits",
+     "price_per_btl": 74.99,
+     "location": "NY",
+     "source_url": "https://weststwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Prime Wine & Liquor",
+     "price_per_btl": 49.99,
+     "location": "NY",
+     "detail": "NY: Suffolk",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/veuve+clicquot+ponsardin+yellow+brut+champagne+france/1/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 77,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/veuve+clicquot+ponsardin+yellow+brut+champagne+france/1/usa-ny",
+   "nyc_low": 49.99,
+   "nyc_median": 67.49,
+   "n_offers": 4,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPK-002",
+   "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "our_price": 79.99,
+   "offers": [
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 147,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Pasadena Wine Shop",
+     "price_per_btl": 80,
+     "location": "US",
+     "source_url": "https://pasadenawineshop.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Comptoir Wine Co.",
+     "price_per_btl": 69.99,
+     "location": "US",
+     "source_url": "https://comptoirwine.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 81,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/pierre+peter+cuvee+de+rsrv+blancdeblanc+grand+cru+brut+champagne+france/1/usa-ny",
+   "nyc_low": 69.99,
+   "nyc_median": 80.5,
+   "n_offers": 3,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPK-003",
+   "name": "Bisol Crede Prosecco Superiore 2023",
+   "our_price": 23.99,
+   "offers": [
+    {
+     "seller": "Casewinelife.com.",
+     "price_per_btl": 21.99,
+     "location": "US",
+     "source_url": "https://casewinelife.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 25,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Vin Chicago",
+     "price_per_btl": 22.99,
+     "location": "US",
+     "source_url": "https://vinchicago.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 24,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "SipNYC",
+     "price_per_btl": 25.99,
+     "location": "NY",
+     "source_url": "https://sipnyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "WineTransit.com Premium Wine & Spirits",
+     "price_per_btl": 19.99,
+     "location": "NY",
+     "detail": "NY: Buffalo",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/bisol+crede+brut+di+conegliano+valdobbiadene+superior+docg+prosecco+veneto+italy/2023/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 22,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/bisol+crede+brut+di+conegliano+valdobbiadene+superior+docg+prosecco+veneto+italy/2023/usa-ny",
+   "nyc_low": 19.99,
+   "nyc_median": 24,
+   "n_offers": 6,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPK-004",
+   "name": "Billecart-Salmon Brut Rosé NV",
+   "our_price": 109.99,
+   "offers": [
+    {
+     "seller": "shopwinesociety.com",
+     "price_per_btl": 89.99,
+     "location": "NY",
+     "source_url": "https://shopwinesociety.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine Decider",
+     "price_per_btl": 88.31,
+     "location": "US",
+     "source_url": "https://winedecider.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "SaratogaWine.com",
+     "price_per_btl": 124.8,
+     "location": "US",
+     "source_url": "https://saratogawine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 114,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Berry Bros. & Rudd",
+     "price_per_btl": 104.95,
+     "location": "US",
+     "source_url": "https://us.bbr.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 114,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "West Street Wine & Spirits",
+     "price_per_btl": 120,
+     "location": "NY",
+     "source_url": "https://weststwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "All Star Wine & Spirits",
+     "price_per_btl": 84.95,
+     "location": "NY",
+     "detail": "NY: Latham",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/billecart+salmon+brut+le+rose+champagne+france/1/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 114,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/billecart+salmon+brut+le+rose+champagne+france/1/usa-ny",
+   "nyc_low": 84.95,
+   "nyc_median": 102,
+   "n_offers": 8,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPK-005",
+   "name": "Raventós i Blanc de Nit 2021",
+   "our_price": 27.99,
+   "offers": [
+    {
+     "seller": "Plum Market",
+     "price_per_btl": 45,
+     "location": "US",
+     "source_url": "https://plummarket.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "CaskCartel.com",
+     "price_per_btl": 64.99,
+     "location": "US",
+     "source_url": "https://caskcartel.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "East Village Wines & Spirits",
+     "price_per_btl": 26.98,
+     "location": "NY",
+     "source_url": "https://eastvillagewines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "bottleking.com",
+     "price_per_btl": 25.99,
+     "location": "NY",
+     "source_url": "https://bottleking.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 33,
+     "location": "US",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Harvest Wine Market",
+     "price_per_btl": 20,
+     "location": "US",
+     "source_url": "https://harvestwinemarket.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 39,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/raventos+i+blanc+de+nit+rose+sparkling+conca+riu+arnoia+catalonia+spain/2021/usa-ny",
+   "nyc_low": 25.99,
+   "nyc_median": 26.98,
+   "n_offers": 6,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPR-001",
+   "name": "Buffalo Trace Bourbon 750ml",
+   "our_price": 34.99,
+   "offers": [
+    {
+     "seller": "Long Island Wine & Spirit Merchant",
+     "price_per_btl": 49.99,
+     "location": "NY",
+     "source_url": "https://longislandwinespirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "crossroadwineandliquor.com",
+     "price_per_btl": 39.99,
+     "location": "US",
+     "source_url": "https://crossroadwineandliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "rocksliquorsny.com",
+     "price_per_btl": 45.99,
+     "location": "US",
+     "source_url": "https://rocksliquorsny.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "tahlisdiscountliquors.com",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "source_url": "https://tahlisdiscountliquors.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Suburban Wines & Spirits",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "source_url": "https://suburbanwines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Bartow Total Liquors",
+     "price_per_btl": 29.99,
+     "location": "NY",
+     "detail": "NY: Bronx",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/buffalo+trace+distil+straight+bourbon+whisky+kentucky+usa/1/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 32,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/buffalo+trace+distil+straight+bourbon+whisky+kentucky+usa/1/usa-ny",
+   "nyc_low": 29.99,
+   "nyc_median": 39.99,
+   "n_offers": 6,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPR-002",
+   "name": "Hendrick's Gin 750ml",
+   "our_price": 39.99,
+   "offers": [
+    {
+     "seller": "Outlet Liquor",
+     "price_per_btl": 34.99,
+     "location": "NY",
+     "source_url": "https://outletliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "winebythecase.com",
+     "price_per_btl": 50,
+     "location": "NY",
+     "source_url": "https://winebythecase.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "sterlingfinewines.com",
+     "price_per_btl": 34.99,
+     "location": "NY",
+     "source_url": "https://sterlingfinewines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "primetimeliquorsbrooklyn.com",
+     "price_per_btl": 37.99,
+     "location": "NY",
+     "source_url": "https://primetimeliquorsbrooklyn.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "centralwinewarehouse.com",
+     "price_per_btl": 18.99,
+     "location": "US",
+     "source_url": "https://centralwinewarehouse.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Mid Valley Wine & Liquor",
+     "price_per_btl": 17.99,
+     "location": "NY",
+     "detail": "NY: Newburgh",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/hendrick+gin+scotland/1/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 35,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/hendrick+gin+scotland/1/usa-ny",
+   "nyc_low": 17.99,
+   "nyc_median": 35,
+   "n_offers": 6,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPR-003",
+   "name": "Casamigos Blanco Tequila 750ml",
+   "our_price": 57.99,
+   "offers": [
+    {
+     "seller": "The Wine Hut NYC",
+     "price_per_btl": 44.99,
+     "location": "NY",
+     "source_url": "https://thewinehutnyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "nyspiritx.com",
+     "price_per_btl": 44.99,
+     "location": "NY",
+     "source_url": "https://nyspiritx.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "wines4today.com",
+     "price_per_btl": 51.99,
+     "location": "NY",
+     "source_url": "https://wines4today.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "victorywineplus.com",
+     "price_per_btl": 53.99,
+     "location": "NY",
+     "source_url": "https://victorywineplus.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "lavidnyc.com",
+     "price_per_btl": 59.99,
+     "location": "NY",
+     "source_url": "https://lavidnyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "brooklynwinedelivery.com",
+     "price_per_btl": 40,
+     "location": "NY",
+     "source_url": "https://brooklynwinedelivery.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "mitchellsnyc.com",
+     "price_per_btl": 49.99,
+     "location": "NY",
+     "source_url": "https://mitchellsnyc.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 40,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/casamigos+tequila+blanco+jalisco+mexico/1/usa-ny",
+   "nyc_low": 40,
+   "nyc_median": 47.49,
+   "n_offers": 7,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPR-004",
+   "name": "Lagavulin 16 Year 750ml",
+   "our_price": 109.99,
+   "offers": [
+    {
+     "seller": "The Liquor Store.com",
+     "price_per_btl": 79.99,
+     "location": "US",
+     "source_url": "https://theliquorstore.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "PJ Wine",
+     "price_per_btl": 79.97,
+     "location": "NY",
+     "source_url": "https://pjwine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wine-Searcher",
+     "price_per_btl": 96,
+     "location": "NY",
+     "source_url": "https://wine-searcher.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "New York Wine and Liquor Warehouse",
+     "price_per_btl": 99.99,
+     "location": "NY",
+     "source_url": "https://nywineandliquorwarehouse.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "City Liquors",
+     "price_per_btl": 89.99,
+     "location": "NY",
+     "source_url": "https://cityliquors.us",
+     "via": "string_search"
+    },
+    {
+     "seller": "winewarehouseinc.us",
+     "price_per_btl": 99.99,
+     "location": "US",
+     "source_url": "https://winewarehouseinc.us",
+     "via": "string_search"
+    },
+    {
+     "seller": "discoverywines.com",
+     "price_per_btl": 99,
+     "location": "NY",
+     "source_url": "https://discoverywines.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 94,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/lagavulin+sixteen+old+single+malt+scotch+whisky+islay+scotland/1/usa-ny",
+   "nyc_low": 79.97,
+   "nyc_median": 95,
+   "n_offers": 7,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "SPR-005",
+   "name": "Del Maguey Vida Mezcal 750ml",
+   "our_price": 41.99,
+   "offers": [
+    {
+     "seller": "Webster Wine & Spirits",
+     "price_per_btl": 37.99,
+     "location": "NY",
+     "source_url": "https://websterwineandspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "craigieonpark.com",
+     "price_per_btl": 37.99,
+     "location": "NY",
+     "source_url": "https://craigieonpark.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "kennysliquorsnj.com",
+     "price_per_btl": 38.99,
+     "location": "NY",
+     "source_url": "https://kennysliquorsnj.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "21st & Vine",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "source_url": "https://21standvine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "ShopSK",
+     "price_per_btl": 39.99,
+     "location": "US",
+     "source_url": "https://shopsk.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Yankee Spirits",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "source_url": "https://yankeespirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "lavidnyc.com",
+     "price_per_btl": 41.99,
+     "location": "NY",
+     "source_url": "https://lavidnyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "primetimeliquorsbrooklyn.com",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "source_url": "https://primetimeliquorsbrooklyn.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "wjwine.org",
+     "price_per_btl": 39.99,
+     "location": "NY",
+     "source_url": "https://wjwine.org",
+     "via": "string_search"
+    },
+    {
+     "seller": "All Star Wine & Spirits",
+     "price_per_btl": 33.99,
+     "location": "NY",
+     "detail": "NY: Latham",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/maguey+vida+mezcal+mexico/1/usa-ny"
+    },
+    {
+     "seller": "Bartow Total Liquors",
+     "price_per_btl": 34.99,
+     "location": "NY",
+     "detail": "NY: Bronx",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/maguey+vida+mezcal+mexico/1/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 39,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/maguey+vida+mezcal+mexico/1/usa-ny",
+   "nyc_low": 33.99,
+   "nyc_median": 39,
+   "n_offers": 11,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "APR-001",
+   "name": "Aperol 750ml",
+   "our_price": 27.99,
+   "offers": [
+    {
+     "seller": "Wine Exchange",
+     "price_per_btl": 27.99,
+     "location": "NY",
+     "source_url": "https://wineexchangebkn.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "The Wine Hut NYC",
+     "price_per_btl": 30.99,
+     "location": "NY",
+     "source_url": "https://thewinehutnyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "flatbushdiscountliquors.com",
+     "price_per_btl": 25.71,
+     "location": "NY",
+     "source_url": "https://flatbushdiscountliquors.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "120west58wine.com",
+     "price_per_btl": 34.99,
+     "location": "NY",
+     "source_url": "https://120west58wine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "bedfordspirits.com",
+     "price_per_btl": 29.99,
+     "location": "NY",
+     "source_url": "https://bedfordspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "primetimeliquorsbrooklyn.com",
+     "price_per_btl": 25.99,
+     "location": "NY",
+     "source_url": "https://primetimeliquorsbrooklyn.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 32,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/barbier+aperol+aperitif+liqueur+veneto+italy/1/usa-ny",
+   "nyc_low": 25.71,
+   "nyc_median": 29.99,
+   "n_offers": 6,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "APR-002",
+   "name": "Campari 750ml",
+   "our_price": 34.99,
+   "offers": [
+    {
+     "seller": "sterlinggrapesandgrains.com",
+     "price_per_btl": 33.99,
+     "location": "NY",
+     "source_url": "https://sterlinggrapesandgrains.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "gramercywine.com",
+     "price_per_btl": 20.99,
+     "location": "NY",
+     "source_url": "https://gramercywine.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "York Cellars",
+     "price_per_btl": 37.99,
+     "location": "NY",
+     "source_url": "https://yorkcellars.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "brooklynwinedelivery.com",
+     "price_per_btl": 33,
+     "location": "NY",
+     "source_url": "https://brooklynwinedelivery.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Beach Wine and Liquor",
+     "price_per_btl": 37.99,
+     "location": "NY",
+     "source_url": "https://beachwineliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "michaeltownewines.com",
+     "price_per_btl": 37.99,
+     "location": "NY",
+     "source_url": "https://michaeltownewines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Outlet Liquor",
+     "price_per_btl": 32.99,
+     "location": "NY",
+     "source_url": "https://outletliquor.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "flatbushdiscountliquors.com",
+     "price_per_btl": 31.22,
+     "location": "NY",
+     "source_url": "https://flatbushdiscountliquors.com",
+     "via": "string_search"
+    }
+   ],
+   "wine_searcher_avg": 35,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/campari+bitter+aperitif+lombardy+italy/1/usa-ny",
+   "nyc_low": 20.99,
+   "nyc_median": 33.99,
+   "n_offers": 8,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "APR-003",
+   "name": "Cocchi Americano 750ml",
+   "our_price": 23.99,
+   "offers": [
+    {
+     "seller": "Webster Wine & Spirits",
+     "price_per_btl": 25.99,
+     "location": "NY",
+     "source_url": "https://websterwineandspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "seagrapewines.com",
+     "price_per_btl": 30.99,
+     "location": "NY",
+     "source_url": "https://seagrapewines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "crownwinenyc.com",
+     "price_per_btl": 27.98,
+     "location": "NY",
+     "source_url": "https://crownwinenyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "BQE Wine & Liquors",
+     "price_per_btl": 21.49,
+     "location": "NY",
+     "source_url": "https://bqewineandliquors.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Acker Wines",
+     "price_per_btl": 22.99,
+     "location": "NY",
+     "source_url": "https://ackerwines.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "coolwineandspirits.com",
+     "price_per_btl": 28,
+     "location": "NY",
+     "source_url": "https://coolwineandspirits.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "sipbrooklyn.com",
+     "price_per_btl": 25.99,
+     "location": "NY",
+     "source_url": "https://sipbrooklyn.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Bar Americano",
+     "price_per_btl": 29,
+     "location": "NY",
+     "source_url": "https://baramericanonyc.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Wines ToGo",
+     "price_per_btl": 26.99,
+     "location": "NY",
+     "source_url": "https://winestogo.com",
+     "via": "string_search"
+    },
+    {
+     "seller": "Some Good Wine",
+     "price_per_btl": 18.99,
+     "location": "NY",
+     "detail": "NY: New York City",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/giulio+cocci+americano+aperitif+piemonte+italy/1/usa-ny"
+    },
+    {
+     "seller": "All Star Wine & Spirits",
+     "price_per_btl": 19.99,
+     "location": "NY",
+     "detail": "NY: Latham",
+     "via": "string_browser",
+     "source_url": "https://www.wine-searcher.com/find/giulio+cocci+americano+aperitif+piemonte+italy/1/usa-ny"
+    }
+   ],
+   "wine_searcher_avg": 27,
+   "wine_searcher_url": "https://www.wine-searcher.com/find/giulio+cocci+americano+aperitif+piemonte+italy/1/usa-ny",
+   "nyc_low": 18.99,
+   "nyc_median": 26.49,
+   "n_offers": 11,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  },
+  {
+   "sku": "BER-001",
+   "name": "Other Half Green Diamonds IPA 4pk",
+   "our_price": 21.99,
+   "offers": [],
+   "wine_searcher_avg": null,
+   "wine_searcher_url": null,
+   "nyc_low": null,
+   "nyc_median": null,
+   "n_offers": 0,
+   "scraped_at": "2026-12-12T22:17:52.209Z"
+  }
+ ]
+}

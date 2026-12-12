@@ -1,7 +1,7 @@
 // Generates deterministic SAMPLE mock data in /data for every shape in shared/schema.js.
 //   node scripts/make-mocks.mjs        (then: node scripts/check-data.mjs)
 // These mocks are what the UI reads until the real endpoints land, and what the endpoint stubs return.
-import { writeFile, mkdir } from "node:fs/promises";
+import { writeFile, mkdir, readFile } from "node:fs/promises";
 import { addDays, dueOn } from "../shared/schema.js";
 
 const OUT = new URL("../data/", import.meta.url);
@@ -282,5 +282,18 @@ const files = {
   "string_progress.json": string_progress,
 };
 await mkdir(OUT, { recursive: true });
-for (const [name, data] of Object.entries(files)) await writeFile(new URL(name, OUT), JSON.stringify(data, null, 2) + "\n");
+// never clobber real String scrape caches with sample data (use --force to reset them)
+const isScraped = {
+  "supplier_prices.json": (d) => d.some((x) => x.price_basis && x.price_basis !== "sample"),
+  "trend_signals.json": (d) => d.some((x) => x.scraped_at !== SCRAPED),
+  "string_progress.json": (d) => d.sample === false,
+};
+for (const [name, data] of Object.entries(files)) {
+  if (isScraped[name] && !process.argv.includes("--force")) {
+    try {
+      if (isScraped[name](JSON.parse(await readFile(new URL(name, OUT), "utf8")))) { console.log(`kept scraped ${name}`); continue; }
+    } catch {}
+  }
+  await writeFile(new URL(name, OUT), JSON.stringify(data, null, 2) + "\n");
+}
 console.log(`wrote ${Object.keys(files).length} files to /data; cash low point ${low.date} ${fmt(low.balance)}; order ${fmt(orderTotal)}`);

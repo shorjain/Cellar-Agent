@@ -14,10 +14,14 @@
     "weather:history": "node scripts/fetch-weather-history.mjs",
     "gen:sales": "node scripts/gen-sales.mjs",
     "import:sales": "node scripts/import-sales.mjs",
-    "data:sample": "node scripts/gen-sales.mjs && node scripts/import-sales.mjs data/raw/sales_history_sample.csv"
+    "data:sample": "node scripts/gen-sales.mjs && node scripts/import-sales.mjs data/raw/sales_history_sample.csv",
+    "scrape": "node scripts/string/scrape-all.mjs",
+    "scrape:prices": "node --env-file-if-exists=.env scripts/string/scrape-prices.mjs",
+    "scrape:trends": "node --env-file-if-exists=.env scripts/string/scrape-trends.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^10.0.0",
+    "playwright-core": "^1.66.0",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
