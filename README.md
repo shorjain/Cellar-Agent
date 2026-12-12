@@ -1,67 +1,60 @@
-# local-biz-kit (eeg/hack 2026)
+# Cellar Agent
 
-Order-ahead + deals + paid membership + vendor dashboard for a real local business.
-Everything business-specific lives in **one file**: [`shared/business.config.js`](shared/business.config.js).
-The default config is a NYC halal cart.
+**An AI agent that runs the back office of a wine and liquor store, so the owner only has to tap Approve.**
 
-| Page | What it does |
-|---|---|
-| `/` | Customer page: open/closed, live queue, today's deals, menu, order ahead with a pickup slot, join the membership |
-| `/order/XXXX` | Live order ticket (Received → On the grill → Ready → Picked up), loyalty stamps |
-| `/vendor` | Vendor dashboard (PIN): incoming orders with a beep, one-tap status, pause orders, toggle deals and sold-out items, members, Whop payment events, today's stats |
-| `/sign` | Printable QR sign for the cart: "Scan to skip the line" |
+Built at eeg/hack 2026 for a real high-end wine and liquor store near NYU in Manhattan.
 
-**Stack:** Vite + React, Netlify Functions (`netlify/functions`), Netlify Blobs for storage (no database to set up), Whop sandbox for membership checkout + webhook.
+## The problem
+
+- **New York's 30-day rule.** Under NY State Liquor Authority rules, every distributor invoice must be paid within 30 days of delivery. Miss one and the store is publicly listed as delinquent. Then every distributor in the state can sell to it only for cash on delivery (COD). One late payment can choke a small store's inventory.
+- **Cash is hard to see 4 weeks out.** Big December buying, the quarterly sales tax, January rent and the January slowdown all land at once. The owner has to predict cash a month ahead to know which orders they can afford.
+- **Sales swing with weather and the calendar.** Rain cuts walk-in traffic about 50%. Mondays and Tuesdays are slow. December gifting, Thanksgiving and New Year's Eve spike. Rosé sells all summer and stops in winter. NYU students leave for break.
+- **Ten distributors, ten price lists.** The same bottle costs different amounts from different distributors. Each has its own minimum order, 4pm cutoff and delivery day. Comparing them by hand takes hours.
+
+## What Cellar Agent does
+
+The owner gets a **feed of agent cards, not a dashboard**. Each card is a decision the agent already worked out: **Approve**, **Edit** or **Skip**.
+
+1. **Forecast.** It predicts daily sales for the next 4 weeks. It starts from the same weeks in prior years, adjusts for recent trend, then applies the live weather forecast (Open-Meteo) and current trend signals. Every day carries a plain-English "why".
+2. **Find the cheapest supplier.** It uses the String stealth browser to scrape distributor and wholesale price listings, plus trend signals: NYC wine-bar lists near NYU, retailer "trending" pages, r/wine, NYU and holiday events.
+3. **Draft orders.** It needs forecast demand minus stock, rounded up to whole cases (Aperol comes in 6-bottle cases). It picks the cheapest supplier that meets the minimum order and the 4pm next-day cutoff. It caps the order so projected cash never drops below $0 on any invoice due date.
+4. **Schedule payments.** It projects the daily cash balance against every invoice due date (delivery + 30 days). It schedules each payment on its due date and warns early when cash gets tight.
+
+**Card types:** `order`, `cash_warning`, `payment`, `trend`, `info`.
+
+## Demo mode
+
+Everything runs with **zero API keys**:
+- Sales history, prices and invoices are **Sample data**, labeled as such in the UI. The owner's real sales CSV can replace the sample through the importer.
+- Scrapes replay from the cache in `/data`.
+- **Payments are mocked.** No money moves.
+- Membership and billing use **Whop**.
+
+## Stack
+
+- **Front end:** Vite, React and Tailwind.
+- **Back end:** Netlify Functions in `netlify/functions`.
+- **Scraping:** the String stealth browser (Playwright over CDP), plus String search and fetch.
+- **Weather:** Open-Meteo (free, no key).
+- **Billing:** Whop.
+- **Chat:** Claude.
 
 ## Run it
 
 ```bash
 npm install
-npm run build && npm run serve      # http://localhost:8888, in-memory data, no Netlify account needed
-# or, with real Blobs storage and hot reload:
-npx netlify-cli dev                 # http://localhost:8888
+npm run dev:ui                          # UI only; reads /data mocks
+npm run build && PORT=8899 npm run serve  # UI + functions locally, no Netlify CLI needed
+npx netlify-cli dev                     # full Netlify dev
 ```
 
-Vendor PIN defaults to `1234` (set `VENDOR_PIN`).
+Useful scripts: `npm run mocks` regenerates the sample mocks. `npm run check:data` validates them against the schema. `npm test` runs the unit tests. Open `/debug` to see the raw endpoint output.
 
-## Adapt to a new business (10 minutes)
+Environment variables are listed in `.env.example`. All are optional.
 
-Edit `shared/business.config.js`: `name`, `tagline`, `location`, `theme` colors + emoji, `hours`, `menu`, `deals`, `loyalty`, `membership`.
-Prices in the config are the prices the server charges. Deal types: `category_off`, `item_price`, `percent`, `info`, each with optional `before`/`after` times.
+## Data contract
 
-## Whop (sandbox)
-
-Without keys, "Join" runs in **demo mode** (member is activated directly, so the demo still works end to end).
-To use real Whop sandbox checkout:
-
-1. On sandbox.whop.com create a business and a product with a monthly plan (e.g. $9.99). Copy the plan id (`plan_...`) and business id (`biz_...`).
-2. Create an API key. Add a webhook pointing to `https://<site>.netlify.app/api/whop-webhook` with events `payment.succeeded`, `membership.activated`, `membership.deactivated`. Copy its secret (`ws_...`).
-3. Set env vars in Netlify (Site settings → Environment variables), see `.env.example`:
-   `WHOP_API_KEY`, `WHOP_PLAN_ID`, `WHOP_COMPANY_ID`, `WHOP_WEBHOOK_SECRET`, `WHOP_API_BASE=https://sandbox-api.whop.com/api/v1`.
-4. Pay with test card `4242 4242 4242 4242`. The webhook marks the phone number as a member; the next order gets member pricing and double stamps.
-
-Flow: `POST /api/checkout` creates a Whop checkout configuration with `{phone,email}` metadata and redirects to its `purchase_url`
-→ Whop sends `payment.succeeded` to `/api/whop-webhook` (Standard Webhooks signature verified)
-→ member saved → perks applied server-side on the next order.
-
-## Deploy to Netlify
-
-Connect the repo in Netlify (build command and publish dir come from `netlify.toml`), or `npx netlify-cli deploy --prod`. Blobs storage works with no setup.
-
-## API
-
-| Endpoint | |
-|---|---|
-| `GET /api/state` | open, live deals, sold out, pickup slots, queue size |
-| `POST /api/orders` / `GET /api/orders?id=` | place order (server re-prices) / order status |
-| `GET /api/member?phone=` | membership + stamps |
-| `POST /api/checkout` | Whop checkout URL (or demo activation) |
-| `POST /api/whop-webhook` | Whop events |
-| `GET/POST /api/vendor` | dashboard data / actions (header `x-vendor-pin`) |
-
-## Cellar Agent (eeg/hack): data contract + endpoints
-
-See `CLAUDE.md` for team rules and `shared/schema.js` for every shape. Mocks live in `/data` (Sample data).
+[`shared/schema.js`](shared/schema.js) is the source of truth: `SaleRow`, `Product`, `SupplierPrice`, `TrendSignal`, `ForecastDay`, `OrderLine`, `Invoice`, `AgentCard`.
 
 | Endpoint | Returns | Mock |
 |---|---|---|
@@ -70,6 +63,10 @@ See `CLAUDE.md` for team rules and `shared/schema.js` for every shape. Mocks liv
 | `GET /.netlify/functions/cash` | `{sample, days, low_point, invoices, cards: AgentCard[]}` | data/cash.json |
 | `GET /.netlify/functions/string-progress?since=N` | `{running, mode, events[]}` | data/string_progress.json |
 
-UI helper `src/lib/cellar.js` calls each endpoint and falls back to the mock, so `npm run dev:ui` works with zero keys.
-`npm run mocks` regenerates mocks, `npm run check:data` validates them, `/debug` shows raw endpoint output.
-`npm run build && PORT=8899 npm run serve` runs UI + functions locally without the Netlify CLI.
+`src/lib/cellar.js` calls each endpoint and falls back to the mock if the endpoint is unavailable.
+
+## Team
+
+Two engineers, each running Claude Code in parallel. See [`CLAUDE.md`](CLAUDE.md) for file ownership and git rules.
+- **ENG1:** data, String scraping, forecast, order and cash logic.
+- **ENG2:** agent feed UI, Netlify deploy, Whop, chat.

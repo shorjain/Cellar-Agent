@@ -1,0 +1,24 @@
+{
+  "sample": true,
+  "source_file": "sales_history_sample.csv",
+  "imported_at": "2026-12-12T21:53:18.585Z",
+  "first_day": "2020-01-01",
+  "last_day": "2026-12-11",
+  "mapping": {
+    "date": "Business Date",
+    "sku": "Item Number",
+    "name": "Description",
+    "category": "Department",
+    "qty": "Qty Sold",
+    "unit_price": "Unit Price",
+    "total": "Net Sales",
+    "channel": "Order Type"
+  },
+  "rows_in": 241762,
+  "rows_ok": 241762,
+  "rows_rejected": 0,
+  "rejected_examples": [],
+  "days": 2531,
+  "skus": 300,
+  "revenue_total": 20351583
+}

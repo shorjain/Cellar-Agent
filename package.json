@@ -10,7 +10,11 @@
     "serve": "node scripts/serve.mjs",
     "mocks": "node scripts/make-mocks.mjs",
     "check:data": "node scripts/check-data.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "weather:history": "node scripts/fetch-weather-history.mjs",
+    "gen:sales": "node scripts/gen-sales.mjs",
+    "import:sales": "node scripts/import-sales.mjs",
+    "data:sample": "node scripts/gen-sales.mjs && node scripts/import-sales.mjs data/raw/sales_history_sample.csv"
   },
   "dependencies": {
     "@netlify/blobs": "^10.0.0",
