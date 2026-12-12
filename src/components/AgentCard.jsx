@@ -9,12 +9,13 @@ const TYPE = {
   info: { label: "Heads up", chip: "bg-stone-200 text-stone-800", accent: "border-t-stone-500" },
 };
 const APPROVE_LABEL = { trend: "Keep it", info: "Got it" };
-const approveLabel = (card) => (card.payload?.retry ? "Retry by wire" : APPROVE_LABEL[card.type] || "Approve");
+const approveLabel = (card) =>
+  card.payload?.retry ? "Retry by wire" : card.payload?.headlines ? "Got it" : APPROVE_LABEL[card.type] || "Approve";
 const EDITABLE = new Set(["order", "payment", "cash_warning"]);
 
 export default function AgentCard({ card, onApprove, onEdit, onSkip }) {
   const base = TYPE[card.type] || TYPE.info;
-  const t = card.payload?.retry ? { ...base, label: "Payment failed" } : base;
+  const t = card.payload?.retry ? { ...base, label: "Payment failed" } : card.payload?.headlines ? { ...base, label: "Competitors" } : base;
   const canEdit = card.actions.includes("edit") && EDITABLE.has(card.type);
   return (
     <article className={`rounded-2xl border border-cream-300 border-t-4 ${t.accent} bg-cream-50 p-5 shadow-sm`}>
@@ -114,6 +115,13 @@ function Details({ card }) {
         <Fact label="Temp" value={`${d.weather.temp}°F`} />
         <Fact label="Walk-in forecast" value={usd(d.walkin)} />
       </div>
+    );
+  }
+  if (p.headlines) {
+    return (
+      <ul className="mt-3 space-y-2">
+        {p.headlines.map((h, i) => <li key={i} className="rounded-xl bg-cream-100 px-3 py-2 text-base leading-snug">{h}</li>)}
+      </ul>
     );
   }
   if (card.type === "trend" && p.signal) {

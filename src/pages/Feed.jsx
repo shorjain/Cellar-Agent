@@ -16,6 +16,19 @@ export default function Feed() {
   const [source, setSource] = useState(null);
   const [editing, setEditing] = useState(null);
   const [toast, setToast] = useState(null);
+  const [competitors, setCompetitors] = useState(null);
+  useEffect(() => {
+    cellar.competitors().then((c) => c?.headlines?.length && setCompetitors({
+      id: "card-competitors",
+      type: "trend",
+      title: "What nearby shops are doing",
+      body: `Checked ${Object.values(c.stores || {}).map((s) => s.store).join(", ")} with String.`,
+      actions: ["approve"],
+      payload: { headlines: c.headlines.slice(0, 3) },
+      created_at: c.scraped_at,
+      status: "pending",
+    }));
+  }, []);
   useEffect(() => {
     cellar.cash().then((c) => setSource({ cards: c.cards?.length ? c.cards : cellar.cards(), sample: c.sample !== false }));
   }, []);
@@ -34,7 +47,7 @@ export default function Feed() {
       created_at: t.updated_at,
       status: "pending",
     }));
-  const feed = useFeed(source ? [...bounced, ...source.cards] : null);
+  const feed = useFeed(source ? [...bounced, ...source.cards, ...(competitors ? [competitors] : [])] : null);
 
   useEffect(() => {
     if (!toast) return;
