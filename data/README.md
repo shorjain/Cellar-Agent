@@ -7,8 +7,10 @@ Validate with `npm run check:data`. Shapes: `shared/schema.js`.
 |---|---|---|
 | products.json | Product[] (30) | order logic, UI |
 | suppliers.json | supplier meta (10 NY distributors: min order, cutoff, delivery days) | order logic |
-| supplier_prices.json | SupplierPrice[] (to be replaced by String scrape cache) | order logic |
-| trend_signals.json | TrendSignal[] (to be replaced by String scrape cache) | forecast, trend cards |
+| supplier_prices.json | SupplierPrice[]: per distributor, re-centred on the scraped NYC market (`price_basis: "est_from_nyc_retail"`), else sample | order logic |
+| market_prices.json | raw String scrape: per SKU NYC retail offers, wine-searcher avg, low/median | order logic, debug |
+| trend_signals.json | TrendSignal[] from the String trend scrape | forecast, trend cards |
+| trend_sources.json | pages the trend scrape read, with per-category mention counts | debug |
 | invoices.json | Invoice[] (8) | cash |
 | agent_cards.json | AgentCard[] (6, incl. cash_warning) | UI feed |
 | sales_sample.json | SaleRow[] (1 week, for UI mocks) | UI |
@@ -21,7 +23,7 @@ Validate with `npm run check:data`. Shapes: `shared/schema.js`.
 | forecast.json | `GET /.netlify/functions/forecast` response | UI |
 | suggest_order.json | `POST /.netlify/functions/suggest-order` response | UI |
 | cash.json | `GET /.netlify/functions/cash` response | UI |
-| string_progress.json | `GET /.netlify/functions/string-progress?since=` response | UI live scrape panel |
+| string_progress.json | last scrape's event log = `GET /.netlify/functions/string-progress?since=` response | UI live scrape panel |
 
 ## Sales history pipeline
 
@@ -45,3 +47,20 @@ It includes these patterns:
 - real rain days: walk-ins -50% on heavy rain, -20% on light rain
 - ~40 rosé SKUs on shelf in summer vs ~10 in winter
 - Aperol in 6-bottle cases
+
+## String scraping (cache refresh)
+
+```
+npm run scrape            # prices then trends, one progress feed (STRING_API_KEY in .env for the stealth browser)
+npm run scrape:prices -- --skus SPK-001,APR-001 --verify
+npm run scrape:trends
+```
+
+- **Prices**: three String surfaces per SKU:
+  1. String search, for NYC prices in result snippets.
+  2. The String stealth browser on wine-searcher.com's New York pages, which are bot-protected. It reads the average price and NY offers.
+  3. Optional (`--verify`): String fetch with a JSON Schema, to confirm the price on the seller's own page.
+
+  NY distributor price books are behind logins, so each distributor's price is an **estimate**: NYC retail median × 0.67 (typical NY retail margin), keeping each distributor's relative position. Rows are marked `price_basis: "est_from_nyc_retail"` with `market_median_retail` and `source_url`.
+- **Trends**: String search finds NYC wine-bar, bar, retailer gift-guide and r/wine pages. String fetch reads them as markdown and drink keywords are counted, with each page weighted equally. A category's score compares its share of that "drink talk" to the expected share (half typical NYC chatter, half this store's sales mix). Brands from the catalog become SKU-level signals. The NYU calendar becomes the finals and winter-break signal.
+- `npm run mocks` never overwrites scraped files (`--force` resets them to sample data).

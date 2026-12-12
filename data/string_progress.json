@@ -1,151 +1,2094 @@
 {
-  "sample": true,
-  "running": false,
-  "mode": "cache",
-  "events": [
-    {
-      "seq": 1,
-      "ts": "2026-12-12T18:42:00.000Z",
-      "site": "www.southernglazers.com",
-      "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
-      "price": 18.42,
-      "status": "found"
-    },
-    {
-      "seq": 2,
-      "ts": "2026-12-12T18:42:02.300Z",
-      "site": "www.polanerselections.com",
-      "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
-      "price": 19.02,
-      "status": "found"
-    },
-    {
-      "seq": 3,
-      "ts": "2026-12-12T18:42:04.600Z",
-      "site": "www.skurnik.com",
-      "item": "Château de Pez Saint-Estèphe 2019",
-      "price": 44.07,
-      "status": "found"
-    },
-    {
-      "seq": 4,
-      "ts": "2026-12-12T18:42:06.900Z",
-      "site": "www.empiremerchants.com",
-      "item": "Château de Pez Saint-Estèphe 2019",
-      "price": 45.06,
-      "status": "found"
-    },
-    {
-      "seq": 5,
-      "ts": "2026-12-12T18:42:09.200Z",
-      "site": "www.skurnik.com",
-      "item": "Ridge Three Valleys Zinfandel 2022",
-      "price": 20.39,
-      "status": "found"
-    },
-    {
-      "seq": 6,
-      "ts": "2026-12-12T18:42:11.500Z",
-      "site": "www.tedwardwines.com",
-      "item": "Ridge Three Valleys Zinfandel 2022",
-      "price": 18.36,
-      "status": "found"
-    },
-    {
-      "seq": 7,
-      "ts": "2026-12-12T18:42:13.800Z",
-      "site": "www.lauberimports.com",
-      "item": "Ridge Three Valleys Zinfandel 2022",
-      "price": 18.56,
-      "status": "found"
-    },
-    {
-      "seq": 8,
-      "ts": "2026-12-12T18:42:16.100Z",
-      "site": "www.opici.com",
-      "item": "Marcarini Barolo La Serra 2019",
-      "price": 44.93,
-      "status": "found"
-    },
-    {
-      "seq": 9,
-      "ts": "2026-12-12T18:42:18.400Z",
-      "site": "www.lauberimports.com",
-      "item": "Marcarini Barolo La Serra 2019",
-      "price": 48.48,
-      "status": "found"
-    },
-    {
-      "seq": 10,
-      "ts": "2026-12-12T18:42:20.700Z",
-      "site": "www.polanerselections.com",
-      "item": "Marcarini Barolo La Serra 2019",
-      "price": 45.69,
-      "status": "found"
-    },
-    {
-      "seq": 11,
-      "ts": "2026-12-12T18:42:23.000Z",
-      "site": "www.lauberimports.com",
-      "item": "Felsina Chianti Classico 2021",
-      "price": 15.05,
-      "status": "found"
-    },
-    {
-      "seq": 12,
-      "ts": "2026-12-12T18:42:25.300Z",
-      "site": "www.empiremerchants.com",
-      "item": "Felsina Chianti Classico 2021",
-      "price": 14.92,
-      "status": "found"
-    },
-    {
-      "seq": 13,
-      "ts": "2026-12-12T18:42:27.600Z",
-      "site": "www.skurnik.com",
-      "item": "Felsina Chianti Classico 2021",
-      "price": 16.62,
-      "status": "found"
-    },
-    {
-      "seq": 14,
-      "ts": "2026-12-12T18:42:29.900Z",
-      "site": "www.lauberimports.com",
-      "item": "Catena Malbec 2022",
-      "price": 13.22,
-      "status": "found"
-    },
-    {
-      "seq": 15,
-      "ts": "2026-12-12T18:42:32.200Z",
-      "site": "www.tedwardwines.com",
-      "item": "Catena Malbec 2022",
-      "price": 13.51,
-      "status": "found"
-    },
-    {
-      "seq": 16,
-      "ts": "2026-12-12T18:42:34.500Z",
-      "site": "www.breakthrubev.com",
-      "item": "Catena Malbec 2022",
-      "price": 13.55,
-      "status": "found"
-    },
-    {
-      "seq": 17,
-      "ts": "2026-12-12T18:42:36.800Z",
-      "site": "www.opici.com",
-      "item": "Domaine Tempier Bandol Rouge 2020",
-      "price": 36.59,
-      "status": "found"
-    },
-    {
-      "seq": 18,
-      "ts": "2026-12-12T18:42:39.100Z",
-      "site": "www.skurnik.com",
-      "item": "Domaine Tempier Bandol Rouge 2020",
-      "price": 38.59,
-      "status": "found"
-    }
-  ]
+ "sample": false,
+ "running": false,
+ "mode": "live",
+ "run": "supplier_prices+trend_signals+trend_signals",
+ "started_at": "2026-12-12T22:12:07.308Z",
+ "events": [
+  {
+   "seq": 1,
+   "ts": "2026-12-12T22:12:07.308Z",
+   "status": "start",
+   "site": "string",
+   "item": "29 SKUs",
+   "note": "search + stealth browser"
+  },
+  {
+   "seq": 2,
+   "ts": "2026-12-12T22:12:07.309Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+   "via": "string_search"
+  },
+  {
+   "seq": 3,
+   "ts": "2026-12-12T22:12:11.261Z",
+   "status": "found",
+   "site": "wineexchangebkn.com",
+   "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+   "price": 45.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 4,
+   "ts": "2026-12-12T22:12:11.261Z",
+   "status": "found",
+   "site": "greatneckliquor.com",
+   "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+   "price": 44.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 5,
+   "ts": "2026-12-12T22:12:11.261Z",
+   "status": "found",
+   "site": "winedecider.com",
+   "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+   "price": 35.31,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 6,
+   "ts": "2026-12-12T22:12:11.261Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Château de Pez Saint-Estèphe 2019",
+   "via": "string_search"
+  },
+  {
+   "seq": 7,
+   "ts": "2026-12-12T22:12:15.349Z",
+   "status": "found",
+   "site": "wine.com",
+   "item": "Château de Pez Saint-Estèphe 2019",
+   "price": 20,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 8,
+   "ts": "2026-12-12T22:12:15.349Z",
+   "status": "found",
+   "site": "ramirezliquor.com",
+   "item": "Château de Pez Saint-Estèphe 2019",
+   "price": 44.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 9,
+   "ts": "2026-12-12T22:12:15.349Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Château de Pez Saint-Estèphe 2019",
+   "price": 34,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 10,
+   "ts": "2026-12-12T22:12:15.349Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Ridge Three Valleys Zinfandel 2022",
+   "via": "string_search"
+  },
+  {
+   "seq": 11,
+   "ts": "2026-12-12T22:12:17.837Z",
+   "status": "found",
+   "site": "eastvillagewines.com",
+   "item": "Ridge Three Valleys Zinfandel 2022",
+   "price": 29.98,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 12,
+   "ts": "2026-12-12T22:12:17.837Z",
+   "status": "found",
+   "site": "boweryandvine.com",
+   "item": "Ridge Three Valleys Zinfandel 2022",
+   "price": 34.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 13,
+   "ts": "2026-12-12T22:12:17.837Z",
+   "status": "found",
+   "site": "shopbanquet.com",
+   "item": "Ridge Three Valleys Zinfandel 2022",
+   "price": 36,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 14,
+   "ts": "2026-12-12T22:12:17.837Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Marcarini Barolo La Serra 2019",
+   "via": "string_search"
+  },
+  {
+   "seq": 15,
+   "ts": "2026-12-12T22:12:35.641Z",
+   "status": "found",
+   "site": "londonmarketsf.com",
+   "item": "Marcarini Barolo La Serra 2019",
+   "price": 97.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 16,
+   "ts": "2026-12-12T22:12:35.641Z",
+   "status": "found",
+   "site": "princewinestore.com.au",
+   "item": "Marcarini Barolo La Serra 2019",
+   "price": 127.5,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 17,
+   "ts": "2026-12-12T22:12:35.641Z",
+   "status": "found",
+   "site": "beaconwine.com",
+   "item": "Marcarini Barolo La Serra 2019",
+   "price": 109.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 18,
+   "ts": "2026-12-12T22:12:35.641Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Felsina Chianti Classico 2021",
+   "via": "string_search"
+  },
+  {
+   "seq": 19,
+   "ts": "2026-12-12T22:12:38.269Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Felsina Chianti Classico 2021",
+   "price": 14,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 20,
+   "ts": "2026-12-12T22:12:38.269Z",
+   "status": "found",
+   "site": "somegoodwine.com",
+   "item": "Felsina Chianti Classico 2021",
+   "price": 34.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 21,
+   "ts": "2026-12-12T22:12:38.269Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Felsina Chianti Classico 2021",
+   "price": 40,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 22,
+   "ts": "2026-12-12T22:12:38.269Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Catena Malbec 2022",
+   "via": "string_search"
+  },
+  {
+   "seq": 23,
+   "ts": "2026-12-12T22:12:43.387Z",
+   "status": "found",
+   "site": "odysseywine.com",
+   "item": "Catena Malbec 2022",
+   "price": 27.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 24,
+   "ts": "2026-12-12T22:12:43.388Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Catena Malbec 2022",
+   "price": 21,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 25,
+   "ts": "2026-12-12T22:12:43.388Z",
+   "status": "found",
+   "site": "delanceywine.com",
+   "item": "Catena Malbec 2022",
+   "price": 109.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 26,
+   "ts": "2026-12-12T22:12:43.388Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Domaine Tempier Bandol Rouge 2020",
+   "via": "string_search"
+  },
+  {
+   "seq": 27,
+   "ts": "2026-12-12T22:12:45.994Z",
+   "status": "found",
+   "site": "domainefraney.com",
+   "item": "Domaine Tempier Bandol Rouge 2020",
+   "price": 75,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 28,
+   "ts": "2026-12-12T22:12:45.994Z",
+   "status": "found",
+   "site": "westchesterwine.com",
+   "item": "Domaine Tempier Bandol Rouge 2020",
+   "price": 50,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 29,
+   "ts": "2026-12-12T22:12:45.994Z",
+   "status": "found",
+   "site": "harrisonwinevault.com",
+   "item": "Domaine Tempier Bandol Rouge 2020",
+   "price": 94.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 30,
+   "ts": "2026-12-12T22:12:45.994Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "William Fèvre Chablis 2023",
+   "via": "string_search"
+  },
+  {
+   "seq": 31,
+   "ts": "2026-12-12T22:12:48.411Z",
+   "status": "found",
+   "site": "vinsrare.com",
+   "item": "William Fèvre Chablis 2023",
+   "price": 34,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 32,
+   "ts": "2026-12-12T22:12:48.411Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "William Fèvre Chablis 2023",
+   "price": 48,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 33,
+   "ts": "2026-12-12T22:12:48.411Z",
+   "status": "found",
+   "site": "ny.vervewine.com",
+   "item": "William Fèvre Chablis 2023",
+   "price": 224.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 34,
+   "ts": "2026-12-12T22:12:48.411Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Cloudy Bay Sauvignon Blanc 2024",
+   "via": "string_search"
+  },
+  {
+   "seq": 35,
+   "ts": "2026-12-12T22:12:52.128Z",
+   "status": "found",
+   "site": "thebarreltap.com",
+   "item": "Cloudy Bay Sauvignon Blanc 2024",
+   "price": 44.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 36,
+   "ts": "2026-12-12T22:12:52.128Z",
+   "status": "found",
+   "site": "nycwineandspirits.com",
+   "item": "Cloudy Bay Sauvignon Blanc 2024",
+   "price": 39.53,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 37,
+   "ts": "2026-12-12T22:12:52.128Z",
+   "status": "found",
+   "site": "totalwine.com",
+   "item": "Cloudy Bay Sauvignon Blanc 2024",
+   "price": 34.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 38,
+   "ts": "2026-12-12T22:12:52.128Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+   "via": "string_search"
+  },
+  {
+   "seq": 39,
+   "ts": "2026-12-12T22:12:54.797Z",
+   "status": "found",
+   "site": "harrods.com",
+   "item": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+   "price": 32,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 40,
+   "ts": "2026-12-12T22:12:54.797Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Domaine Leflaive Mâcon-Verzé 2022",
+   "via": "string_search"
+  },
+  {
+   "seq": 41,
+   "ts": "2026-12-12T22:12:57.460Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Domaine Leflaive Mâcon-Verzé 2022",
+   "price": 69.98,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 42,
+   "ts": "2026-12-12T22:12:57.460Z",
+   "status": "found",
+   "site": "vintage38greendale.com",
+   "item": "Domaine Leflaive Mâcon-Verzé 2022",
+   "price": 79.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 43,
+   "ts": "2026-12-12T22:12:57.460Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Domaine Leflaive Mâcon-Verzé 2022",
+   "price": 93,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 44,
+   "ts": "2026-12-12T22:12:57.460Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Txomin Etxaniz Getariako Txakolina 2023",
+   "via": "string_search"
+  },
+  {
+   "seq": 45,
+   "ts": "2026-12-12T22:13:01.379Z",
+   "status": "found",
+   "site": "septemberwines.com",
+   "item": "Txomin Etxaniz Getariako Txakolina 2023",
+   "price": 24.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 46,
+   "ts": "2026-12-12T22:13:01.379Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Txomin Etxaniz Getariako Txakolina 2023",
+   "price": 21,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 47,
+   "ts": "2026-12-12T22:13:01.379Z",
+   "status": "found",
+   "site": "jaxspirits.com",
+   "item": "Txomin Etxaniz Getariako Txakolina 2023",
+   "price": 20.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 48,
+   "ts": "2026-12-12T22:13:01.379Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Château d'Esclans Whispering Angel 2024",
+   "via": "string_search"
+  },
+  {
+   "seq": 49,
+   "ts": "2026-12-12T22:13:05.116Z",
+   "status": "found",
+   "site": "theliquorstore.com",
+   "item": "Château d'Esclans Whispering Angel 2024",
+   "price": 19.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 50,
+   "ts": "2026-12-12T22:13:05.116Z",
+   "status": "found",
+   "site": "longswines.com",
+   "item": "Château d'Esclans Whispering Angel 2024",
+   "price": 24.95,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 51,
+   "ts": "2026-12-12T22:13:05.116Z",
+   "status": "found",
+   "site": "wineonlinedelivery.com",
+   "item": "Château d'Esclans Whispering Angel 2024",
+   "price": 49.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 52,
+   "ts": "2026-12-12T22:13:05.116Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Domaine Tempier Bandol Rosé 2024",
+   "via": "string_search"
+  },
+  {
+   "seq": 53,
+   "ts": "2026-12-12T22:13:08.928Z",
+   "status": "found",
+   "site": "liquorsinc.com",
+   "item": "Domaine Tempier Bandol Rosé 2024",
+   "price": 34.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 54,
+   "ts": "2026-12-12T22:13:08.928Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Domaine Tempier Bandol Rosé 2024",
+   "price": 47.95,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 55,
+   "ts": "2026-12-12T22:13:08.929Z",
+   "status": "found",
+   "site": "sommpicks.com",
+   "item": "Domaine Tempier Bandol Rosé 2024",
+   "price": 57,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 56,
+   "ts": "2026-12-12T22:13:08.929Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Château Minuty M Rosé 2024",
+   "via": "string_search"
+  },
+  {
+   "seq": 57,
+   "ts": "2026-12-12T22:13:11.608Z",
+   "status": "found",
+   "site": "michaeltownewines.com",
+   "item": "Château Minuty M Rosé 2024",
+   "price": 23.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 58,
+   "ts": "2026-12-12T22:13:11.608Z",
+   "status": "found",
+   "site": "liquorislandwine.com",
+   "item": "Château Minuty M Rosé 2024",
+   "price": 23.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 59,
+   "ts": "2026-12-12T22:13:11.608Z",
+   "status": "found",
+   "site": "hammontonbuyrite.com",
+   "item": "Château Minuty M Rosé 2024",
+   "price": 19.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 60,
+   "ts": "2026-12-12T22:13:11.608Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Veuve Clicquot Yellow Label Brut NV",
+   "via": "string_search"
+  },
+  {
+   "seq": 61,
+   "ts": "2026-12-12T22:13:16.412Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Veuve Clicquot Yellow Label Brut NV",
+   "price": 32.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 62,
+   "ts": "2026-12-12T22:13:16.412Z",
+   "status": "found",
+   "site": "eastvillagewines.com",
+   "item": "Veuve Clicquot Yellow Label Brut NV",
+   "price": 499.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 63,
+   "ts": "2026-12-12T22:13:16.412Z",
+   "status": "found",
+   "site": "ngwineliquor.com",
+   "item": "Veuve Clicquot Yellow Label Brut NV",
+   "price": 59.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 64,
+   "ts": "2026-12-12T22:13:16.412Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "via": "string_search"
+  },
+  {
+   "seq": 65,
+   "ts": "2026-12-12T22:13:18.865Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "price": 147,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 66,
+   "ts": "2026-12-12T22:13:18.865Z",
+   "status": "found",
+   "site": "pasadenawineshop.com",
+   "item": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "price": 80,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 67,
+   "ts": "2026-12-12T22:13:18.866Z",
+   "status": "found",
+   "site": "vintcel.com",
+   "item": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "price": 31.98,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 68,
+   "ts": "2026-12-12T22:13:18.866Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Bisol Crede Prosecco Superiore 2023",
+   "via": "string_search"
+  },
+  {
+   "seq": 69,
+   "ts": "2026-12-12T22:13:24.968Z",
+   "status": "found",
+   "site": "casewinelife.com",
+   "item": "Bisol Crede Prosecco Superiore 2023",
+   "price": 21.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 70,
+   "ts": "2026-12-12T22:13:24.968Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Bisol Crede Prosecco Superiore 2023",
+   "price": 25,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 71,
+   "ts": "2026-12-12T22:13:24.968Z",
+   "status": "found",
+   "site": "vinchicago.com",
+   "item": "Bisol Crede Prosecco Superiore 2023",
+   "price": 22.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 72,
+   "ts": "2026-12-12T22:13:24.968Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Billecart-Salmon Brut Rosé NV",
+   "via": "string_search"
+  },
+  {
+   "seq": 73,
+   "ts": "2026-12-12T22:13:42.441Z",
+   "status": "found",
+   "site": "shopwinesociety.com",
+   "item": "Billecart-Salmon Brut Rosé NV",
+   "price": 89.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 74,
+   "ts": "2026-12-12T22:13:42.442Z",
+   "status": "found",
+   "site": "winedecider.com",
+   "item": "Billecart-Salmon Brut Rosé NV",
+   "price": 88.31,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 75,
+   "ts": "2026-12-12T22:13:42.442Z",
+   "status": "found",
+   "site": "saratogawine.com",
+   "item": "Billecart-Salmon Brut Rosé NV",
+   "price": 124.8,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 76,
+   "ts": "2026-12-12T22:13:42.442Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Raventós i Blanc de Nit 2021",
+   "via": "string_search"
+  },
+  {
+   "seq": 77,
+   "ts": "2026-12-12T22:13:46.193Z",
+   "status": "found",
+   "site": "plummarket.com",
+   "item": "Raventós i Blanc de Nit 2021",
+   "price": 45,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 78,
+   "ts": "2026-12-12T22:13:46.194Z",
+   "status": "found",
+   "site": "caskcartel.com",
+   "item": "Raventós i Blanc de Nit 2021",
+   "price": 64.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 79,
+   "ts": "2026-12-12T22:13:46.194Z",
+   "status": "found",
+   "site": "eastvillagewines.com",
+   "item": "Raventós i Blanc de Nit 2021",
+   "price": 26.98,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 80,
+   "ts": "2026-12-12T22:13:46.194Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Buffalo Trace Bourbon 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 81,
+   "ts": "2026-12-12T22:13:57.576Z",
+   "status": "found",
+   "site": "longislandwinespirits.com",
+   "item": "Buffalo Trace Bourbon 750ml",
+   "price": 49.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 82,
+   "ts": "2026-12-12T22:13:57.576Z",
+   "status": "found",
+   "site": "crossroadwineandliquor.com",
+   "item": "Buffalo Trace Bourbon 750ml",
+   "price": 39.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 83,
+   "ts": "2026-12-12T22:13:57.576Z",
+   "status": "found",
+   "site": "rocksliquorsny.com",
+   "item": "Buffalo Trace Bourbon 750ml",
+   "price": 45.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 84,
+   "ts": "2026-12-12T22:13:57.577Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Hendrick's Gin 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 85,
+   "ts": "2026-12-12T22:13:59.602Z",
+   "status": "found",
+   "site": "outletliquor.com",
+   "item": "Hendrick's Gin 750ml",
+   "price": 34.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 86,
+   "ts": "2026-12-12T22:13:59.602Z",
+   "status": "found",
+   "site": "winebythecase.com",
+   "item": "Hendrick's Gin 750ml",
+   "price": 50,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 87,
+   "ts": "2026-12-12T22:13:59.602Z",
+   "status": "found",
+   "site": "yardvillebuyrite.com",
+   "item": "Hendrick's Gin 750ml",
+   "price": 70.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 88,
+   "ts": "2026-12-12T22:13:59.603Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Casamigos Blanco Tequila 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 89,
+   "ts": "2026-12-12T22:14:02.278Z",
+   "status": "found",
+   "site": "thewinehutnyc.com",
+   "item": "Casamigos Blanco Tequila 750ml",
+   "price": 44.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 90,
+   "ts": "2026-12-12T22:14:02.278Z",
+   "status": "found",
+   "site": "nyspiritx.com",
+   "item": "Casamigos Blanco Tequila 750ml",
+   "price": 44.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 91,
+   "ts": "2026-12-12T22:14:02.278Z",
+   "status": "found",
+   "site": "wines4today.com",
+   "item": "Casamigos Blanco Tequila 750ml",
+   "price": 51.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 92,
+   "ts": "2026-12-12T22:14:02.278Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Lagavulin 16 Year 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 93,
+   "ts": "2026-12-12T22:14:10.912Z",
+   "status": "found",
+   "site": "theliquorstore.com",
+   "item": "Lagavulin 16 Year 750ml",
+   "price": 79.99,
+   "via": "string_search",
+   "note": "US"
+  },
+  {
+   "seq": 94,
+   "ts": "2026-12-12T22:14:10.912Z",
+   "status": "found",
+   "site": "pjwine.com",
+   "item": "Lagavulin 16 Year 750ml",
+   "price": 79.97,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 95,
+   "ts": "2026-12-12T22:14:10.913Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Lagavulin 16 Year 750ml",
+   "price": 96,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 96,
+   "ts": "2026-12-12T22:14:10.913Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Del Maguey Vida Mezcal 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 97,
+   "ts": "2026-12-12T22:14:14.923Z",
+   "status": "found",
+   "site": "websterwineandspirits.com",
+   "item": "Del Maguey Vida Mezcal 750ml",
+   "price": 37.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 98,
+   "ts": "2026-12-12T22:14:14.923Z",
+   "status": "found",
+   "site": "craigieonpark.com",
+   "item": "Del Maguey Vida Mezcal 750ml",
+   "price": 37.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 99,
+   "ts": "2026-12-12T22:14:14.923Z",
+   "status": "found",
+   "site": "kennysliquorsnj.com",
+   "item": "Del Maguey Vida Mezcal 750ml",
+   "price": 38.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 100,
+   "ts": "2026-12-12T22:14:14.923Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Aperol 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 101,
+   "ts": "2026-12-12T22:14:18.662Z",
+   "status": "found",
+   "site": "wineexchangebkn.com",
+   "item": "Aperol 750ml",
+   "price": 27.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 102,
+   "ts": "2026-12-12T22:14:18.662Z",
+   "status": "found",
+   "site": "thewinehutnyc.com",
+   "item": "Aperol 750ml",
+   "price": 30.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 103,
+   "ts": "2026-12-12T22:14:18.662Z",
+   "status": "found",
+   "site": "flatbushdiscountliquors.com",
+   "item": "Aperol 750ml",
+   "price": 25.71,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 104,
+   "ts": "2026-12-12T22:14:18.662Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Campari 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 105,
+   "ts": "2026-12-12T22:14:22.272Z",
+   "status": "found",
+   "site": "sterlinggrapesandgrains.com",
+   "item": "Campari 750ml",
+   "price": 33.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 106,
+   "ts": "2026-12-12T22:14:22.272Z",
+   "status": "found",
+   "site": "gramercywine.com",
+   "item": "Campari 750ml",
+   "price": 20.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 107,
+   "ts": "2026-12-12T22:14:22.272Z",
+   "status": "found",
+   "site": "yorkcellars.com",
+   "item": "Campari 750ml",
+   "price": 37.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 108,
+   "ts": "2026-12-12T22:14:22.272Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Cocchi Americano 750ml",
+   "via": "string_search"
+  },
+  {
+   "seq": 109,
+   "ts": "2026-12-12T22:14:28.438Z",
+   "status": "found",
+   "site": "websterwineandspirits.com",
+   "item": "Cocchi Americano 750ml",
+   "price": 25.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 110,
+   "ts": "2026-12-12T22:14:28.439Z",
+   "status": "found",
+   "site": "seagrapewines.com",
+   "item": "Cocchi Americano 750ml",
+   "price": 30.99,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 111,
+   "ts": "2026-12-12T22:14:28.439Z",
+   "status": "found",
+   "site": "crownwinenyc.com",
+   "item": "Cocchi Americano 750ml",
+   "price": 27.98,
+   "via": "string_search",
+   "note": "NY"
+  },
+  {
+   "seq": 112,
+   "ts": "2026-12-12T22:14:28.439Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "Other Half Green Diamonds IPA 4pk",
+   "via": "string_search"
+  },
+  {
+   "seq": 113,
+   "ts": "2026-12-12T22:14:31.467Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+   "via": "string_browser"
+  },
+  {
+   "seq": 114,
+   "ts": "2026-12-12T22:14:51.183Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+   "price": 40,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 115,
+   "ts": "2026-12-12T22:14:51.184Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Château de Pez Saint-Estèphe 2019",
+   "via": "string_browser"
+  },
+  {
+   "seq": 116,
+   "ts": "2026-12-12T22:14:53.327Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Château de Pez Saint-Estèphe 2019",
+   "price": 56,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 117,
+   "ts": "2026-12-12T22:14:53.327Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Ridge Three Valleys Zinfandel 2022",
+   "via": "string_browser"
+  },
+  {
+   "seq": 118,
+   "ts": "2026-12-12T22:14:55.451Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Ridge Three Valleys Zinfandel 2022",
+   "price": 34,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 119,
+   "ts": "2026-12-12T22:14:55.451Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Marcarini Barolo La Serra 2019",
+   "via": "string_browser"
+  },
+  {
+   "seq": 120,
+   "ts": "2026-12-12T22:14:57.528Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Marcarini Barolo La Serra 2019",
+   "price": 84,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 121,
+   "ts": "2026-12-12T22:14:57.528Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Felsina Chianti Classico 2021",
+   "via": "string_browser"
+  },
+  {
+   "seq": 122,
+   "ts": "2026-12-12T22:14:59.686Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Felsina Chianti Classico 2021",
+   "price": 32,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 123,
+   "ts": "2026-12-12T22:14:59.687Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Catena Malbec 2022",
+   "via": "string_browser"
+  },
+  {
+   "seq": 124,
+   "ts": "2026-12-12T22:15:01.716Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Catena Malbec 2022",
+   "price": 25,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 125,
+   "ts": "2026-12-12T22:15:01.716Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Domaine Tempier Bandol Rouge 2020",
+   "via": "string_browser"
+  },
+  {
+   "seq": 126,
+   "ts": "2026-12-12T22:15:03.784Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Domaine Tempier Bandol Rouge 2020",
+   "price": 70,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 127,
+   "ts": "2026-12-12T22:15:03.784Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "William Fèvre Chablis 2023",
+   "via": "string_browser"
+  },
+  {
+   "seq": 128,
+   "ts": "2026-12-12T22:15:05.957Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "William Fèvre Chablis 2023",
+   "price": 43,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 129,
+   "ts": "2026-12-12T22:15:05.957Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Cloudy Bay Sauvignon Blanc 2024",
+   "via": "string_browser"
+  },
+  {
+   "seq": 130,
+   "ts": "2026-12-12T22:15:08.361Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Cloudy Bay Sauvignon Blanc 2024",
+   "price": 34,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 131,
+   "ts": "2026-12-12T22:15:08.361Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+   "via": "string_browser"
+  },
+  {
+   "seq": 132,
+   "ts": "2026-12-12T22:15:10.553Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+   "price": 27,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 133,
+   "ts": "2026-12-12T22:15:10.553Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Domaine Leflaive Mâcon-Verzé 2022",
+   "via": "string_browser"
+  },
+  {
+   "seq": 134,
+   "ts": "2026-12-12T22:15:12.656Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Domaine Leflaive Mâcon-Verzé 2022",
+   "price": 77,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 135,
+   "ts": "2026-12-12T22:15:12.656Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Txomin Etxaniz Getariako Txakolina 2023",
+   "via": "string_browser"
+  },
+  {
+   "seq": 136,
+   "ts": "2026-12-12T22:15:14.648Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Txomin Etxaniz Getariako Txakolina 2023",
+   "price": 22,
+   "via": "string_browser",
+   "note": "avg ex-tax; 1 NY offers"
+  },
+  {
+   "seq": 137,
+   "ts": "2026-12-12T22:15:14.648Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Château d'Esclans Whispering Angel 2024",
+   "via": "string_browser"
+  },
+  {
+   "seq": 138,
+   "ts": "2026-12-12T22:15:16.781Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Château d'Esclans Whispering Angel 2024",
+   "price": 26,
+   "via": "string_browser",
+   "note": "avg ex-tax; 5 NY offers"
+  },
+  {
+   "seq": 139,
+   "ts": "2026-12-12T22:15:16.781Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Domaine Tempier Bandol Rosé 2024",
+   "via": "string_browser"
+  },
+  {
+   "seq": 140,
+   "ts": "2026-12-12T22:15:18.846Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Domaine Tempier Bandol Rosé 2024",
+   "price": 65,
+   "via": "string_browser",
+   "note": "avg ex-tax; 3 NY offers"
+  },
+  {
+   "seq": 141,
+   "ts": "2026-12-12T22:15:18.847Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Château Minuty M Rosé 2024",
+   "via": "string_browser"
+  },
+  {
+   "seq": 142,
+   "ts": "2026-12-12T22:15:36.716Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Château Minuty M Rosé 2024",
+   "price": 22,
+   "via": "string_browser",
+   "note": "avg ex-tax; 1 NY offers"
+  },
+  {
+   "seq": 143,
+   "ts": "2026-12-12T22:15:36.716Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Veuve Clicquot Yellow Label Brut NV",
+   "via": "string_browser"
+  },
+  {
+   "seq": 144,
+   "ts": "2026-12-12T22:15:54.417Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Veuve Clicquot Yellow Label Brut NV",
+   "price": 77,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 145,
+   "ts": "2026-12-12T22:15:54.417Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "via": "string_browser"
+  },
+  {
+   "seq": 146,
+   "ts": "2026-12-12T22:15:56.628Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+   "price": 81,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 147,
+   "ts": "2026-12-12T22:15:56.629Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Bisol Crede Prosecco Superiore 2023",
+   "via": "string_browser"
+  },
+  {
+   "seq": 148,
+   "ts": "2026-12-12T22:16:43.418Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Bisol Crede Prosecco Superiore 2023",
+   "price": 22,
+   "via": "string_browser",
+   "note": "avg ex-tax; 1 NY offers"
+  },
+  {
+   "seq": 149,
+   "ts": "2026-12-12T22:16:43.418Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Billecart-Salmon Brut Rosé NV",
+   "via": "string_browser"
+  },
+  {
+   "seq": 150,
+   "ts": "2026-12-12T22:16:45.637Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Billecart-Salmon Brut Rosé NV",
+   "price": 114,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 151,
+   "ts": "2026-12-12T22:16:45.638Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Raventós i Blanc de Nit 2021",
+   "via": "string_browser"
+  },
+  {
+   "seq": 152,
+   "ts": "2026-12-12T22:16:47.775Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Raventós i Blanc de Nit 2021",
+   "price": 39,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 153,
+   "ts": "2026-12-12T22:16:47.775Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Buffalo Trace Bourbon 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 154,
+   "ts": "2026-12-12T22:16:50.052Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Buffalo Trace Bourbon 750ml",
+   "price": 32,
+   "via": "string_browser",
+   "note": "avg ex-tax; 1 NY offers"
+  },
+  {
+   "seq": 155,
+   "ts": "2026-12-12T22:16:50.052Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Hendrick's Gin 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 156,
+   "ts": "2026-12-12T22:16:52.239Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Hendrick's Gin 750ml",
+   "price": 35,
+   "via": "string_browser",
+   "note": "avg ex-tax; 1 NY offers"
+  },
+  {
+   "seq": 157,
+   "ts": "2026-12-12T22:16:52.239Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Casamigos Blanco Tequila 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 158,
+   "ts": "2026-12-12T22:16:54.393Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Casamigos Blanco Tequila 750ml",
+   "price": 40,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 159,
+   "ts": "2026-12-12T22:16:54.394Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Lagavulin 16 Year 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 160,
+   "ts": "2026-12-12T22:16:56.517Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Lagavulin 16 Year 750ml",
+   "price": 94,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 161,
+   "ts": "2026-12-12T22:16:56.518Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Del Maguey Vida Mezcal 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 162,
+   "ts": "2026-12-12T22:16:58.640Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Del Maguey Vida Mezcal 750ml",
+   "price": 39,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 163,
+   "ts": "2026-12-12T22:16:58.640Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Aperol 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 164,
+   "ts": "2026-12-12T22:17:00.883Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Aperol 750ml",
+   "price": 32,
+   "via": "string_browser",
+   "note": "avg ex-tax; 0 NY offers"
+  },
+  {
+   "seq": 165,
+   "ts": "2026-12-12T22:17:00.883Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Campari 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 166,
+   "ts": "2026-12-12T22:17:03.069Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Campari 750ml",
+   "price": 35,
+   "via": "string_browser",
+   "note": "avg ex-tax; 1 NY offers"
+  },
+  {
+   "seq": 167,
+   "ts": "2026-12-12T22:17:03.069Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Cocchi Americano 750ml",
+   "via": "string_browser"
+  },
+  {
+   "seq": 168,
+   "ts": "2026-12-12T22:17:05.229Z",
+   "status": "found",
+   "site": "wine-searcher.com",
+   "item": "Cocchi Americano 750ml",
+   "price": 27,
+   "via": "string_browser",
+   "note": "avg ex-tax; 2 NY offers"
+  },
+  {
+   "seq": 169,
+   "ts": "2026-12-12T22:17:05.230Z",
+   "status": "visiting",
+   "site": "wine-searcher.com",
+   "item": "Other Half Green Diamonds IPA 4pk",
+   "via": "string_browser"
+  },
+  {
+   "seq": 170,
+   "ts": "2026-12-12T22:17:52.055Z",
+   "status": "blocked",
+   "site": "wine-searcher.com",
+   "item": "Other Half Green Diamonds IPA 4pk",
+   "note": "no prices on page"
+  },
+  {
+   "seq": 171,
+   "ts": "2026-12-12T22:17:52.213Z",
+   "status": "done",
+   "site": "",
+   "item": "supplier_prices",
+   "note": "28/29 SKUs priced from the NYC market"
+  },
+  {
+   "seq": 172,
+   "ts": "2026-12-12T22:17:52.549Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "best wine bars near NYU Greenwich Village",
+   "via": "string_search"
+  },
+  {
+   "seq": 173,
+   "ts": "2026-12-12T22:17:56.085Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "new wine bars New York December",
+   "via": "string_search"
+  },
+  {
+   "seq": 174,
+   "ts": "2026-12-12T22:17:59.247Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "what New Yorkers are drinking this winter bars",
+   "via": "string_search"
+  },
+  {
+   "seq": 175,
+   "ts": "2026-12-12T22:18:01.730Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "NYC wine shop holiday staff picks",
+   "via": "string_search"
+  },
+  {
+   "seq": 176,
+   "ts": "2026-12-12T22:18:10.474Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "best bottles to bring to a holiday party New York",
+   "via": "string_search"
+  },
+  {
+   "seq": 177,
+   "ts": "2026-12-12T22:18:14.967Z",
+   "status": "visiting",
+   "site": "reddit.com",
+   "item": "r/wine top this week",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 178,
+   "ts": "2026-12-12T22:18:15.633Z",
+   "status": "found",
+   "site": "reddit.com",
+   "item": "r/wine top this week",
+   "note": "19 drink mentions"
+  },
+  {
+   "seq": 179,
+   "ts": "2026-12-12T22:18:15.633Z",
+   "status": "visiting",
+   "site": "yelp.com",
+   "item": "Best Wine Bars near 200 Varick St, New York, NY",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 180,
+   "ts": "2026-12-12T22:18:18.038Z",
+   "status": "found",
+   "site": "yelp.com",
+   "item": "Best Wine Bars near 200 Varick St, New York, NY",
+   "note": "16 drink mentions"
+  },
+  {
+   "seq": 181,
+   "ts": "2026-12-12T22:18:18.039Z",
+   "status": "visiting",
+   "site": "tripadvisor.co.uk",
+   "item": "THE BEST Wine Bars in Greenwich Village (New York City)",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 182,
+   "ts": "2026-12-12T22:18:19.678Z",
+   "status": "found",
+   "site": "tripadvisor.co.uk",
+   "item": "THE BEST Wine Bars in Greenwich Village (New York City)",
+   "note": "6 drink mentions"
+  },
+  {
+   "seq": 183,
+   "ts": "2026-12-12T22:18:19.678Z",
+   "status": "visiting",
+   "site": "yelp.com",
+   "item": "The Best 10 Wine Bars near Amelie in New York, NY",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 184,
+   "ts": "2026-12-12T22:18:22.361Z",
+   "status": "found",
+   "site": "yelp.com",
+   "item": "The Best 10 Wine Bars near Amelie in New York, NY",
+   "note": "22 drink mentions"
+  },
+  {
+   "seq": 185,
+   "ts": "2026-12-12T22:18:22.362Z",
+   "status": "visiting",
+   "site": "feverup.com",
+   "item": "An Exquisite Online Wine Experience (Delivery Included!)",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 186,
+   "ts": "2026-12-12T22:18:24.043Z",
+   "status": "found",
+   "site": "feverup.com",
+   "item": "An Exquisite Online Wine Experience (Delivery Included!)",
+   "note": "15 drink mentions"
+  },
+  {
+   "seq": 187,
+   "ts": "2026-12-12T22:18:24.043Z",
+   "status": "visiting",
+   "site": "brooklynslifestyle.com",
+   "item": "Best Wine Bars in NYC for an Unforgettable Autumn",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 188,
+   "ts": "2026-12-12T22:18:39.839Z",
+   "status": "found",
+   "site": "brooklynslifestyle.com",
+   "item": "Best Wine Bars in NYC for an Unforgettable Autumn",
+   "note": "21 drink mentions"
+  },
+  {
+   "seq": 189,
+   "ts": "2026-12-12T22:18:39.840Z",
+   "status": "visiting",
+   "site": "nbktimes.com",
+   "item": "NYC Wine Hit List, Fall 2026 Edition",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 190,
+   "ts": "2026-12-12T22:18:40.369Z",
+   "status": "found",
+   "site": "nbktimes.com",
+   "item": "NYC Wine Hit List, Fall 2026 Edition",
+   "note": "0 drink mentions"
+  },
+  {
+   "seq": 191,
+   "ts": "2026-12-12T22:18:40.369Z",
+   "status": "visiting",
+   "site": "request.usestring.ai",
+   "item": "Warm winter cocktails : r/AskNYC",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 192,
+   "ts": "2026-12-12T22:18:41.171Z",
+   "status": "found",
+   "site": "reddit.com",
+   "item": "Warm winter cocktails : r/AskNYC",
+   "note": "0 drink mentions"
+  },
+  {
+   "seq": 193,
+   "ts": "2026-12-12T22:18:41.171Z",
+   "status": "visiting",
+   "site": "my.headtopics.com",
+   "item": "The Bars, Restaurants, and Lounges to Know in New York ...",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 194,
+   "ts": "2026-12-12T22:18:49.808Z",
+   "status": "found",
+   "site": "us.headtopics.com",
+   "item": "The Bars, Restaurants, and Lounges to Know in New York ...",
+   "note": "2 drink mentions"
+  },
+  {
+   "seq": 195,
+   "ts": "2026-12-12T22:18:49.808Z",
+   "status": "visiting",
+   "site": "hobokengirl.com",
+   "item": "5 Cozy Hoboken Bars to Sip Seasonal Cocktails this Winter",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 196,
+   "ts": "2026-12-12T22:18:51.056Z",
+   "status": "found",
+   "site": "hobokengirl.com",
+   "item": "5 Cozy Hoboken Bars to Sip Seasonal Cocktails this Winter",
+   "note": "8 drink mentions"
+  },
+  {
+   "seq": 197,
+   "ts": "2026-12-12T22:18:51.056Z",
+   "status": "visiting",
+   "site": "backend.thewinehutnyc.com",
+   "item": "Spirits Staff Picks",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 198,
+   "ts": "2026-12-12T22:18:59.204Z",
+   "status": "found",
+   "site": "backend.thewinehutnyc.com",
+   "item": "Spirits Staff Picks",
+   "note": "31 drink mentions"
+  },
+  {
+   "seq": 199,
+   "ts": "2026-12-12T22:18:59.204Z",
+   "status": "visiting",
+   "site": "timeout.com",
+   "item": "17 of the best holiday gifts made by NYC makers",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 200,
+   "ts": "2026-12-12T22:19:00.134Z",
+   "status": "found",
+   "site": "timeout.com",
+   "item": "17 of the best holiday gifts made by NYC makers",
+   "note": "10 drink mentions"
+  },
+  {
+   "seq": 201,
+   "ts": "2026-12-12T22:19:00.134Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "NYU academic calendar",
+   "via": "string_search"
+  },
+  {
+   "seq": 202,
+   "ts": "2026-12-12T22:19:03.069Z",
+   "status": "done",
+   "site": "",
+   "item": "trend_signals",
+   "note": "5 trend signals from 12 pages"
+  },
+  {
+   "seq": 203,
+   "ts": "2026-12-12T22:19:14.447Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "best wine bars near NYU Greenwich Village",
+   "via": "string_search"
+  },
+  {
+   "seq": 204,
+   "ts": "2026-12-12T22:19:14.597Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "new wine bars New York December",
+   "via": "string_search"
+  },
+  {
+   "seq": 205,
+   "ts": "2026-12-12T22:19:18.683Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "what New Yorkers are drinking this winter bars",
+   "via": "string_search"
+  },
+  {
+   "seq": 206,
+   "ts": "2026-12-12T22:19:18.722Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "NYC wine shop holiday staff picks",
+   "via": "string_search"
+  },
+  {
+   "seq": 207,
+   "ts": "2026-12-12T22:19:21.572Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "best bottles to bring to a holiday party New York",
+   "via": "string_search"
+  },
+  {
+   "seq": 208,
+   "ts": "2026-12-12T22:19:25.348Z",
+   "status": "visiting",
+   "site": "reddit.com",
+   "item": "r/wine top this week",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 209,
+   "ts": "2026-12-12T22:19:26.094Z",
+   "status": "found",
+   "site": "reddit.com",
+   "item": "r/wine top this week",
+   "note": "19 drink mentions"
+  },
+  {
+   "seq": 210,
+   "ts": "2026-12-12T22:19:26.095Z",
+   "status": "visiting",
+   "site": "yelp.com",
+   "item": "Best Wine Bars near 200 Varick St, New York, NY",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 211,
+   "ts": "2026-12-12T22:19:28.452Z",
+   "status": "found",
+   "site": "yelp.com",
+   "item": "Best Wine Bars near 200 Varick St, New York, NY",
+   "note": "16 drink mentions"
+  },
+  {
+   "seq": 212,
+   "ts": "2026-12-12T22:19:28.452Z",
+   "status": "visiting",
+   "site": "tripadvisor.co.uk",
+   "item": "THE BEST Wine Bars in Greenwich Village (New York City)",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 213,
+   "ts": "2026-12-12T22:19:29.119Z",
+   "status": "found",
+   "site": "tripadvisor.co.uk",
+   "item": "THE BEST Wine Bars in Greenwich Village (New York City)",
+   "note": "6 drink mentions"
+  },
+  {
+   "seq": 214,
+   "ts": "2026-12-12T22:19:29.119Z",
+   "status": "visiting",
+   "site": "yelp.com",
+   "item": "The Best 10 Wine Bars near Amelie in New York, NY",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 215,
+   "ts": "2026-12-12T22:19:31.339Z",
+   "status": "found",
+   "site": "yelp.com",
+   "item": "The Best 10 Wine Bars near Amelie in New York, NY",
+   "note": "15 drink mentions"
+  },
+  {
+   "seq": 216,
+   "ts": "2026-12-12T22:19:31.339Z",
+   "status": "visiting",
+   "site": "yelp.com",
+   "item": "THE BEST 10 Wine Bars near W 79TH ST, NEW YORK, NY",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 217,
+   "ts": "2026-12-12T22:19:33.683Z",
+   "status": "found",
+   "site": "yelp.com",
+   "item": "THE BEST 10 Wine Bars near W 79TH ST, NEW YORK, NY",
+   "note": "8 drink mentions"
+  },
+  {
+   "seq": 218,
+   "ts": "2026-12-12T22:19:33.683Z",
+   "status": "visiting",
+   "site": "NYC wine bars (updated) : r/wine",
+   "item": "NYC wine bars (updated) : r/wine",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 219,
+   "ts": "2026-12-12T22:19:34.510Z",
+   "status": "found",
+   "site": "reddit.com",
+   "item": "NYC wine bars (updated) : r/wine",
+   "note": "0 drink mentions"
+  },
+  {
+   "seq": 220,
+   "ts": "2026-12-12T22:19:34.510Z",
+   "status": "visiting",
+   "site": "yelp.com",
+   "item": "TOP 10 BEST Wine Bar New Years Eve in New York, NY",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 221,
+   "ts": "2026-12-12T22:19:37.313Z",
+   "status": "found",
+   "site": "yelp.com",
+   "item": "TOP 10 BEST Wine Bar New Years Eve in New York, NY",
+   "note": "25 drink mentions"
+  },
+  {
+   "seq": 222,
+   "ts": "2026-12-12T22:19:37.313Z",
+   "status": "visiting",
+   "site": "request.usestring.ai",
+   "item": "Warm winter cocktails : r/AskNYC",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 223,
+   "ts": "2026-12-12T22:19:37.844Z",
+   "status": "found",
+   "site": "reddit.com",
+   "item": "Warm winter cocktails : r/AskNYC",
+   "note": "0 drink mentions"
+  },
+  {
+   "seq": 224,
+   "ts": "2026-12-12T22:19:37.844Z",
+   "status": "visiting",
+   "site": "my.headtopics.com",
+   "item": "The Bars, Restaurants, and Lounges to Know in New York ...",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 225,
+   "ts": "2026-12-12T22:19:38.365Z",
+   "status": "found",
+   "site": "us.headtopics.com",
+   "item": "The Bars, Restaurants, and Lounges to Know in New York ...",
+   "note": "2 drink mentions"
+  },
+  {
+   "seq": 226,
+   "ts": "2026-12-12T22:19:38.365Z",
+   "status": "visiting",
+   "site": "hobokengirl.com",
+   "item": "5 Cozy Hoboken Bars to Sip Seasonal Cocktails this Winter",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 227,
+   "ts": "2026-12-12T22:19:38.558Z",
+   "status": "found",
+   "site": "hobokengirl.com",
+   "item": "5 Cozy Hoboken Bars to Sip Seasonal Cocktails this Winter",
+   "note": "8 drink mentions"
+  },
+  {
+   "seq": 228,
+   "ts": "2026-12-12T22:19:38.558Z",
+   "status": "visiting",
+   "site": "bremerswineandliquor.com",
+   "item": "Bremer's Holiday Staff Picks",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 229,
+   "ts": "2026-12-12T22:19:39.283Z",
+   "status": "found",
+   "site": "bremerswineandliquor.com",
+   "item": "Bremer's Holiday Staff Picks",
+   "note": "27 drink mentions"
+  },
+  {
+   "seq": 230,
+   "ts": "2026-12-12T22:19:39.283Z",
+   "status": "visiting",
+   "site": "flatiron-wines.com",
+   "item": "Holiday Wine Gifts for Clients and Partners: A 2026 Guide",
+   "via": "string_fetch"
+  },
+  {
+   "seq": 231,
+   "ts": "2026-12-12T22:19:39.828Z",
+   "status": "found",
+   "site": "flatiron-wines.com",
+   "item": "Holiday Wine Gifts for Clients and Partners: A 2026 Guide",
+   "note": "137 drink mentions"
+  },
+  {
+   "seq": 232,
+   "ts": "2026-12-12T22:19:39.829Z",
+   "status": "visiting",
+   "site": "google (via String search)",
+   "item": "NYU academic calendar",
+   "via": "string_search"
+  },
+  {
+   "seq": 233,
+   "ts": "2026-12-12T22:19:42.144Z",
+   "status": "done",
+   "site": "",
+   "item": "trend_signals",
+   "note": "12 trend signals from 12 pages"
+  }
+ ],
+ "finished_at": "2026-12-12T22:19:42.144Z"
 }

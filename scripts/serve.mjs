@@ -27,7 +27,9 @@ http.createServer(async (req, res) => {
     const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks);
     const r = await fn(new Request(url, { method: req.method, headers: req.headers, body }));
     res.writeHead(r.status, Object.fromEntries(r.headers));
-    return res.end(Buffer.from(await r.arrayBuffer()));
+    if (!r.body) return res.end();
+    for await (const chunk of r.body) res.write(chunk); // streams (SSE) pass through as they arrive
+    return res.end();
   }
   let file = join(root, "dist", url.pathname);
   try {

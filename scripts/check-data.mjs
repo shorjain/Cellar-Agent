@@ -18,6 +18,12 @@ const checks = [
   ["AgentCard", "cash.json", (d) => d.cards],
 ];
 let bad = 0;
+const mp = await load("market_prices.json").catch(() => null);
+if (mp) {
+  const e = mp.skus?.every((m) => m.sku && (m.nyc_median === null || Number.isFinite(m.nyc_median))) ? [] : ["market_prices.json: bad skus[]"];
+  console.log(`${e.length ? "FAIL" : "ok  "} market_prices.json (${mp.skus.filter((m) => m.nyc_median).length} SKUs priced)`);
+  bad += e.length;
+}
 // sales summaries (from scripts/import-sales.mjs)
 const daily = await load("sales_daily.json");
 const sk = await load("sku_velocity.json");
