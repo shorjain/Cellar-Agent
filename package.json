@@ -7,7 +7,10 @@
     "dev": "netlify dev",
     "dev:ui": "vite",
     "build": "vite build",
-    "serve": "node scripts/serve.mjs"
+    "serve": "node scripts/serve.mjs",
+    "mocks": "node scripts/make-mocks.mjs",
+    "check:data": "node scripts/check-data.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@netlify/blobs": "^10.0.0",
@@ -17,7 +20,9 @@
     "standardwebhooks": "^1.0.0"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "^4.3.5",
     "vite": "^6.0.0"
   }
 }

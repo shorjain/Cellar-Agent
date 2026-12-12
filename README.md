@@ -58,3 +58,18 @@ Connect the repo in Netlify (build command and publish dir come from `netlify.to
 | `POST /api/checkout` | Whop checkout URL (or demo activation) |
 | `POST /api/whop-webhook` | Whop events |
 | `GET/POST /api/vendor` | dashboard data / actions (header `x-vendor-pin`) |
+
+## Cellar Agent (eeg/hack): data contract + endpoints
+
+See `CLAUDE.md` for team rules and `shared/schema.js` for every shape. Mocks live in `/data` (Sample data).
+
+| Endpoint | Returns | Mock |
+|---|---|---|
+| `GET /.netlify/functions/forecast` | `{sample, days: ForecastDay[]}` | data/forecast.json |
+| `POST /.netlify/functions/suggest-order` | `{sample, lines: OrderLine[], total, by_supplier, capped_by_cash, card}` | data/suggest_order.json |
+| `GET /.netlify/functions/cash` | `{sample, days, low_point, invoices, cards: AgentCard[]}` | data/cash.json |
+| `GET /.netlify/functions/string-progress?since=N` | `{running, mode, events[]}` | data/string_progress.json |
+
+UI helper `src/lib/cellar.js` calls each endpoint and falls back to the mock, so `npm run dev:ui` works with zero keys.
+`npm run mocks` regenerates mocks, `npm run check:data` validates them, `/debug` shows raw endpoint output.
+`npm run build && PORT=8899 npm run serve` runs UI + functions locally without the Netlify CLI.
