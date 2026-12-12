@@ -4,7 +4,7 @@
   functions = "netlify/functions"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"  # Netlify Server requires Node 24+
 
 [functions]
   node_bundler = "esbuild"
@@ -16,8 +16,29 @@
   targetPort = 5173
   port = 8888
 
-# Single-page app: /vendor, /order/XXXX, /sign all load index.html
+# Netlify Server (netlify/server/index.mjs) handles /api/pay/*. Redirects run BEFORE the server,
+# so there is no "/*" catch-all: each app screen is listed explicitly instead.
 [[redirects]]
-  from = "/*"
+  from = "/cash"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/pay"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/activity"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/ask"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/demo"
+  to = "/index.html"
+  status = 200
+[[redirects]]
+  from = "/debug"
   to = "/index.html"
   status = 200

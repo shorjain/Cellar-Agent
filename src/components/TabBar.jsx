@@ -4,6 +4,7 @@ import { navigate } from "../App.jsx";
 export const TABS = [
   { path: "/", label: "Feed", icon: "M4 6h16M4 12h16M4 18h10" },
   { path: "/cash", label: "Cash", icon: "M3 17l5-5 4 4 8-8M15 8h5v5" },
+  { path: "/pay", label: "Pay", icon: "M3 7h18v10H3zM3 11h18M7 15h3" },
 ];
 
 export default function TabBar({ path }) {
