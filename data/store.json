@@ -1,0 +1,17 @@
+{
+  "sample": true,
+  "_note": "Owner settings (Sample data). Replace with the real store's numbers. STARTING_CASH_USD env overrides starting_cash.",
+  "name": "Cellar (sample store near NYU)",
+  "lat": 40.7308,
+  "lon": -73.9973,
+  "cash_as_of": "2026-12-12",
+  "starting_cash": 94000,
+  "daily_opex": 2900,
+  "cushion_days": 2,
+  "card_fee_rate": 0.03,
+  "sales_tax_rate": 0.08875,
+  "rent": { "amount": 26500, "day_of_month": 1 },
+  "payment_terms_days": 30,
+  "order": { "coverage_days": 14, "safety_days": 3, "cutoff_time": "16:00" },
+  "cogs_rate": 0.64
+}

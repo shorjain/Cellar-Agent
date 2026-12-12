@@ -1,5 +1,13 @@
-// GET /.netlify/functions/forecast -> { sample, generated_at, days: ForecastDay[] }
-// STUB (eng1/scaffold): returns /data/forecast.json. Real model lands in eng1/brain.
-import data from "../../data/forecast.json" with { type: "json" };
+// GET /.netlify/functions/forecast[?today=YYYY-MM-DD]
+//   -> { sample, generated_at, today, days: ForecastDay[] (28; + private, holiday, last_year, factors, weather.precip_mm/source),
+//        rain_effect, trend_vs_last_year, history_through, data_sources }
+// History (same days prior years, trend-adjusted) x Open-Meteo weather (learned rain effect) x String trend signals.
+import { brain, dataSources } from "../../shared/brain/index.js";
 import { json } from "../../shared/http.js";
-export default async () => json(data);
+
+export default async (req) => {
+  const today = new URL(req.url).searchParams.get("today") || undefined;
+  const b = await brain({ today });
+  const { days, rain_effect, trend_vs_last_year, history_through } = b.forecast;
+  return json({ sample: true, generated_at: new Date().toISOString(), today: b.today, days, rain_effect, trend_vs_last_year, history_through, data_sources: dataSources(b) });
+};

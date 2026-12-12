@@ -1,314 +1,729 @@
 {
   "sample": true,
-  "generated_at": "2026-12-12T15:00:00-05:00",
+  "generated_at": "2026-12-12T23:26:25.045Z",
+  "today": "2026-12-12",
   "days": [
     {
       "date": "2026-12-13",
-      "revenue": 9094,
-      "walkin": 7484,
-      "online": 1610,
+      "revenue": 15117,
+      "walkin": 9579,
+      "online": 2385,
+      "private": 3153,
       "weather": {
-        "precip_prob": 9,
-        "temp": 44
+        "precip_prob": 3,
+        "temp": 54,
+        "precip_mm": 0,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+      "why": "same weekday the last 3 years: ~$15,202",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-14",
+        "revenue": 12152
+      },
+      "factors": {
+        "history": 15202,
+        "trend": 0.96,
+        "weather_walkin": 0.99,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-14",
-      "revenue": 6223,
-      "walkin": 5159,
-      "online": 1064,
+      "revenue": 6619,
+      "walkin": 3167,
+      "online": 1346,
+      "private": 2106,
       "weather": {
-        "precip_prob": 16,
-        "temp": 45
+        "precip_prob": 99,
+        "temp": 62,
+        "precip_mm": 26.4,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$9,524; rain likely (99%, 26.4 mm): walk-ins -49%, online +18%; slow Mon/Tue",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-15",
+        "revenue": 10440
+      },
+      "factors": {
+        "history": 9524,
+        "trend": 0.96,
+        "weather_walkin": 0.51,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-15",
-      "revenue": 6277,
-      "walkin": 5241,
-      "online": 1036,
+      "revenue": 10524,
+      "walkin": 5314,
+      "online": 1406,
+      "private": 3804,
       "weather": {
-        "precip_prob": 29,
-        "temp": 45
+        "precip_prob": 99,
+        "temp": 62,
+        "precip_mm": 1.6,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$12,364; rain likely (99%, 1.6 mm): walk-ins -27%, online +7%; slow Mon/Tue",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-16",
+        "revenue": 16248
+      },
+      "factors": {
+        "history": 12364,
+        "trend": 0.96,
+        "weather_walkin": 0.73,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-16",
-      "revenue": 7519,
-      "walkin": 6121,
-      "online": 1398,
+      "revenue": 10473,
+      "walkin": 6024,
+      "online": 1876,
+      "private": 2573,
       "weather": {
-        "precip_prob": 15,
-        "temp": 44
+        "precip_prob": 60,
+        "temp": 51,
+        "precip_mm": 3.1,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+      "why": "same weekday the last 3 years: ~$12,042; rain likely (60%, 3.1 mm): walk-ins -22%, online +7%",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-17",
+        "revenue": 14750
+      },
+      "factors": {
+        "history": 12042,
+        "trend": 0.96,
+        "weather_walkin": 0.78,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-17",
-      "revenue": 7171,
-      "walkin": 4457,
-      "online": 2714,
+      "revenue": 14850,
+      "walkin": 10001,
+      "online": 2180,
+      "private": 2669,
       "weather": {
-        "precip_prob": 89,
-        "temp": 39
+        "precip_prob": 7,
+        "temp": 42,
+        "precip_mm": 0,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); rain likely (89%): walk-ins -50%"
+      "why": "same weekday the last 3 years: ~$15,077",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-18",
+        "revenue": 15467
+      },
+      "factors": {
+        "history": 15077,
+        "trend": 0.96,
+        "weather_walkin": 0.98,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-18",
-      "revenue": 16549,
-      "walkin": 13530,
-      "online": 3019,
+      "revenue": 20344,
+      "walkin": 13119,
+      "online": 3375,
+      "private": 3850,
       "weather": {
-        "precip_prob": 18,
-        "temp": 38
+        "precip_prob": 14,
+        "temp": 46,
+        "precip_mm": 0.3,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+      "why": "same weekday the last 3 years: ~$20,919",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-19",
+        "revenue": 13968
+      },
+      "factors": {
+        "history": 20919,
+        "trend": 0.96,
+        "weather_walkin": 0.96,
+        "signals": 0.99
+      }
     },
     {
       "date": "2026-12-19",
-      "revenue": 16340,
-      "walkin": 13250,
-      "online": 3090,
+      "revenue": 29688,
+      "walkin": 16722,
+      "online": 3699,
+      "private": 9267,
       "weather": {
-        "precip_prob": 4,
-        "temp": 39
+        "precip_prob": 9,
+        "temp": 46,
+        "precip_mm": 0,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+      "why": "same weekday the last 3 years: ~$30,147",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-20",
+        "revenue": 36053
+      },
+      "factors": {
+        "history": 30147,
+        "trend": 0.96,
+        "weather_walkin": 0.98,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-20",
-      "revenue": 11378,
-      "walkin": 9253,
-      "online": 2125,
+      "revenue": 17255,
+      "walkin": 9813,
+      "online": 2066,
+      "private": 5376,
       "weather": {
-        "precip_prob": 4,
-        "temp": 33
+        "precip_prob": 12,
+        "temp": 44,
+        "precip_mm": 0,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+      "why": "same weekday the last 3 years: ~$17,581",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-21",
+        "revenue": 16492
+      },
+      "factors": {
+        "history": 17581,
+        "trend": 0.96,
+        "weather_walkin": 0.97,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-21",
-      "revenue": 7564,
-      "walkin": 6126,
-      "online": 1438,
+      "revenue": 9280,
+      "walkin": 5292,
+      "online": 1284,
+      "private": 2704,
       "weather": {
-        "precip_prob": 26,
-        "temp": 32
+        "precip_prob": 14,
+        "temp": 58,
+        "precip_mm": 26.4,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$9,635; slow Mon/Tue",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-22",
+        "revenue": 13327
+      },
+      "factors": {
+        "history": 9635,
+        "trend": 0.96,
+        "weather_walkin": 0.93,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-22",
-      "revenue": 7511,
-      "walkin": 6129,
-      "online": 1382,
+      "revenue": 10251,
+      "walkin": 6738,
+      "online": 1437,
+      "private": 2076,
       "weather": {
-        "precip_prob": 17,
-        "temp": 40
+        "precip_prob": 15,
+        "temp": 45,
+        "precip_mm": 0.9,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$10,528; slow Mon/Tue",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-23",
+        "revenue": 9185
+      },
+      "factors": {
+        "history": 10528,
+        "trend": 0.96,
+        "weather_walkin": 0.96,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-23",
-      "revenue": 9286,
-      "walkin": 7585,
-      "online": 1701,
+      "revenue": 9810,
+      "walkin": 5892,
+      "online": 1506,
+      "private": 2412,
       "weather": {
-        "precip_prob": 24,
-        "temp": 33
+        "precip_prob": 16,
+        "temp": 44,
+        "precip_mm": 0,
+        "source": "open-meteo"
       },
-      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+      "why": "same weekday the last 3 years: ~$10,083",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-17",
+        "revenue": 14750
+      },
+      "factors": {
+        "history": 10083,
+        "trend": 0.96,
+        "weather_walkin": 0.96,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-24",
-      "revenue": 6927,
-      "walkin": 4318,
-      "online": 2609,
+      "revenue": 14268,
+      "walkin": 9620,
+      "online": 2247,
+      "private": 2401,
       "weather": {
-        "precip_prob": 65,
-        "temp": 35
+        "precip_prob": 19,
+        "temp": 46,
+        "precip_mm": 0.3,
+        "source": "open-meteo"
       },
-      "why": "Christmas Eve, closes 6pm; rain likely (65%): walk-ins -50%"
+      "why": "Christmas Eve; same day the last 3 years: ~$14,786",
+      "holiday": "Christmas Eve",
+      "last_year": {
+        "date": "2025-12-24",
+        "revenue": 13621
+      },
+      "factors": {
+        "history": 14786,
+        "trend": 0.96,
+        "weather_walkin": 0.95,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-25",
       "revenue": 0,
       "walkin": 0,
       "online": 0,
+      "private": 0,
       "weather": {
-        "precip_prob": 7,
-        "temp": 33
+        "precip_prob": 26,
+        "temp": 43,
+        "precip_mm": 15,
+        "source": "open-meteo"
       },
-      "why": "Closed: NY liquor stores may not sell on Christmas Day"
+      "why": "Closed: NY liquor stores can't sell on Christmas Day",
+      "holiday": "Christmas Day (closed by NY law)",
+      "last_year": {
+        "date": "2025-12-25",
+        "revenue": 0
+      },
+      "factors": {
+        "history": 0,
+        "trend": 0.96,
+        "weather_walkin": 0.87,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-26",
-      "revenue": 7280,
-      "walkin": 4702,
-      "online": 2578,
+      "revenue": 10400,
+      "walkin": 6473,
+      "online": 1771,
+      "private": 2156,
       "weather": {
-        "precip_prob": 89,
-        "temp": 41
+        "precip_prob": 23,
+        "temp": 34,
+        "precip_mm": 0,
+        "source": "open-meteo"
       },
-      "why": "post-Christmas / pre-NYE; rain likely (89%): walk-ins -50%"
+      "why": "day after Christmas; same day the last 3 years: ~$10,818",
+      "holiday": "day after Christmas",
+      "last_year": {
+        "date": "2025-12-26",
+        "revenue": 12249
+      },
+      "factors": {
+        "history": 10818,
+        "trend": 0.96,
+        "weather_walkin": 0.94,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-27",
-      "revenue": 3952,
-      "walkin": 2537,
-      "online": 1415,
+      "revenue": 7527,
+      "walkin": 5214,
+      "online": 1126,
+      "private": 1187,
       "weather": {
-        "precip_prob": 64,
-        "temp": 39
+        "precip_prob": 17,
+        "temp": 39,
+        "precip_mm": 0,
+        "source": "open-meteo"
       },
-      "why": "rain likely (64%): walk-ins -50%"
+      "why": "same weekday the last 3 years: ~$7,785",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-28",
+        "revenue": 11332
+      },
+      "factors": {
+        "history": 7785,
+        "trend": 0.96,
+        "weather_walkin": 0.95,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-28",
-      "revenue": 4039,
-      "walkin": 3331,
-      "online": 708,
+      "revenue": 5733,
+      "walkin": 3346,
+      "online": 884,
+      "private": 1503,
       "weather": {
-        "precip_prob": 11,
-        "temp": 38
+        "precip_prob": 38,
+        "temp": 44,
+        "precip_mm": 9.9,
+        "source": "climate"
       },
-      "why": "weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$6,465; typical rain risk for this week (38%): walk-ins -19%; slow Mon/Tue",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-29",
+        "revenue": 7228
+      },
+      "factors": {
+        "history": 6465,
+        "trend": 0.96,
+        "weather_walkin": 0.81,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-29",
-      "revenue": 4100,
-      "walkin": 3420,
-      "online": 680,
+      "revenue": 4539,
+      "walkin": 2425,
+      "online": 855,
+      "private": 1259,
       "weather": {
-        "precip_prob": 23,
-        "temp": 31
+        "precip_prob": 44,
+        "temp": 44,
+        "precip_mm": 8.3,
+        "source": "climate"
       },
-      "why": "weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$5,161; typical rain risk for this week (44%): walk-ins -22%; slow Mon/Tue",
+      "holiday": null,
+      "last_year": {
+        "date": "2025-12-23",
+        "revenue": 9185
+      },
+      "factors": {
+        "history": 5161,
+        "trend": 0.96,
+        "weather_walkin": 0.78,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-30",
-      "revenue": 6400,
-      "walkin": 5281,
-      "online": 1119,
+      "revenue": 15743,
+      "walkin": 9897,
+      "online": 2402,
+      "private": 3444,
       "weather": {
-        "precip_prob": 10,
-        "temp": 40
+        "precip_prob": 45,
+        "temp": 45,
+        "precip_mm": 8,
+        "source": "climate"
       },
-      "why": "post-Christmas / pre-NYE"
+      "why": "day before New Year's Eve; same day the last 3 years: ~$18,481; typical rain risk for this week (45%): walk-ins -22%",
+      "holiday": "day before New Year's Eve",
+      "last_year": {
+        "date": "2025-12-30",
+        "revenue": 11229
+      },
+      "factors": {
+        "history": 18481,
+        "trend": 0.96,
+        "weather_walkin": 0.78,
+        "signals": 1
+      }
     },
     {
       "date": "2026-12-31",
-      "revenue": 11203,
-      "walkin": 7567,
-      "online": 3636,
+      "revenue": 36340,
+      "walkin": 21342,
+      "online": 5800,
+      "private": 9198,
       "weather": {
-        "precip_prob": 87,
-        "temp": 35
+        "precip_prob": 47,
+        "temp": 46,
+        "precip_mm": 8.1,
+        "source": "climate"
       },
-      "why": "New Year's Eve, sparkling peak; rain likely (87%): walk-ins -50%"
+      "why": "New Year's Eve; same day the last 3 years: ~$42,221; typical rain risk for this week (47%): walk-ins -23%",
+      "holiday": "New Year's Eve",
+      "last_year": {
+        "date": "2025-12-31",
+        "revenue": 39902
+      },
+      "factors": {
+        "history": 42221,
+        "trend": 0.96,
+        "weather_walkin": 0.77,
+        "signals": 1.01
+      }
     },
     {
       "date": "2027-01-01",
-      "revenue": 3407,
-      "walkin": 2806,
-      "online": 601,
+      "revenue": 1497,
+      "walkin": 876,
+      "online": 170,
+      "private": 451,
       "weather": {
-        "precip_prob": 3,
-        "temp": 38
+        "precip_prob": 48,
+        "temp": 45,
+        "precip_mm": 6.2,
+        "source": "climate"
       },
-      "why": "New Year's Day, short hours"
+      "why": "New Year's Day; same day the last 3 years: ~$1,773; typical rain risk for this week (48%): walk-ins -24%; trend signals -1% (rose down)",
+      "holiday": "New Year's Day",
+      "last_year": {
+        "date": "2026-01-01",
+        "revenue": 3036
+      },
+      "factors": {
+        "history": 1773,
+        "trend": 0.96,
+        "weather_walkin": 0.76,
+        "signals": 0.99
+      }
     },
     {
       "date": "2027-01-02",
-      "revenue": 6775,
-      "walkin": 5648,
-      "online": 1127,
+      "revenue": 5475,
+      "walkin": 3792,
+      "online": 1043,
+      "private": 640,
       "weather": {
-        "precip_prob": 21,
-        "temp": 32
+        "precip_prob": 40,
+        "temp": 44,
+        "precip_mm": 6.3,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%)"
+      "why": "same weekday the last 3 years: ~$6,393; typical rain risk for this week (40%): walk-ins -20%",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-03",
+        "revenue": 5843
+      },
+      "factors": {
+        "history": 6393,
+        "trend": 0.96,
+        "weather_walkin": 0.8,
+        "signals": 0.99
+      }
     },
     {
       "date": "2027-01-03",
-      "revenue": 2980,
-      "walkin": 1851,
-      "online": 1129,
+      "revenue": 3610,
+      "walkin": 2332,
+      "online": 861,
+      "private": 417,
       "weather": {
-        "precip_prob": 86,
-        "temp": 33
+        "precip_prob": 44,
+        "temp": 43,
+        "precip_mm": 6.4,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%); rain likely (86%): walk-ins -50%"
+      "why": "same weekday the last 3 years: ~$4,242; typical rain risk for this week (44%): walk-ins -22%; trend signals -1% (rose down)",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-04",
+        "revenue": 5949
+      },
+      "factors": {
+        "history": 4242,
+        "trend": 0.96,
+        "weather_walkin": 0.78,
+        "signals": 0.99
+      }
     },
     {
       "date": "2027-01-04",
-      "revenue": 3007,
-      "walkin": 2501,
-      "online": 506,
+      "revenue": 2155,
+      "walkin": 1252,
+      "online": 170,
+      "private": 733,
       "weather": {
-        "precip_prob": 13,
-        "temp": 36
+        "precip_prob": 41,
+        "temp": 42,
+        "precip_mm": 6.1,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%); weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$2,477; typical rain risk for this week (41%): walk-ins -20%; slow Mon/Tue",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-05",
+        "revenue": 3579
+      },
+      "factors": {
+        "history": 2477,
+        "trend": 0.96,
+        "weather_walkin": 0.8,
+        "signals": 0.99
+      }
     },
     {
       "date": "2027-01-05",
-      "revenue": 1866,
-      "walkin": 1247,
-      "online": 619,
+      "revenue": 2562,
+      "walkin": 1375,
+      "online": 430,
+      "private": 757,
       "weather": {
-        "precip_prob": 78,
-        "temp": 38
+        "precip_prob": 31,
+        "temp": 42,
+        "precip_mm": 5.5,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%); rain likely (78%): walk-ins -50%; weak Mon/Tue"
+      "why": "same weekday the last 3 years: ~$2,819; typical rain risk for this week (31%): walk-ins -15%; slow Mon/Tue; trend signals -1% (rose down)",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-06",
+        "revenue": 3367
+      },
+      "factors": {
+        "history": 2819,
+        "trend": 0.96,
+        "weather_walkin": 0.85,
+        "signals": 0.99
+      }
     },
     {
       "date": "2027-01-06",
-      "revenue": 3590,
-      "walkin": 2885,
-      "online": 705,
+      "revenue": 3100,
+      "walkin": 1735,
+      "online": 403,
+      "private": 962,
       "weather": {
-        "precip_prob": 26,
-        "temp": 37
+        "precip_prob": 35,
+        "temp": 41,
+        "precip_mm": 7.1,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%)"
+      "why": "same weekday the last 3 years: ~$3,463; typical rain risk for this week (35%): walk-ins -17%",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-07",
+        "revenue": 5300
+      },
+      "factors": {
+        "history": 3463,
+        "trend": 0.96,
+        "weather_walkin": 0.83,
+        "signals": 0.99
+      }
     },
     {
       "date": "2027-01-07",
-      "revenue": 5093,
-      "walkin": 4233,
-      "online": 860,
+      "revenue": 4794,
+      "walkin": 2651,
+      "online": 363,
+      "private": 1780,
       "weather": {
-        "precip_prob": 20,
-        "temp": 37
+        "precip_prob": 31,
+        "temp": 41,
+        "precip_mm": 8.9,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%)"
+      "why": "same weekday the last 3 years: ~$5,319; typical rain risk for this week (31%): walk-ins -15%; trend signals -2% (rose down)",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-08",
+        "revenue": 5648
+      },
+      "factors": {
+        "history": 5319,
+        "trend": 0.96,
+        "weather_walkin": 0.85,
+        "signals": 0.98
+      }
     },
     {
       "date": "2027-01-08",
-      "revenue": 4317,
-      "walkin": 2831,
-      "online": 1486,
+      "revenue": 5253,
+      "walkin": 3154,
+      "online": 886,
+      "private": 1213,
       "weather": {
-        "precip_prob": 87,
-        "temp": 36
+        "precip_prob": 27,
+        "temp": 41,
+        "precip_mm": 9.6,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%); rain likely (87%): walk-ins -50%"
+      "why": "same weekday the last 3 years: ~$5,768; trend signals -1% (rose down)",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-09",
+        "revenue": 5573
+      },
+      "factors": {
+        "history": 5768,
+        "trend": 0.96,
+        "weather_walkin": 0.87,
+        "signals": 0.99
+      }
     },
     {
       "date": "2027-01-09",
-      "revenue": 6812,
-      "walkin": 5620,
-      "online": 1192,
+      "revenue": 9226,
+      "walkin": 4654,
+      "online": 1165,
+      "private": 3407,
       "weather": {
-        "precip_prob": 26,
-        "temp": 37
+        "precip_prob": 33,
+        "temp": 42,
+        "precip_mm": 9,
+        "source": "climate"
       },
-      "why": "January slowdown + Dry January (prior years -28%)"
+      "why": "same weekday the last 3 years: ~$10,133; typical rain risk for this week (33%): walk-ins -16%",
+      "holiday": null,
+      "last_year": {
+        "date": "2026-01-10",
+        "revenue": 9505
+      },
+      "factors": {
+        "history": 10133,
+        "trend": 0.96,
+        "weather_walkin": 0.84,
+        "signals": 0.99
+      }
     }
-  ]
+  ],
+  "rain_effect": {
+    "heavy": {
+      "walkin": 0.5015361796800508,
+      "online": 1.1861471861471862,
+      "n": 286
+    },
+    "light": {
+      "walkin": 0.7706772908366534,
+      "online": 1.0529128808123998,
+      "n": 153
+    }
+  },
+  "trend_vs_last_year": -0.037,
+  "history_through": "2026-12-11",
+  "data_sources": {
+    "sales_history": "Sample data",
+    "invoices": "Sample data",
+    "bank_balance": "Sample data",
+    "weather": "Open-Meteo forecast (16 days) + climatology",
+    "supplier_prices": "estimated from NYC market prices (String)",
+    "trends": "String scrape"
+  }
 }

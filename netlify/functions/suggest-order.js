@@ -1,5 +1,22 @@
-// POST /.netlify/functions/suggest-order -> { sample, generated_at, lines: OrderLine[], total, by_supplier, capped_by_cash, card: AgentCard }
-// STUB (eng1/scaffold): returns /data/suggest_order.json. Real logic lands in eng1/brain.
-import data from "../../data/suggest_order.json" with { type: "json" };
+// POST|GET /.netlify/functions/suggest-order   body/query (all optional): {coverage_days, exclude_skus:[], today}
+//   -> { sample, generated_at, today, lines: OrderLine[] (+ arrives, runs_out, stock, demand_per_day, price_basis),
+//        total, by_supplier:[{supplier,total,min_order_usd,meets_min,arrives}], deferred[], capped_by_cash, cash_after, cutoff_time, card }
+// demand - stock -> whole cases -> cheapest distributor that delivers before the shelf runs out (cutoff aware)
+// -> distributor minimums -> trimmed so projected cash never goes below $0, including when these invoices come due.
+import { brain } from "../../shared/brain/index.js";
 import { json } from "../../shared/http.js";
-export default async () => json(data);
+
+export default async (req) => {
+  const url = new URL(req.url);
+  let body = {};
+  if (req.method === "POST") body = await req.json().catch(() => ({}));
+  const opts = {
+    today: body.today || url.searchParams.get("today") || undefined,
+    coverage_days: body.coverage_days || url.searchParams.get("coverage_days") || undefined,
+    exclude_skus: body.exclude_skus || (url.searchParams.get("exclude_skus") || "").split(",").filter(Boolean),
+  };
+  if (!opts.exclude_skus.length) delete opts.exclude_skus;
+  const b = await brain(opts);
+  const card = b.cards.find((c) => c.type === "order") || null;
+  return json({ sample: true, generated_at: new Date().toISOString(), today: b.today, ...b.order, card });
+};
