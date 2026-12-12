@@ -3,6 +3,14 @@
   publish = "dist"
   functions = "netlify/functions"
 
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  # Let functions (chat, agent) read the /data mocks at runtime in demo mode
+  included_files = ["data/**/*.json"]
+
 [dev]
   command = "npx vite"
   targetPort = 5173
