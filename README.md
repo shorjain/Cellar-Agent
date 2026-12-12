@@ -7,7 +7,7 @@ Built at eeg/hack 2026 for a real high-end wine and liquor store near NYU in Man
 ## The problem
 
 - **New York's 30-day rule.** Under NY State Liquor Authority rules, every distributor invoice must be paid within 30 days of delivery. Miss one and the store is publicly listed as delinquent. Then every distributor in the state can sell to it only for cash on delivery (COD). One late payment can choke a small store's inventory.
-- **Cash is hard to see 4 weeks out.** Big December buying, the quarterly sales tax, January rent and the January slowdown all land at once. The owner has to predict cash a month ahead to know which orders they can afford.
+- **Bills and sales don't line up.** Big December deliveries come due in January, right when sales slow down. The owner has to see a month ahead to know which orders they can afford.
 - **Sales swing with weather and the calendar.** Rain cuts walk-in traffic about 50%. Mondays and Tuesdays are slow. December gifting, Thanksgiving and New Year's Eve spike. Rosé sells all summer and stops in winter. NYU students leave for break.
 - **Ten distributors, ten price lists.** The same bottle costs different amounts from different distributors. Each has its own minimum order, 4pm cutoff and delivery day. Comparing them by hand takes hours.
 
@@ -18,7 +18,9 @@ The owner gets a **feed of agent cards, not a dashboard**. Each card is a decisi
 1. **Forecast.** It predicts daily sales for the next 4 weeks. It starts from the same weeks in prior years, adjusts for recent trend, then applies the live weather forecast (Open-Meteo) and current trend signals. Every day carries a plain-English "why".
 2. **Find the cheapest supplier.** It uses the String stealth browser to scrape distributor and wholesale price listings, plus trend signals: NYC wine-bar lists near NYU, retailer "trending" pages, r/wine, NYU and holiday events.
 3. **Draft orders.** It needs forecast demand minus stock, rounded up to whole cases (Aperol comes in 6-bottle cases). It picks the cheapest supplier that meets the minimum order and the 4pm next-day cutoff. It caps the order so projected cash never drops below $0 on any invoice due date.
-4. **Schedule payments.** It projects the daily cash balance against every invoice due date (delivery + 30 days). It schedules each payment on its due date and warns early when cash gets tight.
+4. **Schedule payments.** It tracks two things only: **sales the store receives** and **money owed to suppliers**. Day by day it compares the part of sales set aside for suppliers (`supplier_share` in `data/settings.json`) with every invoice due date (delivery + 30 days). It schedules each payment on its due date and warns early when the money won't cover the bills. Rent, payroll and taxes are not tracked.
+
+**Data in:** sales from a POS export (`npm run import:sales -- sales.csv`) and supplier invoices from a structured export, e.g. QuickBooks "Unpaid bills", a distributor portal download or a spreadsheet, as CSV or JSON (`npm run import:invoices -- bills.csv`). Columns are detected automatically, and due dates past 30 days are capped to the NY limit.
 
 **Card types:** `order`, `cash_warning`, `payment`, `trend`, `info`.
 
@@ -28,7 +30,6 @@ Everything runs with **zero API keys**:
 - Sales history, prices and invoices are **Sample data**, labeled as such in the UI. The owner's real sales CSV can replace the sample through the importer.
 - Scrapes replay from the cache in `/data`.
 - **Payments are mocked.** No money moves.
-- Membership and billing use **Whop**.
 
 ## Stack
 

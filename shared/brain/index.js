@@ -8,20 +8,20 @@ import supplierPrices from "../../data/supplier_prices.json" with { type: "json"
 import invoicesFile from "../../data/invoices.json" with { type: "json" };
 import trendSignals from "../../data/trend_signals.json" with { type: "json" };
 import competitor from "../../data/competitor_insights.json" with { type: "json" };
-import storeFile from "../../data/store.json" with { type: "json" };
+import settingsFile from "../../data/settings.json" with { type: "json" };
 import { todayNY, nowMinutesNY, addDays, daysBetween, r2 } from "./util.js";
 import { fetchWeatherForecast } from "./weather.js";
 import { buildForecast, lastYearWindow } from "./forecast.js";
-import { projectCash, rentDue, salesTaxDue, orderInvoices } from "./cash.js";
+import { projectCash, orderInvoices } from "./cash.js";
 import { suggestOrder } from "./order.js";
 import { buildCards } from "./cards.js";
 
-export const DATA = { salesDaily, weatherHist, skuVelocity, catalog, supplierPrices, invoicesFile, trendSignals, competitor, storeFile };
+export const DATA = { salesDaily, weatherHist, skuVelocity, catalog, supplierPrices, invoicesFile, trendSignals, competitor, settingsFile };
 const HORIZON = 28, EXTENDED = 45;
 const memo = new Map();
 
 export function storeConfig(env = process.env) {
-  const s = { ...storeFile };
+  const s = { ...settingsFile };
   if (env.STARTING_CASH_USD) s.starting_cash = Number(env.STARTING_CASH_USD);
   if (env.STORE_LAT) s.lat = Number(env.STORE_LAT);
   if (env.STORE_LON) s.lon = Number(env.STORE_LON);
@@ -31,7 +31,7 @@ export function storeConfig(env = process.env) {
 
 /**
  * Compute everything for a day. opts: {today, nowMin, coverage_days, exclude_skus, extraInvoices, startingCash, offline}
- * @returns {Promise<{today, store, forecast, cash, order, cards, invoices, fixed, weatherSource}>}
+ * @returns {Promise<{today, store, forecast, cash, order, cards, invoices, weatherSource}>}
  */
 export async function brain(opts = {}) {
   const store = storeConfig();
@@ -50,9 +50,8 @@ export async function brain(opts = {}) {
 
   // invoices that came due before today are assumed paid on time (the agent pays on due dates)
   const invoices = [...invoicesFile, ...(opts.extraInvoices || [])].map((i) => (i.status === "scheduled" || i.status === "approved") && i.due_on < today ? { ...i, status: "paid" } : i);
-  const fixed = [...rentDue(store.rent, today, addDays(today, EXTENDED)), ...salesTaxDue(salesDaily.days, store.sales_tax_rate, today, addDays(today, EXTENDED))];
   const startingCash = opts.startingCash ?? store.starting_cash;
-  const base = { today, startingCash, forecastDays: fc.days, invoices, fixed, store };
+  const base = { today, startingCash, forecastDays: fc.days, invoices, store };
   // invoices already on the books reach past 4 weeks: find the low over 45 days, and show at least 4 weeks
   // (longer if the low comes later, so the chart and the cash warning agree)
   const cash45 = projectCash({ ...base, horizon: EXTENDED });
@@ -73,8 +72,8 @@ export async function brain(opts = {}) {
     },
   });
   const now = new Date().toISOString();
-  const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash: { ...cash, fixed }, order, invoices, signals: trendSignals, competitor, store });
-  const v = { today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, fixed, weatherSource, startingCash };
+  const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash, order, invoices, signals: trendSignals, competitor, store });
+  const v = { today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash };
   memo.set(key, { at: Date.now(), v });
   return v;
 }
@@ -83,7 +82,7 @@ export async function brain(opts = {}) {
 export const dataSources = (b) => ({
   sales_history: salesDaily.sample ? "Sample data" : "store POS export",
   invoices: "Sample data",
-  bank_balance: storeFile.sample && !process.env.STARTING_CASH_USD ? "Sample data" : "owner",
+  starting_balance: settingsFile.sample && !process.env.STARTING_CASH_USD ? "Sample data" : "owner",
   weather: b.weatherSource,
   supplier_prices: supplierPrices.some((p) => p.price_basis === "est_from_nyc_retail") ? "estimated from NYC market prices (String)" : "Sample data",
   trends: "String scrape",

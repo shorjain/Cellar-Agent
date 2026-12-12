@@ -20,7 +20,9 @@
     "scrape:trends": "node --env-file-if-exists=.env scripts/string/scrape-trends.mjs",
     "scrape:competitors": "node --env-file-if-exists=.env scripts/string/scrape-competitors.mjs",
     "gen:invoices": "node scripts/gen-invoices.mjs",
-    "snapshot": "node scripts/snapshot-brain.mjs"
+    "import:invoices": "node scripts/import-invoices.mjs",
+    "snapshot": "node scripts/snapshot-brain.mjs",
+    "data:invoices": "node scripts/gen-invoices.mjs && node scripts/import-invoices.mjs data/samples/invoices_export_sample.csv"
   },
   "dependencies": {
     "@netlify/blobs": "^10.0.0",
