@@ -18,7 +18,8 @@ export default function ForecastChart({ days, selected, onSelect }) {
   const ih = H - PAD.t - PAD.b;
   const step = iw / n;
   const bw = Math.min(24, Math.max(3, step - 2));
-  const hi = Math.max(...days.map((d) => d.walkin + d.online)) * 1.1;
+  const other = (d) => d.online + (d.private || 0);
+  const hi = Math.max(...days.map((d) => d.walkin + other(d))) * 1.1;
   const y = (v) => PAD.t + ih - (v / hi) * ih;
   const cx = (i) => PAD.l + step * i + step / 2;
   const ticks = [0, 5000, 10000, 15000, 20000, 25000].filter((t) => t <= hi);
@@ -32,7 +33,7 @@ export default function ForecastChart({ days, selected, onSelect }) {
 
   return (
     <div ref={ref} className="select-none">
-      <svg width={W} height={H} role="img" aria-label="Daily sales forecast, walk-in and online, with rainy days shaded">
+      <svg width={W} height={H} role="img" aria-label="Daily sales forecast, walk-in and online or private, with rainy days shaded">
         {days.map((d, i) => d.weather.precip_prob >= RAINY && (
           <g key={d.date}>
             <rect x={PAD.l + step * i} y={PAD.t - 16} width={step} height={ih + 16} fill={RAIN} />
@@ -53,7 +54,7 @@ export default function ForecastChart({ days, selected, onSelect }) {
         {days.map((d, i) => {
           const x0 = cx(i) - bw / 2;
           const yw = y(d.walkin);
-          const yt = y(d.walkin + d.online);
+          const yt = y(d.walkin + other(d));
           const dim = si >= 0 && si !== i ? 0.6 : 1;
           return (
             <g key={d.date} opacity={dim}>
@@ -68,7 +69,7 @@ export default function ForecastChart({ days, selected, onSelect }) {
       </svg>
       <div className="mt-1 flex flex-wrap items-center gap-4 text-xs text-muted">
         <Key color={WALKIN} label="Walk-in" />
-        <Key color={ONLINE} label="Online" />
+        <Key color={ONLINE} label={days.some((d) => d.private) ? "Online & private" : "Online"} />
         <Key color={RAIN} label="Rain likely" />
       </div>
     </div>

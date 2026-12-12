@@ -74,7 +74,9 @@ export default async (req) => {
     // Local `netlify dev` doesn't apply config.path, so the server sees the app's own requests too:
     // hand them to the Vite dev server ([dev] targetPort in netlify.toml).
     if (process.env.NETLIFY_DEV) {
-      const r = await fetch(`http://localhost:5173${url.pathname}${url.search}`, { headers: req.headers });
+      const headers = new Headers(req.headers);
+      for (const h of ["upgrade", "connection", "host"]) headers.delete(h); // fetch can't proxy WebSocket upgrades (Vite HMR)
+      const r = await fetch(`http://localhost:5173${url.pathname}${url.search}`, { headers });
       return new Response(r.body, { status: r.status, headers: r.headers });
     }
     // Deployed safety net: a page path that reaches the server gets the SPA shell (a static file, so no loop).

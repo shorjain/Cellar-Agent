@@ -47,7 +47,8 @@ export default function Feed() {
       created_at: t.updated_at,
       status: "pending",
     }));
-  const feed = useFeed(source ? [...bounced, ...source.cards, ...(competitors ? [competitors] : [])] : null);
+  const hasComp = source?.cards.some((c) => c.id.startsWith("comp-"));
+  const feed = useFeed(source ? [...bounced, ...source.cards, ...(competitors && !hasComp ? [competitors] : [])] : null);
 
   useEffect(() => {
     if (!toast) return;
