@@ -1,5 +1,6 @@
 // Pure parsers for scraped text (unit-tested in scripts/tests/string-parse.test.mjs).
 import { pricesIn } from "../../shared/string-client.js";
+import { inferCategory } from "../../shared/sales-import.js";
 
 const median = (a) => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 export { median };
@@ -158,4 +159,97 @@ export function brandMentions(docs, products) {
     if (n >= 2) out.push({ category: p.category, sku: p.sku, score: Math.min(0.9, Math.round((0.2 + 0.1 * n) * 100) / 100), reason: `${p.name.split(" ").slice(0, 4).join(" ")} mentioned ${n}x on NYC pages this week`, source_url: best.url, n });
   }
   return out.sort((a, b) => b.n - a.n).map(({ n, ...s }) => s);
+}
+
+// ---------- competitors ----------
+const stripTags = (s) => String(s || "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const daysBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
+
+/**
+ * Shopify /products.json -> normalized competitor products.
+ * Uses vendor (often the NY distributor/importer), product_type, tags (Flatiron: last_sold:YYYY-MM-DD, new-arrival), variants.
+ */
+export function parseShopifyProducts(json, { store, base, asOf = new Date().toISOString() }) {
+  const out = [];
+  for (const p of json.products || []) {
+    const v = (p.variants || []).find((x) => x.available) || p.variants?.[0];
+    if (!v) continue;
+    const price = parseFloat(v.price);
+    if (!(price > 0)) continue;
+    const tags = p.tags || [];
+    const lastSold = (tags.find((t) => t.startsWith("last_sold:")) || "").slice(10) || null;
+    const size = (tags.find((t) => /^Size[:-]/i.test(t)) || "").replace(/^Size[:-]\s*/i, "") || (/(\d+(\.\d+)?\s?(ml|l))\b/i.exec(p.title) || [])[1] || null;
+    if (/gift card|event|ticket|tasting|class/i.test(`${p.product_type} ${p.title}`)) continue;
+    const compare = parseFloat(v.compare_at_price);
+    out.push({
+      store,
+      name: stripTags(p.title),
+      category: inferCategory(p.product_type || "", p.title),
+      product_type: p.product_type || null,
+      price,
+      on_sale: compare > price ? { was: compare } : null,
+      available: !!(p.variants || []).some((x) => x.available),
+      distributor: p.vendor && !/flatiron|chambers/i.test(p.vendor) ? p.vendor : null,
+      created_at: p.created_at || null,
+      new_arrival: tags.includes("new-arrival") || (p.created_at ? daysBetween(p.created_at, asOf) <= 30 : false),
+      last_sold: lastSold,
+      updated_at: p.updated_at || null,
+      size,
+      url: `${base}/products/${p.handle}`,
+      handle: p.handle,
+    });
+  }
+  return out;
+}
+
+/** Union Square Wines search/collection page (markdown) -> products. */
+export function parseUSW(md, { store = "Union Square Wines", page = "" } = {}) {
+  const out = [];
+  for (const row of md.split("\n").filter((l) => l.startsWith("| [![") && l.includes("**$"))) {
+    const link = row.match(/\|\s*\|\s*\[([^\]]+?)\s*\]\((https:\/\/www\.unionsquarewines\.com\/[^)\s]+)\)/);
+    if (!link) continue;
+    const name = stripTags(link[1]).replace(/\s*\((\d+(\.\d+)?\s?(ml|l))\)\s*$/i, "");
+    const size = (link[1].match(/\((\d+(?:\.\d+)?\s?(?:ml|l))\)/i) || [])[1] || null;
+    const price = parseFloat(row.match(/\*\*\$([\d,]+\.\d{2})\*\*/)[1].replace(/,/g, ""));
+    const was = row.match(/Original price: \$([\d,]+\.\d{2})/);
+    const typeImg = (row.match(/!\[(Red|White|Rose|Rosé|Sparkling|Orange|Dessert) Wine\]/i) || [])[1] || "";
+    out.push({
+      store, name, category: inferCategory(typeImg ? `${typeImg} wine` : link[2].includes("/spirits/") ? "spirits" : "", name),
+      product_type: typeImg ? `${typeImg} Wine` : link[2].includes("/spirits/") ? "Spirit" : null,
+      price, on_sale: was ? { was: parseFloat(was[1].replace(/,/g, "")) } : null, available: true, distributor: null,
+      new_arrival: /new-arrivals/.test(page), staff_pick: /staff-picks/.test(page), size, url: link[2],
+    });
+  }
+  return out;
+}
+
+/**
+ * Shopify collection grid (markdown, e.g. sorted by best-selling) -> [{rank, name, price, left, url}].
+ * Only reads after "Sort by" so nav-menu featured products don't count. "Only N left!" = live stock count.
+ */
+export function parseShopifyGrid(md, host) {
+  const start = md.search(/Sort by/i);
+  const body = start >= 0 ? md.slice(start) : md;
+  const re = new RegExp(`^\\[([^\\]!][^\\]]*)\\]\\((https://${host.replace(/\./g, "\\.")}/products/[a-z0-9-]+)\\)\\s*\\n([\\s\\S]*?)(?=\\n\\[!\\[|(?![\\s\\S]))`, "gm");
+  const out = [], seen = new Set();
+  for (const m of body.matchAll(re)) {
+    if (seen.has(m[2]) || /gift-card/.test(m[2])) continue;
+    seen.add(m[2]);
+    const price = (m[3].match(/\$([\d,]+\.\d{2})/) || [])[1];
+    const left = (m[3].match(/Only (\d+) left/i) || [])[1];
+    out.push({ rank: out.length + 1, name: m[1].trim(), price: price ? parseFloat(price.replace(/,/g, "")) : null, left: left ? Number(left) : null, sold_out: /sold out/i.test(m[3]), url: m[2] });
+  }
+  return out;
+}
+
+/** Strict match between one of our products and a competitor product (same wine, same size). */
+export function matchCompetitor(ours, theirs) {
+  if (theirs.size && !/750/.test(theirs.size) && !/^0?\.?75\s?l/i.test(theirs.size)) return false;
+  const a = tokens(ours.name.replace(/\b750\s?ml\b/i, "")), b = new Set(tokens(theirs.name));
+  if (!a.length) return false;
+  const hit = a.filter((t) => b.has(t)).length;
+  const vin = (ours.name.match(/\b(19|20)\d{2}\b/) || [])[0];
+  if (vin && /\b(19|20)\d{2}\b/.test(theirs.name) && !theirs.name.includes(vin)) return false; // different vintage
+  // every distinguishing word must match (one miss allowed on long names): "Billecart-Salmon Brut Rosé" != "Billecart-Salmon Le Reserve"
+  return hit >= a.length - (a.length >= 5 ? 1 : 0) && b.has(a[0]);
 }
