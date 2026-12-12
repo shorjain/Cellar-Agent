@@ -1,0 +1,196 @@
+{
+ "scraped_at": "2026-12-12T22:19:42.028Z",
+ "pages": [
+  {
+   "url": "https://www.reddit.com/r/wine/top/?t=week",
+   "kind": "reddit",
+   "title": "r/wine top this week",
+   "counts": {
+    "sparkling": 0,
+    "rose": 0,
+    "wine_red": 5,
+    "wine_white": 4,
+    "spirits": 6,
+    "aperitif": 0,
+    "beer": 4
+   },
+   "chars": 10481
+  },
+  {
+   "url": "https://www.yelp.com/search?find_desc=Wine+Bars&find_loc=Chipotle+Mexican+Grill+-+200+Varick+-+between+Houston+%26+King%2C+200+Varick+St%2C+New+York%2C+NY",
+   "kind": "wine_bar",
+   "title": "Best Wine Bars near 200 Varick St, New York, NY",
+   "host": "https://www.yelp.com",
+   "counts": {
+    "sparkling": 1,
+    "rose": 0,
+    "wine_red": 2,
+    "wine_white": 0,
+    "spirits": 6,
+    "aperitif": 0,
+    "beer": 7
+   },
+   "chars": 61533
+  },
+  {
+   "url": "https://www.tripadvisor.co.uk/Attractions-g60763-Activities-c20-t206-zfn7102348-New_York_City_New_York.html",
+   "kind": "wine_bar",
+   "title": "THE BEST Wine Bars in Greenwich Village (New York City)",
+   "host": "https://www.tripadvisor.co.uk",
+   "counts": {
+    "sparkling": 4,
+    "rose": 0,
+    "wine_red": 0,
+    "wine_white": 0,
+    "spirits": 0,
+    "aperitif": 0,
+    "beer": 2
+   },
+   "chars": 70885
+  },
+  {
+   "url": "https://www.yelp.com/search?cflt=wine_bars&find_near=am%C3%A9lie-new-york",
+   "kind": "wine_bar",
+   "title": "The Best 10 Wine Bars near Amelie in New York, NY",
+   "host": "https://www.yelp.com",
+   "counts": {
+    "sparkling": 2,
+    "rose": 0,
+    "wine_red": 0,
+    "wine_white": 0,
+    "spirits": 2,
+    "aperitif": 5,
+    "beer": 6
+   },
+   "chars": 58251
+  },
+  {
+   "url": "https://www.yelp.com/search?cflt=wine_bars&find_loc=W+79th+St%2C+New+York%2C+NY",
+   "kind": "wine_bar",
+   "title": "THE BEST 10 Wine Bars near W 79TH ST, NEW YORK, NY",
+   "host": "https://www.yelp.com",
+   "counts": {
+    "sparkling": 2,
+    "rose": 0,
+    "wine_red": 1,
+    "wine_white": 0,
+    "spirits": 2,
+    "aperitif": 0,
+    "beer": 3
+   },
+   "chars": 50536
+  },
+  {
+   "url": "https://www.reddit.com/r/wine/comments/1qi6bgs/nyc_wine_bars_updated/",
+   "kind": "wine_bar",
+   "title": "NYC wine bars (updated) : r/wine",
+   "host": "10+",
+   "counts": {
+    "sparkling": 0,
+    "rose": 0,
+    "wine_red": 0,
+    "wine_white": 0,
+    "spirits": 0,
+    "aperitif": 0,
+    "beer": 0
+   },
+   "chars": 2683
+  },
+  {
+   "url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
+   "kind": "wine_bar",
+   "title": "TOP 10 BEST Wine Bar New Years Eve in New York, NY",
+   "host": "https://www.yelp.com",
+   "counts": {
+    "sparkling": 18,
+    "rose": 0,
+    "wine_red": 0,
+    "wine_white": 0,
+    "spirits": 0,
+    "aperitif": 4,
+    "beer": 3
+   },
+   "chars": 61367
+  },
+  {
+   "url": "https://www.reddit.com/r/AskNYC/comments/1qet5hm/warm_winter_cocktails/",
+   "kind": "bar",
+   "title": "Warm winter cocktails : r/AskNYC",
+   "host": "",
+   "counts": {
+    "sparkling": 0,
+    "rose": 0,
+    "wine_red": 0,
+    "wine_white": 0,
+    "spirits": 0,
+    "aperitif": 0,
+    "beer": 0
+   },
+   "chars": 2285
+  },
+  {
+   "url": "https://us.headtopics.com/news/the-bars-restaurants-and-lounges-to-know-in-new-york-city-65110390",
+   "kind": "bar",
+   "title": "The Bars, Restaurants, and Lounges to Know in New York ...",
+   "host": "https://my.headtopics.com",
+   "counts": {
+    "sparkling": 0,
+    "rose": 0,
+    "wine_red": 0,
+    "wine_white": 0,
+    "spirits": 2,
+    "aperitif": 0,
+    "beer": 0
+   },
+   "chars": 24909
+  },
+  {
+   "url": "https://www.hobokengirl.com/best-hoboken-bars-winter-cocktails/",
+   "kind": "bar",
+   "title": "5 Cozy Hoboken Bars to Sip Seasonal Cocktails this Winter",
+   "host": "https://www.hobokengirl.com",
+   "counts": {
+    "sparkling": 0,
+    "rose": 0,
+    "wine_red": 0,
+    "wine_white": 1,
+    "spirits": 2,
+    "aperitif": 1,
+    "beer": 4
+   },
+   "chars": 21867
+  },
+  {
+   "url": "https://bremerswineandliquor.com/blog/bremers-holiday-staff-picks/?srsltid=AY6E9637UeuhtRSLOs-KCr3X4gdSZAJYH0BMaR1_ZBK5uzzAQmvscov1",
+   "kind": "retailer",
+   "title": "Bremer's Holiday Staff Picks",
+   "host": "https://bremerswineandliquor.com",
+   "counts": {
+    "sparkling": 3,
+    "rose": 0,
+    "wine_red": 12,
+    "wine_white": 1,
+    "spirits": 11,
+    "aperitif": 0,
+    "beer": 0
+   },
+   "chars": 25902
+  },
+  {
+   "url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+   "kind": "retailer",
+   "title": "Holiday Wine Gifts for Clients and Partners: A 2026 Guide",
+   "host": "https://flatiron-wines.com",
+   "counts": {
+    "sparkling": 70,
+    "rose": 2,
+    "wine_red": 52,
+    "wine_white": 13,
+    "spirits": 0,
+    "aperitif": 0,
+    "beer": 0
+   },
+   "chars": 46015
+  }
+ ]
+}
