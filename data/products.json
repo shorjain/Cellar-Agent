@@ -1,0 +1,272 @@
+[
+  {
+    "sku": "RED-001",
+    "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 19.5,
+    "price": 34.99,
+    "stock": 22
+  },
+  {
+    "sku": "RED-002",
+    "name": "Château de Pez Saint-Estèphe 2019",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 41,
+    "price": 69.99,
+    "stock": 9
+  },
+  {
+    "sku": "RED-003",
+    "name": "Ridge Three Valleys Zinfandel 2022",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 20,
+    "price": 34.99,
+    "stock": 31
+  },
+  {
+    "sku": "RED-004",
+    "name": "Marcarini Barolo La Serra 2019",
+    "category": "wine_red",
+    "case_size": 6,
+    "cost": 48,
+    "price": 84.99,
+    "stock": 6
+  },
+  {
+    "sku": "RED-005",
+    "name": "Felsina Chianti Classico 2021",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 16.5,
+    "price": 27.99,
+    "stock": 40
+  },
+  {
+    "sku": "RED-006",
+    "name": "Catena Malbec 2022",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 13,
+    "price": 22.99,
+    "stock": 54
+  },
+  {
+    "sku": "RED-007",
+    "name": "Domaine Tempier Bandol Rouge 2020",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 39,
+    "price": 64.99,
+    "stock": 4
+  },
+  {
+    "sku": "WHT-001",
+    "name": "William Fèvre Chablis 2023",
+    "category": "wine_white",
+    "case_size": 12,
+    "cost": 21,
+    "price": 36.99,
+    "stock": 18
+  },
+  {
+    "sku": "WHT-002",
+    "name": "Cloudy Bay Sauvignon Blanc 2024",
+    "category": "wine_white",
+    "case_size": 12,
+    "cost": 18,
+    "price": 31.99,
+    "stock": 35
+  },
+  {
+    "sku": "WHT-003",
+    "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+    "category": "wine_white",
+    "case_size": 12,
+    "cost": 15.5,
+    "price": 26.99,
+    "stock": 20
+  },
+  {
+    "sku": "WHT-004",
+    "name": "Domaine Leflaive Mâcon-Verzé 2022",
+    "category": "wine_white",
+    "case_size": 12,
+    "cost": 34,
+    "price": 56.99,
+    "stock": 8
+  },
+  {
+    "sku": "WHT-005",
+    "name": "Txomin Etxaniz Getariako Txakolina 2023",
+    "category": "wine_white",
+    "case_size": 12,
+    "cost": 14,
+    "price": 24.99,
+    "stock": 15
+  },
+  {
+    "sku": "ROS-001",
+    "name": "Château d'Esclans Whispering Angel 2024",
+    "category": "rose",
+    "case_size": 12,
+    "cost": 15,
+    "price": 24.99,
+    "stock": 26
+  },
+  {
+    "sku": "ROS-002",
+    "name": "Domaine Tempier Bandol Rosé 2024",
+    "category": "rose",
+    "case_size": 12,
+    "cost": 32,
+    "price": 54.99,
+    "stock": 5
+  },
+  {
+    "sku": "ROS-003",
+    "name": "Château Minuty M Rosé 2024",
+    "category": "rose",
+    "case_size": 12,
+    "cost": 13,
+    "price": 22.99,
+    "stock": 12
+  },
+  {
+    "sku": "SPK-001",
+    "name": "Veuve Clicquot Yellow Label Brut NV",
+    "category": "sparkling",
+    "case_size": 12,
+    "cost": 42,
+    "price": 69.99,
+    "stock": 30
+  },
+  {
+    "sku": "SPK-002",
+    "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+    "category": "sparkling",
+    "case_size": 12,
+    "cost": 48,
+    "price": 79.99,
+    "stock": 10
+  },
+  {
+    "sku": "SPK-003",
+    "name": "Bisol Crede Prosecco Superiore 2023",
+    "category": "sparkling",
+    "case_size": 12,
+    "cost": 13.5,
+    "price": 23.99,
+    "stock": 44
+  },
+  {
+    "sku": "SPK-004",
+    "name": "Billecart-Salmon Brut Rosé NV",
+    "category": "sparkling",
+    "case_size": 6,
+    "cost": 68,
+    "price": 109.99,
+    "stock": 7
+  },
+  {
+    "sku": "SPK-005",
+    "name": "Raventós i Blanc de Nit 2021",
+    "category": "sparkling",
+    "case_size": 12,
+    "cost": 16,
+    "price": 27.99,
+    "stock": 16
+  },
+  {
+    "sku": "SPR-001",
+    "name": "Buffalo Trace Bourbon 750ml",
+    "category": "spirits",
+    "case_size": 12,
+    "cost": 22,
+    "price": 34.99,
+    "stock": 28
+  },
+  {
+    "sku": "SPR-002",
+    "name": "Hendrick's Gin 750ml",
+    "category": "spirits",
+    "case_size": 12,
+    "cost": 26,
+    "price": 39.99,
+    "stock": 19
+  },
+  {
+    "sku": "SPR-003",
+    "name": "Casamigos Blanco Tequila 750ml",
+    "category": "spirits",
+    "case_size": 6,
+    "cost": 38,
+    "price": 57.99,
+    "stock": 14
+  },
+  {
+    "sku": "SPR-004",
+    "name": "Lagavulin 16 Year 750ml",
+    "category": "spirits",
+    "case_size": 6,
+    "cost": 72,
+    "price": 109.99,
+    "stock": 6
+  },
+  {
+    "sku": "SPR-005",
+    "name": "Del Maguey Vida Mezcal 750ml",
+    "category": "spirits",
+    "case_size": 12,
+    "cost": 27,
+    "price": 41.99,
+    "stock": 11
+  },
+  {
+    "sku": "APR-001",
+    "name": "Aperol 750ml",
+    "category": "aperitif",
+    "case_size": 6,
+    "cost": 17,
+    "price": 27.99,
+    "stock": 9
+  },
+  {
+    "sku": "APR-002",
+    "name": "Campari 750ml",
+    "category": "aperitif",
+    "case_size": 6,
+    "cost": 22,
+    "price": 34.99,
+    "stock": 12
+  },
+  {
+    "sku": "APR-003",
+    "name": "Cocchi Americano 750ml",
+    "category": "aperitif",
+    "case_size": 12,
+    "cost": 15,
+    "price": 23.99,
+    "stock": 8
+  },
+  {
+    "sku": "BER-001",
+    "name": "Other Half Green Diamonds IPA 4pk",
+    "category": "beer",
+    "case_size": 6,
+    "cost": 13,
+    "price": 21.99,
+    "stock": 24
+  },
+  {
+    "sku": "OTH-001",
+    "name": "Gift Box, 2-bottle (kraft)",
+    "category": "other",
+    "case_size": 25,
+    "cost": 2.1,
+    "price": 6,
+    "stock": 60
+  }
+]

@@ -1,0 +1,61 @@
+[
+  {
+    "category": "sparkling",
+    "score": 0.85,
+    "reason": "Grower Champagne on 6 of 9 NYC wine-bar lists near NYU this week; NYE in 19 days",
+    "source_url": "https://www.reddit.com/r/wine/",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  },
+  {
+    "category": "sparkling",
+    "sku": "SPK-002",
+    "score": 0.6,
+    "reason": "Pierre Péters featured in 'Best Champagne gifts 2026' roundups",
+    "source_url": "https://www.wine-searcher.com",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  },
+  {
+    "category": "aperitif",
+    "sku": "APR-001",
+    "score": 0.35,
+    "reason": "Spritz menus staying on at Greenwich Village bars through winter",
+    "source_url": "https://www.timeout.com/newyork/bars",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  },
+  {
+    "category": "rose",
+    "score": -0.6,
+    "reason": "Rosé searches down 70% vs summer; seasonal low",
+    "source_url": "https://trends.google.com",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  },
+  {
+    "category": "wine_red",
+    "score": 0.4,
+    "reason": "Holiday dinner pairings: Burgundy and Barolo trending on retailer gift pages",
+    "source_url": "https://www.astorwines.com",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  },
+  {
+    "category": "spirits",
+    "sku": "SPR-005",
+    "score": 0.3,
+    "reason": "Mezcal cocktail kits trending as holiday gifts",
+    "source_url": "https://www.reddit.com/r/cocktails/",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  },
+  {
+    "category": "other",
+    "score": 0.5,
+    "reason": "NYU finals end Dec 22; dorm move-out and faculty gifting week",
+    "source_url": "https://www.nyu.edu/calendars",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  },
+  {
+    "category": "beer",
+    "score": -0.2,
+    "reason": "NYU students leave for winter break after Dec 22",
+    "source_url": "https://www.nyu.edu/calendars",
+    "scraped_at": "2026-12-12T13:42:00-05:00"
+  }
+]

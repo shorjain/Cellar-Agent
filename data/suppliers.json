@@ -1,0 +1,72 @@
+[
+  {
+    "supplier": "Southern Glazer's (NY)",
+    "min_order_usd": 1500,
+    "cutoff_time": "16:00",
+    "delivery_days": 1,
+    "url": "https://www.southernglazers.com"
+  },
+  {
+    "supplier": "Empire Merchants",
+    "min_order_usd": 1200,
+    "cutoff_time": "16:00",
+    "delivery_days": 1,
+    "url": "https://www.empiremerchants.com"
+  },
+  {
+    "supplier": "Republic National (RNDC)",
+    "min_order_usd": 1000,
+    "cutoff_time": "15:00",
+    "delivery_days": 1,
+    "url": "https://www.rndc-usa.com"
+  },
+  {
+    "supplier": "Breakthru Beverage NY",
+    "min_order_usd": 1000,
+    "cutoff_time": "16:00",
+    "delivery_days": 2,
+    "url": "https://www.breakthrubev.com"
+  },
+  {
+    "supplier": "Skurnik Wines & Spirits",
+    "min_order_usd": 600,
+    "cutoff_time": "16:00",
+    "delivery_days": 1,
+    "url": "https://www.skurnik.com"
+  },
+  {
+    "supplier": "Polaner Selections",
+    "min_order_usd": 500,
+    "cutoff_time": "14:00",
+    "delivery_days": 2,
+    "url": "https://www.polanerselections.com"
+  },
+  {
+    "supplier": "T. Edward Wines",
+    "min_order_usd": 400,
+    "cutoff_time": "16:00",
+    "delivery_days": 1,
+    "url": "https://www.tedwardwines.com"
+  },
+  {
+    "supplier": "Winebow",
+    "min_order_usd": 750,
+    "cutoff_time": "16:00",
+    "delivery_days": 2,
+    "url": "https://www.winebow.com"
+  },
+  {
+    "supplier": "Lauber Imports",
+    "min_order_usd": 500,
+    "cutoff_time": "13:00",
+    "delivery_days": 1,
+    "url": "https://www.lauberimports.com"
+  },
+  {
+    "supplier": "Opici Wines & Spirits",
+    "min_order_usd": 800,
+    "cutoff_time": "16:00",
+    "delivery_days": 1,
+    "url": "https://www.opici.com"
+  }
+]

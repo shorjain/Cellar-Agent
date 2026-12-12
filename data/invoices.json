@@ -1,0 +1,66 @@
+[
+  {
+    "id": "INV-24811",
+    "supplier": "Southern Glazer's (NY)",
+    "amount": 8420.5,
+    "delivered_on": "2026-11-14",
+    "due_on": "2026-12-14",
+    "status": "approved"
+  },
+  {
+    "id": "INV-24822",
+    "supplier": "Skurnik Wines & Spirits",
+    "amount": 3960,
+    "delivered_on": "2026-11-19",
+    "due_on": "2026-12-19",
+    "status": "scheduled"
+  },
+  {
+    "id": "INV-24830",
+    "supplier": "Empire Merchants",
+    "amount": 6215.25,
+    "delivered_on": "2026-11-24",
+    "due_on": "2026-12-24",
+    "status": "scheduled"
+  },
+  {
+    "id": "INV-24837",
+    "supplier": "Polaner Selections",
+    "amount": 2280,
+    "delivered_on": "2026-11-28",
+    "due_on": "2026-12-28",
+    "status": "scheduled"
+  },
+  {
+    "id": "INV-24845",
+    "supplier": "Republic National (RNDC)",
+    "amount": 11840,
+    "delivered_on": "2026-12-03",
+    "due_on": "2027-01-02",
+    "status": "scheduled"
+  },
+  {
+    "id": "INV-24851",
+    "supplier": "T. Edward Wines",
+    "amount": 1875.6,
+    "delivered_on": "2026-12-05",
+    "due_on": "2027-01-04",
+    "status": "scheduled"
+  },
+  {
+    "id": "INV-24859",
+    "supplier": "Southern Glazer's (NY)",
+    "amount": 14320,
+    "delivered_on": "2026-12-08",
+    "due_on": "2027-01-07",
+    "status": "scheduled"
+  },
+  {
+    "id": "INV-24790",
+    "supplier": "Lauber Imports",
+    "amount": 2140,
+    "delivered_on": "2026-11-06",
+    "due_on": "2026-12-06",
+    "status": "paid"
+  }
+]

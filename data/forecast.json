@@ -1,0 +1,314 @@
+{
+  "sample": true,
+  "generated_at": "2026-12-12T15:00:00-05:00",
+  "days": [
+    {
+      "date": "2026-12-13",
+      "revenue": 9094,
+      "walkin": 7484,
+      "online": 1610,
+      "weather": {
+        "precip_prob": 9,
+        "temp": 44
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+    },
+    {
+      "date": "2026-12-14",
+      "revenue": 6223,
+      "walkin": 5159,
+      "online": 1064,
+      "weather": {
+        "precip_prob": 16,
+        "temp": 45
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+    },
+    {
+      "date": "2026-12-15",
+      "revenue": 6277,
+      "walkin": 5241,
+      "online": 1036,
+      "weather": {
+        "precip_prob": 29,
+        "temp": 45
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+    },
+    {
+      "date": "2026-12-16",
+      "revenue": 7519,
+      "walkin": 6121,
+      "online": 1398,
+      "weather": {
+        "precip_prob": 15,
+        "temp": 44
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+    },
+    {
+      "date": "2026-12-17",
+      "revenue": 7171,
+      "walkin": 4457,
+      "online": 2714,
+      "weather": {
+        "precip_prob": 89,
+        "temp": 39
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); rain likely (89%): walk-ins -50%"
+    },
+    {
+      "date": "2026-12-18",
+      "revenue": 16549,
+      "walkin": 13530,
+      "online": 3019,
+      "weather": {
+        "precip_prob": 18,
+        "temp": 38
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+    },
+    {
+      "date": "2026-12-19",
+      "revenue": 16340,
+      "walkin": 13250,
+      "online": 3090,
+      "weather": {
+        "precip_prob": 4,
+        "temp": 39
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+    },
+    {
+      "date": "2026-12-20",
+      "revenue": 11378,
+      "walkin": 9253,
+      "online": 2125,
+      "weather": {
+        "precip_prob": 4,
+        "temp": 33
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+    },
+    {
+      "date": "2026-12-21",
+      "revenue": 7564,
+      "walkin": 6126,
+      "online": 1438,
+      "weather": {
+        "precip_prob": 26,
+        "temp": 32
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+    },
+    {
+      "date": "2026-12-22",
+      "revenue": 7511,
+      "walkin": 6129,
+      "online": 1382,
+      "weather": {
+        "precip_prob": 17,
+        "temp": 40
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%); weak Mon/Tue"
+    },
+    {
+      "date": "2026-12-23",
+      "revenue": 9286,
+      "walkin": 7585,
+      "online": 1701,
+      "weather": {
+        "precip_prob": 24,
+        "temp": 33
+      },
+      "why": "holiday gifting ramp (same weeks 2021-2025: +45-85%)"
+    },
+    {
+      "date": "2026-12-24",
+      "revenue": 6927,
+      "walkin": 4318,
+      "online": 2609,
+      "weather": {
+        "precip_prob": 65,
+        "temp": 35
+      },
+      "why": "Christmas Eve, closes 6pm; rain likely (65%): walk-ins -50%"
+    },
+    {
+      "date": "2026-12-25",
+      "revenue": 0,
+      "walkin": 0,
+      "online": 0,
+      "weather": {
+        "precip_prob": 7,
+        "temp": 33
+      },
+      "why": "Closed: NY liquor stores may not sell on Christmas Day"
+    },
+    {
+      "date": "2026-12-26",
+      "revenue": 7280,
+      "walkin": 4702,
+      "online": 2578,
+      "weather": {
+        "precip_prob": 89,
+        "temp": 41
+      },
+      "why": "post-Christmas / pre-NYE; rain likely (89%): walk-ins -50%"
+    },
+    {
+      "date": "2026-12-27",
+      "revenue": 3952,
+      "walkin": 2537,
+      "online": 1415,
+      "weather": {
+        "precip_prob": 64,
+        "temp": 39
+      },
+      "why": "rain likely (64%): walk-ins -50%"
+    },
+    {
+      "date": "2026-12-28",
+      "revenue": 4039,
+      "walkin": 3331,
+      "online": 708,
+      "weather": {
+        "precip_prob": 11,
+        "temp": 38
+      },
+      "why": "weak Mon/Tue"
+    },
+    {
+      "date": "2026-12-29",
+      "revenue": 4100,
+      "walkin": 3420,
+      "online": 680,
+      "weather": {
+        "precip_prob": 23,
+        "temp": 31
+      },
+      "why": "weak Mon/Tue"
+    },
+    {
+      "date": "2026-12-30",
+      "revenue": 6400,
+      "walkin": 5281,
+      "online": 1119,
+      "weather": {
+        "precip_prob": 10,
+        "temp": 40
+      },
+      "why": "post-Christmas / pre-NYE"
+    },
+    {
+      "date": "2026-12-31",
+      "revenue": 11203,
+      "walkin": 7567,
+      "online": 3636,
+      "weather": {
+        "precip_prob": 87,
+        "temp": 35
+      },
+      "why": "New Year's Eve, sparkling peak; rain likely (87%): walk-ins -50%"
+    },
+    {
+      "date": "2027-01-01",
+      "revenue": 3407,
+      "walkin": 2806,
+      "online": 601,
+      "weather": {
+        "precip_prob": 3,
+        "temp": 38
+      },
+      "why": "New Year's Day, short hours"
+    },
+    {
+      "date": "2027-01-02",
+      "revenue": 6775,
+      "walkin": 5648,
+      "online": 1127,
+      "weather": {
+        "precip_prob": 21,
+        "temp": 32
+      },
+      "why": "January slowdown + Dry January (prior years -28%)"
+    },
+    {
+      "date": "2027-01-03",
+      "revenue": 2980,
+      "walkin": 1851,
+      "online": 1129,
+      "weather": {
+        "precip_prob": 86,
+        "temp": 33
+      },
+      "why": "January slowdown + Dry January (prior years -28%); rain likely (86%): walk-ins -50%"
+    },
+    {
+      "date": "2027-01-04",
+      "revenue": 3007,
+      "walkin": 2501,
+      "online": 506,
+      "weather": {
+        "precip_prob": 13,
+        "temp": 36
+      },
+      "why": "January slowdown + Dry January (prior years -28%); weak Mon/Tue"
+    },
+    {
+      "date": "2027-01-05",
+      "revenue": 1866,
+      "walkin": 1247,
+      "online": 619,
+      "weather": {
+        "precip_prob": 78,
+        "temp": 38
+      },
+      "why": "January slowdown + Dry January (prior years -28%); rain likely (78%): walk-ins -50%; weak Mon/Tue"
+    },
+    {
+      "date": "2027-01-06",
+      "revenue": 3590,
+      "walkin": 2885,
+      "online": 705,
+      "weather": {
+        "precip_prob": 26,
+        "temp": 37
+      },
+      "why": "January slowdown + Dry January (prior years -28%)"
+    },
+    {
+      "date": "2027-01-07",
+      "revenue": 5093,
+      "walkin": 4233,
+      "online": 860,
+      "weather": {
+        "precip_prob": 20,
+        "temp": 37
+      },
+      "why": "January slowdown + Dry January (prior years -28%)"
+    },
+    {
+      "date": "2027-01-08",
+      "revenue": 4317,
+      "walkin": 2831,
+      "online": 1486,
+      "weather": {
+        "precip_prob": 87,
+        "temp": 36
+      },
+      "why": "January slowdown + Dry January (prior years -28%); rain likely (87%): walk-ins -50%"
+    },
+    {
+      "date": "2027-01-09",
+      "revenue": 6812,
+      "walkin": 5620,
+      "online": 1192,
+      "weather": {
+        "precip_prob": 26,
+        "temp": 37
+      },
+      "why": "January slowdown + Dry January (prior years -28%)"
+    }
+  ]
+}

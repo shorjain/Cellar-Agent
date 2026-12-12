@@ -11,6 +11,11 @@ for (const f of ["state", "orders", "member", "checkout", "whop-webhook", "vendo
   const m = await import(join(root, "netlify/functions", f + ".js"));
   routes[m.config.path] = m.default;
 }
+// Cellar Agent endpoints (no config.path -> served at the Netlify default URL)
+for (const f of ["forecast", "suggest-order", "cash", "string-progress"]) {
+  const m = await import(join(root, "netlify/functions", f + ".js"));
+  routes["/.netlify/functions/" + f] = m.default;
+}
 const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".png": "image/png" };
 
 http.createServer(async (req, res) => {
@@ -33,4 +38,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { "content-type": "text/html" });
     res.end(await readFile(join(root, "dist/index.html")));
   }
-}).listen(8888, () => console.log("http://localhost:8888  (vendor PIN: " + (process.env.VENDOR_PIN || "1234") + ")"));
+}).listen(process.env.PORT || 8888, () => console.log("http://localhost:" + (process.env.PORT || 8888) + "  (vendor PIN: " + (process.env.VENDOR_PIN || "1234") + ")"));

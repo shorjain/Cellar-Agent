@@ -1,8 +1,7 @@
+// Scaffold router. ENG2 owns /src: replace Feed with the real agent feed.
 import { useEffect, useState } from "react";
-import Shop from "./pages/Shop.jsx";
-import OrderStatus from "./pages/OrderStatus.jsx";
-import Vendor from "./pages/Vendor.jsx";
-import Sign from "./pages/Sign.jsx";
+import Feed from "./pages/Feed.jsx";
+import Debug from "./pages/Debug.jsx";
 
 export function navigate(to) {
   history.pushState({}, "", to);
@@ -16,9 +15,6 @@ export default function App() {
     window.addEventListener("popstate", on);
     return () => window.removeEventListener("popstate", on);
   }, []);
-  if (path.startsWith("/vendor")) return <Vendor />;
-  if (path.startsWith("/sign")) return <Sign />;
-  const m = path.match(/^\/order\/([A-Za-z0-9]+)/);
-  if (m) return <OrderStatus id={m[1].toUpperCase()} />;
-  return <Shop />;
+  if (path.startsWith("/debug")) return <Debug />;
+  return <Feed />;
 }

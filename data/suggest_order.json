@@ -1,0 +1,191 @@
+{
+  "sample": true,
+  "generated_at": "2026-12-12T15:00:00-05:00",
+  "lines": [
+    {
+      "sku": "SPK-001",
+      "name": "Veuve Clicquot Yellow Label Brut NV",
+      "supplier": "Empire Merchants",
+      "cases": 4,
+      "case_size": 12,
+      "unit_price": 40.02,
+      "total": 1920.96,
+      "reason": "NYE forecast 2.6x normal; 30 on hand vs ~70 needed through Dec 31"
+    },
+    {
+      "sku": "SPK-002",
+      "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+      "supplier": "Breakthru Beverage NY",
+      "cases": 2,
+      "case_size": 12,
+      "unit_price": 45.65,
+      "total": 1095.6,
+      "reason": "Trending grower Champagne; 10 on hand"
+    },
+    {
+      "sku": "SPK-003",
+      "name": "Bisol Crede Prosecco Superiore 2023",
+      "supplier": "Winebow",
+      "cases": 3,
+      "case_size": 12,
+      "unit_price": 12.78,
+      "total": 460.08,
+      "reason": "Prosecco for NYE parties; cheapest supplier, meets 4pm cutoff"
+    },
+    {
+      "sku": "APR-001",
+      "name": "Aperol 750ml",
+      "supplier": "Polaner Selections",
+      "cases": 2,
+      "case_size": 6,
+      "unit_price": 16.69,
+      "total": 200.28,
+      "reason": "Aperol (6-btl cases): 9 on hand, spritz trend holding"
+    },
+    {
+      "sku": "RED-004",
+      "name": "Marcarini Barolo La Serra 2019",
+      "supplier": "Opici Wines & Spirits",
+      "cases": 1,
+      "case_size": 6,
+      "unit_price": 44.93,
+      "total": 269.58,
+      "reason": "Barolo for holiday dinners; 6 on hand"
+    }
+  ],
+  "total": 3946.5,
+  "by_supplier": [
+    {
+      "supplier": "Empire Merchants",
+      "total": 1920.96,
+      "min_order_usd": 1200,
+      "meets_min": true
+    },
+    {
+      "supplier": "Breakthru Beverage NY",
+      "total": 1095.6,
+      "min_order_usd": 1000,
+      "meets_min": true
+    },
+    {
+      "supplier": "Winebow",
+      "total": 460.08,
+      "min_order_usd": 750,
+      "meets_min": false
+    },
+    {
+      "supplier": "Polaner Selections",
+      "total": 200.28,
+      "min_order_usd": 500,
+      "meets_min": false
+    },
+    {
+      "supplier": "Opici Wines & Spirits",
+      "total": 269.58,
+      "min_order_usd": 800,
+      "meets_min": false
+    }
+  ],
+  "capped_by_cash": true,
+  "card": {
+    "id": "card-order-01",
+    "type": "order",
+    "title": "NYE order ready: 5 items, $3,947",
+    "body": "Cheapest supplier for each item. Approve before 14:00 for delivery by 2026-12-14. Empire Merchants $1,921, Breakthru Beverage NY $1,096, Winebow $460 (below min), Polaner Selections $200 (below min), Opici Wines & Spirits $270 (below min).",
+    "amount": 3946.5,
+    "actions": [
+      "approve",
+      "edit",
+      "skip"
+    ],
+    "payload": {
+      "lines": [
+        {
+          "sku": "SPK-001",
+          "name": "Veuve Clicquot Yellow Label Brut NV",
+          "supplier": "Empire Merchants",
+          "cases": 4,
+          "case_size": 12,
+          "unit_price": 40.02,
+          "total": 1920.96,
+          "reason": "NYE forecast 2.6x normal; 30 on hand vs ~70 needed through Dec 31"
+        },
+        {
+          "sku": "SPK-002",
+          "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+          "supplier": "Breakthru Beverage NY",
+          "cases": 2,
+          "case_size": 12,
+          "unit_price": 45.65,
+          "total": 1095.6,
+          "reason": "Trending grower Champagne; 10 on hand"
+        },
+        {
+          "sku": "SPK-003",
+          "name": "Bisol Crede Prosecco Superiore 2023",
+          "supplier": "Winebow",
+          "cases": 3,
+          "case_size": 12,
+          "unit_price": 12.78,
+          "total": 460.08,
+          "reason": "Prosecco for NYE parties; cheapest supplier, meets 4pm cutoff"
+        },
+        {
+          "sku": "APR-001",
+          "name": "Aperol 750ml",
+          "supplier": "Polaner Selections",
+          "cases": 2,
+          "case_size": 6,
+          "unit_price": 16.69,
+          "total": 200.28,
+          "reason": "Aperol (6-btl cases): 9 on hand, spritz trend holding"
+        },
+        {
+          "sku": "RED-004",
+          "name": "Marcarini Barolo La Serra 2019",
+          "supplier": "Opici Wines & Spirits",
+          "cases": 1,
+          "case_size": 6,
+          "unit_price": 44.93,
+          "total": 269.58,
+          "reason": "Barolo for holiday dinners; 6 on hand"
+        }
+      ],
+      "by_supplier": [
+        {
+          "supplier": "Empire Merchants",
+          "total": 1920.96,
+          "min_order_usd": 1200,
+          "meets_min": true
+        },
+        {
+          "supplier": "Breakthru Beverage NY",
+          "total": 1095.6,
+          "min_order_usd": 1000,
+          "meets_min": true
+        },
+        {
+          "supplier": "Winebow",
+          "total": 460.08,
+          "min_order_usd": 750,
+          "meets_min": false
+        },
+        {
+          "supplier": "Polaner Selections",
+          "total": 200.28,
+          "min_order_usd": 500,
+          "meets_min": false
+        },
+        {
+          "supplier": "Opici Wines & Spirits",
+          "total": 269.58,
+          "min_order_usd": 800,
+          "meets_min": false
+        }
+      ],
+      "cutoff_time": "16:00"
+    },
+    "created_at": "2026-12-12T15:00:00-05:00",
+    "status": "pending"
+  }
+}
