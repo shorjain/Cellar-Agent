@@ -1,0 +1,9 @@
+Date,Time,Category,Item,SKU,Qty,Gross Sales,Channel,Notes
+12/5/2026,11:02 AM,Wine,"Domaine Faiveley Bourgogne Pinot Noir 2022",RED-001,2,$69.98,Register 1,
+12/5/2026,11:15 AM,Spirits,Aperol 750ml,APR-001,1,$27.99,Register 1,
+12/5/2026,12:40 PM,Champagne,"Veuve Clicquot Yellow Label Brut NV",SPK-001,6,"$419.94",Online Store,"gift, wrapped"
+12/5/2026,1:10 PM,Wine,Château d'Esclans Whispering Angel 2024,,1,$24.99,Register 2,
+12/6/26,3:30 PM,Beer & Cider,Other Half Green Diamonds IPA 4pk,BER-001,3,$65.97,DoorDash,
+12/6/26,4:00 PM,Events,"Barolo, Marcarini La Serra 2019",RED-004,12,"$1,019.88",Private Event - NYU Faculty,
+12/6/26,4:05 PM,Wine,Cloudy Bay Sauvignon Blanc 2024,WHT-002,1,$31.99,Register 1,
+12/6/26,4:06 PM,Wine,Bad Row,,,,,

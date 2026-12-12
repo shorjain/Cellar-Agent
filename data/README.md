@@ -11,8 +11,37 @@ Validate with `npm run check:data`. Shapes: `shared/schema.js`.
 | trend_signals.json | TrendSignal[] (to be replaced by String scrape cache) | forecast, trend cards |
 | invoices.json | Invoice[] (8) | cash |
 | agent_cards.json | AgentCard[] (6, incl. cash_warning) | UI feed |
-| sales_sample.json | SaleRow[] (1 week; full 5-year CSV comes in eng1/data) | forecast |
+| sales_sample.json | SaleRow[] (1 week, for UI mocks) | UI |
+| catalog.json | Product[] (300 SKUs; first 30 = products.json) | order logic |
+| sales_daily.json | `{sample, first_day, last_day, days:[{date,revenue,walkin,online,private,bottles,cat:{category:$}}]}` | forecast |
+| sku_velocity.json | `{sample, skus:[{sku,name,category,price,per_day_last_8w,per_day_next_4w_last_year,per_day_by_month[12]}]}` | suggest-order |
+| import_report.json | column mapping used + row counts of the last import | debug |
+| weather_history.json | real NYC daily rain/temp 2020-now (Open-Meteo archive) | generator, forecast (learns rain effect) |
+| samples/square_style_export.csv | tiny POS export in another format (tests the auto column mapping) | tests |
 | forecast.json | `GET /.netlify/functions/forecast` response | UI |
 | suggest_order.json | `POST /.netlify/functions/suggest-order` response | UI |
 | cash.json | `GET /.netlify/functions/cash` response | UI |
 | string_progress.json | `GET /.netlify/functions/string-progress?since=` response | UI live scrape panel |
+
+## Sales history pipeline
+
+```
+npm run weather:history                 # real NYC weather 2020-01-01..yesterday (free, no key)
+npm run data:sample                     # generate sample POS CSV (data/raw/, gitignored, ~20 MB) + import it
+npm run import:sales -- owner.csv       # swap in the owner's real export (CSV or .csv.gz)
+npm run import:sales -- owner.csv --map date="Sale Date" --map qty="Units"   # if a column isn't auto-detected
+```
+
+The importer auto-maps column names (Business Date / Date / Sale Date, Item Number / SKU / UPC, Description / Item,
+Department / Category, Qty Sold / Quantity, Unit Price / Price, Net Sales / Gross Sales / Total, Order Type / Channel / Source),
+infers `category` from the department or product name and `channel` from the register or order source, and reports rejected rows.
+The sample history covers 2020-01-01 to 2026-12-11 so the 2020 peak is in it.
+It includes these patterns:
+- a 2020 lockdown peak (online about 3x in spring 2020), then a plateau
+- weak Monday and Tuesday
+- a December gifting ramp, Christmas closed (NY law), a NYE spike and Dry January
+- a spike on the day before Thanksgiving
+- NYU semester and break effects
+- real rain days: walk-ins -50% on heavy rain, -20% on light rain
+- ~40 rosé SKUs on shelf in summer vs ~10 in winter
+- Aperol in 6-bottle cases

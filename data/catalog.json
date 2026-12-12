@@ -1,0 +1,2702 @@
+[
+ {
+  "sku": "RED-001",
+  "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 19.5,
+  "price": 34.99,
+  "stock": 22
+ },
+ {
+  "sku": "RED-002",
+  "name": "Château de Pez Saint-Estèphe 2019",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 41,
+  "price": 69.99,
+  "stock": 9
+ },
+ {
+  "sku": "RED-003",
+  "name": "Ridge Three Valleys Zinfandel 2022",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 20,
+  "price": 34.99,
+  "stock": 31
+ },
+ {
+  "sku": "RED-004",
+  "name": "Marcarini Barolo La Serra 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 48,
+  "price": 84.99,
+  "stock": 6
+ },
+ {
+  "sku": "RED-005",
+  "name": "Felsina Chianti Classico 2021",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 16.5,
+  "price": 27.99,
+  "stock": 40
+ },
+ {
+  "sku": "RED-006",
+  "name": "Catena Malbec 2022",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 13,
+  "price": 22.99,
+  "stock": 54
+ },
+ {
+  "sku": "RED-007",
+  "name": "Domaine Tempier Bandol Rouge 2020",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 39,
+  "price": 64.99,
+  "stock": 4
+ },
+ {
+  "sku": "WHT-001",
+  "name": "William Fèvre Chablis 2023",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 21,
+  "price": 36.99,
+  "stock": 18
+ },
+ {
+  "sku": "WHT-002",
+  "name": "Cloudy Bay Sauvignon Blanc 2024",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 18,
+  "price": 31.99,
+  "stock": 35
+ },
+ {
+  "sku": "WHT-003",
+  "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 15.5,
+  "price": 26.99,
+  "stock": 20
+ },
+ {
+  "sku": "WHT-004",
+  "name": "Domaine Leflaive Mâcon-Verzé 2022",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 34,
+  "price": 56.99,
+  "stock": 8
+ },
+ {
+  "sku": "WHT-005",
+  "name": "Txomin Etxaniz Getariako Txakolina 2023",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 14,
+  "price": 24.99,
+  "stock": 15
+ },
+ {
+  "sku": "ROS-001",
+  "name": "Château d'Esclans Whispering Angel 2024",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 15,
+  "price": 24.99,
+  "stock": 26
+ },
+ {
+  "sku": "ROS-002",
+  "name": "Domaine Tempier Bandol Rosé 2024",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 32,
+  "price": 54.99,
+  "stock": 5
+ },
+ {
+  "sku": "ROS-003",
+  "name": "Château Minuty M Rosé 2024",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 13,
+  "price": 22.99,
+  "stock": 12
+ },
+ {
+  "sku": "SPK-001",
+  "name": "Veuve Clicquot Yellow Label Brut NV",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 42,
+  "price": 69.99,
+  "stock": 30
+ },
+ {
+  "sku": "SPK-002",
+  "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 48,
+  "price": 79.99,
+  "stock": 10
+ },
+ {
+  "sku": "SPK-003",
+  "name": "Bisol Crede Prosecco Superiore 2023",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 13.5,
+  "price": 23.99,
+  "stock": 44
+ },
+ {
+  "sku": "SPK-004",
+  "name": "Billecart-Salmon Brut Rosé NV",
+  "category": "sparkling",
+  "case_size": 6,
+  "cost": 68,
+  "price": 109.99,
+  "stock": 7
+ },
+ {
+  "sku": "SPK-005",
+  "name": "Raventós i Blanc de Nit 2021",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 16,
+  "price": 27.99,
+  "stock": 16
+ },
+ {
+  "sku": "SPR-001",
+  "name": "Buffalo Trace Bourbon 750ml",
+  "category": "spirits",
+  "case_size": 12,
+  "cost": 22,
+  "price": 34.99,
+  "stock": 28
+ },
+ {
+  "sku": "SPR-002",
+  "name": "Hendrick's Gin 750ml",
+  "category": "spirits",
+  "case_size": 12,
+  "cost": 26,
+  "price": 39.99,
+  "stock": 19
+ },
+ {
+  "sku": "SPR-003",
+  "name": "Casamigos Blanco Tequila 750ml",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 38,
+  "price": 57.99,
+  "stock": 14
+ },
+ {
+  "sku": "SPR-004",
+  "name": "Lagavulin 16 Year 750ml",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 72,
+  "price": 109.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPR-005",
+  "name": "Del Maguey Vida Mezcal 750ml",
+  "category": "spirits",
+  "case_size": 12,
+  "cost": 27,
+  "price": 41.99,
+  "stock": 11
+ },
+ {
+  "sku": "APR-001",
+  "name": "Aperol 750ml",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 17,
+  "price": 27.99,
+  "stock": 9
+ },
+ {
+  "sku": "APR-002",
+  "name": "Campari 750ml",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 22,
+  "price": 34.99,
+  "stock": 12
+ },
+ {
+  "sku": "APR-003",
+  "name": "Cocchi Americano 750ml",
+  "category": "aperitif",
+  "case_size": 12,
+  "cost": 15,
+  "price": 23.99,
+  "stock": 8
+ },
+ {
+  "sku": "BER-001",
+  "name": "Other Half Green Diamonds IPA 4pk",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 13,
+  "price": 21.99,
+  "stock": 24
+ },
+ {
+  "sku": "OTH-001",
+  "name": "Gift Box, 2-bottle (kraft)",
+  "category": "other",
+  "case_size": 25,
+  "cost": 2.1,
+  "price": 6,
+  "stock": 60
+ },
+ {
+  "sku": "RED-008",
+  "name": "Kelley Family Chianti Classico Riserva",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 22.32,
+  "price": 35.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-009",
+  "name": "Bellweather Barossa Shiraz",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 9.95,
+  "price": 16.99,
+  "stock": 29
+ },
+ {
+  "sku": "RED-010",
+  "name": "Tenuta Rossa Langhe Nebbiolo 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 21.1,
+  "price": 35.99,
+  "stock": 0
+ },
+ {
+  "sku": "RED-011",
+  "name": "Maison Joseph Barolo 2016",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 11.3,
+  "price": 18.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-012",
+  "name": "Mas de Lune Saint-Émilion Grand Cru 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 81.9,
+  "price": 136.99,
+  "stock": 7
+ },
+ {
+  "sku": "RED-013",
+  "name": "Mas de Lune Etna Rosso 2016",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 12.9,
+  "price": 21.99,
+  "stock": 6
+ },
+ {
+  "sku": "RED-014",
+  "name": "Weingut Kessler Ribera del Duero 2014",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 26.47,
+  "price": 43.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-015",
+  "name": "Ridgeline Chambolle-Musigny 2016",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.61,
+  "price": 17.99,
+  "stock": 8
+ },
+ {
+  "sku": "RED-016",
+  "name": "Azienda Bruno Ribera del Duero 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 12.2,
+  "price": 19.99,
+  "stock": 15
+ },
+ {
+  "sku": "RED-017",
+  "name": "Weingut Kessler Côtes du Rhône 2015",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 62.59,
+  "price": 100.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-018",
+  "name": "Weingut Kessler Bourgogne Rouge 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 15.25,
+  "price": 24.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-019",
+  "name": "Hacienda Vieja Margaux 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 13.42,
+  "price": 20.99,
+  "stock": 24
+ },
+ {
+  "sku": "RED-020",
+  "name": "Casa Dorada Barolo 2018",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 21.17,
+  "price": 34.99,
+  "stock": 16
+ },
+ {
+  "sku": "RED-021",
+  "name": "Clos Ste. Anne Bourgogne Rouge 2016",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 53.09,
+  "price": 88.99,
+  "stock": 24
+ },
+ {
+  "sku": "RED-022",
+  "name": "Kelley Family Morgon 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 49.01,
+  "price": 83.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-023",
+  "name": "Hacienda Vieja Saint-Émilion Grand Cru",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 36.33,
+  "price": 58.99,
+  "stock": 4
+ },
+ {
+  "sku": "RED-024",
+  "name": "Quinta do Monte Cru Beaujolais 2019",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 11.2,
+  "price": 17.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-025",
+  "name": "Clos Ste. Anne Barossa Shiraz",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 24.82,
+  "price": 39.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-026",
+  "name": "Clos Ste. Anne Crozes-Hermitage 2014",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 61.18,
+  "price": 100.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-027",
+  "name": "Mas de Lune Rioja Reserva 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 49.77,
+  "price": 82.99,
+  "stock": 10
+ },
+ {
+  "sku": "RED-028",
+  "name": "Kelley Family Paso Robles Syrah 2014",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.36,
+  "price": 16.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-029",
+  "name": "Houston & Co. Cornas 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 52.17,
+  "price": 82.99,
+  "stock": 5
+ },
+ {
+  "sku": "RED-030",
+  "name": "Maison Joseph Paso Robles Syrah 2014",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 56.44,
+  "price": 94.99,
+  "stock": 6
+ },
+ {
+  "sku": "RED-031",
+  "name": "Cellier des Vignes Margaux 2016",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.71,
+  "price": 17.99,
+  "stock": 6
+ },
+ {
+  "sku": "RED-032",
+  "name": "Weingut Kessler Morgon 2014",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.15,
+  "price": 16.99,
+  "stock": 7
+ },
+ {
+  "sku": "RED-033",
+  "name": "Oak & Hollow Willamette Valley Pinot Noir 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 19.46,
+  "price": 31.99,
+  "stock": 3
+ },
+ {
+  "sku": "RED-034",
+  "name": "Bellweather Mendoza Malbec 2014",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 61.17,
+  "price": 102.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-035",
+  "name": "Domaine Roulot Paso Robles Syrah 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.39,
+  "price": 16.99,
+  "stock": 3
+ },
+ {
+  "sku": "RED-036",
+  "name": "Tenuta Rossa Langhe Nebbiolo 2018",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 11.33,
+  "price": 18.99,
+  "stock": 5
+ },
+ {
+  "sku": "RED-037",
+  "name": "Quinta do Monte Côtes du Rhône 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 37.29,
+  "price": 60.99,
+  "stock": 5
+ },
+ {
+  "sku": "RED-038",
+  "name": "Azienda Bruno Barbaresco 2016",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 50.15,
+  "price": 84.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-039",
+  "name": "Château Belair Ribera del Duero 2014",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 87.55,
+  "price": 139.99,
+  "stock": 9
+ },
+ {
+  "sku": "RED-040",
+  "name": "Ridgeline Willamette Valley Pinot Noir 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 79.63,
+  "price": 131.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-041",
+  "name": "Domaine Marchand Morgon 2014",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 58.99,
+  "price": 100.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-042",
+  "name": "Clos Ste. Anne Pauillac 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 36.98,
+  "price": 57.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-043",
+  "name": "Bodega Alta Langhe Nebbiolo 2018",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 37.03,
+  "price": 61.99,
+  "stock": 16
+ },
+ {
+  "sku": "RED-044",
+  "name": "Casa Dorada Paso Robles Syrah 2016",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 27.08,
+  "price": 44.99,
+  "stock": 15
+ },
+ {
+  "sku": "RED-045",
+  "name": "Casa Dorada Margaux 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.78,
+  "price": 16.99,
+  "stock": 10
+ },
+ {
+  "sku": "RED-046",
+  "name": "Azienda Bruno Douro Tinto 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 14.49,
+  "price": 23.99,
+  "stock": 27
+ },
+ {
+  "sku": "RED-047",
+  "name": "Domaine Roulot Bandol Rouge 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 12.14,
+  "price": 19.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-049",
+  "name": "Domaine Roulot Ribera del Duero 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 9.92,
+  "price": 16.99,
+  "stock": 0
+ },
+ {
+  "sku": "RED-050",
+  "name": "Maison Joseph Fleurie",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.13,
+  "price": 16.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-051",
+  "name": "Washington Square Rioja Reserva 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 33.52,
+  "price": 54.99,
+  "stock": 13
+ },
+ {
+  "sku": "RED-052",
+  "name": "Ferme de la Mer Douro Tinto 2018",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 20.3,
+  "price": 34.99,
+  "stock": 22
+ },
+ {
+  "sku": "RED-053",
+  "name": "Bleecker Street Morgon",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 80.62,
+  "price": 125.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-054",
+  "name": "Château Belair Fleurie 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 45.19,
+  "price": 74.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-055",
+  "name": "Weingut Kessler Chambolle-Musigny 2017",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 54.7,
+  "price": 89.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-056",
+  "name": "Domaine Roulot Côtes du Rhône 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 79.61,
+  "price": 130.99,
+  "stock": 3
+ },
+ {
+  "sku": "RED-057",
+  "name": "Ridgeline Rioja Reserva 2014",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 84.59,
+  "price": 138.99,
+  "stock": 3
+ },
+ {
+  "sku": "RED-058",
+  "name": "Azienda Bruno Bourgogne Rouge 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 11.73,
+  "price": 18.99,
+  "stock": 15
+ },
+ {
+  "sku": "RED-059",
+  "name": "Ferme de la Mer Cornas",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 71.88,
+  "price": 114.99,
+  "stock": 24
+ },
+ {
+  "sku": "RED-060",
+  "name": "Cellier des Vignes Bandol Rouge",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 24.32,
+  "price": 38.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-061",
+  "name": "Azienda Bruno Cahors Malbec 2018",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 52.68,
+  "price": 86.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-062",
+  "name": "Quinta do Monte Willamette Valley Pinot Noir",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.28,
+  "price": 16.99,
+  "stock": 4
+ },
+ {
+  "sku": "RED-063",
+  "name": "Maison Joseph Langhe Nebbiolo 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 34.4,
+  "price": 58.99,
+  "stock": 16
+ },
+ {
+  "sku": "RED-064",
+  "name": "Domaine Roulot Aglianico del Vulture 2018",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 29.84,
+  "price": 47.99,
+  "stock": 13
+ },
+ {
+  "sku": "RED-065",
+  "name": "Houston & Co. Crozes-Hermitage 2019",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 11.33,
+  "price": 17.99,
+  "stock": 22
+ },
+ {
+  "sku": "RED-066",
+  "name": "Oak & Hollow Morgon",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 63.32,
+  "price": 103.99,
+  "stock": 22
+ },
+ {
+  "sku": "RED-067",
+  "name": "Bodega Alta Aglianico del Vulture 2014",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 13.89,
+  "price": 22.99,
+  "stock": 10
+ },
+ {
+  "sku": "RED-068",
+  "name": "Maison Joseph Douro Tinto",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 61.13,
+  "price": 102.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-069",
+  "name": "Oak & Hollow Priorat 2018",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 85.52,
+  "price": 135.99,
+  "stock": 3
+ },
+ {
+  "sku": "RED-070",
+  "name": "Cellier des Vignes Paso Robles Syrah 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 27.45,
+  "price": 44.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-071",
+  "name": "Domaine Roulot Barolo 2014",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 20.32,
+  "price": 32.99,
+  "stock": 3
+ },
+ {
+  "sku": "RED-072",
+  "name": "Bellweather Cornas 2018",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 18.11,
+  "price": 29.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-073",
+  "name": "Casa Dorada Ribera del Duero 2014",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 55.16,
+  "price": 86.99,
+  "stock": 17
+ },
+ {
+  "sku": "RED-074",
+  "name": "Casa Dorada Douro Tinto 2019",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 36.69,
+  "price": 58.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-075",
+  "name": "Washington Square Crozes-Hermitage 2015",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 13.19,
+  "price": 20.99,
+  "stock": 4
+ },
+ {
+  "sku": "RED-076",
+  "name": "Tenuta Rossa Ribera del Duero 2019",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.74,
+  "price": 17.99,
+  "stock": 13
+ },
+ {
+  "sku": "RED-077",
+  "name": "Azienda Bruno Barossa Shiraz 2019",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 19.12,
+  "price": 30.99,
+  "stock": 1
+ },
+ {
+  "sku": "RED-078",
+  "name": "Bodega Alta Barbaresco 2018",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 13.94,
+  "price": 22.99,
+  "stock": 18
+ },
+ {
+  "sku": "RED-079",
+  "name": "Mas de Lune Chambolle-Musigny 2014",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 10.25,
+  "price": 16.99,
+  "stock": 3
+ },
+ {
+  "sku": "RED-080",
+  "name": "Houston & Co. Barbaresco 2019",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 67.02,
+  "price": 111.99,
+  "stock": 6
+ },
+ {
+  "sku": "RED-081",
+  "name": "Mas de Lune Châteauneuf-du-Pape 2018",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 84.64,
+  "price": 132.99,
+  "stock": 11
+ },
+ {
+  "sku": "RED-082",
+  "name": "Weingut Kessler Priorat 2016",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 32.47,
+  "price": 54.99,
+  "stock": 8
+ },
+ {
+  "sku": "RED-083",
+  "name": "Bellweather Brunello di Montalcino 2017",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 16.53,
+  "price": 25.99,
+  "stock": 2
+ },
+ {
+  "sku": "RED-084",
+  "name": "Bodega Alta Gevrey-Chambertin 2019",
+  "category": "wine_red",
+  "case_size": 12,
+  "cost": 22.99,
+  "price": 35.99,
+  "stock": 7
+ },
+ {
+  "sku": "RED-085",
+  "name": "Old Bowery Gigondas 2018",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 49.45,
+  "price": 79.99,
+  "stock": 13
+ },
+ {
+  "sku": "RED-086",
+  "name": "Bellweather Ribera del Duero",
+  "category": "wine_red",
+  "case_size": 6,
+  "cost": 71.21,
+  "price": 112.99,
+  "stock": 3
+ },
+ {
+  "sku": "WHT-006",
+  "name": "Weingut Kessler Orange Wine Skin-Contact 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 23.41,
+  "price": 37.99,
+  "stock": 4
+ },
+ {
+  "sku": "WHT-007",
+  "name": "Clos Ste. Anne Muscadet Sèvre et Maine 2014",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 20.51,
+  "price": 32.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-008",
+  "name": "Cellier des Vignes Vinho Verde 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 42.62,
+  "price": 69.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-009",
+  "name": "Weingut Kessler Bourgogne Blanc 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 10.78,
+  "price": 17.99,
+  "stock": 0
+ },
+ {
+  "sku": "WHT-010",
+  "name": "Old Bowery Puligny-Montrachet 2017",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 45.57,
+  "price": 71.99,
+  "stock": 15
+ },
+ {
+  "sku": "WHT-011",
+  "name": "Kelley Family Puligny-Montrachet 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 29.76,
+  "price": 49.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-012",
+  "name": "Hacienda Vieja Marlborough Sauvignon Blanc 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 44.65,
+  "price": 75.99,
+  "stock": 3
+ },
+ {
+  "sku": "WHT-013",
+  "name": "Clos Ste. Anne Vinho Verde 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 16.37,
+  "price": 25.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-014",
+  "name": "Oak & Hollow Vouvray Sec",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 16.26,
+  "price": 25.99,
+  "stock": 5
+ },
+ {
+  "sku": "WHT-015",
+  "name": "Bodega Alta Bourgogne Blanc 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 11.02,
+  "price": 17.99,
+  "stock": 7
+ },
+ {
+  "sku": "WHT-016",
+  "name": "Azienda Bruno Assyrtiko Santorini",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 48.96,
+  "price": 81.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-017",
+  "name": "Bodega Alta Alsace Riesling 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 10.39,
+  "price": 16.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-018",
+  "name": "Hacienda Vieja Orange Wine Skin-Contact",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 13.41,
+  "price": 21.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-019",
+  "name": "Ridgeline Chenin Blanc Swartland 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 75.11,
+  "price": 117.99,
+  "stock": 12
+ },
+ {
+  "sku": "WHT-020",
+  "name": "Ferme de la Mer Albariño Rías Baixas",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 67.8,
+  "price": 109.99,
+  "stock": 5
+ },
+ {
+  "sku": "WHT-021",
+  "name": "Washington Square Marlborough Sauvignon Blanc 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 21.6,
+  "price": 34.99,
+  "stock": 8
+ },
+ {
+  "sku": "WHT-022",
+  "name": "Oak & Hollow Puligny-Montrachet",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 35.7,
+  "price": 59.99,
+  "stock": 5
+ },
+ {
+  "sku": "WHT-023",
+  "name": "Mas de Lune Orange Wine Skin-Contact 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 19.76,
+  "price": 31.99,
+  "stock": 17
+ },
+ {
+  "sku": "WHT-024",
+  "name": "Cellier des Vignes Soave Classico 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 54.04,
+  "price": 91.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-025",
+  "name": "Azienda Bruno Chenin Blanc Swartland 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 49.14,
+  "price": 81.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-026",
+  "name": "Kelley Family Alsace Riesling 2017",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 21.88,
+  "price": 35.99,
+  "stock": 16
+ },
+ {
+  "sku": "WHT-027",
+  "name": "Casa Dorada Sancerre 2017",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 27.28,
+  "price": 43.99,
+  "stock": 10
+ },
+ {
+  "sku": "WHT-028",
+  "name": "Bodega Alta Vinho Verde 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 60.9,
+  "price": 103.99,
+  "stock": 0
+ },
+ {
+  "sku": "WHT-029",
+  "name": "Clos Ste. Anne Albariño Rías Baixas 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 12.28,
+  "price": 19.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-030",
+  "name": "Bellweather Meursault 2014",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 10.12,
+  "price": 16.99,
+  "stock": 8
+ },
+ {
+  "sku": "WHT-031",
+  "name": "Kelley Family Soave Classico",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 39.52,
+  "price": 66.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-032",
+  "name": "Domaine Roulot Sancerre 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 11.07,
+  "price": 18.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-033",
+  "name": "Ridgeline Soave Classico 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 67.06,
+  "price": 104.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-034",
+  "name": "Ferme de la Mer Txakolina 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 11.02,
+  "price": 18.99,
+  "stock": 25
+ },
+ {
+  "sku": "WHT-035",
+  "name": "Bleecker Street Gewürztraminer 2014",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 60.56,
+  "price": 97.99,
+  "stock": 12
+ },
+ {
+  "sku": "WHT-036",
+  "name": "Ridgeline Txakolina 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 9.74,
+  "price": 15.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-037",
+  "name": "Bellweather Bourgogne Blanc 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 12.06,
+  "price": 18.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-038",
+  "name": "Casa Dorada Sancerre 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 52.71,
+  "price": 84.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-039",
+  "name": "Oak & Hollow Gewürztraminer 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 27.84,
+  "price": 44.99,
+  "stock": 12
+ },
+ {
+  "sku": "WHT-040",
+  "name": "Casa Dorada Txakolina 2017",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 35.4,
+  "price": 60.99,
+  "stock": 11
+ },
+ {
+  "sku": "WHT-041",
+  "name": "Maison Joseph Albariño Rías Baixas",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 15.33,
+  "price": 25.99,
+  "stock": 5
+ },
+ {
+  "sku": "WHT-042",
+  "name": "Oak & Hollow Assyrtiko Santorini",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 13.14,
+  "price": 20.99,
+  "stock": 0
+ },
+ {
+  "sku": "WHT-043",
+  "name": "Azienda Bruno Mosel Riesling Kabinett 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 11.09,
+  "price": 18.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-044",
+  "name": "Domaine Roulot Mâcon-Villages 2014",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 33.06,
+  "price": 55.99,
+  "stock": 5
+ },
+ {
+  "sku": "WHT-045",
+  "name": "Washington Square Mâcon-Villages",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 38.09,
+  "price": 64.99,
+  "stock": 3
+ },
+ {
+  "sku": "WHT-046",
+  "name": "Azienda Bruno Mosel Riesling Kabinett",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 66.1,
+  "price": 105.99,
+  "stock": 22
+ },
+ {
+  "sku": "WHT-047",
+  "name": "Ferme de la Mer Vinho Verde",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 9.6,
+  "price": 15.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-048",
+  "name": "Ridgeline Muscadet Sèvre et Maine",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 57.1,
+  "price": 94.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-049",
+  "name": "Casa Dorada Albariño Rías Baixas 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 16.95,
+  "price": 28.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-050",
+  "name": "Washington Square Sancerre 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 28.6,
+  "price": 48.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-051",
+  "name": "Bleecker Street Alsace Riesling 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 9.35,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "WHT-053",
+  "name": "Ridgeline Orange Wine Skin-Contact 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 16.3,
+  "price": 25.99,
+  "stock": 2
+ },
+ {
+  "sku": "WHT-054",
+  "name": "Mas de Lune Assyrtiko Santorini 2019",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 32.34,
+  "price": 53.99,
+  "stock": 5
+ },
+ {
+  "sku": "WHT-055",
+  "name": "Bellweather Etna Bianco 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 48.11,
+  "price": 81.99,
+  "stock": 9
+ },
+ {
+  "sku": "WHT-056",
+  "name": "Bellweather Chenin Blanc Swartland 2016",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 63.12,
+  "price": 103.99,
+  "stock": 20
+ },
+ {
+  "sku": "WHT-058",
+  "name": "Clos Ste. Anne Grüner Veltliner",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 73.24,
+  "price": 114.99,
+  "stock": 12
+ },
+ {
+  "sku": "WHT-059",
+  "name": "Bellweather Muscadet Sèvre et Maine 2018",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 17.76,
+  "price": 28.99,
+  "stock": 1
+ },
+ {
+  "sku": "WHT-060",
+  "name": "Cellier des Vignes Txakolina 2017",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 34.69,
+  "price": 54.99,
+  "stock": 5
+ },
+ {
+  "sku": "WHT-061",
+  "name": "Casa Dorada Assyrtiko Santorini 2015",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 11.42,
+  "price": 17.99,
+  "stock": 18
+ },
+ {
+  "sku": "WHT-062",
+  "name": "Quinta do Monte Vinho Verde 2015",
+  "category": "wine_white",
+  "case_size": 12,
+  "cost": 51.32,
+  "price": 87.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-004",
+  "name": "Weingut Kessler Bandol Rosé 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.34,
+  "price": 15.99,
+  "stock": 1
+ },
+ {
+  "sku": "ROS-005",
+  "name": "Domaine Marchand Rosé of Pinot Noir 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 26.89,
+  "price": 44.99,
+  "stock": 2
+ },
+ {
+  "sku": "ROS-006",
+  "name": "Kelley Family Rosé of Pinot Noir 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 26,
+  "price": 43.99,
+  "stock": 1
+ },
+ {
+  "sku": "ROS-007",
+  "name": "Ridgeline Bandol Rosé 2019",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 13.46,
+  "price": 22.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-008",
+  "name": "Azienda Bruno Cerasuolo d'Abruzzo Rosato 2019",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 17.48,
+  "price": 28.99,
+  "stock": 2
+ },
+ {
+  "sku": "ROS-009",
+  "name": "Kelley Family Tavel Rosé 2014",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.52,
+  "price": 15.99,
+  "stock": 3
+ },
+ {
+  "sku": "ROS-010",
+  "name": "Ridgeline Navarra Rosado 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 24.5,
+  "price": 40.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-011",
+  "name": "Domaine Roulot Rosé Magnum 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 27.24,
+  "price": 43.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-012",
+  "name": "Bodega Alta Navarra Rosado 2017",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 10.17,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-013",
+  "name": "Domaine Roulot Tavel Rosé 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 15.22,
+  "price": 24.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-014",
+  "name": "Oak & Hollow Sancerre Rosé 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 13.34,
+  "price": 20.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-015",
+  "name": "Kelley Family Bandol Rosé 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 12.45,
+  "price": 20.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-016",
+  "name": "Old Bowery Sancerre Rosé 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 22.53,
+  "price": 35.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-017",
+  "name": "Azienda Bruno Tavel Rosé 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 28.62,
+  "price": 48.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-018",
+  "name": "Bodega Alta Rosé Magnum 2014",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 14.85,
+  "price": 23.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-019",
+  "name": "Clos Ste. Anne Sancerre Rosé 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 25.25,
+  "price": 40.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-020",
+  "name": "Ferme de la Mer Grenache Rosé 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.88,
+  "price": 16.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-021",
+  "name": "Tenuta Rossa Long Island Rosé",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 20.85,
+  "price": 33.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-022",
+  "name": "Domaine Marchand Long Island Rosé 2017",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 11.2,
+  "price": 17.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-023",
+  "name": "Bellweather Rosé of Pinot Noir",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 31.84,
+  "price": 51.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-024",
+  "name": "Bellweather Cerasuolo d'Abruzzo Rosato 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 14.35,
+  "price": 23.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-025",
+  "name": "Casa Dorada Cerasuolo d'Abruzzo Rosato 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 15.67,
+  "price": 24.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-026",
+  "name": "Houston & Co. Txakoli Rosé 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.41,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-027",
+  "name": "Tenuta Rossa Rosé Magnum 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 16.9,
+  "price": 26.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-028",
+  "name": "Château Belair Txakoli Rosé 2017",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 12.74,
+  "price": 20.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-029",
+  "name": "Bleecker Street Txakoli Rosé 2014",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 14.61,
+  "price": 24.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-030",
+  "name": "Weingut Kessler Côtes de Provence Rosé 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 27.23,
+  "price": 45.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-031",
+  "name": "Azienda Bruno Grenache Rosé 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.45,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-032",
+  "name": "Domaine Roulot Rosé Magnum 2014",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 15.18,
+  "price": 23.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-033",
+  "name": "Maison Joseph Côtes de Provence Rosé 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.44,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-034",
+  "name": "Quinta do Monte Côtes de Provence Rosé 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 14.37,
+  "price": 22.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-035",
+  "name": "Hacienda Vieja Provence Rosé 2017",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 20.7,
+  "price": 34.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-036",
+  "name": "Domaine Marchand Rosé Magnum 2019",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 31.52,
+  "price": 50.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-037",
+  "name": "Casa Dorada Cerasuolo d'Abruzzo Rosato",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 12.62,
+  "price": 20.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-038",
+  "name": "Tenuta Rossa Provence Rosé 2017",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.63,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-039",
+  "name": "Quinta do Monte Cerasuolo d'Abruzzo Rosato 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 11.31,
+  "price": 18.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-040",
+  "name": "Hacienda Vieja Grenache Rosé 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.79,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-041",
+  "name": "Ridgeline Navarra Rosado 2015",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 11.01,
+  "price": 17.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-042",
+  "name": "Bodega Alta Rosé of Pinot Noir 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 15.52,
+  "price": 24.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-043",
+  "name": "Bodega Alta Rosé Magnum",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 12.99,
+  "price": 20.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-044",
+  "name": "Bleecker Street Long Island Rosé",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 10.1,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-045",
+  "name": "Weingut Kessler Rosé of Pinot Noir 2017",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 10.09,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-046",
+  "name": "Hacienda Vieja Long Island Rosé 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 15.65,
+  "price": 24.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-047",
+  "name": "Bleecker Street Cerasuolo d'Abruzzo Rosato 2017",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.31,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-048",
+  "name": "Tenuta Rossa Rosé Magnum",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 20.51,
+  "price": 33.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-049",
+  "name": "Domaine Roulot Long Island Rosé 2016",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 9.8,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "ROS-050",
+  "name": "Washington Square Rosé of Pinot Noir 2018",
+  "category": "rose",
+  "case_size": 12,
+  "cost": 10.23,
+  "price": 15.99,
+  "stock": 0
+ },
+ {
+  "sku": "SPK-006",
+  "name": "Quinta do Monte Grower Champagne Extra Brut 2018",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 20.29,
+  "price": 32.99,
+  "stock": 4
+ },
+ {
+  "sku": "SPK-007",
+  "name": "Old Bowery Cava Brut Nature 2019",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 11.46,
+  "price": 18.99,
+  "stock": 43
+ },
+ {
+  "sku": "SPK-008",
+  "name": "Domaine Marchand Cava Brut Nature",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 122.26,
+  "price": 194.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPK-009",
+  "name": "Weingut Kessler Grower Champagne Extra Brut 2019",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 14.34,
+  "price": 23.99,
+  "stock": 0
+ },
+ {
+  "sku": "SPK-010",
+  "name": "Ferme de la Mer Lambrusco 2018",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 157.05,
+  "price": 256.99,
+  "stock": 11
+ },
+ {
+  "sku": "SPK-011",
+  "name": "Maison Joseph Cava Brut Nature 2019",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 13.02,
+  "price": 21.99,
+  "stock": 15
+ },
+ {
+  "sku": "SPK-012",
+  "name": "Bellweather Champagne Rosé 2017",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 42.29,
+  "price": 69.99,
+  "stock": 15
+ },
+ {
+  "sku": "SPK-013",
+  "name": "Clos Ste. Anne Champagne Rosé 2016",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 12.99,
+  "price": 20.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPK-014",
+  "name": "Kelley Family Champagne Brut NV 2017",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 103.49,
+  "price": 169.99,
+  "stock": 25
+ },
+ {
+  "sku": "SPK-015",
+  "name": "Mas de Lune Prosecco Superiore",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 150.17,
+  "price": 243.99,
+  "stock": 21
+ },
+ {
+  "sku": "SPK-016",
+  "name": "Bodega Alta Champagne Rosé 2016",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 52.18,
+  "price": 87.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPK-017",
+  "name": "Kelley Family Lambrusco 2014",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 21.76,
+  "price": 36.99,
+  "stock": 0
+ },
+ {
+  "sku": "SPK-018",
+  "name": "Mas de Lune Franciacorta 2016",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 117.25,
+  "price": 191.99,
+  "stock": 8
+ },
+ {
+  "sku": "SPK-019",
+  "name": "Weingut Kessler Lambrusco",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 43.82,
+  "price": 71.99,
+  "stock": 16
+ },
+ {
+  "sku": "SPK-020",
+  "name": "Old Bowery Franciacorta 2019",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 60.62,
+  "price": 98.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPK-021",
+  "name": "Cellier des Vignes Grower Champagne Extra Brut 2016",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 83.33,
+  "price": 134.99,
+  "stock": 12
+ },
+ {
+  "sku": "SPK-022",
+  "name": "Château Belair Grower Champagne Extra Brut 2019",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 144.95,
+  "price": 238.99,
+  "stock": 14
+ },
+ {
+  "sku": "SPK-023",
+  "name": "Casa Dorada Franciacorta 2017",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 18.27,
+  "price": 29.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPK-024",
+  "name": "Bleecker Street Prosecco Superiore 2014",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 51.33,
+  "price": 82.99,
+  "stock": 11
+ },
+ {
+  "sku": "SPK-025",
+  "name": "Mas de Lune Prosecco Superiore 2014",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 54.18,
+  "price": 85.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPK-026",
+  "name": "Azienda Bruno Champagne Blanc de Blancs 2017",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 69.03,
+  "price": 113.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPK-027",
+  "name": "Oak & Hollow Pét-Nat 2014",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 119.62,
+  "price": 188.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPK-028",
+  "name": "Clos Ste. Anne Champagne Brut NV 2018",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 20.57,
+  "price": 32.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPK-029",
+  "name": "Washington Square Champagne Brut NV 2017",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 89.81,
+  "price": 143.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPK-030",
+  "name": "Casa Dorada Vintage Champagne 2018",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 19.41,
+  "price": 30.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPK-031",
+  "name": "Houston & Co. Prosecco Superiore 2015",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 32.95,
+  "price": 54.99,
+  "stock": 31
+ },
+ {
+  "sku": "SPK-032",
+  "name": "Weingut Kessler Champagne Brut NV 2014",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 39.66,
+  "price": 67.99,
+  "stock": 4
+ },
+ {
+  "sku": "SPK-033",
+  "name": "Oak & Hollow Franciacorta 2018",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 118.87,
+  "price": 193.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPK-034",
+  "name": "Weingut Kessler Champagne Blanc de Blancs 2014",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 75.81,
+  "price": 119.99,
+  "stock": 5
+ },
+ {
+  "sku": "SPK-035",
+  "name": "Tenuta Rossa Champagne Blanc de Blancs 2015",
+  "category": "sparkling",
+  "case_size": 12,
+  "cost": 42.34,
+  "price": 69.99,
+  "stock": 18
+ },
+ {
+  "sku": "SPR-006",
+  "name": "Ferme de la Mer Aged Rum",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 77.19,
+  "price": 129.99,
+  "stock": 7
+ },
+ {
+  "sku": "SPR-007",
+  "name": "Oak & Hollow Vodka",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 48.91,
+  "price": 81.99,
+  "stock": 40
+ },
+ {
+  "sku": "SPR-008",
+  "name": "Azienda Bruno Mezcal Espadín",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 36.58,
+  "price": 59.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPR-009",
+  "name": "Houston & Co. Japanese Whisky",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 18.16,
+  "price": 28.99,
+  "stock": 11
+ },
+ {
+  "sku": "SPR-010",
+  "name": "Casa Dorada Speyside Single Malt 12yr",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 57.77,
+  "price": 92.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPR-011",
+  "name": "Bleecker Street Japanese Whisky",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 29.61,
+  "price": 50.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPR-012",
+  "name": "Domaine Roulot Islay Single Malt",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 36.18,
+  "price": 57.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPR-013",
+  "name": "Hacienda Vieja Rye Whiskey",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 63.24,
+  "price": 102.99,
+  "stock": 17
+ },
+ {
+  "sku": "SPR-014",
+  "name": "Château Belair Vodka",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 17.35,
+  "price": 28.99,
+  "stock": 1
+ },
+ {
+  "sku": "SPR-015",
+  "name": "Quinta do Monte New York Gin",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 46.04,
+  "price": 75.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPR-016",
+  "name": "Maison Joseph Añejo Tequila",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 63.54,
+  "price": 100.99,
+  "stock": 5
+ },
+ {
+  "sku": "SPR-017",
+  "name": "Hacienda Vieja London Dry Gin",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 20.2,
+  "price": 32.99,
+  "stock": 5
+ },
+ {
+  "sku": "SPR-018",
+  "name": "Domaine Marchand Cognac VSOP",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 43.38,
+  "price": 67.99,
+  "stock": 7
+ },
+ {
+  "sku": "SPR-019",
+  "name": "Maison Joseph Islay Single Malt",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 18.27,
+  "price": 28.99,
+  "stock": 4
+ },
+ {
+  "sku": "SPR-020",
+  "name": "Azienda Bruno Irish Whiskey",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 80.72,
+  "price": 127.99,
+  "stock": 13
+ },
+ {
+  "sku": "SPR-021",
+  "name": "Tenuta Rossa Reposado Tequila",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 49.7,
+  "price": 77.99,
+  "stock": 10
+ },
+ {
+  "sku": "SPR-022",
+  "name": "Domaine Marchand Japanese Whisky",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 17.88,
+  "price": 28.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPR-023",
+  "name": "Ridgeline New York Gin",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 43.95,
+  "price": 72.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPR-024",
+  "name": "Bodega Alta Rye Whiskey",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 24.96,
+  "price": 39.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPR-025",
+  "name": "Bellweather Japanese Whisky",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 21.31,
+  "price": 35.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPR-026",
+  "name": "Hacienda Vieja Reposado Tequila",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 97.23,
+  "price": 154.99,
+  "stock": 5
+ },
+ {
+  "sku": "SPR-027",
+  "name": "Clos Ste. Anne Kentucky Straight Bourbon",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 35.51,
+  "price": 57.99,
+  "stock": 11
+ },
+ {
+  "sku": "SPR-029",
+  "name": "Cellier des Vignes Armagnac",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 17.98,
+  "price": 28.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPR-030",
+  "name": "Quinta do Monte Irish Whiskey",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 41.93,
+  "price": 70.99,
+  "stock": 29
+ },
+ {
+  "sku": "SPR-031",
+  "name": "Ferme de la Mer Japanese Whisky",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 39.41,
+  "price": 61.99,
+  "stock": 22
+ },
+ {
+  "sku": "SPR-032",
+  "name": "Mas de Lune Armagnac",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 69.05,
+  "price": 109.99,
+  "stock": 14
+ },
+ {
+  "sku": "SPR-033",
+  "name": "Oak & Hollow London Dry Gin",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 51.25,
+  "price": 82.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPR-034",
+  "name": "Château Belair Añejo Tequila",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 98.69,
+  "price": 169.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPR-035",
+  "name": "Bellweather New York Gin",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 39.28,
+  "price": 61.99,
+  "stock": 22
+ },
+ {
+  "sku": "SPR-036",
+  "name": "Bellweather Islay Single Malt",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 21.79,
+  "price": 36.99,
+  "stock": 6
+ },
+ {
+  "sku": "SPR-037",
+  "name": "Bodega Alta Speyside Single Malt 12yr",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 17.71,
+  "price": 28.99,
+  "stock": 9
+ },
+ {
+  "sku": "SPR-038",
+  "name": "Old Bowery Rye Whiskey",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 72.03,
+  "price": 117.99,
+  "stock": 3
+ },
+ {
+  "sku": "SPR-039",
+  "name": "Casa Dorada Islay Single Malt",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 18.49,
+  "price": 30.99,
+  "stock": 4
+ },
+ {
+  "sku": "SPR-041",
+  "name": "Casa Dorada New York Gin",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 17.24,
+  "price": 28.99,
+  "stock": 2
+ },
+ {
+  "sku": "SPR-042",
+  "name": "Azienda Bruno New York Gin",
+  "category": "spirits",
+  "case_size": 6,
+  "cost": 17.1,
+  "price": 28.99,
+  "stock": 2
+ },
+ {
+  "sku": "APR-004",
+  "name": "Cellier des Vignes Cynar",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 12.3,
+  "price": 20.99,
+  "stock": 1
+ },
+ {
+  "sku": "APR-005",
+  "name": "Hacienda Vieja Dry Vermouth",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 15.82,
+  "price": 24.99,
+  "stock": 0
+ },
+ {
+  "sku": "APR-006",
+  "name": "Washington Square Suze",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 11.61,
+  "price": 19.99,
+  "stock": 1
+ },
+ {
+  "sku": "APR-007",
+  "name": "Ferme de la Mer Dry Vermouth",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 14.81,
+  "price": 24.99,
+  "stock": 1
+ },
+ {
+  "sku": "APR-008",
+  "name": "Quinta do Monte Amaro",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 20.91,
+  "price": 34.99,
+  "stock": 0
+ },
+ {
+  "sku": "APR-009",
+  "name": "Casa Dorada Lillet Blanc",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 16.96,
+  "price": 26.99,
+  "stock": 1
+ },
+ {
+  "sku": "APR-010",
+  "name": "Maison Joseph Lillet Blanc",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 17.89,
+  "price": 29.99,
+  "stock": 8
+ },
+ {
+  "sku": "APR-012",
+  "name": "Casa Dorada Vermouth di Torino",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 14.69,
+  "price": 23.99,
+  "stock": 2
+ },
+ {
+  "sku": "APR-013",
+  "name": "Azienda Bruno Fernet",
+  "category": "aperitif",
+  "case_size": 6,
+  "cost": 11.92,
+  "price": 18.99,
+  "stock": 1
+ },
+ {
+  "sku": "BER-002",
+  "name": "Pilsner 6pk (Old Bowery)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 7.83,
+  "price": 12.99,
+  "stock": 16
+ },
+ {
+  "sku": "BER-003",
+  "name": "Belgian Tripel (Bleecker Street)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 8.25,
+  "price": 12.99,
+  "stock": 17
+ },
+ {
+  "sku": "BER-004",
+  "name": "Pilsner 6pk (Washington Square)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 15.54,
+  "price": 24.99,
+  "stock": 4
+ },
+ {
+  "sku": "BER-005",
+  "name": "Brooklyn Lager 6pk (Washington Square)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 8.21,
+  "price": 12.99,
+  "stock": 1
+ },
+ {
+  "sku": "BER-006",
+  "name": "Brooklyn Lager 6pk (Bleecker Street)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 8.23,
+  "price": 12.99,
+  "stock": 1
+ },
+ {
+  "sku": "BER-007",
+  "name": "Stout 4pk (Houston & Co.)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 8.81,
+  "price": 13.99,
+  "stock": 1
+ },
+ {
+  "sku": "BER-008",
+  "name": "Pilsner 6pk (Houston & Co.)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 11.18,
+  "price": 17.99,
+  "stock": 1
+ },
+ {
+  "sku": "BER-010",
+  "name": "Stout 4pk (Old Bowery)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 8.17,
+  "price": 13.99,
+  "stock": 1
+ },
+ {
+  "sku": "BER-011",
+  "name": "Brooklyn Lager 6pk (Houston & Co.)",
+  "category": "beer",
+  "case_size": 6,
+  "cost": 8.63,
+  "price": 13.99,
+  "stock": 15
+ },
+ {
+  "sku": "OTH-002",
+  "name": "Waiter's Corkscrew",
+  "category": "other",
+  "case_size": 25,
+  "cost": 11.07,
+  "price": 17.99,
+  "stock": 1
+ },
+ {
+  "sku": "OTH-003",
+  "name": "Gift Bag",
+  "category": "other",
+  "case_size": 25,
+  "cost": 3.01,
+  "price": 4.99,
+  "stock": 18
+ },
+ {
+  "sku": "OTH-004",
+  "name": "Gift Card Sleeve",
+  "category": "other",
+  "case_size": 25,
+  "cost": 2.96,
+  "price": 4.99,
+  "stock": 32
+ },
+ {
+  "sku": "OTH-005",
+  "name": "Wine Tote",
+  "category": "other",
+  "case_size": 25,
+  "cost": 5.75,
+  "price": 8.99,
+  "stock": 35
+ },
+ {
+  "sku": "OTH-006",
+  "name": "Wooden Gift Box",
+  "category": "other",
+  "case_size": 25,
+  "cost": 11.32,
+  "price": 17.99,
+  "stock": 29
+ },
+ {
+  "sku": "OTH-007",
+  "name": "Tonic Water 4pk",
+  "category": "other",
+  "case_size": 25,
+  "cost": 8.3,
+  "price": 13.99,
+  "stock": 80
+ },
+ {
+  "sku": "OTH-018",
+  "name": "Ice Bag",
+  "category": "other",
+  "case_size": 25,
+  "cost": 3.52,
+  "price": 5.99,
+  "stock": 19
+ }
+]
