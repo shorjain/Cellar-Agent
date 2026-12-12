@@ -12,7 +12,7 @@ for (const f of ["state", "orders", "member", "checkout", "whop-webhook", "vendo
   routes[m.config.path] = m.default;
 }
 // Cellar Agent endpoints (no config.path -> served at the Netlify default URL)
-for (const f of ["forecast", "suggest-order", "cash", "string-progress"]) {
+for (const f of ["forecast", "suggest-order", "cash", "string-progress", "string-competitors"]) {
   const m = await import(join(root, "netlify/functions", f + ".js"));
   routes["/.netlify/functions/" + f] = m.default;
 }
@@ -27,7 +27,9 @@ http.createServer(async (req, res) => {
     const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks);
     const r = await fn(new Request(url, { method: req.method, headers: req.headers, body }));
     res.writeHead(r.status, Object.fromEntries(r.headers));
-    return res.end(Buffer.from(await r.arrayBuffer()));
+    if (!r.body) return res.end();
+    for await (const chunk of r.body) res.write(chunk); // streams (SSE) pass through as they arrive
+    return res.end();
   }
   let file = join(root, "dist", url.pathname);
   try {

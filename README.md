@@ -48,6 +48,8 @@ npm run build && PORT=8899 npm run serve  # UI + functions locally, no Netlify C
 npx netlify-cli dev                     # full Netlify dev
 ```
 
+Refresh live market data with `npm run scrape` (String; see [data/README.md](data/README.md)). The demo runs from the cached results in `/data`.
+
 Useful scripts: `npm run mocks` regenerates the sample mocks. `npm run check:data` validates them against the schema. `npm test` runs the unit tests. Open `/debug` to see the raw endpoint output.
 
 Environment variables are listed in `.env.example`. All are optional.
