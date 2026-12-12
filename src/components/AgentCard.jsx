@@ -9,10 +9,12 @@ const TYPE = {
   info: { label: "Heads up", chip: "bg-stone-200 text-stone-800", accent: "border-t-stone-500" },
 };
 const APPROVE_LABEL = { trend: "Keep it", info: "Got it" };
+const approveLabel = (card) => (card.payload?.retry ? "Retry by wire" : APPROVE_LABEL[card.type] || "Approve");
 const EDITABLE = new Set(["order", "payment", "cash_warning"]);
 
 export default function AgentCard({ card, onApprove, onEdit, onSkip }) {
-  const t = TYPE[card.type] || TYPE.info;
+  const base = TYPE[card.type] || TYPE.info;
+  const t = card.payload?.retry ? { ...base, label: "Payment failed" } : base;
   const canEdit = card.actions.includes("edit") && EDITABLE.has(card.type);
   return (
     <article className={`rounded-2xl border border-cream-300 border-t-4 ${t.accent} bg-cream-50 p-5 shadow-sm`}>
@@ -21,7 +23,7 @@ export default function AgentCard({ card, onApprove, onEdit, onSkip }) {
         {card.edited && <span className="text-xs font-medium text-wine-700">Edited by you</span>}
       </div>
       <h2 className="mt-3 font-display text-2xl leading-tight text-wine-950">{card.title}</h2>
-      {card.amount != null && card.type !== "cash_warning" && (
+      {card.amount != null && (card.type !== "cash_warning" || card.payload?.retry) && (
         <p className="mt-1 text-3xl font-bold tabular-nums text-ink">{usd(card.amount)}</p>
       )}
       <Details card={card} />
@@ -31,7 +33,7 @@ export default function AgentCard({ card, onApprove, onEdit, onSkip }) {
         {card.actions.includes("approve") && (
           <button onClick={() => onApprove(card)}
             className="h-14 flex-1 whitespace-nowrap rounded-xl bg-wine-800 px-4 text-lg font-semibold text-cream-50 shadow-sm active:bg-wine-900">
-            {APPROVE_LABEL[card.type] || "Approve"}
+            {approveLabel(card)}
           </button>
         )}
         {canEdit && (

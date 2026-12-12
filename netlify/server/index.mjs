@@ -1,0 +1,139 @@
+// Cellar Agent pay server (Netlify Server: long-running Node process).
+// Owns supplier payments: approve -> transfer -> live status over SSE -> invoice paid / failed.
+// Transfers are SIMULATED (sandbox). Increase-shaped so a real rail can replace payments.mjs later.
+//
+//   GET  /api/pay/transfers        -> { mode, transfers: Transfer[] }
+//   POST /api/pay/approve          { invoice:{id,supplier,amount,due_on}, rail?, simulate?:"fail" } -> { transfer }
+//   GET  /api/pay/events           -> text/event-stream: "transfer" events as statuses change
+//   POST /api/pay/reset            -> clears all transfers (demo)
+import { getStore } from "@netlify/blobs";
+import { createTransfer, statusAt, MODE } from "./payments.mjs";
+
+export const config = { path: "/api/pay/*", scale: { max: 1 } };
+
+const KEY = "transfers";
+let cache = null; // { [id]: Transfer } — the single instance keeps the live copy, Blobs keeps it across restarts
+const subscribers = new Set();
+const enc = new TextEncoder();
+
+function blobStore() {
+  try {
+    return getStore("cellar-pay");
+  } catch {
+    return null; // no Blobs context (e.g. plain local node): memory only
+  }
+}
+
+async function load() {
+  if (cache) return cache;
+  try {
+    cache = (await blobStore()?.get(KEY, { type: "json" })) || {};
+  } catch (e) {
+    console.warn("[pay] blobs read failed, using memory", e.message);
+    cache = {};
+  }
+  return cache;
+}
+
+async function save() {
+  try {
+    await blobStore()?.setJSON(KEY, cache);
+  } catch (e) {
+    console.warn("[pay] blobs write failed", e.message);
+  }
+}
+
+/** Transfer with its status resolved for "now" (statuses advance on a timeline, so restarts can't strand them). */
+const view = (t, now = Date.now()) => ({ ...t, ...statusAt(t, now) });
+
+function broadcast(t) {
+  const msg = enc.encode(`event: transfer\ndata: ${JSON.stringify(view(t))}\n\n`);
+  for (const s of subscribers) {
+    try {
+      s.enqueue(msg);
+    } catch {
+      subscribers.delete(s);
+    }
+  }
+}
+
+/** Push each future status change to live clients when it happens. */
+function scheduleBroadcasts(t) {
+  for (const step of t.timeline) {
+    const ms = Date.parse(step.at) - Date.now();
+    if (ms > 0) setTimeout(() => broadcast(t), ms + 50);
+  }
+}
+
+const json = (data, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+export default async (req) => {
+  const url = new URL(req.url);
+  if (!url.pathname.startsWith("/api/pay/")) {
+    // Local `netlify dev` doesn't apply config.path, so the server sees the app's own requests too:
+    // hand them to the Vite dev server ([dev] targetPort in netlify.toml).
+    if (process.env.NETLIFY_DEV) {
+      const r = await fetch(`http://localhost:5173${url.pathname}${url.search}`, { headers: req.headers });
+      return new Response(r.body, { status: r.status, headers: r.headers });
+    }
+    // Deployed safety net: a page path that reaches the server gets the SPA shell (a static file, so no loop).
+    if (req.method === "GET" && (req.headers.get("accept") || "").includes("text/html")) {
+      const shell = await fetch(new URL("/index.html", url));
+      return new Response(shell.body, { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
+    }
+    return json({ error: "not found" }, 404);
+  }
+  const route = url.pathname.replace(/^\/api\/pay/, "");
+
+  if (req.method === "GET" && route === "/transfers") {
+    const all = await load();
+    return json({ mode: MODE, transfers: Object.values(all).map((t) => view(t)) });
+  }
+
+  if (req.method === "POST" && route === "/approve") {
+    const body = await req.json().catch(() => ({}));
+    const inv = body.invoice;
+    if (!inv?.id || !(inv.amount > 0)) return json({ error: "invoice {id, supplier, amount, due_on} required" }, 400);
+    const all = await load();
+    const open = Object.values(all).find((t) => t.invoice_id === inv.id && !["returned"].includes(view(t).status));
+    if (open) return json({ transfer: view(open) }); // one live transfer per invoice
+    const t = createTransfer(inv, { rail: body.rail, simulate: body.simulate });
+    all[t.id] = t;
+    await save();
+    broadcast(t);
+    scheduleBroadcasts(t);
+    return json({ transfer: view(t) }, 201);
+  }
+
+  if (req.method === "GET" && route === "/events") {
+    let ctrl, ping;
+    const stream = new ReadableStream({
+      async start(c) {
+        ctrl = c;
+        subscribers.add(c);
+        const all = await load();
+        c.enqueue(enc.encode(`event: hello\ndata: ${JSON.stringify({ mode: MODE, transfers: Object.values(all).map((t) => view(t)) })}\n\n`));
+        ping = setInterval(() => {
+          try { c.enqueue(enc.encode(": ping\n\n")); } catch { clearInterval(ping); }
+        }, 15000);
+      },
+      cancel() {
+        clearInterval(ping);
+        subscribers.delete(ctrl);
+      },
+    });
+    req.signal?.addEventListener("abort", () => { clearInterval(ping); subscribers.delete(ctrl); });
+    return new Response(stream, {
+      headers: { "content-type": "text/event-stream", "cache-control": "no-cache, no-transform", connection: "keep-alive" },
+    });
+  }
+
+  if (req.method === "POST" && route === "/reset") {
+    cache = {};
+    await save();
+    return json({ ok: true });
+  }
+
+  return json({ error: "not found" }, 404);
+};

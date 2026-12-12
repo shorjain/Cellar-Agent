@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { cellar } from "../lib/cellar.js";
 import { useFeed } from "../lib/feedStore.js";
+import { usePay } from "../lib/pay.js";
 import { usd, fmtDay, greeting, daysBetween, todayNY } from "../lib/format.js";
 import AgentCard from "../components/AgentCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
@@ -18,7 +19,22 @@ export default function Feed() {
   useEffect(() => {
     cellar.cash().then((c) => setSource({ cards: c.cards?.length ? c.cards : cellar.cards(), sample: c.sample !== false }));
   }, []);
-  const feed = useFeed(source?.cards);
+  const pay = usePay();
+  // A bounced supplier payment becomes a red card at the top of the feed.
+  const bounced = Object.values(pay.byInvoice)
+    .filter((t) => t.invoice_status === "failed")
+    .map((t) => ({
+      id: `card-bounced-${t.invoice_id}`,
+      type: "cash_warning",
+      title: `Payment to ${t.supplier} bounced`,
+      body: `${t.return_reason || "Returned by the bank"}.${t.due_on ? ` Due ${fmtDay(t.due_on)}.` : ""} I can resend it by wire now.`,
+      amount: t.amount,
+      actions: ["approve", "skip"],
+      payload: { retry: { id: t.invoice_id, supplier: t.supplier, amount: t.amount, due_on: t.due_on } },
+      created_at: t.updated_at,
+      status: "pending",
+    }));
+  const feed = useFeed(source ? [...bounced, ...source.cards] : null);
 
   useEffect(() => {
     if (!toast) return;
@@ -26,19 +42,29 @@ export default function Feed() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const pending = feed.cards.filter((c) => c.status === "pending").sort(byRank);
+  const paidElsewhere = (c) => c.type === "payment" && pay.byInvoice[c.payload?.invoice?.id]?.invoice_status === "paid";
+  const pending = feed.cards.filter((c) => c.status === "pending" && !paidElsewhere(c)).sort(byRank);
   const needs = pending.filter((c) => NEEDS_YOU.includes(c.type));
   const fyi = pending.filter((c) => !NEEDS_YOU.includes(c.type));
   const done = feed.cards.filter((c) => c.status !== "pending");
 
-  const approve = (card) => {
+  const approve = async (card) => {
+    if (card.payload?.retry) {
+      const inv = card.payload.retry;
+      await pay.approve(inv, { rail: "wire" });
+      setToast(`Resending ${usd(inv.amount)} to ${inv.supplier} by wire (sandbox).`);
+      return;
+    }
     const invoices = feed.approve(card);
     if (card.type === "order") {
       const last = invoices.map((i) => i.due_on).sort().at(-1);
       setToast(`Order sent to ${invoices.length} supplier${invoices.length > 1 ? "s" : ""} (mock). ${invoices.length} invoice${invoices.length > 1 ? "s" : ""} scheduled, last due ${fmtDay(last)}.`);
     } else if (card.type === "payment") {
       const inv = card.payload.invoice;
-      setToast(`Payment of ${usd(inv.amount)} to ${inv.supplier} scheduled for ${fmtDay(card.payload.pay_on || inv.due_on)} (mock).`);
+      const t = await pay.approve(inv).catch(() => null);
+      setToast(t
+        ? `Paying ${usd(inv.amount)} to ${inv.supplier} by ${t.rail === "wire" ? "wire" : "ACH"} (sandbox). Track it in Pay.`
+        : `Payment of ${usd(inv.amount)} to ${inv.supplier} approved (sandbox).`);
     }
   };
 
