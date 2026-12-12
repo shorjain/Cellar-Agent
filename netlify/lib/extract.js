@@ -41,24 +41,38 @@ async function imageBlock(url) {
   }
 }
 
-export async function extractFlyer({ imageUrl, caption, postedAt, handle }) {
-  const img = imageUrl ? await imageBlock(imageUrl) : null;
+const SYSTEM =
+  "You read Instagram posts from New York City college clubs and extract free-food events. " +
+  "Be literal: only report what the flyer or caption says. Resolve relative dates ('this Friday') against the post date. " +
+  "If it's not an upcoming event with free food, set is_free_food_event to false and fill the rest with your best guess.";
+
+const describe = ({ caption, postedAt, handle }) => {
   const posted = postedAt ? new Date(postedAt) : new Date();
+  return `Account: @${handle}\nPosted: ${posted.toISOString()} (${posted.toLocaleDateString("en-US", { weekday: "long", timeZone: "America/New_York" })})\nCaption:\n${caption || "(none)"}`;
+};
+
+// EXTRACTOR=claude-login uses your Claude Code login (local only). Default: the Claude API.
+export const usingLogin = () => process.env.EXTRACTOR === "claude-login";
+
+export async function extractFlyer(post) {
+  if (usingLogin()) {
+    const { extractWithLogin } = await import("./extract-login.js");
+    return extractWithLogin({ Flyer, system: SYSTEM, prompt: describe(post), imageUrl: post.imageUrl });
+  }
+  const { imageUrl } = post;
+  const img = imageUrl ? await imageBlock(imageUrl) : null;
   const msg = await anthropic().beta.messages.parse({
     model: "claude-opus-5-5",
     max_tokens: 4000,
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
     output_config: { effort: "low", format: betaZodOutputFormat(Flyer) },
-    system:
-      "You read Instagram posts from New York City college clubs and extract free-food events. " +
-      "Be literal: only report what the flyer or caption says. Resolve relative dates ('this Friday') against the post date. " +
-      "If it's not an upcoming event with free food, set is_free_food_event to false and fill the rest with your best guess.",
+    system: SYSTEM,
     messages: [{
       role: "user",
       content: [
         ...(img ? [img] : []),
-        { type: "text", text: `Account: @${handle}\nPosted: ${posted.toISOString()} (${posted.toLocaleDateString("en-US", { weekday: "long", timeZone: "America/New_York" })})\nCaption:\n${caption || "(none)"}${img ? "" : "\n(No image available, use the caption only.)"}` },
+        { type: "text", text: describe(post) + (img ? "" : "\n(No image available, use the caption only.)") },
       ],
     }],
   });

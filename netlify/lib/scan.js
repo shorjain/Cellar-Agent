@@ -121,9 +121,22 @@ export async function runScan({ handles } = {}) {
       }
     }
     await log(`Scan done. ${found.length} new event${found.length === 1 ? "" : "s"}.`, "done");
+    await pushToSite(found);
     await s.set("last", { at: new Date().toISOString(), found: found.length });
     return { found };
   } finally {
     await s.set("running", { until: 0 });
   }
+}
+
+// Local scans (e.g. with EXTRACTOR=claude-login) can send their events to the
+// deployed site: set PUSH_URL=https://<site>.netlify.app and the same IMPORT_KEY on both.
+async function pushToSite(ids) {
+  const url = env("PUSH_URL"), key = env("IMPORT_KEY");
+  if (!url || !key || !ids.length) return;
+  const events = (await Promise.all(ids.map((id) => store("events").get(id)))).filter(Boolean);
+  try {
+    const r = await fetch(`${url.replace(/\/$/, "")}/api/import`, { method: "POST", headers: { "content-type": "application/json", "x-import-key": key }, body: JSON.stringify({ events, log: `Imported ${events.length} from a local scan` }) });
+    await log(r.ok ? `Sent ${events.length} event${events.length === 1 ? "" : "s"} to ${new URL(url).host}` : `Push to ${url} failed (${r.status})`, r.ok ? "done" : "warn");
+  } catch (e) { await log(`Push failed: ${e.message}`, "warn"); }
 }

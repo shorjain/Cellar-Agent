@@ -7,7 +7,7 @@ import { extname, join } from "node:path";
 
 const root = new URL("../", import.meta.url).pathname;
 const routes = {};
-for (const f of ["events", "scan", "clubs", "checkout", "whop-webhook"]) {
+for (const f of ["events", "scan", "clubs", "checkout", "whop-webhook", "import"]) {
   const m = await import(join(root, "netlify/functions", f + ".js"));
   routes[m.config.path] = m.default;
 }

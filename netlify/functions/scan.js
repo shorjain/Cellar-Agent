@@ -8,8 +8,9 @@ export default async (req) => {
   const last = (await s.get("requested")) || 0;
   if (Date.now() - last < 120_000) return json({ ok: true, queued: false, note: "A scan just ran" });
   await s.set("requested", Date.now());
-  if (!env("STRING_API_KEY") || !env("ANTHROPIC_API_KEY")) {
-    await log("Live scan needs STRING_API_KEY and ANTHROPIC_API_KEY. Showing sample data.", "warn");
+  const canRead = env("ANTHROPIC_API_KEY") || env("EXTRACTOR") === "claude-login";
+  if (!env("STRING_API_KEY") || !canRead) {
+    await log("Live scan needs STRING_API_KEY plus ANTHROPIC_API_KEY (or EXTRACTOR=claude-login locally). Showing sample data.", "warn");
     return json({ ok: false, note: "Keys missing" });
   }
   await log("Scan requested");
