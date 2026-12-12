@@ -1,0 +1,83 @@
+// A hand-tuned night map of New York on OpenFreeMap vector tiles (free, no key).
+// Quiet streets, warm avenues, the subway lines dashed like a transit diagram,
+// and the buildings extruded just enough to feel like the city.
+export const C = {
+  ground: "#0E100D",
+  block: "#121510",
+  park: "#141C13",
+  water: "#0A0D10",
+  minor: "#1E211B",
+  street: "#272A22",
+  avenue: "#3A3527",
+  highway: "#4A3F28",
+  rail: "#3B4A3F",
+  building: "#191C16",
+  buildingTop: "#20241C",
+  label: "#6F7566",
+  labelHalo: "#0E100D",
+  neighborhood: "#8C917F",
+};
+
+const font = ["Noto Sans Regular"];
+const fontBold = ["Noto Sans Bold"];
+
+export const mapStyle = {
+  version: 8,
+  glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+  sources: { omt: { type: "vector", url: "https://tiles.openfreemap.org/planet", attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openstreetmap.org/copyright">OSM</a>' } },
+  layers: [
+    { id: "bg", type: "background", paint: { "background-color": C.ground } },
+    { id: "landuse", type: "fill", source: "omt", "source-layer": "landuse", paint: { "fill-color": C.block } },
+    { id: "park", type: "fill", source: "omt", "source-layer": "park", paint: { "fill-color": C.park } },
+    { id: "grass", type: "fill", source: "omt", "source-layer": "landcover", filter: ["in", ["get", "class"], ["literal", ["grass", "wood"]]], paint: { "fill-color": C.park } },
+    { id: "water", type: "fill", source: "omt", "source-layer": "water", paint: { "fill-color": C.water } },
+    { id: "water-edge", type: "line", source: "omt", "source-layer": "water", paint: { "line-color": "#1B2320", "line-width": 1 } },
+
+    { id: "road-minor", type: "line", source: "omt", "source-layer": "transportation",
+      filter: ["in", ["get", "class"], ["literal", ["minor", "service"]]],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": C.minor, "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 12, 0.4, 16, 5, 18, 14] } },
+    { id: "road-street", type: "line", source: "omt", "source-layer": "transportation",
+      filter: ["in", ["get", "class"], ["literal", ["tertiary", "secondary"]]],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": C.street, "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 11, 0.6, 16, 7, 18, 18] } },
+    { id: "road-avenue", type: "line", source: "omt", "source-layer": "transportation",
+      filter: ["in", ["get", "class"], ["literal", ["primary", "trunk"]]],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": C.avenue, "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 10, 0.8, 16, 9, 18, 22] } },
+    { id: "road-highway", type: "line", source: "omt", "source-layer": "transportation",
+      filter: ["==", ["get", "class"], "motorway"],
+      layout: { "line-cap": "round", "line-join": "round" },
+      paint: { "line-color": C.highway, "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 9, 1, 16, 10] } },
+    { id: "subway", type: "line", source: "omt", "source-layer": "transportation",
+      filter: ["all", ["in", ["get", "class"], ["literal", ["transit", "rail"]]], ["!=", ["get", "brunnel"], "tunnel"]],
+      paint: { "line-color": C.rail, "line-width": 1.2, "line-dasharray": [3, 2] } },
+    { id: "subway-tunnel", type: "line", source: "omt", "source-layer": "transportation",
+      filter: ["all", ["==", ["get", "class"], "transit"], ["==", ["get", "brunnel"], "tunnel"]],
+      paint: { "line-color": C.rail, "line-opacity": 0.55, "line-width": 1, "line-dasharray": [1, 2] } },
+
+    { id: "buildings", type: "fill-extrusion", source: "omt", "source-layer": "building", minzoom: 13,
+      paint: {
+        "fill-extrusion-color": ["interpolate", ["linear"], ["coalesce", ["get", "render_height"], 10], 0, C.building, 120, C.buildingTop],
+        "fill-extrusion-height": ["interpolate", ["linear"], ["zoom"], 13, 0, 14.5, ["*", 0.6, ["coalesce", ["get", "render_height"], 10]]],
+        "fill-extrusion-base": ["*", 0.6, ["coalesce", ["get", "render_min_height"], 0]],
+        "fill-extrusion-opacity": 0.92,
+      } },
+
+    { id: "street-names", type: "symbol", source: "omt", "source-layer": "transportation_name", minzoom: 15,
+      filter: ["in", ["get", "class"], ["literal", ["primary", "secondary", "tertiary", "trunk"]]],
+      layout: { "symbol-placement": "line", "text-field": ["upcase", ["coalesce", ["get", "name:en"], ["get", "name"], ""]], "text-font": font, "text-size": 10, "text-letter-spacing": 0.12 },
+      paint: { "text-color": C.label, "text-halo-color": C.labelHalo, "text-halo-width": 1.5 } },
+    { id: "water-names", type: "symbol", source: "omt", "source-layer": "water_name",
+      layout: { "text-field": ["upcase", ["coalesce", ["get", "name:en"], ["get", "name"], ""]], "text-font": font, "text-size": 11, "text-letter-spacing": 0.3 },
+      paint: { "text-color": "#3E4B4D" } },
+    { id: "hoods", type: "symbol", source: "omt", "source-layer": "place", minzoom: 12,
+      filter: ["in", ["get", "class"], ["literal", ["suburb", "quarter", "neighbourhood"]]],
+      layout: { "text-field": ["upcase", ["coalesce", ["get", "name:en"], ["get", "name"], ""]], "text-font": fontBold, "text-size": ["interpolate", ["linear"], ["zoom"], 12, 10, 16, 13], "text-letter-spacing": 0.25, "text-max-width": 8 },
+      paint: { "text-color": C.neighborhood, "text-opacity": 0.75, "text-halo-color": C.labelHalo, "text-halo-width": 2 } },
+    { id: "boroughs", type: "symbol", source: "omt", "source-layer": "place", maxzoom: 12.5,
+      filter: ["in", ["get", "class"], ["literal", ["city", "borough", "town"]]],
+      layout: { "text-field": ["upcase", ["coalesce", ["get", "name:en"], ["get", "name"], ""]], "text-font": fontBold, "text-size": 13, "text-letter-spacing": 0.35 },
+      paint: { "text-color": C.neighborhood, "text-halo-color": C.labelHalo, "text-halo-width": 2 } },
+  ],
+};

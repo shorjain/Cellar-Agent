@@ -1,5 +1,5 @@
 {
-  "name": "local-biz-kit",
+  "name": "crumbs",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,11 +10,13 @@
     "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@netlify/blobs": "^10.0.0",
-    "qrcode": "^1.5.4",
+    "maplibre-gl": "^6.22.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "standardwebhooks": "^1.0.0"
+    "standardwebhooks": "^1.0.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.4",

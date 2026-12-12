@@ -1,6 +1,6 @@
 import { Webhook } from "standardwebhooks";
 import { json, env, store } from "../lib/store.js";
-import { saveMember } from "../lib/members.js";
+import { getClub, saveClub } from "../lib/clubs.js";
 
 // Whop signs with the literal bytes of the ws_ secret; standardwebhooks base64-decodes
 // the key, so encode it first (same trick as @whop/sdk/helpers unwrapWebhook).
@@ -25,23 +25,22 @@ export default async (req) => {
   const type = event.type || event.action;
   const d = event.data || {};
   const meta = d.metadata || d.checkout_configuration?.metadata || d.membership?.metadata || {};
-  let phone = meta.phone || "";
-  let email = meta.email || d.user?.email || d.email || "";
+  let handle = meta.handle || "";
   const checkoutId = d.checkout_configuration_id || d.checkout_configuration?.id;
-  if (!phone && checkoutId) {
-    const p = await store("pending").get(checkoutId);
-    if (p) { phone = p.phone; email = email || p.email; }
-  }
+  if (!handle && checkoutId) handle = (await store("pending").get(checkoutId))?.handle || "";
 
-  await store("events").set(`${Date.now()}-${event.id || Math.random().toString(36).slice(2)}`, {
-    at: new Date().toISOString(), type, id: event.id, phone, email,
+  await store("whop").set(`${Date.now()}-${event.id || Math.random().toString(36).slice(2)}`, {
+    at: new Date().toISOString(), type, id: event.id, handle,
     amount: d.total ?? d.usd_total ?? d.final_amount ?? d.subtotal ?? null, status: d.status ?? null,
   });
 
-  if (["payment.succeeded", "membership.activated", "membership.went_valid"].includes(type)) {
-    await saveMember({ phone, email, status: "active", since: new Date().toISOString(), source: "whop", whopMembershipId: d.membership?.id || d.membership_id || d.id });
-  } else if (["membership.deactivated", "membership.went_invalid"].includes(type)) {
-    await saveMember({ phone, email, status: "inactive", source: "whop" });
+  const club = handle && (await getClub(handle));
+  if (club) {
+    if (["payment.succeeded", "membership.activated", "membership.went_valid"].includes(type)) {
+      await saveClub({ ...club, plan: "pro", planSource: "whop", planSince: new Date().toISOString(), whopMembershipId: d.membership?.id || d.membership_id || d.id });
+    } else if (["membership.deactivated", "membership.went_invalid"].includes(type)) {
+      await saveClub({ ...club, plan: "free" });
+    }
   }
   return json({ ok: true });
 };

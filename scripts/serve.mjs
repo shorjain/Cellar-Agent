@@ -7,11 +7,12 @@ import { extname, join } from "node:path";
 
 const root = new URL("../", import.meta.url).pathname;
 const routes = {};
-for (const f of ["state", "orders", "member", "checkout", "whop-webhook", "vendor"]) {
+for (const f of ["events", "scan", "clubs", "checkout", "whop-webhook"]) {
   const m = await import(join(root, "netlify/functions", f + ".js"));
   routes[m.config.path] = m.default;
 }
-const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".png": "image/png" };
+routes["/.netlify/functions/scan-background"] = (await import(join(root, "netlify/functions/scan-background.js"))).default;
+const types = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2" };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost:8888");
@@ -26,6 +27,7 @@ http.createServer(async (req, res) => {
   }
   let file = join(root, "dist", url.pathname);
   try {
+    if (url.pathname === "/") throw 0;
     const data = await readFile(file);
     res.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream" });
     res.end(data);
@@ -33,4 +35,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { "content-type": "text/html" });
     res.end(await readFile(join(root, "dist/index.html")));
   }
-}).listen(8888, () => console.log("http://localhost:8888  (vendor PIN: " + (process.env.VENDOR_PIN || "1234") + ")"));
+}).listen(8888, () => console.log("http://localhost:8888"));

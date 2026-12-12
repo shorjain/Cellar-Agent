@@ -43,8 +43,15 @@ export async function all(name) {
 export const json = (data, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
 
-export async function getState() {
-  return (await store("biz").get("state")) || { dealOverrides: {}, soldOut: {}, closed: false };
-}
-
 export const env = (k, d) => (globalThis.Netlify?.env?.get(k) ?? process.env[k] ?? d);
+
+// Sample events are laid out relative to an anchor time that stays fixed for
+// 3 hours, so countdowns tick down instead of resetting on every refresh.
+export async function sampleAnchor() {
+  const s = store("scan");
+  const a = await s.get("sampleAnchor");
+  if (a && Date.now() - a < 3 * 3_600_000) return a;
+  const now = Date.now();
+  await s.set("sampleAnchor", now);
+  return now;
+}
