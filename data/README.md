@@ -10,6 +10,8 @@ Validate with `npm run check:data`. Shapes: `shared/schema.js`.
 | supplier_prices.json | SupplierPrice[]: per distributor, re-centred on the scraped NYC market (`price_basis: "est_from_nyc_retail"`), else sample | order logic |
 | market_prices.json | raw String scrape: per SKU NYC retail offers, wine-searcher avg, low/median | order logic, debug |
 | trend_signals.json | TrendSignal[] from the String trend scrape | forecast, trend cards |
+| competitor_products.json | ~6,000 normalized products from Chambers Street Wines, Flatiron Wines NYC, Union Square Wines | debug, matching |
+| competitor_insights.json | per-store stats, price positioning, exact price matches, NYC distributor map, Flatiron best sellers, competitor signals, headline sentences = `GET /.netlify/functions/string-competitors` | UI, agent cards |
 | trend_sources.json | pages the trend scrape read, with per-category mention counts | debug |
 | invoices.json | Invoice[] (8) | cash |
 | agent_cards.json | AgentCard[] (6, incl. cash_warning) | UI feed |
@@ -63,4 +65,10 @@ npm run scrape:trends
 
   NY distributor price books are behind logins, so each distributor's price is an **estimate**: NYC retail median × 0.67 (typical NY retail margin), keeping each distributor's relative position. Rows are marked `price_basis: "est_from_nyc_retail"` with `market_median_retail` and `source_url`.
 - **Trends**: String search finds NYC wine-bar, bar, retailer gift-guide and r/wine pages. String fetch reads them as markdown and drink keywords are counted, with each page weighted equally. A category's score compares its share of that "drink talk" to the expected share (half typical NYC chatter, half this store's sales mix). Brands from the catalog become SKU-level signals. The NYU calendar becomes the finals and winter-break signal.
+- **Competitors** (`npm run scrape:competitors`): String fetch on three nearby shops. These sites expose prices, stock, new arrivals and (Flatiron) last-sold dates, **not unit sales**.
+  - Chambers Street Wines (Shopify `products.json`): price, in stock, created date, and `vendor` = the NY distributor.
+  - Flatiron Wines NYC (Shopify): the same, plus `last_sold:YYYY-MM-DD` tags (real sales recency) and the best-selling sort with live "Only N left" counts. `flatiron-wines.com/collections/all` is the empty hub, so the NYC store subdomain is used.
+  - Union Square Wines: category, staff-picks, new-arrivals and sale pages. The `websearch_results.html?desc2=` links ignore `desc2` and all return the same A-Z list, so the `item_type` pages are used instead.
+
+  Output: exact price matches against our SKUs, category price positioning, which categories Flatiron actually sold in the last 3 days vs its shelf mix, which of our SKUs sold or sold out next door, and a map of which distributors carry what in NYC. Competitor TrendSignals carry `source: "competitor"` and are merged into trend_signals.json (web trends carry `source: "web"`).
 - `npm run mocks` never overwrites scraped files (`--force` resets them to sample data).
