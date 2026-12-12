@@ -142,7 +142,6 @@ function ScheduledInvoices({ invoices }) {
   return (
     <section className="mt-10">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-muted">New invoices from your approvals</h2>
-      <p className="mt-1 text-sm text-muted">Due 30 days after delivery (NY SLA). I'll pay each one on its due date.</p>
       <ul className="mt-3 divide-y divide-cream-300 rounded-2xl border border-cream-300 bg-cream-50">
         {sorted.map((i) => (
           <li key={i.id} className="flex items-center justify-between gap-3 px-4 py-3">
