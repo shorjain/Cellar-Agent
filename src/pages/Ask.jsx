@@ -1,0 +1,200 @@
+// Home: ask the agent anything about the store. Suggestions to start, live tool status while it works,
+// and a link to the feed when cards are waiting for approval.
+import { Fragment, useEffect, useRef, useState } from "react";
+import { cellar } from "../lib/cellar.js";
+import { loadFeedState } from "../lib/feedStore.js";
+import { ask, TOOL_LABEL } from "../lib/chat.js";
+import { greeting } from "../lib/format.js";
+import { navigate } from "../App.jsx";
+
+const SUGGESTIONS = [
+  "Can I afford a $20k Burgundy order?",
+  "When does cash get tight?",
+  "What should I order for New Year's Eve?",
+  "Will rain hurt sales this week?",
+  "Where are competitors cheaper than me?",
+];
+const NEEDS_YOU = ["cash_warning", "order", "payment"];
+const KEY = "cellar.chat.v1";
+
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+const save = (m) => { try { localStorage.setItem(KEY, JSON.stringify(m.slice(-30))); } catch { /* not persisted */ } };
+
+export default function Ask() {
+  const [messages, setMessages] = useState(load); // {role, content, tool?, error?}
+  const [busy, setBusy] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [waiting, setWaiting] = useState(null);
+  const [mode, setMode] = useState(null);
+  const endRef = useRef(null);
+
+  useEffect(() => {
+    cellar.cash().then((c) => {
+      const decided = loadFeedState().cards || {};
+      setWaiting((c.cards || []).filter((k) => NEEDS_YOU.includes(k.type) && !["approved", "skipped"].includes(decided[k.id]?.status)).length);
+    });
+  }, []);
+  useEffect(() => { save(messages.filter((m) => !m.pending)); }, [messages]);
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages]);
+
+  const send = async (text) => {
+    const q = text.trim();
+    if (!q || busy) return;
+    setDraft("");
+    setBusy(true);
+    const history = [...messages.filter((m) => !m.error), { role: "user", content: q }];
+    setMessages([...history, { role: "assistant", content: "", pending: true }]);
+    const patch = (fn) => setMessages((ms) => { const copy = [...ms]; copy[copy.length - 1] = fn(copy.at(-1)); return copy; });
+    // AI Gateway delivers the answer in one burst; reveal it over ~1s so it reads like typing.
+    let queue = "";
+    let timer = null;
+    const drained = () => new Promise((resolve) => {
+      const check = () => (queue || timer ? setTimeout(check, 30) : resolve());
+      check();
+    });
+    const type = (text) => {
+      queue += text;
+      if (timer) return;
+      timer = setInterval(() => {
+        if (!queue) { clearInterval(timer); timer = null; return; }
+        const n = Math.max(4, Math.ceil(queue.length / 30));
+        const chunk = queue.slice(0, n);
+        queue = queue.slice(n);
+        patch((m) => ({ ...m, content: m.content + chunk, tool: null }));
+      }, 16);
+    };
+    try {
+      await ask(history.map(({ role, content }) => ({ role, content })), (event, data) => {
+        if (event === "tool") patch((m) => ({ ...m, tool: data.name }));
+        if (event === "text") type(data.text);
+        if (event === "done") setMode(data.mode);
+        if (event === "error") patch((m) => ({ ...m, content: m.content || data.message, error: !m.content }));
+      });
+      await drained();
+    } catch {
+      patch((m) => ({ ...m, content: m.content || "I can't reach the agent right now. Check your connection and try again.", error: !m.content }));
+    }
+    patch((m) => ({ ...m, pending: false, tool: null }));
+    setBusy(false);
+  };
+
+  const empty = messages.length === 0;
+
+  return (
+    <main className="mx-auto flex min-h-dvh max-w-xl flex-col px-4 pb-44 pt-6">
+      <header className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-wine-800 font-display text-lg text-cream-50">C</span>
+          <span className="font-display text-xl text-wine-900">Cellar Agent</span>
+        </div>
+        {!empty && (
+          <button onClick={() => { setMessages([]); setMode(null); }} className="h-10 rounded-lg px-3 text-sm font-semibold text-wine-800 active:bg-cream-200">
+            New chat
+          </button>
+        )}
+      </header>
+
+      {waiting > 0 && (
+        <button onClick={() => navigate("/feed")}
+          className="mt-5 flex items-center justify-between rounded-2xl bg-wine-800 px-4 py-3 text-left text-cream-50 shadow-sm active:bg-wine-900">
+          <span className="text-base font-semibold">{waiting} {waiting === 1 ? "thing needs" : "things need"} your OK</span>
+          <span className="text-sm">Open feed →</span>
+        </button>
+      )}
+
+      {empty ? (
+        <section className="mt-10">
+          <h1 className="font-display text-4xl leading-tight text-wine-950">{greeting()}.<br /><span className="text-wine-700">What do you want to know?</span></h1>
+          <p className="mt-3 text-base text-muted">I can see your sales, cash, invoices, supplier prices, competitors and the weather.</p>
+          <ul className="mt-6 space-y-2">
+            {SUGGESTIONS.map((s) => (
+              <li key={s}>
+                <button onClick={() => send(s)}
+                  className="w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 py-3.5 text-left text-base font-medium text-ink shadow-sm active:bg-cream-200">
+                  {s}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : (
+        <section className="mt-6 space-y-4" aria-live="polite">
+          {messages.map((m, i) => (m.role === "user" ? (
+            <div key={i} className="ml-10 rounded-2xl rounded-br-md bg-wine-800 px-4 py-3 text-base text-cream-50">{m.content}</div>
+          ) : (
+            <div key={i} className={`mr-6 rounded-2xl rounded-bl-md border px-4 py-3 text-base leading-relaxed ${m.error ? "border-red-200 bg-red-50 text-red-900" : "border-cream-300 bg-cream-50 text-ink"}`}>
+              {m.content ? <Rich text={m.content} /> : null}
+              {m.pending && (
+                <div className="flex items-center gap-2 text-sm text-muted">
+                  <span className="inline-flex gap-1" aria-hidden>
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-wine-700" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-wine-700 [animation-delay:120ms]" />
+                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-wine-700 [animation-delay:240ms]" />
+                  </span>
+                  {m.tool ? `${TOOL_LABEL[m.tool] || "Working"}…` : m.content ? "" : "Thinking…"}
+                </div>
+              )}
+            </div>
+          )))}
+          {!busy && messages.at(-1)?.role === "assistant" && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {SUGGESTIONS.filter((s) => !messages.some((m) => m.content === s)).slice(0, 3).map((s) => (
+                <button key={s} onClick={() => send(s)} className="rounded-full border border-cream-300 bg-cream-50 px-3 py-2 text-sm text-ink active:bg-cream-200">{s}</button>
+              ))}
+            </div>
+          )}
+          <div ref={endRef} />
+        </section>
+      )}
+
+      <form onSubmit={(e) => { e.preventDefault(); send(draft); }}
+        className="fixed inset-x-0 bottom-16 z-20 border-t border-cream-300 bg-cream-100/95 px-4 py-3 backdrop-blur">
+        <div className="mx-auto flex max-w-xl items-end gap-2">
+          <label htmlFor="ask" className="sr-only">Ask your agent</label>
+          <textarea id="ask" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(draft); } }}
+            placeholder="Ask about sales, cash, orders…" disabled={busy}
+            className="max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-cream-300 bg-white px-4 py-3 text-base outline-none focus:border-wine-700" />
+          <button type="submit" disabled={busy || !draft.trim()} aria-label="Send"
+            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-wine-800 text-cream-50 disabled:opacity-40">
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+        <p className="mx-auto mt-1.5 max-w-xl text-center text-[11px] text-muted">
+          {mode === "offline" ? "Quick answers from your store data (AI model not connected) · " : ""}Sales, invoices and bank balance are sample data
+        </p>
+      </form>
+    </main>
+  );
+}
+
+/** Minimal formatting for agent replies: paragraphs, "- " lists, **bold**. No HTML injection. */
+function Rich({ text }) {
+  // Group lines into runs: consecutive "- " lines become one list, other lines one paragraph.
+  const runs = [];
+  for (const raw of text.trim().split("\n")) {
+    const item = raw.match(/^\s*(?:[-•*]|\d+\.)\s+(.*)$/);
+    if (!raw.trim()) { runs.push({ gap: true }); continue; }
+    const kind = item ? "ul" : "p";
+    const last = runs.at(-1);
+    if (last && last.kind === kind && !last.gap) last.lines.push(item ? item[1] : raw);
+    else runs.push({ kind, lines: [item ? item[1] : raw] });
+  }
+  return runs.filter((r) => !r.gap).map((r, i) =>
+    r.kind === "ul" ? (
+      <ul key={i} className={`list-disc space-y-1 pl-5 ${i ? "mt-2" : ""}`}>
+        {r.lines.map((l, j) => <li key={j}><Inline text={l} /></li>)}
+      </ul>
+    ) : (
+      <p key={i} className={i ? "mt-2" : ""}>
+        {r.lines.map((l, j) => <Fragment key={j}>{j > 0 && <br />}<Inline text={l.replace(/^#+\s*/, "")} /></Fragment>)}
+      </p>
+    ),
+  );
+}
+
+function Inline({ text }) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+    part.startsWith("**") && part.endsWith("**") ? <strong key={i} className="font-semibold">{part.slice(2, -2)}</strong> : <Fragment key={i}>{part}</Fragment>,
+  );
+}

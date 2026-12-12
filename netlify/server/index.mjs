@@ -8,8 +8,9 @@
 //   POST /api/pay/reset            -> clears all transfers (demo)
 import { getStore } from "@netlify/blobs";
 import { createTransfer, statusAt, MODE } from "./payments.mjs";
+import { answer, cleanHistory, hasModel } from "./chat.mjs";
 
-export const config = { path: "/api/pay/*", scale: { max: 1 } };
+export const config = { path: ["/api/pay/*", "/api/chat"], scale: { max: 1 } };
 
 const KEY = "transfers";
 let cache = null; // { [id]: Transfer } — the single instance keeps the live copy, Blobs keeps it across restarts
@@ -70,6 +71,7 @@ const json = (data, status = 200) =>
 
 export default async (req) => {
   const url = new URL(req.url);
+  if (url.pathname === "/api/chat") return chat(req);
   if (!url.pathname.startsWith("/api/pay/")) {
     // Local `netlify dev` doesn't apply config.path, so the server sees the app's own requests too:
     // hand them to the Vite dev server ([dev] targetPort in netlify.toml).
@@ -139,3 +141,28 @@ export default async (req) => {
 
   return json({ error: "not found" }, 404);
 };
+
+// POST /api/chat {messages:[{role,content}]} -> text/event-stream of tool / text / done / error events.
+// GET /api/chat -> { model: boolean } so the UI can say whether answers come from Claude or the tools alone.
+async function chat(req) {
+  if (req.method === "GET") return json({ model: hasModel() });
+  if (req.method !== "POST") return json({ error: "POST {messages}" }, 405);
+  const body = await req.json().catch(() => ({}));
+  const history = cleanHistory(body.messages);
+  if (!history.length) return json({ error: "messages must end with a user question" }, 400);
+  const stream = new ReadableStream({
+    async start(c) {
+      const send = (event, data) => {
+        try { c.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)); } catch { /* client left */ }
+      };
+      try {
+        await answer(history, send);
+      } catch (e) {
+        send("error", { message: "Something went wrong. Try again." });
+        console.error("[chat]", e);
+      }
+      try { c.close(); } catch { /* already closed */ }
+    },
+  });
+  return new Response(stream, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache, no-transform" } });
+}

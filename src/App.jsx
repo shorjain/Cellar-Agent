@@ -4,6 +4,7 @@ import Feed from "./pages/Feed.jsx";
 import Cash from "./pages/Cash.jsx";
 import Pay from "./pages/Pay.jsx";
 import Agent from "./pages/Agent.jsx";
+import Ask from "./pages/Ask.jsx";
 import Debug from "./pages/Debug.jsx";
 import TabBar from "./components/TabBar.jsx";
 
@@ -22,7 +23,7 @@ export default function App() {
   if (path.startsWith("/debug")) return <Debug />;
   return (
     <>
-      {path.startsWith("/cash") ? <Cash /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent /> : <Feed />}
+      {path.startsWith("/cash") ? <Cash /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent /> : path.startsWith("/feed") ? <Feed /> : <Ask />}
       <TabBar path={path} />
     </>
   );
