@@ -1,1 +1,29 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+/* Cellar Agent palette: deep wine red + cream */
+@theme {
+  --color-wine-950: #2a0610;
+  --color-wine-900: #4a0b1c;
+  --color-wine-800: #6b1028;
+  --color-wine-700: #8a1c36;
+  --color-wine-600: #a8304c;
+  --color-wine-100: #f6e3e6;
+  --color-wine-50: #fbf1f2;
+  --color-cream-50: #fffcf6;
+  --color-cream-100: #fbf6ec;
+  --color-cream-200: #f3e9d6;
+  --color-cream-300: #e7d8bc;
+  --color-ink: #2b1d17;
+  --color-muted: #6f5d52;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html,
+body {
+  background: var(--color-cream-100);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
