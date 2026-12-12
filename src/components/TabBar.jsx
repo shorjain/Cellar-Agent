@@ -5,6 +5,7 @@ export const TABS = [
   { path: "/", label: "Feed", icon: "M4 6h16M4 12h16M4 18h10" },
   { path: "/cash", label: "Cash", icon: "M3 17l5-5 4 4 8-8M15 8h5v5" },
   { path: "/pay", label: "Pay", icon: "M3 7h18v10H3zM3 11h18M7 15h3" },
+  { path: "/activity", label: "Agent", icon: "M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" },
 ];
 
 export default function TabBar({ path }) {
