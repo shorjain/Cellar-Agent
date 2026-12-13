@@ -513,7 +513,15 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
             })}
           </ul>
           </div>}
-          {open === "plan" && (today.planner ? <Planner ctx={today.planner} /> : <p className="p-5 text-muted">The planner needs your sales and supplier prices.</p>)}
+          {open === "plan" && (
+            <>
+              <button onClick={() => navigate("/restock")} className="press mx-5 mt-5 flex w-[calc(100%-2.5rem)] items-center justify-between gap-3 rounded-2xl bg-wine-800 px-4 py-3 text-left text-white shadow-sm hover:bg-wine-900">
+                <span><span className="block text-sm font-bold">Restock from all 300 wines</span><span className="block text-xs text-white/80">Search, add cases, and watch the order pay for itself.</span></span>
+                <span aria-hidden="true" className="text-lg">→</span>
+              </button>
+              {today.planner ? <Planner ctx={today.planner} /> : <p className="p-5 text-muted">The planner needs your sales and supplier prices.</p>}
+            </>
+          )}
           {open === "afford" && <Finances today={today} feed={feed} bills={bills} billsPaid={billsPaid}
             onPayBills={() => bills && onApprove(bills)} onAllBills={() => navigate("/pay")} onOpenBuy={() => setOpen("pour")} />}
           <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
