@@ -1,238 +1,186 @@
-// The trend web: the strongest trend in the middle, the others around it, and the bottles they back on the
-// outside, joined by lines. It's a live spring simulation: nodes drift, settle, and can be dragged; hover lights
-// up a trend and its bottles, click opens the citations (trend) or the bottle's card (bottle).
+// The trend web, default view: one hero trend in the middle, the rest on an orbit that's split into arcs by
+// source (Your sales / Nearby shops / Trade press / Reddit), each arc labelled on itself. Positions are worked
+// out, not simulated, so nothing jitters or collides. Bottles stay off the web: each trend carries a count of
+// the bottles it backs. Hover lifts a trend; click opens its citations (unchanged).
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CAT_COLOR, trendScore } from "../lib/picks.js";
+import { trendScore } from "../lib/picks.js";
 
-const W = 860, H = 580, CX = W / 2, CY = H / 2;
-export const KIND_COLOR = { region: "#6b1028", press: "#2b1d17", social: "#ea580c", you: "#047857" };
-export const KIND_NAME = { region: "Nearby shops", press: "Trade press", social: "Reddit", you: "Your sales" };
+export const KIND_COLOR = { you: "#3f6b4e", region: "#6b1028", press: "#7a5240", social: "#b45309" };
+export const KIND_NAME = { you: "Your sales", region: "Nearby shops", press: "Trade press", social: "Reddit" };
+const ZONES = ["you", "region", "press", "social"];
+const DEFAULT_MAX = 8; // hero + 7
 
-function wrap(name, max = 12) {
-  const words = name.replace("&", "&").split(" ");
-  const lines = [];
-  for (const w of words) {
-    const last = lines.at(-1);
-    if (last && (last + " " + w).length <= max) lines[lines.length - 1] = last + " " + w;
-    else lines.push(w);
+/** Every node shows the same thing: a value and a short label. */
+export function statOf(t) {
+  const s = String(t.stat || "");
+  const num = s.match(/[+−-]?\d+(?:\.\d+)?\s*[%×x]?/)?.[0]?.replace(/\s/g, "");
+  if (t.kind === "you") return { value: num || s, label: "vs normal" };
+  if (t.kind === "social") return { value: num || "•", label: "Reddit posts" };
+  if (t.kind === "region") return /sold/i.test(s) ? { value: num, label: "sold nearby" } : { value: num, label: "new nearby" };
+  if (t.direction === "news") return { value: num || "•", label: "outlets" };
+  if (/%/.test(s)) return { value: (num.startsWith("+") || num.startsWith("-") ? num : "+" + num).replace(/(\.\d)\d+/, "$1"), label: "industry" };
+  return { value: "↑", label: "rising" };
+}
+
+function wrap(text, maxChars) {
+  const out = [];
+  for (const w of text.split(" ")) {
+    const last = out.at(-1);
+    if (last != null && (last + " " + w).length <= maxChars) out[out.length - 1] = last + " " + w;
+    else out.push(w);
   }
-  return lines.slice(0, 3);
+  if (out.length > 2) return [out[0], out.slice(1).join(" ").slice(0, maxChars - 1) + "…"];
+  return out;
 }
 
-function Bottle({ color }) {
-  return <path d="M-3.5 -17h7v7c0 3 5 4 5 9v17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V-1c0-5 5-6 5-9z" fill={color} stroke="#fff" strokeWidth="1.2" />;
+/** Deterministic layout for a given box size. */
+function layout(list, W, H, phone) {
+  const [hero, ...ring] = list;
+  const rMin = phone ? 36 : 44, rMax = phone ? 42 : 54;
+  const labelPad = phone ? 26 : 32; // room outside the ring for the curved source names
+  const rx = W / 2 - rMax - labelPad;
+  const ry = H / 2 - rMax - labelPad;
+  const max = Math.max(...ring.map((x) => x.s), 1), min = Math.min(...ring.map((x) => x.s), max);
+  const zones = ZONES.map((k) => ({ k, items: ring.filter((x) => x.t.kind === k) })).filter((z) => z.items.length);
+  const gap = zones.length > 1 ? 0.22 : 0; // radians between arcs
+  const usable = Math.PI * 2 - gap * zones.length;
+  let a = -Math.PI / 2 - (usable * (zones[0]?.items.length || 0)) / ring.length / 2; // first zone centred on top
+  const nodes = [], arcs = [];
+  for (const z of zones) {
+    const span = (usable * z.items.length) / ring.length;
+    arcs.push({ k: z.k, a0: a, a1: a + span, n: z.items.length });
+    z.items.forEach((x, i) => {
+      const ang = a + ((i + 0.5) * span) / z.items.length;
+      const r = max === min ? (rMin + rMax) / 2 : rMin + ((x.s - min) / (max - min)) * (rMax - rMin);
+      nodes.push({ ...x, x: W / 2 + Math.cos(ang) * rx, y: H / 2 + Math.sin(ang) * ry, r, ang });
+    });
+    a += span + gap;
+  }
+  // no collisions: shrink the ring nodes together until neighbours clear each other
+  let k = 1;
+  for (let i = 0; i < nodes.length; i++) {
+    const p = nodes[i], q = nodes[(i + 1) % nodes.length];
+    if (p === q) continue;
+    const d = Math.hypot(p.x - q.x, p.y - q.y);
+    k = Math.min(k, (d - 10) / (p.r + q.r));
+  }
+  for (const n of nodes) n.r = Math.max(phone ? 32 : 38, n.r * Math.min(1, k));
+  const inner = Math.min(rx, ry) - rMax - 14;
+  const heroR = Math.max(phone ? 48 : 58, Math.min(phone ? 60 : 84, inner));
+  return { hero: hero && { ...hero, x: W / 2, y: H / 2, r: heroR }, nodes, arcs, rx, ry, out: rMax + 17 };
 }
 
-export default function TrendWeb({ trends, picks, hot, onHot, onTrend, onPick }) {
-  const svgRef = useRef(null);
-  const els = useRef({}); // id -> <g>
-  const lineEls = useRef({}); // edge key -> <line>
-  const [hover, setHover] = useState(null);
-  const active = hot || hover;
+const pt = (cx, cy, rx, ry, a) => [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry];
 
-  // ---- graph: top trends (by score), the bottles they back, one centre ----
-  const graph = useMemo(() => {
-    const live = picks.filter((p) => p.cases > 0);
-    const scored = trends.map((t) => ({ t, s: trendScore(t, picks), backs: live.filter((p) => p.trendIds.includes(t.id)).length }))
-      .sort((a, b) => b.s - a.s);
-    const shown = [...scored.filter((x) => x.backs > 0), ...scored.filter((x) => x.backs === 0)].slice(0, 10).sort((a, b) => b.s - a.s);
-    // the middle is the most popular market trend; your own sales sit around it like any other signal
-    const mid = shown.findIndex((x) => x.t.kind !== "you");
-    if (mid > 0) shown.unshift(...shown.splice(mid, 1));
-    const max = shown[0]?.s || 1;
-    const tIds = new Set(shown.map((x) => x.t.id));
-    const nodes = shown.map((x, i) => ({
-      id: x.t.id, type: "trend", t: x.t, r: i === 0 ? 74 : 34 + 20 * (x.s / max), center: i === 0, backs: x.backs,
-    }));
-    const pickNodes = live.filter((p) => p.trendIds.some((id) => tIds.has(id))).sort((a, b) => b.total - a.total).slice(0, 18)
-      .map((p) => ({ id: "p:" + p.sku, type: "pick", p, r: 21 }));
-    const edges = [];
-    for (const n of nodes) if (!n.center) edges.push({ a: nodes[0].id, b: n.id, kind: "spine" });
-    for (const pn of pickNodes) for (const id of pn.p.trendIds) if (tIds.has(id)) edges.push({ a: id, b: pn.id, kind: "back" });
-    // starting layout: trends on a ring, bottles just outside their first trend, everything pulled in so it blooms out
-    nodes.forEach((n, i) => {
-      const a = ((i - 1) / Math.max(1, nodes.length - 1)) * Math.PI * 2 - Math.PI / 2;
-      n.home = n.center ? [CX, CY] : [CX + Math.cos(a) * 185, CY + Math.sin(a) * 160];
-    });
-    const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
-    pickNodes.forEach((pn, i) => {
-      const t = byId[pn.p.trendIds.find((id) => tIds.has(id))];
-      const a = Math.atan2(t.home[1] - CY, t.home[0] - CX) + ((i % 5) - 2) * 0.28;
-      pn.home = [t.home[0] + Math.cos(a) * 95, t.home[1] + Math.sin(a) * 85];
-    });
-    const all = [...nodes, ...pickNodes];
-    for (const n of all) { n.x = CX + (n.home[0] - CX) * 0.15; n.y = CY + (n.home[1] - CY) * 0.15; n.vx = 0; n.vy = 0; n.phase = Math.random() * 6.28; }
-    return { nodes: all, edges, byId: Object.fromEntries(all.map((n) => [n.id, n])) };
-  }, [trends, picks.map((p) => p.sku + p.cases).join()]);
-
-  // which nodes light up for the hovered / selected id
-  const lit = useMemo(() => {
-    if (!active) return null;
-    const s = new Set([active]);
-    for (const e of graph.edges) if (e.kind === "back" && (e.a === active || e.b === active)) { s.add(e.a); s.add(e.b); }
-    return s;
-  }, [active, graph]);
-
-  // ---- the simulation (positions live outside React; one rAF loop writes transforms) ----
-  const drag = useRef(null);
+export default function TrendWeb({ trends, picks, hot, onHot, onTrend }) {
+  const box = useRef(null);
+  const [W, setW] = useState(720);
   useEffect(() => {
-    const { nodes, edges, byId } = graph;
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf, t0 = performance.now();
-    const step = (now) => {
-      const t = now - t0;
-      for (const n of nodes) {
-        if (n.center) { n.vx += (CX - n.x) * 0.08; n.vy += (CY + Math.sin(t / 900) * 6 - n.y) * 0.08; }
-        else { n.vx += (n.home[0] - n.x) * 0.004; n.vy += (n.home[1] - n.y) * 0.004; }
-        if (!still) { n.vx += Math.sin(t / 1300 + n.phase) * 0.05; n.vy += Math.cos(t / 1100 + n.phase) * 0.05; }
-      }
-      for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
-        const a = nodes[i], b = nodes[j];
-        let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.1;
-        const min = a.r + b.r + 10;
-        if (d < min * 1.6) {
-          const f = ((min * 1.6 - d) / d) * 0.06;
-          dx *= f; dy *= f;
-          if (!a.center) { a.vx -= dx; a.vy -= dy; }
-          if (!b.center) { b.vx += dx; b.vy += dy; }
-        }
-      }
-      for (const e of edges) {
-        const a = byId[e.a], b = byId[e.b];
-        const len = e.kind === "spine" ? 185 : 95;
-        const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 0.1;
-        const f = ((d - len) / d) * (e.kind === "spine" ? 0.006 : 0.012);
-        if (!a.center && a.type === "trend" && e.kind === "back") { a.vx += dx * f * 0.3; a.vy += dy * f * 0.3; }
-        b.vx -= dx * f; b.vy -= dy * f;
-      }
-      for (const n of nodes) {
-        if (drag.current?.id === n.id) { n.x = drag.current.x; n.y = drag.current.y; n.vx = n.vy = 0; }
-        else {
-          n.vx *= 0.86; n.vy *= 0.86;
-          n.x = Math.min(W - n.r - 4, Math.max(n.r + 4, n.x + n.vx));
-          n.y = Math.min(H - n.r - 4, Math.max(n.r + 4, n.y + n.vy));
-        }
-        const el = els.current[n.id];
-        if (el) el.setAttribute("transform", `translate(${n.x.toFixed(1)} ${n.y.toFixed(1)})`);
-      }
-      for (const e of edges) {
-        const l = lineEls.current[e.a + ">" + e.b];
-        if (!l) continue;
-        const a = byId[e.a], b = byId[e.b];
-        l.setAttribute("x1", a.x.toFixed(1)); l.setAttribute("y1", a.y.toFixed(1));
-        l.setAttribute("x2", b.x.toFixed(1)); l.setAttribute("y2", b.y.toFixed(1));
-      }
-      raf = requestAnimationFrame(step);
-    };
-    if (still) { for (let i = 0; i < 400; i++) step(t0 + i * 16); cancelAnimationFrame(raf); }
-    else raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
-  }, [graph]);
+    const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
+    ro.observe(box.current);
+    return () => ro.disconnect();
+  }, []);
+  const phone = W < 520;
+  const H = phone ? Math.round(W * 1.08) : Math.round(Math.min(520, Math.max(400, W * 0.62)));
+  const [all, setAll] = useState(false);
+  const [hover, setHover] = useState(null);
 
-  const toSvg = (e) => {
-    const pt = svgRef.current.createSVGPoint();
-    pt.x = e.clientX; pt.y = e.clientY;
-    return pt.matrixTransform(svgRef.current.getScreenCTM().inverse());
-  };
-  const down = (n) => (e) => {
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-    const p = toSvg(e);
-    drag.current = { id: n.id, x: n.x, y: n.y, ox: p.x - n.x, oy: p.y - n.y, sx: p.x, sy: p.y, moved: false };
-  };
-  const move = (e) => {
-    const d = drag.current;
-    if (!d) return;
-    const p = toSvg(e);
-    if (Math.hypot(p.x - d.sx, p.y - d.sy) > 4) d.moved = true;
-    d.x = p.x - d.ox; d.y = p.y - d.oy;
-  };
-  const up = (n) => () => {
-    const d = drag.current;
-    drag.current = null;
-    if (d && !d.moved) (n.type === "trend" ? onTrend(n.t) : onPick(n.p));
-  };
+  const live = picks.filter((p) => p.cases > 0);
+  const scored = useMemo(() => {
+    const list = trends.map((t) => ({ t, s: trendScore(t, picks), backs: live.filter((p) => p.trendIds.includes(t.id)).length }))
+      .sort((a, b) => b.s - a.s);
+    const heroAt = list.findIndex((x) => x.t.kind !== "you"); // the hero is the top market trend
+    if (heroAt > 0) list.unshift(...list.splice(heroAt, 1));
+    return list;
+  }, [trends, picks]);
+  const cap = all ? Math.min(scored.length, 12) : Math.min(scored.length, DEFAULT_MAX);
+  const shown = useMemo(() => scored.slice(0, cap), [scored, cap]);
+  const hidden = scored.length - cap;
+  const { hero, nodes, arcs, rx, ry, out } = useMemo(() => layout(shown, W, H, phone), [shown, W, H, phone]);
+  const bottles = new Set(live.filter((p) => p.trendIds.some((id) => shown.some((x) => x.t.id === id))).map((p) => p.sku)).size;
 
-  const dim = (id) => lit && !lit.has(id);
-  return (
-    <div className="relative">
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full touch-none select-none" onPointerMove={move}
-        role="img" aria-label="Web of trends and the bottles they back">
-        <defs>
-          <radialGradient id="web-bg" cx="50%" cy="50%" r="60%"><stop offset="0%" stopColor="#fff8ee" /><stop offset="100%" stopColor="#fffcf6" stopOpacity="0" /></radialGradient>
-          {graph.nodes.filter((n) => n.type === "pick").map((n) => (
-            <clipPath key={n.id} id={"clip-" + n.p.sku}><circle r={n.r - 2} /></clipPath>
+  // a hovered bottle card lights the trends behind it
+  const hotPick = hot?.startsWith("p:") ? picks.find((p) => "p:" + p.sku === hot) : null;
+  const lit = (id) => hover === id || hot === id || (hotPick && hotPick.trendIds.includes(id));
+
+  const node = (n, i, isHero) => {
+    const color = isHero ? "#4a0b1c" : KIND_COLOR[n.t.kind];
+    const st = statOf(n.t);
+    const fs = isHero ? (phone ? 16 : 20) : phone ? 10 : 11.5;
+    const lines = wrap(n.t.name, Math.max(8, Math.floor((n.r * 1.75) / (fs * 0.55))));
+    const vfs = isHero ? (phone ? 22 : 30) : phone ? 13 : 16;
+    const lfs = isHero ? (phone ? 10 : 12) : phone ? 8 : 9.5;
+    const block = lines.length * (fs + 1) + vfs + lfs + 8 + (isHero ? 14 : 0);
+    const top = -block / 2 + (isHero ? 14 : 0);
+    const statY = top + lines.length * (fs + 1) + vfs + 1;
+    const on = lit(n.t.id);
+    return (
+      <g key={n.t.id} transform={`translate(${n.x} ${n.y})`}>
+        <g className={`tw-node ${on ? "tw-lit" : ""}`} style={{ animationDelay: `${120 + i * 70}ms` }}
+          role="button" tabIndex={0} aria-label={`${n.t.name}: ${st.value} ${st.label}. Show sources`}
+          onPointerEnter={() => { setHover(n.t.id); onHot?.(n.t.id); }} onPointerLeave={() => { setHover(null); onHot?.(null); }}
+          onClick={() => onTrend(n.t)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onTrend(n.t)}>
+          {isHero && <circle r={n.r + 10} fill={color} opacity="0.08" className="tw-halo" />}
+          <circle r={n.r} fill={isHero ? color : "#fffcf6"} stroke={color} strokeWidth={isHero ? 0 : on ? 3 : 2} className="tw-disc" />
+          {isHero && <text textAnchor="middle" y={top - 6} fontSize={phone ? 9 : 10.5} fontWeight="700" letterSpacing="0.14em" fill="#f6e3e6" opacity="0.85">TOP TREND</text>}
+          {lines.map((l, j) => (
+            <text key={j} textAnchor="middle" y={top + (j + 1) * (fs + 1) - 1} fontSize={fs} fontWeight="700" fill={isHero ? "#fffcf6" : "#2b1d17"}>{l}</text>
           ))}
+          <text textAnchor="middle" y={statY} fontSize={vfs} fontWeight="800" fill={isHero ? "#fffcf6" : color}>{st.value}</text>
+          <text textAnchor="middle" y={statY + lfs + 3} fontSize={lfs} fontWeight="600" fill={isHero ? "#f6e3e6" : "#6f5d52"}>{st.label}</text>
+          {n.backs > 0 && (
+            <g transform={`translate(0 ${-n.r})`}>
+              <title>{`Backs ${n.backs} bottle${n.backs === 1 ? "" : "s"} in your order`}</title>
+              <rect x={-15} y={-10} width={30} height={20} rx={10} fill="#fbbf24" stroke="#fffcf6" strokeWidth="2" />
+              <text textAnchor="middle" y={4} fontSize="11" fontWeight="800" fill="#2b1d17">{n.backs}🍾</text>
+            </g>
+          )}
+        </g>
+      </g>
+    );
+  };
+
+  return (
+    <div ref={box}>
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-4">
+        <p className="text-sm font-semibold text-ink">
+          {shown.length} trends backing {bottles} bottle{bottles === 1 ? "" : "s"}
+        </p>
+        {(hidden > 0 || all) && (
+          <button onClick={() => setAll(!all)} className="press rounded-full bg-cream-100 px-3 py-1.5 text-xs font-semibold text-wine-800 ring-1 ring-cream-300 hover:bg-cream-200">
+            {all ? "Show top 8" : `+${hidden} more`}
+          </button>
+        )}
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block select-none" role="img" aria-label={`${shown.length} trends backing ${bottles} bottles`}>
+        <defs>
+          <radialGradient id="tw-bg" cx="50%" cy="50%" r="55%"><stop offset="0%" stopColor="#fbf1f2" /><stop offset="100%" stopColor="#ffffff" stopOpacity="0" /></radialGradient>
         </defs>
-        <rect width={W} height={H} fill="url(#web-bg)" />
-        <circle cx={CX} cy={CY} r="250" fill="none" stroke="#e7d8bc" strokeDasharray="2 8" className="web-orbit" />
-        <circle cx={CX} cy={CY} r="160" fill="none" stroke="#e7d8bc" strokeDasharray="2 6" className="web-orbit web-orbit-rev" />
-
-        {graph.edges.map((e) => {
-          const on = lit && lit.has(e.a) && lit.has(e.b) && e.kind === "back";
-          const color = KIND_COLOR[graph.byId[e.a]?.t?.kind] || "#6b1028";
+        <ellipse cx={W / 2} cy={H / 2} rx={rx} ry={ry} fill="url(#tw-bg)" />
+        {/* source arcs, labelled on the arc */}
+        {arcs.map((z, i) => {
+          const cx = W / 2, cy = H / 2, pad = 0.1;
+          const arc = (rX, rY, from, to) => {
+            const [x0, y0] = pt(cx, cy, rX, rY, from), [x1, y1] = pt(cx, cy, rX, rY, to);
+            return `M${x0} ${y0} A${rX} ${rY} 0 ${Math.abs(to - from) > Math.PI ? 1 : 0} ${to > from ? 1 : 0} ${x1} ${y1}`;
+          };
+          const mid = (z.a0 + z.a1) / 2;
+          const bottom = Math.sin(mid) > 0.25; // read left-to-right: run the label path backwards on the bottom
+          const lo = out + (bottom ? (phone ? 9 : 11) : 0);
+          const id = `tw-lab-${z.k}`;
           return (
-            <line key={e.a + ">" + e.b} ref={(el) => (lineEls.current[e.a + ">" + e.b] = el)}
-              stroke={e.kind === "spine" ? "#d8c4a3" : color}
-              strokeWidth={on ? 2.6 : e.kind === "spine" ? 1.2 : 1.3}
-              strokeOpacity={lit ? (on ? 0.95 : 0.08) : e.kind === "spine" ? 0.7 : 0.35}
-              className={`edge-flow ${on ? "edge-on" : ""}`} />
-          );
-        })}
-
-        {graph.nodes.map((n) => {
-          const isHot = active === n.id;
-          if (n.type === "pick") {
-            return (
-              <g key={n.id} ref={(el) => (els.current[n.id] = el)} className="cursor-pointer"
-                onPointerEnter={() => { setHover(n.id); onHot?.(n.id); }} onPointerLeave={() => { setHover(null); onHot?.(null); }}
-                onPointerDown={down(n)} onPointerUp={up(n)}>
-                <g className={`web-node ${isHot ? "web-node-hot" : ""}`} style={{ opacity: dim(n.id) ? 0.2 : 1 }}>
-                  <circle r={n.r} fill="#fff" stroke={CAT_COLOR[n.p.cat]} strokeWidth={isHot ? 3 : 2} />
-                  {n.p.photo
-                    ? <image href={n.p.photo} x={-n.r} y={-n.r} width={n.r * 2} height={n.r * 2} clipPath={`url(#clip-${n.p.sku})`} preserveAspectRatio="xMidYMid meet" />
-                    : <Bottle color={CAT_COLOR[n.p.cat]} />}
-                  {isHot && (
-                    <g transform={`translate(0 ${n.r + 16})`}>
-                      <rect x={-90} y={-11} width={180} height={22} rx={11} fill="#2b1d17" />
-                      <text textAnchor="middle" y={4} fontSize="11" fontWeight="600" fill="#fffcf6">{n.p.name.length > 30 ? n.p.name.slice(0, 29) + "…" : n.p.name}</text>
-                    </g>
-                  )}
-                </g>
-              </g>
-            );
-          }
-          const lines = wrap(n.t.name, n.center ? 13 : 11);
-          const fs = n.center ? 17 : n.r > 46 ? 13 : 11.5;
-          const color = KIND_COLOR[n.t.kind] || "#6b1028";
-          return (
-            <g key={n.id} ref={(el) => (els.current[n.id] = el)} className="cursor-pointer"
-              onPointerEnter={() => { setHover(n.id); onHot?.(n.id); }} onPointerLeave={() => { setHover(null); onHot?.(null); }}
-              onPointerDown={down(n)} onPointerUp={up(n)}>
-              <g className={`web-node ${isHot ? "web-node-hot" : ""}`} style={{ opacity: dim(n.id) ? 0.25 : 1 }}>
-                {n.center && <circle r={n.r} fill={color} className="web-pulse" />}
-                <circle r={n.r} fill={color} stroke="#fffcf6" strokeWidth="3" className={isHot ? "web-glow" : ""} />
-                {lines.map((l, i) => (
-                  <text key={i} textAnchor="middle" y={(i - (lines.length - 1) / 2) * (fs + 2) - (n.center ? 9 : 5)} fontSize={fs} fontWeight="700" fill="#fffcf6">{l}</text>
-                ))}
-                <text textAnchor="middle" y={((lines.length - 1) / 2) * (fs + 2) + (n.center ? 16 : 10)} fontSize={n.center ? 13 : 10} fontWeight="600" fill="#fffcf6" opacity="0.8">
-                  {n.t.kind === "region" || n.t.kind === "you" ? n.t.stat : n.t.direction === "up" ? `↑ ${n.t.stat}` : n.t.stat}
-                </text>
-                {n.backs > 0 && (
-                  <g transform={`translate(${n.r * 0.72} ${-n.r * 0.72})`}>
-                    <circle r="11" fill="#fbbf24" stroke="#fffcf6" strokeWidth="2" />
-                    <text textAnchor="middle" y="4" fontSize="11" fontWeight="800" fill="#2b1d17">{n.backs}</text>
-                  </g>
-                )}
-              </g>
+            <g key={z.k} className="tw-arc" style={{ animationDelay: `${i * 80}ms` }}>
+              <path d={arc(rx, ry, z.a0 - pad, z.a1 + pad)} fill="none" stroke={KIND_COLOR[z.k]} strokeOpacity="0.28" strokeWidth={phone ? 5 : 7} strokeLinecap="round" />
+              <path id={id} d={bottom ? arc(rx + lo, ry + lo, z.a1 + pad, z.a0 - pad) : arc(rx + lo, ry + lo, z.a0 - pad, z.a1 + pad)} fill="none" />
+              <text fontSize={phone ? 9 : 11} fontWeight="800" letterSpacing="0.14em" fill={KIND_COLOR[z.k]}>
+                <textPath href={`#${id}`} startOffset="50%" textAnchor="middle">{KIND_NAME[z.k].toUpperCase()}</textPath>
+              </text>
             </g>
           );
         })}
+        {nodes.map((n, i) => node(n, i + 1, false))}
+        {hero && node(hero, 0, true)}
       </svg>
-      <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 px-4 pb-1 text-[11px] font-semibold text-muted">
-        {Object.entries(KIND_NAME).filter(([k]) => graph.nodes.some((n) => n.t?.kind === k)).map(([k, label]) => (
-          <span key={k} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full" style={{ background: KIND_COLOR[k] }} />{label}</span>
-        ))}
-      </div>
     </div>
   );
 }
