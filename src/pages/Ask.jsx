@@ -5,7 +5,7 @@ import { cellar } from "../lib/cellar.js";
 import { loadFeedState, useFeed } from "../lib/feedStore.js";
 import { usePay } from "../lib/pay.js";
 import AgentCard from "../components/AgentCard.jsx";
-import PromoCard, { PromoEmail } from "../components/PromoCard.jsx";
+import PromoCard, { PromoEmail, PromoEditor } from "../components/PromoCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
 import DateEditor from "../components/DateEditor.jsx";
 import { ask, TOOL_LABEL } from "../lib/chat.js";
@@ -234,6 +234,9 @@ export default function Ask() {
             setEmailing(null);
           }} />
       )}
+      {editing?.type === "promo" && (
+        <PromoEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
+      )}
       {editing?.type === "order" && (
         <OrderEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
       )}
@@ -283,7 +286,7 @@ function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
       </div>
     );
   }
-  if (card.type === "promo") return <PromoCard card={card} onPush={onApprove} onSkip={onSkip} />;
+  if (card.type === "promo") return <PromoCard card={card} onPush={onApprove} onEdit={onEdit} onSkip={onSkip} />;
   return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onSkip={onSkip} hideBody />;
 }
 

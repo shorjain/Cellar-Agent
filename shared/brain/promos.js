@@ -1,13 +1,13 @@
 // Wines that need to move, with a suggested discount each, as one "promotions" card.
 // A wine qualifies when it has real stock and is slow for that stock (weeks of stock at the recent pace),
 // or sits in a category String sees trending down in NYC, or a nearby shop sells it for less. Items in the
-// current order are excluded. Discounts never take the price under cost + MIN_MARGIN.
+// current order are excluded. Discounts never take a wine's gross margin below MIN_MARGIN.
 // The card carries a ready-to-edit newsletter draft; sending is a demo no-op in the UI.
 import { addDays, r2, fmtDay } from "./util.js";
 
 const WINE = new Set(["wine_red", "wine_white", "rose", "sparkling"]);
 const MIN_STOCK = 6;
-const MIN_MARGIN = 0.2; // sale price >= cost * 1.2
+export const MIN_MARGIN = 0.2; // gross margin floor: (sale - cost) / sale >= 20%
 const MAX_LINES = 5;
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const CAT = { wine_red: "Red", wine_white: "White", rose: "Rosé", sparkling: "Sparkling" };
@@ -41,7 +41,7 @@ export function buildPromo({ catalog, data, signals, competitor, order, today })
     let pct = weeks == null || weeks >= 8 ? 20 : weeks >= 6 ? 15 : 10;
     if (trend) pct += 5;
     let sale = toShelf(p.price * (1 - pct / 100));
-    const floor = (p.cost || 0) * (1 + MIN_MARGIN);
+    const floor = (p.cost || 0) / (1 - MIN_MARGIN);
     while (sale < floor && pct > 5) { pct -= 5; sale = toShelf(p.price * (1 - pct / 100)); }
     if (sale < floor || sale >= p.price) continue;
 
@@ -64,7 +64,7 @@ export function buildPromo({ catalog, data, signals, competitor, order, today })
   const picked = lines.slice(0, MAX_LINES).map(({ score, ...l }) => l);
   if (!picked.length) return null;
   const until = addDays(today, 7);
-  return { lines: picked, cash_tied: picked.reduce((s, l) => s + l.cash_tied, 0), until, email: draftEmail(picked, until) };
+  return { lines: picked, ...promoImpact(picked), until, min_margin: MIN_MARGIN, email: draftEmail(picked, until) };
 }
 
 export function draftEmail(lines, until) {
@@ -98,4 +98,13 @@ export function promoCard(promo, { today, now }) {
     created_at: now,
     status: "pending",
   };
+}
+
+/** The two numbers on the card: cash tied up in these bottles, and their combined gross margin at regular vs
+ *  sale prices (weighted by bottles on hand). */
+export function promoImpact(lines) {
+  let cost = 0, regular = 0, sale = 0;
+  for (const l of lines) { cost += l.stock * (l.cost || 0); regular += l.stock * l.price; sale += l.stock * l.sale_price; }
+  const pct = (rev) => (rev > 0 ? Math.round(((rev - cost) / rev) * 1000) / 10 : null);
+  return { cash_tied: Math.round(cost), margin_before: pct(regular), margin_after: pct(sale) };
 }
