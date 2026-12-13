@@ -116,7 +116,7 @@ const handlers = {
     const b = await brain();
     return {
       today: b.today, starting_balance: b.startingCash, cushion: b.store.cushion_usd,
-      low_point_28d: b.cash.low_point, low_point_45d: b.cash.low_point_45,
+      status: b.cash.status, low_point_28d: b.cash.low_point, low_point_45d: b.cash.low_point_45,
       days: b.cash.days.slice(0, days + 1).map((d) => ({ date: d.date, in: d.inflow, out: Math.round(d.outflow), balance: Math.round(d.balance), invoices_due: d.invoices_due.length })),
       data_sources: dataSources(b),
       note: "in = sales received (after card fees), out = supplier invoices paid on their due date (delivery + 30 days). Rent, payroll and taxes are not tracked. Sample data.",

@@ -27,6 +27,8 @@ test("brain uses the owner's invoices once imported, and the sample flag follows
   assert.deepEqual(after.invoices.map((i) => i.id), ["MY-1"]);
   assert.equal(dataSources(after).invoices, "your file: bills.csv");
   assert.ok(after.cash.days.find((d) => d.date === "2026-12-31").invoices_due.includes("MY-1"));
+  assert.equal(after.cash.status.ok, true); // one small bill, plenty of sales: covered
+  assert.ok(after.cash.status.covered_through >= "2027-01-20");
   const sampleOnly = await brain({ today: "2026-12-12", nowMin: 600, offline: true, sampleOnly: true });
   assert.notDeepEqual(sampleOnly.invoices.map((i) => i.id), ["MY-1"]);
   await clearOwnerData();

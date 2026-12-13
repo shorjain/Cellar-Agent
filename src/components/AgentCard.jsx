@@ -1,5 +1,8 @@
 // One agent card: what the agent wants to do, why, and big Approve / Edit / Skip buttons.
+import { useState } from "react";
 import { usd, fmtDay, daysBetween, todayNY } from "../lib/format.js";
+
+const FIRST = 5;
 
 const TYPE = {
   cash_warning: { label: "Cash guard", chip: "bg-red-100 text-red-800", accent: "border-t-red-600" },
@@ -56,12 +59,19 @@ export default function AgentCard({ card, onApprove, onEdit, onSkip }) {
 
 function Details({ card }) {
   const p = card.payload || {};
-  if (card.type === "order" && p.lines) {
-    const below = (p.by_supplier || []).filter((s) => !s.meets_min);
-    return (
+  if (card.type === "order" && p.lines) return <OrderLines p={p} />;
+  if (card.type === "payment" && p.invoices) return <BillList invoices={p.invoices} />;
+  return <OtherDetails card={card} />;
+}
+
+function OrderLines({ p }) {
+  const [all, setAll] = useState(false);
+  const lines = p.lines.filter((l) => l.cases > 0);
+  const below = (p.by_supplier || []).filter((s) => !s.meets_min);
+  return (
       <div className="mt-4">
         <ul className="divide-y divide-cream-200 rounded-xl bg-cream-100">
-          {p.lines.filter((l) => l.cases > 0).map((l) => (
+          {(all ? lines : lines.slice(0, FIRST)).map((l) => (
             <li key={l.sku} className="flex items-baseline justify-between gap-3 px-3 py-2.5">
               <div className="min-w-0">
                 <div className="truncate font-medium">{l.name}</div>
@@ -73,15 +83,52 @@ function Details({ card }) {
             </li>
           ))}
         </ul>
+        {lines.length > FIRST && (
+          <button onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-wine-700 underline">
+            {all ? "Show fewer" : `Show all ${lines.length} items`}
+          </button>
+        )}
         {below.length > 0 && (
           <p className="mt-2 text-sm text-amber-800">
             Below minimum order: {below.map((s) => `${s.supplier} (${usd(s.total)} of ${usd(s.min_order_usd)})`).join(", ")}
           </p>
         )}
-        {p.cutoff_time && <p className="mt-1 text-sm text-muted">Order cutoff {p.cutoff_time} today</p>}
       </div>
     );
-  }
+}
+
+function BillList({ invoices }) {
+  const [all, setAll] = useState(false);
+  const today = todayNY();
+  return (
+    <div className="mt-4">
+      <ul className="divide-y divide-cream-200 rounded-xl bg-cream-100">
+        {(all ? invoices : invoices.slice(0, FIRST)).map((i) => {
+          const left = daysBetween(today, i.due_on);
+          return (
+            <li key={i.id} className="flex items-baseline justify-between gap-3 px-3 py-2.5">
+              <div className="min-w-0">
+                <div className="truncate font-medium">{i.supplier}</div>
+                <div className={`text-sm ${left <= 1 ? "font-semibold text-red-700" : "text-muted"}`}>
+                  Due {left <= 0 ? "today" : left === 1 ? "tomorrow" : fmtDay(i.due_on)}
+                </div>
+              </div>
+              <div className="shrink-0 font-semibold tabular-nums">{usd(i.amount)}</div>
+            </li>
+          );
+        })}
+      </ul>
+      {invoices.length > FIRST && (
+        <button onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-wine-700 underline">
+          {all ? "Show fewer" : `Show all ${invoices.length} bills`}
+        </button>
+      )}
+    </div>
+  );
+}
+
+function OtherDetails({ card }) {
+  const p = card.payload || {};
   if (card.type === "payment" && p.invoice) {
     const inv = p.invoice;
     const left = daysBetween(todayNY(), inv.due_on);

@@ -5,12 +5,12 @@
       "edit",
       "skip"
     ],
-    "created_at": "2026-12-13T00:09:05.926Z",
+    "created_at": "2026-12-13T00:10:14.981Z",
     "status": "pending",
     "id": "cash-2027-01-10",
     "type": "cash_warning",
     "title": "Cash gets tight on Sun, Jan 10",
-    "body": "10 supplier invoices totalling $66,489 come due the week of Mon, Jan 4, but that week's ~$30,530 of sales leaves only ~$19,250 for suppliers. Money for suppliers bottoms at $4,458 on Sun, Jan 10, under your $5,000 cushion. Missing a 30-day due date puts the store on NY's late-payer list (cash-only buying). Approve and I'll pay every invoice on its due date, not early, and hold non-urgent reorders until Tue, Jan 12.",
+    "body": "10 bills ($66,489) come due the week of Mon, Jan 4, but that week's sales leave only ~$19,250 for suppliers. Approve and I'll pay each bill on its due date (not early) and hold non-urgent reorders until Tue, Jan 12.",
     "amount": 4458.44,
     "payload": {
       "low_point": {
@@ -40,12 +40,12 @@
       "edit",
       "skip"
     ],
-    "created_at": "2026-12-13T00:09:05.926Z",
+    "created_at": "2026-12-13T00:10:14.981Z",
     "status": "pending",
     "id": "order-2026-12-12-20-9627",
     "type": "order",
     "title": "Holiday + NYE order: 20 items, $9,627",
-    "body": "Cheapest distributor for each item that still delivers before it runs out. Approve before 4pm for delivery Mon, Dec 14. Southern Glazer's (NY) $1,604, Skurnik Wines & Spirits $1,169, T. Edward Wines $627, Opici Wines & Spirits $3,918, Breakthru Beverage NY $1,557, Winebow $752. Trimmed so cash never dips below $0 when these invoices come due (lowest $1,326 on Wed, Jan 13). Held back: 4 items.",
+    "body": "Cheapest distributor for each item that still arrives before it runs out. Approve before 4pm for delivery Mon, Dec 14. Kept small enough that supplier money stays above $0 when these bills come due. 4 items held back until cash frees up.",
     "amount": 9626.94,
     "payload": {
       "lines": [
@@ -495,106 +495,123 @@
   {
     "actions": [
       "approve",
-      "edit",
       "skip"
     ],
-    "created_at": "2026-12-13T00:09:05.926Z",
+    "created_at": "2026-12-13T00:10:14.981Z",
     "status": "pending",
-    "id": "pay-INV-25050",
+    "id": "bills-2026-12-12-12-54108",
     "type": "payment",
-    "title": "Pay Southern Glazer's (NY) $9,773 on Thu, Dec 17",
-    "body": "Invoice INV-25050, delivered Tue, Nov 17. Due in 5 days under NY's 30-day rule; I'll pay it on the due date so cash stays in the account longest. Payments are mocked in this demo.",
-    "amount": 9772.79,
+    "title": "This week's bills: 12 invoices",
+    "body": "10 suppliers, due Sat, Dec 12 to Sat, Dec 19. Each one is due 30 days after delivery under NY law. Approve once and I'll pay them all. Payments are mocked in this demo.",
+    "amount": 54108,
     "payload": {
-      "invoice": {
-        "id": "INV-25050",
-        "supplier": "Southern Glazer's (NY)",
-        "amount": 9772.79,
-        "delivered_on": "2026-11-17",
-        "due_on": "2026-12-17",
-        "status": "scheduled"
-      },
-      "pay_on": "2026-12-17"
+      "invoices": [
+        {
+          "id": "INV-25044",
+          "supplier": "Republic National (RNDC)",
+          "amount": 4156.72,
+          "delivered_on": "2026-11-12",
+          "due_on": "2026-12-12",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25045",
+          "supplier": "Polaner Selections",
+          "amount": 2637.52,
+          "delivered_on": "2026-11-12",
+          "due_on": "2026-12-12",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25046",
+          "supplier": "T. Edward Wines",
+          "amount": 2789.35,
+          "delivered_on": "2026-11-13",
+          "due_on": "2026-12-13",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25047",
+          "supplier": "Opici Wines & Spirits",
+          "amount": 2602.34,
+          "delivered_on": "2026-11-13",
+          "due_on": "2026-12-13",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25048",
+          "supplier": "Skurnik Wines & Spirits",
+          "amount": 4939.46,
+          "delivered_on": "2026-11-16",
+          "due_on": "2026-12-16",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25049",
+          "supplier": "Lauber Imports",
+          "amount": 2453.4,
+          "delivered_on": "2026-11-16",
+          "due_on": "2026-12-16",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25050",
+          "supplier": "Southern Glazer's (NY)",
+          "amount": 9772.79,
+          "delivered_on": "2026-11-17",
+          "due_on": "2026-12-17",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25051",
+          "supplier": "Breakthru Beverage NY",
+          "amount": 3225.55,
+          "delivered_on": "2026-11-17",
+          "due_on": "2026-12-17",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25052",
+          "supplier": "Empire Merchants",
+          "amount": 6810.21,
+          "delivered_on": "2026-11-18",
+          "due_on": "2026-12-18",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25053",
+          "supplier": "Winebow",
+          "amount": 4140.79,
+          "delivered_on": "2026-11-18",
+          "due_on": "2026-12-18",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25054",
+          "supplier": "Republic National (RNDC)",
+          "amount": 6419.53,
+          "delivered_on": "2026-11-19",
+          "due_on": "2026-12-19",
+          "status": "scheduled"
+        },
+        {
+          "id": "INV-25055",
+          "supplier": "Polaner Selections",
+          "amount": 4160.59,
+          "delivered_on": "2026-11-19",
+          "due_on": "2026-12-19",
+          "status": "scheduled"
+        }
+      ],
+      "week_end": "2026-12-19"
     }
   },
   {
     "actions": [
       "approve",
-      "edit",
       "skip"
     ],
-    "created_at": "2026-12-13T00:09:05.926Z",
-    "status": "pending",
-    "id": "pay-INV-25052",
-    "type": "payment",
-    "title": "Pay Empire Merchants $6,810 on Fri, Dec 18",
-    "body": "Invoice INV-25052, delivered Wed, Nov 18. Due in 6 days under NY's 30-day rule; I'll pay it on the due date so cash stays in the account longest. Payments are mocked in this demo.",
-    "amount": 6810.21,
-    "payload": {
-      "invoice": {
-        "id": "INV-25052",
-        "supplier": "Empire Merchants",
-        "amount": 6810.21,
-        "delivered_on": "2026-11-18",
-        "due_on": "2026-12-18",
-        "status": "scheduled"
-      },
-      "pay_on": "2026-12-18"
-    }
-  },
-  {
-    "actions": [
-      "approve",
-      "edit",
-      "skip"
-    ],
-    "created_at": "2026-12-13T00:09:05.926Z",
-    "status": "pending",
-    "id": "pay-INV-25054",
-    "type": "payment",
-    "title": "Pay Republic National (RNDC) $6,420 on Sat, Dec 19",
-    "body": "Invoice INV-25054, delivered Thu, Nov 19. Due in 7 days under NY's 30-day rule; I'll pay it on the due date so cash stays in the account longest. Payments are mocked in this demo.",
-    "amount": 6419.53,
-    "payload": {
-      "invoice": {
-        "id": "INV-25054",
-        "supplier": "Republic National (RNDC)",
-        "amount": 6419.53,
-        "delivered_on": "2026-11-19",
-        "due_on": "2026-12-19",
-        "status": "scheduled"
-      },
-      "pay_on": "2026-12-19"
-    }
-  },
-  {
-    "actions": [
-      "approve",
-      "skip"
-    ],
-    "created_at": "2026-12-13T00:09:05.926Z",
-    "status": "pending",
-    "id": "trend-beer-web",
-    "type": "trend",
-    "title": "Beer is moving in NYC",
-    "body": "Beer: 29 mentions across 7 of 12 NYC bar/retailer/forum pages (26% of drink talk vs 11% expected from normal chatter + your sales mix)",
-    "payload": {
-      "signal": {
-        "category": "beer",
-        "score": 0.41,
-        "reason": "Beer: 29 mentions across 7 of 12 NYC bar/retailer/forum pages (26% of drink talk vs 11% expected from normal chatter + your sales mix)",
-        "source_url": "https://www.yelp.com/search?find_desc=Wine+Bars&find_loc=Chipotle+Mexican+Grill+-+200+Varick+-+between+Houston+%26+King%2C+200+Varick+St%2C+New+York%2C+NY",
-        "scraped_at": "2026-12-12T22:19:42.028Z",
-        "source": "web"
-      }
-    }
-  },
-  {
-    "actions": [
-      "approve",
-      "skip"
-    ],
-    "created_at": "2026-12-13T00:09:05.926Z",
+    "created_at": "2026-12-13T00:10:14.981Z",
     "status": "pending",
     "id": "comp-SPR-004-104.99",
     "type": "trend",
@@ -627,12 +644,12 @@
       "approve",
       "skip"
     ],
-    "created_at": "2026-12-13T00:09:05.926Z",
+    "created_at": "2026-12-13T00:10:14.981Z",
     "status": "pending",
     "id": "rain-2026-12-14",
     "type": "info",
     "title": "Rain Mon, Dec 14: walk-ins down ~49%",
-    "body": "Open-Meteo shows a 99% chance of rain (25.2 mm). On rainy days like this your walk-ins have run about half of normal, so I forecast $3,167 walk-in and $1,346 online. Good day for a delivery promo.",
+    "body": "99% chance of rain (Open-Meteo). On days like this your walk-ins drop by about half, so I expect $3,167 walk-in and $1,346 online. Good day to push delivery.",
     "payload": {
       "source": "open-meteo",
       "forecast_day": {

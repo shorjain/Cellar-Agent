@@ -17,7 +17,7 @@ const out = {
   "cash.json": {
     sample: true, generated_at: at, today: b.today, starting_balance: b.startingCash, daily_opex: 0,
     cushion: b.store.cushion_usd, fixed_outflows: [],
-    days: b.cash.days, low_point: b.cash.low_point, low_point_45: b.cash.low_point_45,
+    status: b.cash.status, days: b.cash.days, low_point: b.cash.low_point, low_point_45: b.cash.low_point_45,
     invoices: [...b.invoices.filter((i) => i.status === "paid" && i.due_on >= addDays(b.today, -14)), ...open.filter((i) => i.due_on <= b.cash.end)], later: open.filter((i) => i.due_on > b.cash.end), cards: b.cards, data_sources: ds,
   },
   "suggest_order.json": { sample: true, generated_at: at, today: b.today, ...b.order, card: b.cards.find((c) => c.type === "order") || null },

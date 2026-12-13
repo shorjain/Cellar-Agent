@@ -39,9 +39,11 @@ export function useFeed(baseCards) {
         const keep = s.invoices.filter((i) => i.source_card !== card.id);
         return patchCard({ ...s, invoices: [...keep, ...created] }, card.id, { status: "approved", invoiceIds: created.map((i) => i.id) });
       }
-      if (card.type === "payment" && card.payload?.invoice) {
-        const inv = card.payload.invoice;
-        return patchCard({ ...s, invoiceStatus: { ...s.invoiceStatus, [inv.id]: "approved" } }, card.id, { status: "approved" });
+      const invs = card.type === "payment" ? card.payload?.invoices || (card.payload?.invoice ? [card.payload.invoice] : []) : [];
+      if (invs.length) {
+        const invoiceStatus = { ...s.invoiceStatus };
+        for (const inv of invs) invoiceStatus[inv.id] = "approved";
+        return patchCard({ ...s, invoiceStatus }, card.id, { status: "approved" });
       }
       return patchCard(s, card.id, { status: "approved" });
     });
@@ -61,7 +63,7 @@ export function useFeed(baseCards) {
     (card) =>
       setState((s) => {
         const invoiceStatus = { ...s.invoiceStatus };
-        if (card.type === "payment" && card.payload?.invoice) delete invoiceStatus[card.payload.invoice.id];
+        if (card.type === "payment") for (const inv of card.payload?.invoices || (card.payload?.invoice ? [card.payload.invoice] : [])) delete invoiceStatus[inv.id];
         return patchCard(
           { ...s, invoices: s.invoices.filter((i) => i.source_card !== card.id), invoiceStatus },
           card.id,
