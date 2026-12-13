@@ -9,6 +9,25 @@ const fmt = (n, d = 1) => (Math.round(n * 10 ** d) / 10 ** d).toLocaleString("en
 const usd2 = (n) => `$${n.toFixed(2)}`;
 const KIND = { nearby: "Nearby shop", press: "Trade press", social: "Reddit" };
 
+/** Time: when the shelf runs out at the forecast pace. */
+function RunsOut({ d }) {
+  const cls = d == null ? "bg-cream-200 text-muted" : d <= 7 ? "bg-red-100 text-red-800" : d <= 14 ? "bg-amber-100 text-amber-900" : "bg-cream-200 text-muted";
+  const txt = d == null ? "lasts 6+ wks" : d === 0 ? "out now" : d <= 1 ? "out tomorrow" : d < 21 ? `out in ${d} days` : `out in ${Math.round(d / 7)} wks`;
+  return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${cls}`}>⏱ {txt}</span>;
+}
+
+/** The shelf facts the card leaves out: stock, when it runs out, and what a bottle costs. */
+function Facts({ ctx, it }) {
+  const pill = "rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums";
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className={pill}>{it.stock} on hand{it.incoming ? ` (${it.incoming} on order)` : ""}</span>
+      <RunsOut d={runsOutIn(ctx, it)} />
+      <span className={pill}>cost ${it.cost.toFixed(2)} / btl</span>
+    </div>
+  );
+}
+
 /** One line of the math: what it is on the left, the number on the right, a plain-English note under it. */
 function Step({ n, label, value, note, tone = "text-ink" }) {
   return (
@@ -115,7 +134,7 @@ export default function WhyPanel({ ctx, it, cases, onClose }) {
   return (
     <div className="fade flex min-w-0 flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0 flex-1"><Verdict ctx={ctx} it={it} v={v} /></div>
+        <div className="min-w-0 flex-1 space-y-2"><Verdict ctx={ctx} it={it} v={v} /><Facts ctx={ctx} it={it} /></div>
         <button onClick={onClose} aria-label="Close" className="press grid h-8 w-8 shrink-0 place-items-center rounded-full text-muted ring-1 ring-cream-300 hover:bg-cream-100">✕</button>
       </div>
       <div className="grid min-w-0 gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
@@ -126,7 +145,7 @@ export default function WhyPanel({ ctx, it, cases, onClose }) {
         <section className="min-w-0">
           <h4 className="mb-1.5 text-[11px] font-bold uppercase tracking-wide text-muted">What the agent found{it.why?.region ? ` on ${it.why.region}` : ""}</h4>
           <News ctx={ctx} it={it} />
-          <p className="mt-2 text-[11px] text-muted">From String reads of nearby shops, trade press and Reddit{ctx.sample ? ", run against Sample data sales" : ""}.</p>
+          <p className="mt-2 text-[11px] text-muted">From String reads of nearby shops, trade press and Reddit.</p>
         </section>
       </div>
     </div>

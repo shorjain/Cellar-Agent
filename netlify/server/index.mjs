@@ -9,6 +9,7 @@
 import { getStore } from "@netlify/blobs";
 import { createTransfer, statusAt, MODE } from "./payments.mjs";
 import { answer, cleanHistory, hasModel } from "./chat.mjs";
+import { answerStock } from "./stock-chat.mjs";
 import { addInvoice, removeInvoice } from "./chat-ui.mjs";
 import { readStore } from "../../shared/store-profile.js";
 import { readInvoiceDoc } from "./read-invoice.mjs";
@@ -175,7 +176,9 @@ async function chat(req) {
         try { c.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)); } catch { /* client left */ }
       };
       try {
-        await answer(history, send);
+        // Stock up sends its cart: the agent there talks about (and edits) the order being built
+        if (body.stock) await answerStock(history, body.stock, send, { hasModel });
+        else await answer(history, send);
       } catch (e) {
         send("error", { message: "Something went wrong. Try again." });
         console.error("[chat]", e);

@@ -1,6 +1,7 @@
 // Stock up (route /restock): the whole catalog as a shop. Search and sort the wines, add cases, and the meter on top shows what the
 // order does: does it sell back before its bills are due (net-30), and does the balance stay above the cushion.
-// Each card carries two numbers: when the shelf runs out (time) and what the next case earns by its bill day (money).
+// Each card is kept simple: the bottle, its trend, its price and what the next case earns by its bill day. Stock,
+// when it runs out and the math behind the number live behind the card's ⓘ (WhyPanel).
 // All scoring is shared/brain/shop.js, re-run in the browser on every click. The meter only moves on a click
 // (no hover preview: a ghost "one more case" under the pointer made the chart jump after every add).
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -10,8 +11,12 @@ import { meter, nextCase, bestOrder, runsOutIn } from "../../shared/brain/shop.j
 import OrderMeter, { money, day } from "../components/OrderMeter.jsx";
 import { photoOf, CAT_COLOR } from "../lib/picks.js";
 import WhyPanel from "../components/WhyPanel.jsx";
+import AppBar from "../components/AppBar.jsx";
+import AgentChat from "../components/AgentChat.jsx";
 import { usePay } from "../lib/pay.js";
-import { placeOrder, placedOrders, withPlaced, owedSummary, ORDERS_EVENT } from "../lib/placedOrders.js";
+import { shopName } from "../lib/shop.js";
+import { shopImage } from "../../shared/shop-identity.js";
+import { placeOrder, withPlaced, owedSummary, ORDERS_EVENT } from "../lib/placedOrders.js";
 
 const SORTS = [
   { id: "best", label: "Best value" },
@@ -36,13 +41,6 @@ function Bottle({ it, className = "h-28" }) {
   );
 }
 
-/** Time: when the shelf runs out at the forecast pace. */
-function RunsOut({ d }) {
-  const cls = d == null ? "bg-cream-200 text-muted" : d <= 7 ? "bg-red-100 text-red-800" : d <= 14 ? "bg-amber-100 text-amber-900" : "bg-cream-200 text-muted";
-  const txt = d == null ? "lasts 6+ wks" : d === 0 ? "out now" : d <= 1 ? "out tomorrow" : d < 21 ? `out in ${d} days` : `out in ${Math.round(d / 7)} wks`;
-  return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold ${cls}`}>⏱ {txt}</span>;
-}
-
 /** Money: what the next case does by its bill day. */
 function NextValue({ v }) {
   if (v.covered) return <span className="text-xs font-semibold text-muted">already covered</span>;
@@ -56,7 +54,6 @@ function NextValue({ v }) {
 
 function Card({ it, ctx, cases, onAdd, onRemove, open, onToggle }) {
   const v = nextCase(ctx, it, cases);
-  const out = runsOutIn(ctx, it);
   const trend = Math.round(it.trend * 100);
   const ref = useRef(null);
   useEffect(() => { if (open) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [open]);
@@ -64,19 +61,19 @@ function Card({ it, ctx, cases, onAdd, onRemove, open, onToggle }) {
     <div className={`flex flex-col ${open ? "self-start sm:sticky sm:top-72" : "h-full"}`}>
       <div className="relative grid h-32 place-items-center rounded-xl bg-cream-100">
         <Bottle it={it} />
+        <button onClick={onToggle} aria-expanded={open} aria-label={open ? `Hide why for ${it.name}` : `Why ${it.name} scores this way`} title="Why: the math and the news"
+          className={`press absolute bottom-2 left-2 grid h-7 w-7 place-items-center rounded-full shadow-sm ring-1 ${open ? "bg-wine-800 text-white ring-wine-800" : "bg-white text-wine-800 ring-cream-300 hover:bg-wine-50"}`}>
+          <svg viewBox="0 0 20 20" className="h-4 w-4" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M10 9v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="10" cy="6.2" r="1.2" fill="currentColor" /></svg>
+        </button>
         {cases > 0 && <span className="pop absolute left-2 top-2 rounded-full bg-wine-800 px-2 py-0.5 text-[11px] font-bold text-white">{cases} cs</span>}
         {Math.abs(trend) >= 5 && (
-          <span title={it.trend_reason || ""} className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[11px] font-bold ${trend > 0 ? "bg-emerald-100 text-emerald-900" : "bg-cream-200 text-muted"}`}>
-            {trend > 0 ? "▲" : "▼"} {Math.abs(trend)}%
+          <span title={`Demand ${trend > 0 ? "+" : "−"}${Math.abs(trend)}% from trends${it.trend_reason ? `: ${it.trend_reason}` : ""}`} className={`absolute right-2 top-2 rounded-full px-2 py-0.5 text-[11px] font-bold ${trend > 0 ? "bg-emerald-100 text-emerald-900" : "bg-cream-200 text-muted"}`}>
+            {trend > 0 ? "▲" : "▼"} {Math.abs(trend)}% trend
           </span>
         )}
       </div>
       <p className="mt-2 line-clamp-2 h-[2.1rem] text-[13px] font-semibold leading-[1.05rem] text-ink" title={it.name}>{it.name}</p>
-      <p className="mt-0.5 text-[11px] text-muted tabular-nums">${it.price.toFixed(2)} · cost ${it.cost.toFixed(2)} · {it.case_size}/cs</p>
-      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-        <span className="rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-semibold text-ink tabular-nums">{it.stock} on hand</span>
-        <RunsOut d={out} />
-      </div>
+      <p className="mt-0.5 text-[11px] text-muted tabular-nums">${it.price.toFixed(2)} · {it.case_size} per case</p>
       <div className="mt-auto flex items-center justify-between gap-2 pt-3">
         <NextValue v={v} />
         <div className="flex items-center gap-1">
@@ -88,11 +85,6 @@ function Card({ it, ctx, cases, onAdd, onRemove, open, onToggle }) {
             className={`press grid h-8 min-w-8 place-items-center rounded-full px-2 text-lg font-bold text-white shadow-sm ${v.covered ? "bg-cream-300 text-muted hover:bg-muted hover:text-white" : "bg-wine-800 hover:bg-wine-900"}`}>+</button>
         </div>
       </div>
-      <button onClick={onToggle} aria-expanded={open}
-        className={`press mt-2 flex h-8 items-center justify-center gap-1.5 rounded-full text-[12px] font-semibold ${open ? "bg-wine-800 text-white" : "bg-cream-100 text-wine-800 hover:bg-cream-200"}`}>
-        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M10 9v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="10" cy="6.2" r="1.2" fill="currentColor" /></svg>
-        {open ? "Hide the why" : it.why?.news?.length ? "Why · math + news" : "Why · the math"}
-      </button>
     </div>
   );
   return (
@@ -159,7 +151,6 @@ function Cart({ ctx, m, setCases, onApprove, placed }) {
           className="press mt-3 h-11 w-full rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 disabled:bg-cream-300 disabled:text-muted">
           {m.state === "short" ? "Trim to cover your bills" : m.cases ? `Approve & place order · ${money(m.bill)}` : "Approve order"}
         </button>
-        <p className="mt-2 text-center text-[11px] text-muted">Demo: approving places the order here only. Nothing goes to a distributor; payments are mocked.</p>
       </div>
     </aside>
   );
@@ -177,7 +168,7 @@ function Placed({ o, className = "mt-3" }) {
   );
 }
 
-export default function Order() {
+export default function Order({ status }) {
   const [raw, setRaw] = useState(null); // the server's picture of the shop
   const [ordersV, setOrdersV] = useState(0); // bumps when an order is placed (here or in another tab)
   const pay = usePay();
@@ -187,6 +178,7 @@ export default function Order() {
   const [cat, setCat] = useState("all");
   const [shown, setShown] = useState(PAGE);
   const [placed, setPlaced] = useState(null); // the order just placed
+  const [lastAdded, setLastAdded] = useState(null); // the wine the owner just added (the agent may comment on it)
   const [why, setWhy] = useState(null); // sku whose "why" panel is open
   useEffect(() => { cellar.shop().then(setRaw); }, []);
   useEffect(() => {
@@ -196,7 +188,6 @@ export default function Order() {
   }, []);
   // bills already placed or paid in this app, and wine already on order, change what the next order can do
   const ctx = useMemo(() => (raw && raw.items ? withPlaced(raw, pay.byInvoice) : raw), [raw, pay.byInvoice, ordersV]); // eslint-disable-line react-hooks/exhaustive-deps
-  const nPlaced = useMemo(() => placedOrders().length, [ordersV]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ready = ctx && !ctx.empty && !ctx.offline && ctx.items;
   const best = useMemo(() => (ready ? bestOrder(ctx) : {}), [ctx]);
@@ -223,7 +214,7 @@ export default function Order() {
   }, [ctx, q, sort, cat, sortTick]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => setShown(PAGE), [q, sort, cat]);
 
-  const setCases = (sku, n) => { setPlaced(null); setCart((c) => { const x = { ...c }; if (n > 0) x[sku] = n; else delete x[sku]; return x; }); };
+  const setCases = (sku, n) => { setPlaced(null); if (n > (cart[sku] || 0)) setLastAdded(sku); setCart((c) => { const x = { ...c }; if (n > 0) x[sku] = n; else delete x[sku]; return x; }); };
   const fillBest = () => { setPlaced(null); setCart({ ...best }); setSort("best"); setSortTick((t) => t + 1); };
   const isBest = ready && JSON.stringify(Object.entries(cart).sort()) === JSON.stringify(Object.entries(best).sort());
 
@@ -233,7 +224,7 @@ export default function Order() {
       <main className="mx-auto grid min-h-dvh max-w-md place-items-center p-6 text-center">
         <div>
           <p className="text-ink">{ctx.offline ? "Can't reach the shop's numbers right now." : "Add your sales and supplier invoices to stock up from here."}</p>
-          <button onClick={() => navigate(ctx.offline ? "/home" : "/onboarding")} className="press mt-4 h-10 rounded-full bg-wine-800 px-5 text-sm font-semibold text-white">{ctx.offline ? "Back home" : "Add your files"}</button>
+          <button onClick={() => (ctx.offline ? location.reload() : navigate("/onboarding"))} className="press mt-4 h-10 rounded-full bg-wine-800 px-5 text-sm font-semibold text-white">{ctx.offline ? "Try again" : "Add your files"}</button>
         </div>
       </main>
     );
@@ -243,37 +234,40 @@ export default function Order() {
   const owed = owedSummary(ctx.invoices);
   const room = Math.round(emptyM.low.balance - ctx.cushion);
   const scale = 1.08 * Math.max(bestM.bill, bestM.back, m.bill, m.back, 1);
+  // the shop this is for: its name from onboarding/landing (the catalog is Some Good Wine's), with its photo when we have one
+  const name = shopName(status) || "Some Good Wine";
+  const photo = shopImage(status?.profile, name);
   return (
     <main className="mx-auto min-h-dvh max-w-7xl px-3 pb-28 pt-4 md:px-6 lg:pb-16">
-      <header className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <button onClick={() => navigate("/home")} aria-label="Back home" className="press grid h-9 w-9 place-items-center rounded-full text-wine-800 ring-1 ring-cream-300 hover:bg-cream-200">←</button>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-wine-900">Stock up</h1>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          {/* what's already owed: it doesn't change a case's own payback, it limits how much you can buy */}
-          <button onClick={() => navigate("/pay")} title="Every open bill, paid on its due date, is already in the cash line below"
-            className="press flex items-center gap-3 rounded-full bg-white px-4 py-1.5 text-left shadow-sm ring-1 ring-cream-300 hover:bg-cream-50">
-            <span className="text-[12px] leading-tight text-muted">
-              You owe <b className="text-ink tabular-nums">{money(owed.total)}</b> on {owed.count} bill{owed.count === 1 ? "" : "s"}
-              {owed.next && <><br />next <b className="text-ink tabular-nums">{money(owed.next.amount)}</b> due {day(owed.next.due_on)}</>}
-            </span>
-            <span className="h-7 w-px bg-cream-300" />
-            <span className="text-[12px] leading-tight text-muted">
-              {room >= 0 ? <>Room to buy <b className="text-emerald-700 tabular-nums">{money(room)}</b></> : <>Short <b className="text-red-700 tabular-nums">{money(-room)}</b></>}
-              <br />{room >= 0 ? `before cash bottoms out ${day(emptyM.low.date)}` : `on ${day(emptyM.low.date)}, before buying`}
-            </span>
-            <span className="text-sm font-bold text-wine-800">Pay →</span>
-          </button>
-          <button onClick={() => navigate("/orders")} className="press relative h-10 rounded-full bg-white px-4 text-sm font-semibold text-wine-800 shadow-sm ring-1 ring-cream-300 hover:bg-cream-50">
-            Orders
-            {nPlaced > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-wine-800 px-1 text-[10px] font-bold text-white">{nPlaced}</span>}
-          </button>
+      <AppBar />
+      <header className="relative isolate overflow-hidden rounded-3xl bg-wine-950 text-cream-50 shadow-sm">
+        {photo && <img src={photo.url} alt={photo.alt || `Inside ${name}`} className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[center_55%] sm:w-2/3" />}
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-wine-950 via-wine-950/85 to-wine-950/20" />
+        <div className="px-5 py-6 sm:px-7 sm:py-8">
+          <h1 className="font-display text-3xl leading-tight sm:text-4xl">{name}</h1>
+          {photo?.source && <a href={photo.source} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs font-medium text-cream-200 underline decoration-white/40 underline-offset-4 hover:text-white">Visit your shop ↗</a>}
         </div>
       </header>
+      <div className="mb-2 mt-4 flex flex-wrap items-center justify-between gap-3">
+        <h2 className="font-display text-2xl font-bold tracking-tight text-wine-900">Stock up</h2>
+        {/* what's already owed: it doesn't change a case's own payback, it limits how much you can buy */}
+        <button onClick={() => navigate("/pay")} title="Every open bill, paid on its due date, is already in the cash line below"
+          className="press flex items-center gap-3 rounded-full bg-white px-4 py-1.5 text-left shadow-sm ring-1 ring-cream-300 hover:bg-cream-50">
+          <span className="text-[12px] leading-tight text-muted">
+            You owe <b className="text-ink tabular-nums">{money(owed.total)}</b> on {owed.count} bill{owed.count === 1 ? "" : "s"}
+            {owed.next && <><br />next <b className="text-ink tabular-nums">{money(owed.next.amount)}</b> due {day(owed.next.due_on)}</>}
+          </span>
+          <span className="h-7 w-px bg-cream-300" />
+          <span className="text-[12px] leading-tight text-muted">
+            {room >= 0 ? <>Room to buy <b className="text-emerald-700 tabular-nums">{money(room)}</b></> : <>Short <b className="text-red-700 tabular-nums">{money(-room)}</b></>}
+            <br />{room >= 0 ? `before cash bottoms out ${day(emptyM.low.date)}` : `on ${day(emptyM.low.date)}, before buying`}
+          </span>
+          <span className="text-sm font-bold text-wine-800">Pay →</span>
+        </button>
+      </div>
 
       <div className="sticky top-0 z-20 -mx-3 bg-cream-100/90 px-3 pb-3 pt-1 backdrop-blur md:-mx-6 md:px-6">
-        <OrderMeter m={m} preview={null} scale={scale} maxMissed={emptyM.missed} sample={ctx.sample}
+        <OrderMeter m={m} preview={null} scale={scale} maxMissed={emptyM.missed}
           onBest={fillBest} onClear={() => { setCart({}); setSortTick((t) => t + 1); }} isBest={isBest} />
       </div>
 
@@ -286,14 +280,14 @@ export default function Order() {
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search 300 wines…"
                 className="h-10 w-full rounded-full bg-white pl-9 pr-4 text-sm text-ink shadow-sm ring-1 ring-cream-300 outline-none focus:ring-2 focus:ring-wine-700" />
             </label>
-            <div className="no-scrollbar flex gap-1 overflow-x-auto">
+            <div className="no-scrollbar -my-1 flex gap-1 overflow-x-auto p-1">
               {CATS.map((c) => (
                 <button key={c.id} onClick={() => setCat(c.id)}
                   className={`press h-9 shrink-0 rounded-full px-3 text-xs font-semibold ${cat === c.id ? "bg-ink text-cream-50" : "bg-white text-ink ring-1 ring-cream-300 hover:bg-cream-200"}`}>{c.label}</button>
               ))}
             </div>
           </div>
-          <div className="no-scrollbar mt-2 flex items-center gap-1 overflow-x-auto">
+          <div className="no-scrollbar -mx-1 mt-1 flex items-center gap-1 overflow-x-auto p-1">
             <button onClick={fillBest} disabled={isBest || !bestM.cases} title="Fill the cart with the agent's order: every case that sells before its bill, while cash stays above your cushion"
               className="press mr-2 h-8 shrink-0 rounded-full bg-emerald-700 px-3 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 disabled:bg-emerald-100 disabled:text-emerald-900">
               {!bestM.cases ? "Agent's pick: nothing more pays off now" : isBest ? "✓ Agent's pick in cart" : `★ Add agent's pick · ${bestM.cases} cs`}
@@ -303,7 +297,7 @@ export default function Order() {
               <button key={s.id} onClick={() => setSort(s.id)}
                 className={`press h-8 shrink-0 rounded-full px-3 text-xs font-semibold ${sort === s.id ? "bg-wine-800 text-white" : "text-ink ring-1 ring-cream-300 hover:bg-cream-200"}`}>{s.label}</button>
             ))}
-            <span className="ml-auto shrink-0 pl-2 text-[11px] text-muted">{order.length} wines · {ctx.matched} of {ctx.total} matched to sales{ctx.sample ? " · Sample data" : ""}</span>
+            <span className="ml-auto shrink-0 pl-2 text-[11px] text-muted">{order.length} wines · {ctx.matched} of {ctx.total} matched to sales</span>
           </div>
 
           <div className="mt-3 grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4"
@@ -326,6 +320,9 @@ export default function Order() {
           <Cart ctx={ctx} m={m} setCases={setCases} placed={placed} onApprove={approve} />
         </div>
       </div>
+
+      <AgentChat ctx={ctx} cart={cart} m={m} bestM={bestM} placed={placed} lastAdded={lastAdded} shop={name}
+        setCart={(c) => { setPlaced(null); setLastAdded(null); setCart({ ...c }); setSortTick((t) => t + 1); }} onApprove={approve} raised={m.cases > 0 || !!placed} />
 
       {/* phones: the cart sits below 300 wines, so approve lives in a bar at the bottom */}
       {(m.cases > 0 || placed) && (

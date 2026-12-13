@@ -8,6 +8,7 @@ import { pickRail } from "../../netlify/server/payments.mjs";
 import { usd, fmtDay } from "../lib/format.js";
 import EmptyState, { notReady } from "../components/EmptyState.jsx";
 import { navigate } from "../App.jsx";
+import AppBar from "../components/AppBar.jsx";
 
 export default function Pay() {
   const [cash, setCash] = useState(null);
@@ -39,13 +40,14 @@ export default function Pay() {
   };
 
   return (
-    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-12 pt-6">
+    <main className="mx-auto min-h-dvh max-w-5xl px-4 pb-12 pt-4 md:px-6">
+      <AppBar className="mb-6" />
+      <div className="mx-auto max-w-xl">
       <header className="flex items-center justify-between gap-2">
         <div>
-          <button onClick={() => navigate("/home")} className="text-sm font-semibold text-wine-700">‹ Home</button>
+          <button onClick={() => navigate("/orders")} className="text-sm font-semibold text-wine-700">‹ Orders</button>
           <h1 className="font-display text-3xl text-wine-950">Bills</h1>
         </div>
-        <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">Sandbox · no money moves</span>
       </header>
       {blocked && <EmptyState data={blocked} />}
 
@@ -141,14 +143,9 @@ export default function Pay() {
       )}
 
       <footer className="mt-12 space-y-3 text-center text-sm text-muted">
-        <p>Payments run in a sandbox. No money moves.</p>
-        <label className="flex items-center justify-center gap-2">
-          <input type="checkbox" checked={bounceNext} onChange={(e) => setBounceNext(e.target.checked)} className="h-5 w-5 accent-red-700" />
-          Demo: make the next payment bounce
-        </label>
         <button onClick={pay.reset} className="underline">Reset payments</button>
-        {pay.ready && <p className="text-xs">{pay.server ? "Live via Netlify Server" : "Offline demo mode"}</p>}
       </footer>
+      </div>
     </main>
   );
 }

@@ -132,7 +132,7 @@ function Connectors({ title, names, what }) {
           </button>
         ))}
       </div>
-      {picked && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">Connecting {picked} is coming soon. For now, upload a file or load the sample {what}.</p>}
+      {picked && <p className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900">Connecting {picked} is coming soon. For now, upload a file.</p>}
     </section>
   );
 }
@@ -146,8 +146,8 @@ function SampleButton({ kind, disabled, onSaved }) {
     try {
       const file = kind === "sales" ? "/samples/sales.csv" : "/samples/invoices.csv";
       const text = await (await fetch(file)).text();
-      const r = kind === "sales" ? parseSales(text, "Sample sales") : parseInvoices(text, "Sample invoices");
-      if (!r.ok) throw new Error(r.error || "sample didn't parse");
+      const r = kind === "sales" ? parseSales(text, "Sales history") : parseInvoices(text, "Supplier bills");
+      if (!r.ok) throw new Error(r.error || "file didn't parse");
       const res = await saveData(kind, r.payload);
       onSaved(res.status);
       setState("done");
