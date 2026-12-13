@@ -10,6 +10,7 @@ export const TOOL_LABEL = {
   get_competitor_prices: "Checking competitors",
   get_trends: "Checking trends",
   show_in_app: "Getting it ready",
+  get_sales_history: "Looking at your past sales",
 };
 
 /**

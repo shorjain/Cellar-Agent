@@ -1,7 +1,7 @@
 // Answers without a language model: match the question to one of the store's tools and phrase the result.
 // Covers the suggested questions on the Ask screen so the demo works with zero keys.
 import { runTool } from "../../shared/agent-tools.js";
-import { showInApp } from "./chat-ui.mjs";
+import { showInApp, salesHistory } from "./chat-ui.mjs";
 
 const usd = (n) => `${n < 0 ? "−" : ""}$${Math.round(Math.abs(n)).toLocaleString("en-US")}`;
 const day = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
@@ -12,7 +12,22 @@ function amountIn(q) {
   return Number(m[1]) * (m[2] ? 1000 : 1);
 }
 
+const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
 const RULES = [
+  {
+    test: (q) => /sold|best.?sell|top sell|sales (in|last)|selling/i.test(q),
+    tool: "get_sales_history",
+    run: async (q) => {
+      const m = MONTHS.findIndex((x) => q.toLowerCase().includes(x));
+      const month = m >= 0 ? m + 1 : undefined;
+      const now = new Date();
+      const year = month && /last/i.test(q) ? (month >= now.getMonth() + 1 ? now.getFullYear() - 1 : now.getFullYear()) : undefined;
+      const r = await salesHistory({ month, year, top: 5 });
+      const lines = r.top_products.map((p) => `- ${p.name}: ${usd(p.revenue)} (${p.bottles} btl)`).join("\n");
+      return `**${r.period}**: ${usd(r.revenue)} in sales${r.by_category[0] ? `, led by ${r.by_category[0].category.replace("wine_", "").replace("_", " ")}` : ""}.\n\nBest sellers:\n${lines}`;
+    },
+  },
   {
     test: (q) => /afford|can i (buy|spend|order)|what if/i.test(q) && amountIn(q),
     tool: "what_if_order",
