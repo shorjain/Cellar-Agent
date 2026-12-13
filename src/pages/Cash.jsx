@@ -8,6 +8,7 @@ import CashChart from "../components/CashChart.jsx";
 import BillCalendar from "../components/BillCalendar.jsx";
 import ForecastChart, { RAINY } from "../components/ForecastChart.jsx";
 import PriceList from "../components/PriceList.jsx";
+import SampleBadge from "../components/SampleBadge.jsx";
 
 export default function Cash() {
   const [cash, setCash] = useState(null);
@@ -32,7 +33,7 @@ export default function Cash() {
     <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
       <header className="flex items-center justify-between">
         <h1 className="font-display text-3xl text-wine-950">Cash</h1>
-        {sample && <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">Sample data</span>}
+        {(cash || forecast) && <SampleBadge sample={sample} />}
       </header>
 
       {!view && <p className="mt-8 text-muted">Loading…</p>}

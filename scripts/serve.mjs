@@ -7,7 +7,7 @@ import { extname, join } from "node:path";
 const root = new URL("../", import.meta.url).pathname;
 const routes = {};
 // Cellar Agent endpoints (no config.path -> served at the Netlify default URL)
-for (const f of ["forecast", "suggest-order", "cash", "string-progress", "string-competitors"]) {
+for (const f of ["forecast", "suggest-order", "cash", "data", "string-progress", "string-competitors"]) {
   const m = await import(join(root, "netlify/functions", f + ".js"));
   routes["/.netlify/functions/" + f] = m.default;
 }

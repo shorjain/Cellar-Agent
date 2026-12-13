@@ -165,3 +165,25 @@ test("buildCards: stable ids, schema-valid, cash warning only when under the cus
   assert.equal(!!c1.find((c) => c.type === "cash_warning"), p.low_point.balance < STORE.cushion_usd);
   assert.equal(firstShortfall(p.days, 1e9)?.date, today);
 });
+
+test("buildForecast with under a year of history: recent weeks, no fake closed days, Christmas closed", () => {
+  const daily = [];
+  for (let d = "2026-09-01"; d <= "2026-12-11"; d = addDays(d, 1)) daily.push({ date: d, revenue: 1000, walkin: 900, online: 100, private: 0, cat: {} });
+  const dry = daily.map((d) => ({ date: d.date, precip_mm: 0, temp_max_f: 50 }));
+  const f = buildForecast({ daily, weatherHistory: dry, today: "2026-12-12", days: 20 });
+  const by = Object.fromEntries(f.days.map((d) => [d.date, d]));
+  assert.equal(by["2026-12-14"].revenue, 1000);
+  assert.match(by["2026-12-14"].why, /last 4 weeks/);
+  assert.equal(by["2026-12-25"].revenue, 0);
+  assert.equal(f.trend_vs_last_year, null);
+  assert.ok(f.days.every((d) => Number.isFinite(d.revenue)));
+});
+
+test("buildForecast with ~14 months: uses last year only, not zeros for missing older years", () => {
+  const daily = [];
+  for (let d = "2025-10-01"; d <= "2026-12-11"; d = addDays(d, 1)) daily.push({ date: d, revenue: d.endsWith("12-25") ? 0 : 1000, walkin: d.endsWith("12-25") ? 0 : 1000, online: 0, private: 0, cat: {} });
+  const dry = daily.map((d) => ({ date: d.date, precip_mm: 0, temp_max_f: 50 }));
+  const f = buildForecast({ daily, weatherHistory: dry, today: "2026-12-12", days: 10 });
+  assert.ok(f.days.every((d) => d.revenue === 1000), f.days.map((d) => d.revenue).join(","));
+  assert.match(f.days[0].why, /last 1 year:/);
+});

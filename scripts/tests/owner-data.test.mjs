@@ -1,0 +1,33 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { saveOwnerData, getOwnerData, clearOwnerData, ownerDataStatus, checkPayload } from "../../shared/owner-data.js";
+import { brain, dataSources } from "../../shared/brain/index.js";
+
+const inv = [{ id: "MY-1", supplier: "My Distributor", amount: 1234.5, delivered_on: "2026-12-01", due_on: "2026-12-31", status: "scheduled" }];
+
+test("owner data: validate, save (memory without Blobs), status, clear", async () => {
+  assert.match(checkPayload("invoices", { list: [] }), /no invoices/);
+  assert.match(checkPayload("invoices", { list: [{ id: 1 }] }), /invalid/);
+  assert.match(checkPayload("sales", { daily: [], skus: [] }), /4 weeks/);
+  assert.match(checkPayload("bogus", {}), /unknown/);
+  const r = await saveOwnerData("invoices", { list: inv, file_name: "bills.csv" });
+  assert.equal(r.where, "memory");
+  const s = await ownerDataStatus();
+  assert.deepEqual({ ...s.invoices, imported_at: undefined }, { file_name: "bills.csv", imported_at: undefined, count: 1, unpaid: 1, owed: 1235 });
+  assert.equal(s.sales, null);
+  await clearOwnerData();
+  assert.deepEqual(await getOwnerData({ fresh: true }), { invoices: null, sales: null });
+});
+
+test("brain uses the owner's invoices once imported, and the sample flag follows", async () => {
+  const before = await brain({ today: "2026-12-12", nowMin: 600, offline: true });
+  assert.equal(before.data.sample, true);
+  await saveOwnerData("invoices", { list: inv, file_name: "bills.csv" });
+  const after = await brain({ today: "2026-12-12", nowMin: 600, offline: true });
+  assert.deepEqual(after.invoices.map((i) => i.id), ["MY-1"]);
+  assert.equal(dataSources(after).invoices, "your file: bills.csv");
+  assert.ok(after.cash.days.find((d) => d.date === "2026-12-31").invoices_due.includes("MY-1"));
+  const sampleOnly = await brain({ today: "2026-12-12", nowMin: 600, offline: true, sampleOnly: true });
+  assert.notDeepEqual(sampleOnly.invoices.map((i) => i.id), ["MY-1"]);
+  await clearOwnerData();
+});

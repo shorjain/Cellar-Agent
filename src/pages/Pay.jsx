@@ -6,6 +6,7 @@ import { usePay, RAIL_LABEL, STEP_LABEL } from "../lib/pay.js";
 import { mergeInvoices } from "../lib/invoices.js";
 import { pickRail } from "../../netlify/server/payments.mjs";
 import { usd, fmtDay } from "../lib/format.js";
+import SampleBadge from "../components/SampleBadge.jsx";
 
 export default function Pay() {
   const [cash, setCash] = useState(null);
@@ -34,7 +35,7 @@ export default function Pay() {
         <h1 className="font-display text-3xl text-wine-950">Pay</h1>
         <div className="flex gap-1.5">
           <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">Sandbox</span>
-          {cash?.sample !== false && <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">Sample data</span>}
+          {cash && <SampleBadge sample={cash.sample !== false} />}
         </div>
       </header>
 

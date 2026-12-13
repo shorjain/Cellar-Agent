@@ -7,7 +7,7 @@ const store = JSON.parse(await readFile(new URL("settings.json", DATA), "utf8"))
 process.env.DEMO_TODAY ||= store.cash_as_of;
 const { brain, dataSources } = await import("../shared/brain/index.js");
 const { addDays } = await import("../shared/brain/util.js");
-const b = await brain({ nowMin: 11 * 60 });
+const b = await brain({ nowMin: 11 * 60, sampleOnly: true }); // UI fallback mocks always show the sample
 const at = new Date().toISOString();
 const ds = dataSources(b);
 const open = b.invoices.filter((i) => i.status !== "paid");

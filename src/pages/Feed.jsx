@@ -7,6 +7,8 @@ import { usd, fmtDay, greeting, daysBetween, todayNY } from "../lib/format.js";
 import AgentCard from "../components/AgentCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
 import DateEditor from "../components/DateEditor.jsx";
+import SampleBadge from "../components/SampleBadge.jsx";
+import { navigate } from "../App.jsx";
 
 const NEEDS_YOU = ["cash_warning", "order", "payment"];
 const RANK = { cash_warning: 0, order: 1, payment: 2, trend: 3, info: 4 };
@@ -89,9 +91,7 @@ export default function Feed() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-wine-800 font-display text-lg text-cream-50">C</span>
           <span className="font-display text-xl text-wine-900">Cellar Agent</span>
         </div>
-        {source?.sample && (
-          <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">Sample data</span>
-        )}
+        {source && <SampleBadge sample={source.sample} />}
       </header>
 
       <section className="mt-8">
@@ -155,6 +155,7 @@ export default function Feed() {
 
       <footer className="mt-12 space-y-2 text-center text-sm text-muted">
         <p>Payments are mocked in this demo. No money moves.</p>
+        <button onClick={() => navigate("/your-data")} className="block w-full underline">Your invoices & sales files</button>
         <button onClick={feed.reset} className="underline">Reset demo</button>
       </footer>
 

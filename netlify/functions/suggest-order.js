@@ -18,5 +18,5 @@ export default async (req) => {
   if (!opts.exclude_skus.length) delete opts.exclude_skus;
   const b = await brain(opts);
   const card = b.cards.find((c) => c.type === "order") || null;
-  return json({ sample: true, generated_at: new Date().toISOString(), today: b.today, ...b.order, card });
+  return json({ sample: b.data.sample, generated_at: new Date().toISOString(), today: b.today, ...b.order, card });
 };

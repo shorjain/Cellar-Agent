@@ -43,6 +43,10 @@
   to = "/index.html"
   status = 200
 [[redirects]]
+  from = "/your-data"
+  to = "/index.html"
+  status = 200
+[[redirects]]
   from = "/debug"
   to = "/index.html"
   status = 200
