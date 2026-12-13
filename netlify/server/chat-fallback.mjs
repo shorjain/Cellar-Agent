@@ -16,6 +16,15 @@ const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "
 
 const RULES = [
   {
+    test: (q) => /on sale|discount|promo|slow|not selling|move (stock|wine|bottles)|clear/i.test(q),
+    tool: "get_suggested_order",
+    run: async () => {
+      const ui = await showInApp({ view: "promo" });
+      if (!ui.result.title) return "Nothing needs a discount right now. Stock is moving at a healthy pace.";
+      return { text: `${ui.result.title}: frees up to ${usd(ui.result.cash_tied)} tied up in stock. Tap Push via email to send the sale to your newsletter.`, ui: ui.events };
+    },
+  },
+  {
     test: (q) => /sold|best.?sell|top sell|sales (in|last)|selling/i.test(q),
     tool: "get_sales_history",
     run: async (q) => {

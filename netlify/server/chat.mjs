@@ -14,7 +14,8 @@ const PHONE = `Your reply is read on a phone in the shop. Keep it under about 80
 When the owner asks what to order (for any period), call show_in_app with view "order" so the real order card appears (coverage_days 28 for "next month"); then write ONE plain sentence under 30 words (no bullets, no item names): the main reason for the order. The app shows the card first and lists the data sources under your text, so don't describe the card, don't say where it is, and don't list sources. When they ask about bills to pay this week, show view "bills". Add a link with show_in_app when a screen would help. Never repeat the card's line items in text.
 When the owner asks to change the order ("drop the Lagavulin", "add 2 cases of Veuve"), look up the SKU with lookup_product, then call show_in_app view "order" again with the same coverage_days and the full list of changes so far; reply with one short line on what changed.
 For questions about past sales ("what sold best last December"), use get_sales_history and answer with the top 3 to 5 products and the period's revenue.
-When the owner sends a photo of a supplier invoice, read it and call show_in_app view "invoice" with what you can read; say in one line what you found and ask them to check it. If the photo is not an invoice, say so.`;
+When the owner sends a photo of a supplier invoice, read it and call show_in_app view "invoice" with what you can read; say in one line what you found and ask them to check it. If the photo is not an invoice, say so.
+When the owner asks what to put on sale, what isn't selling, or how to move stock, call show_in_app view "promo"; then one short sentence on the main reason.`;
 
 export const hasModel = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 

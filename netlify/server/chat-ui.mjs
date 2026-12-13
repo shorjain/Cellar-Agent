@@ -26,12 +26,13 @@ export const SHOW_TOOL = {
     "- view 'order': the agent's suggested order as a card with Approve / Edit / Skip. Pass coverage_days (28 for 'next month') and, when the owner asks to change the order, `changes` listing EVERY change they asked for in this conversation so far ({sku, cases}; cases 0 removes an item; a SKU not in the order is added from its cheapest distributor). Look up SKUs with lookup_product first.\n" +
     "- view 'bills': this week's supplier bills with a Pay button.\n" +
     "- view 'invoice': a supplier invoice you read from a photo, shown for the owner to approve before it is added to their bills. Fill supplier, invoice_number, amount (total due) and delivered_on (delivery or invoice date, YYYY-MM-DD); only include values you can read.\n" +
+    "- view 'promo': wines that need to move (slow for their stock, category trending down, or cheaper nearby), each with a suggested sale price, and a 'Push via email' button that drafts a newsletter blast.\n" +
     "- view 'link': a button that opens a screen of the app.\n" +
     "After showing a card keep your text very short and never repeat what the card shows.",
   input_schema: {
     type: "object",
     properties: {
-      view: { type: "string", enum: ["order", "bills", "invoice", "link"] },
+      view: { type: "string", enum: ["order", "bills", "promo", "invoice", "link"] },
       coverage_days: { type: "integer", minimum: 3, maximum: 28, description: "order: days of sales to stock for." },
       changes: {
         type: "array",
@@ -221,6 +222,19 @@ export async function showInApp(input = {}) {
         changes_applied: changes.length, unknown_skus: unknown,
         below_minimum: card.payload.by_supplier.filter((s) => !s.meets_min).map((s) => s.supplier),
         top_lines: card.payload.lines.slice(0, 4).map((l) => ({ name: l.name, cases: l.cases, supplier: l.supplier, reason: l.reason })),
+      },
+    };
+  }
+  if (view === "promo") {
+    const b = await brain();
+    const card = b.cards.find((c) => c.type === "promo");
+    if (!card) return { events: [], result: { shown: false, reason: "no wines need a discount right now" } };
+    return {
+      events: [["card", { card }]],
+      result: {
+        shown: "promotions card with sale prices, reasons and a Push via email button",
+        title: card.title, cash_tied: card.amount,
+        wines: card.payload.lines.map((l) => ({ name: l.name, sale_price: l.sale_price, discount_pct: l.discount_pct, why: l.tags.map((t) => t.text) })),
       },
     };
   }
