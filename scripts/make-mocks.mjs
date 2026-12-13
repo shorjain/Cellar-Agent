@@ -291,7 +291,7 @@ const isScraped = {
 // invoices + endpoint mocks now come from the brain (npm run gen:invoices && npm run snapshot); keep them unless --force
 const brainOwned = ["invoices.json", "agent_cards.json", "forecast.json", "suggest_order.json", "cash.json"];
 let haveStore = false;
-try { await readFile(new URL("store.json", OUT)); haveStore = true; } catch {}
+try { await readFile(new URL("settings.json", OUT)); haveStore = true; } catch {}
 for (const [name, data] of Object.entries(files)) {
   if (haveStore && brainOwned.includes(name) && !process.argv.includes("--force")) { console.log(`kept brain-generated ${name}`); continue; }
   if (isScraped[name] && !process.argv.includes("--force")) {

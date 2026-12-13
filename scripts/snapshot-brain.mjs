@@ -1,9 +1,9 @@
 // Writes the endpoint-shaped mocks the UI falls back to (data/forecast.json, cash.json, suggest_order.json,
 // agent_cards.json) from the real brain, so offline/demo mode shows the same numbers as the live functions.
-//   node scripts/snapshot-brain.mjs            (uses store.json cash_as_of as "today"; DEMO_TODAY overrides)
+//   node scripts/snapshot-brain.mjs            (uses settings.json cash_as_of as "today"; DEMO_TODAY overrides)
 import { readFile, writeFile } from "node:fs/promises";
 const DATA = new URL("../data/", import.meta.url);
-const store = JSON.parse(await readFile(new URL("store.json", DATA), "utf8"));
+const store = JSON.parse(await readFile(new URL("settings.json", DATA), "utf8"));
 process.env.DEMO_TODAY ||= store.cash_as_of;
 const { brain, dataSources } = await import("../shared/brain/index.js");
 const { addDays } = await import("../shared/brain/util.js");
@@ -15,8 +15,8 @@ const { days, rain_effect, trend_vs_last_year, history_through } = b.forecast;
 const out = {
   "forecast.json": { sample: true, generated_at: at, today: b.today, days, rain_effect, trend_vs_last_year, history_through, data_sources: ds },
   "cash.json": {
-    sample: true, generated_at: at, today: b.today, starting_balance: b.startingCash, daily_opex: b.store.daily_opex,
-    cushion: b.store.daily_opex * b.store.cushion_days, fixed_outflows: b.fixed.filter((f) => f.date <= b.cash.end),
+    sample: true, generated_at: at, today: b.today, starting_balance: b.startingCash, daily_opex: 0,
+    cushion: b.store.cushion_usd, fixed_outflows: [],
     days: b.cash.days, low_point: b.cash.low_point, low_point_45: b.cash.low_point_45,
     invoices: [...b.invoices.filter((i) => i.status === "paid" && i.due_on >= addDays(b.today, -14)), ...open.filter((i) => i.due_on <= b.cash.end)], later: open.filter((i) => i.due_on > b.cash.end), cards: b.cards, data_sources: ds,
   },

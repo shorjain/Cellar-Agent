@@ -1,0 +1,17 @@
+{
+  "sample": true,
+  "_note": "Agent settings (Sample data). The app manages two things: sales received and supplier invoices owed. supplier_share = part of each sale (after card fees) kept for paying suppliers; the rest covers rent/payroll/taxes, which aren't tracked. starting_cash = money already set aside for suppliers (STARTING_CASH_USD overrides).",
+  "lat": 40.7308,
+  "lon": -73.9973,
+  "cash_as_of": "2026-12-12",
+  "starting_cash": 39000,
+  "cushion_usd": 5000,
+  "card_fee_rate": 0.03,
+  "supplier_share": 0.65,
+  "payment_terms_days": 30,
+  "order": {
+    "coverage_days": 14,
+    "safety_days": 3,
+    "cutoff_time": "16:00"
+  }
+}

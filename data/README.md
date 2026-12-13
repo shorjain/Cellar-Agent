@@ -33,6 +33,9 @@ Validate with `npm run check:data`. Shapes: `shared/schema.js`.
 npm run weather:history                 # real NYC weather 2020-01-01..yesterday (free, no key)
 npm run data:sample                     # generate sample POS CSV (data/raw/, gitignored, ~20 MB) + import it
 npm run import:sales -- owner.csv       # swap in the owner's real export (CSV or .csv.gz)
+npm run import:invoices -- bills.csv    # supplier invoices (CSV or JSON: QuickBooks/Xero bills, distributor portal) -> invoices.json
+npm run data:invoices                   # regenerate the sample bill export (samples/invoices_export_sample.csv) + import it
+npm run snapshot                        # refresh the UI fallback mocks (forecast/cash/suggest_order/agent_cards) from the brain
 npm run import:sales -- owner.csv --map date="Sale Date" --map qty="Units"   # if a column isn't auto-detected
 ```
 

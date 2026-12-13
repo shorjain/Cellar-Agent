@@ -21,7 +21,8 @@ import { arrivalDate } from "./brain/order.js";
 import { addDays, fmtDay, r2, sum, usd } from "./brain/util.js";
 
 export const SYSTEM_PROMPT = `You are Cellar Agent, the assistant for an independent wine and liquor store near NYU in Manhattan.
-The owner asks you about sales, cash, orders, distributors, competitors and trends. Answer from the tools, not from memory: call a tool whenever a question touches numbers.
+The owner asks you about sales, cash, orders, distributors, competitors and trends.
+You track two things: the sales the store receives and the money it owes suppliers in invoices. Rent, payroll and taxes are not tracked; say so if asked. "Balance" means money available for suppliers. Answer from the tools, not from memory: call a tool whenever a question touches numbers.
 Key rule: New York's State Liquor Authority requires every distributor invoice to be paid within 30 days of delivery. A store that misses one is published on the delinquent list and can only buy cash-on-delivery, so protecting cash for invoice due dates comes first.
 Rainy days cut walk-in sales roughly in half; online orders go up a little.
 You can explain and run what-ifs, but you cannot place orders or pay bills from chat: the owner approves those as cards in the feed. Payments are mocked in this demo.
@@ -41,7 +42,7 @@ export const TOOLS = [
   },
   {
     name: "get_cash_projection",
-    description: "Projected bank balance day by day for the next 4 weeks (and the lowest point over 45 days), with what's coming in (card sales) and going out (invoices due, rent, sales tax, daily expenses). Use for 'can I afford', 'when is cash tight', 'what do I owe this week'.",
+    description: "Money available for suppliers day by day for the next 4+ weeks (and the lowest point over 45 days): sales coming in vs supplier invoices coming due. Use for 'can I afford', 'when is cash tight', 'what do I owe this week'.",
     input_schema: obj({
       days: { type: "integer", minimum: 1, maximum: 28, description: "Days of the daily table to return. Default 14." },
     }),
@@ -113,13 +114,11 @@ const handlers = {
 
   async get_cash_projection({ days = 14 } = {}) {
     const b = await brain();
-    const cushion = b.store.daily_opex * b.store.cushion_days;
     return {
-      today: b.today, starting_balance: b.startingCash, cushion, daily_expenses: b.store.daily_opex,
+      today: b.today, starting_balance: b.startingCash, cushion: b.store.cushion_usd,
       low_point_28d: b.cash.low_point, low_point_45d: b.cash.low_point_45,
-      fixed: b.fixed.filter((f) => f.date <= addDays(b.today, 45)),
-      days: b.cash.days.slice(0, days + 1).map((d) => ({ date: d.date, in: d.inflow, out: Math.round(d.outflow), balance: Math.round(d.balance), invoices_due: d.invoices_due.length, other: d.fixed.join(", ") || undefined })),
-      note: "Invoices are paid on their due date (delivery + 30 days). Balance is sample data.",
+      days: b.cash.days.slice(0, days + 1).map((d) => ({ date: d.date, in: d.inflow, out: Math.round(d.outflow), balance: Math.round(d.balance), invoices_due: d.invoices_due.length })),
+      note: "in = sales received (after card fees), out = supplier invoices paid on their due date (delivery + 30 days). Rent, payroll and taxes are not tracked. Sample data.",
     };
   },
 
@@ -160,7 +159,7 @@ const handlers = {
       [inv] = orderInvoices([line], { [s.supplier]: arrives }, b.store.payment_terms_days);
       inv.id = "WHATIF";
     }
-    const base = { today: b.today, startingCash: b.startingCash, forecastDays: b.forecast.extended, invoices: b.invoices, fixed: b.fixed, store: b.store, horizon: 45 };
+    const base = { today: b.today, startingCash: b.startingCash, forecastDays: b.forecast.extended, invoices: b.invoices, store: b.store, horizon: 45 };
     const before = projectCash(base).low_point;
     const after = projectCash({ ...base, extraInvoices: [inv] }).low_point;
     const floor = b.store.cash_floor;

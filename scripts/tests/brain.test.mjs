@@ -2,12 +2,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { addDays, dow } from "../../shared/brain/util.js";
 import { priorDay, learnRainEffect, buildForecast } from "../../shared/brain/forecast.js";
-import { projectCash, salesTaxDue, rentDue, orderInvoices, firstShortfall } from "../../shared/brain/cash.js";
+import { projectCash, orderInvoices, firstShortfall } from "../../shared/brain/cash.js";
 import { arrivalDate, suggestOrder, stockoutDate } from "../../shared/brain/order.js";
 import { buildCards } from "../../shared/brain/cards.js";
 import { validateAll } from "../../shared/schema.js";
 
-const STORE = { daily_opex: 1000, cushion_days: 2, card_fee_rate: 0, sales_tax_rate: 0, rent: { amount: 5000, day_of_month: 1 }, payment_terms_days: 30, order: { coverage_days: 7, safety_days: 1, cutoff_time: "16:00" }, cash_floor: 0 };
+const STORE = { cushion_usd: 2000, card_fee_rate: 0, supplier_share: 1, payment_terms_days: 30, order: { coverage_days: 7, safety_days: 1, cutoff_time: "16:00" }, cash_floor: 0 };
 const flatForecast = (today, n, revenue) => Array.from({ length: n }, (_, i) => ({ date: addDays(today, i + 1), revenue, walkin: revenue, online: 0, private: 0, weather: { precip_prob: 0, temp: 50, source: "climate" }, factors: { weather_walkin: 1 } }));
 
 test("priorDay keeps the weekday, uses the date for fixed holidays, offsets for Thanksgiving", () => {
@@ -50,38 +50,29 @@ test("buildForecast: closed Christmas, history averaged, rain lowers walk-ins", 
   assert.match(by["2026-12-14"].why, /rain/);
 });
 
-test("projectCash: inflow - opex - fixed - invoices on their due date; overdue paid today", () => {
+test("projectCash: sales received in, invoices out on their due date; overdue paid today; paid ignored", () => {
   const today = "2026-12-12";
   const invoices = [
     { id: "A", supplier: "X", amount: 3000, delivered_on: "2026-11-15", due_on: "2026-12-15", status: "scheduled" },
     { id: "OLD", supplier: "X", amount: 200, delivered_on: "2026-11-01", due_on: "2026-12-01", status: "scheduled" },
     { id: "PAID", supplier: "X", amount: 9999, delivered_on: "2026-11-20", due_on: "2026-12-20", status: "paid" },
   ];
-  const p = projectCash({ today, startingCash: 10000, forecastDays: flatForecast(today, 10, 1500), invoices, store: STORE, horizon: 5 });
-  assert.equal(p.days[0].balance, 10000 - 1000 - 200); // today: opex + overdue OLD
+  const p = projectCash({ today, startingCash: 10000, forecastDays: flatForecast(today, 10, 1500), invoices, store: STORE, horizon: 9 });
+  assert.equal(p.days[0].balance, 10000 - 200); // today: no sales yet, overdue OLD paid
   assert.deepEqual(p.days[0].invoices_due, ["OLD"]);
   assert.equal(p.days[3].date, "2026-12-15");
   assert.deepEqual(p.days[3].invoices_due, ["A"]);
-  assert.equal(p.days[3].balance, 8800 + 3 * 500 - 3000);
+  assert.equal(p.days[3].balance, 9800 + 3 * 1500 - 3000);
+  assert.ok(!p.days.some((d) => d.invoices_due.includes("PAID")));
   assert.equal(p.low_point.balance, Math.min(...p.days.map((d) => d.balance)));
   assert.equal(p.overdue[0], "OLD");
 });
 
-test("card fees and sales tax collected flow into the balance", () => {
+test("only the supplier share of sales (after card fees) counts as money for suppliers", () => {
   const today = "2026-12-12";
-  const store = { ...STORE, card_fee_rate: 0.03, sales_tax_rate: 0.08875 };
+  const store = { ...STORE, card_fee_rate: 0.03, supplier_share: 0.65 };
   const p = projectCash({ today, startingCash: 0, forecastDays: flatForecast(today, 3, 1000), invoices: [], store, horizon: 1 });
-  assert.equal(p.days[1].inflow, Math.round(1000 * 1.08875 * 0.97));
-});
-
-test("NYS sales tax: Sep-Nov quarter due Dec 20 (Sunday -> Mon Dec 21); rent on the 1st", () => {
-  const daily = [];
-  for (let d = "2026-09-01"; d <= "2026-11-30"; d = addDays(d, 1)) daily.push({ date: d, revenue: 100 });
-  const t = salesTaxDue(daily, 0.1, "2026-12-12", "2027-01-31");
-  assert.equal(t.length, 1);
-  assert.equal(t[0].date, "2026-12-21");
-  assert.equal(Math.round(t[0].amount), Math.round(daily.length * 10));
-  assert.deepEqual(rentDue({ amount: 5, day_of_month: 1 }, "2026-12-12", "2027-02-01").map((r) => r.date), ["2027-01-01", "2027-02-01"]);
+  assert.equal(p.days[1].inflow, Math.round(1000 * 0.97 * 0.65));
 });
 
 test("arrivalDate respects the 4pm cutoff and skips Sundays/Christmas", () => {
@@ -148,12 +139,12 @@ test("suggestOrder: an order below a distributor's minimum is held back, not pla
 test("suggestOrder: trims so projected cash never goes below the floor", () => {
   const cashCheck = (lines) => {
     const arrivals = Object.fromEntries(lines.map((l) => [l.supplier, l.arrives]));
-    const p = projectCash({ today, startingCash: 50000, forecastDays: fc, invoices: [], store: { ...STORE, daily_opex: 1000 }, horizon: 45, extraInvoices: orderInvoices(lines, arrivals) });
+    const p = projectCash({ today, startingCash: 0, forecastDays: fc, invoices: [], store: STORE, horizon: 45, extraInvoices: orderInvoices(lines, arrivals) });
     return { ok: p.low_point.balance >= 0, worst: p.low_point };
   };
   const free = suggestOrder(baseOrder());
   const capped = suggestOrder(baseOrder({ cashCheck }));
-  assert.equal(capped.capped_by_cash, false); // flat 1000/day in vs 1000 out: affordable as is
+  assert.equal(capped.capped_by_cash, false); // $1,000/day of sales easily covers the order invoices
   // now make cash tight: only the urgent line may survive, and the projection must stay >= 0
   const tight = suggestOrder(baseOrder({ cashCheck: (lines) => { const t = lines.reduce((s, l) => s + l.total, 0); return { ok: t <= 400, worst: { date: "2027-01-13", balance: 400 - t } }; } }));
   assert.ok(tight.capped_by_cash);
@@ -171,6 +162,6 @@ test("buildCards: stable ids, schema-valid, cash warning only when under the cus
   assert.deepEqual(validateAll("AgentCard", c1), []);
   assert.ok(c1.find((c) => c.id === "pay-I1"));
   assert.ok(c1.find((c) => c.type === "order").payload.lines.length);
-  assert.equal(!!c1.find((c) => c.type === "cash_warning"), p.low_point.balance < 2000);
+  assert.equal(!!c1.find((c) => c.type === "cash_warning"), p.low_point.balance < STORE.cushion_usd);
   assert.equal(firstShortfall(p.days, 1e9)?.date, today);
 });

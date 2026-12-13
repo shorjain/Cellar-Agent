@@ -45,7 +45,7 @@ export function stockoutDate(stock, perDay, start) {
  * @param {Array}  o.skuVelocity         sku_velocity.json skus
  * @param {Array}  o.supplierPrices      SupplierPrice[]
  * @param {Array}  o.signals             TrendSignal[]
- * @param {object} o.store               store.json
+ * @param {object} o.store               settings.json
  * @param {(invoices:Array)=>{ok:boolean, worst:{date,balance}}} [o.cashCheck]  projected cash with these invoices added
  */
 export function suggestOrder(o) {

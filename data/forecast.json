@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "generated_at": "2026-12-12T23:26:25.045Z",
+  "generated_at": "2026-12-12T23:59:29.019Z",
   "today": "2026-12-12",
   "days": [
     {
@@ -36,11 +36,11 @@
       "private": 2106,
       "weather": {
         "precip_prob": 99,
-        "temp": 62,
-        "precip_mm": 26.4,
+        "temp": 61,
+        "precip_mm": 25.2,
         "source": "open-meteo"
       },
-      "why": "same weekday the last 3 years: ~$9,524; rain likely (99%, 26.4 mm): walk-ins -49%, online +18%; slow Mon/Tue",
+      "why": "same weekday the last 3 years: ~$9,524; rain likely (99%, 25.2 mm): walk-ins -49%, online +18%; slow Mon/Tue",
       "holiday": null,
       "last_year": {
         "date": "2025-12-15",
@@ -55,17 +55,17 @@
     },
     {
       "date": "2026-12-15",
-      "revenue": 10524,
-      "walkin": 5314,
-      "online": 1406,
+      "revenue": 9908,
+      "walkin": 4638,
+      "online": 1466,
       "private": 3804,
       "weather": {
         "precip_prob": 99,
         "temp": 62,
-        "precip_mm": 1.6,
+        "precip_mm": 2.7,
         "source": "open-meteo"
       },
-      "why": "same weekday the last 3 years: ~$12,364; rain likely (99%, 1.6 mm): walk-ins -27%, online +7%; slow Mon/Tue",
+      "why": "same weekday the last 3 years: ~$12,364; rain likely (99%, 2.7 mm): walk-ins -36%, online +12%; slow Mon/Tue",
       "holiday": null,
       "last_year": {
         "date": "2025-12-16",
@@ -74,23 +74,23 @@
       "factors": {
         "history": 12364,
         "trend": 0.96,
-        "weather_walkin": 0.73,
+        "weather_walkin": 0.64,
         "signals": 1
       }
     },
     {
       "date": "2026-12-16",
-      "revenue": 10473,
-      "walkin": 6024,
-      "online": 1876,
+      "revenue": 10860,
+      "walkin": 6460,
+      "online": 1827,
       "private": 2573,
       "weather": {
         "precip_prob": 60,
         "temp": 51,
-        "precip_mm": 3.1,
+        "precip_mm": 0.7,
         "source": "open-meteo"
       },
-      "why": "same weekday the last 3 years: ~$12,042; rain likely (60%, 3.1 mm): walk-ins -22%, online +7%",
+      "why": "same weekday the last 3 years: ~$12,042; rain likely (60%, 0.7 mm): walk-ins -16%, online +4%",
       "holiday": null,
       "last_year": {
         "date": "2025-12-17",
@@ -99,7 +99,7 @@
       "factors": {
         "history": 12042,
         "trend": 0.96,
-        "weather_walkin": 0.78,
+        "weather_walkin": 0.84,
         "signals": 1
       }
     },
@@ -111,7 +111,7 @@
       "private": 2669,
       "weather": {
         "precip_prob": 7,
-        "temp": 42,
+        "temp": 44,
         "precip_mm": 0,
         "source": "open-meteo"
       },
@@ -137,7 +137,7 @@
       "weather": {
         "precip_prob": 14,
         "temp": 46,
-        "precip_mm": 0.3,
+        "precip_mm": 0,
         "source": "open-meteo"
       },
       "why": "same weekday the last 3 years: ~$20,919",
@@ -161,7 +161,7 @@
       "private": 9267,
       "weather": {
         "precip_prob": 9,
-        "temp": 46,
+        "temp": 45,
         "precip_mm": 0,
         "source": "open-meteo"
       },
@@ -186,7 +186,7 @@
       "private": 5376,
       "weather": {
         "precip_prob": 12,
-        "temp": 44,
+        "temp": 45,
         "precip_mm": 0,
         "source": "open-meteo"
       },
@@ -211,8 +211,8 @@
       "private": 2704,
       "weather": {
         "precip_prob": 14,
-        "temp": 58,
-        "precip_mm": 26.4,
+        "temp": 46,
+        "precip_mm": 4.8,
         "source": "open-meteo"
       },
       "why": "same weekday the last 3 years: ~$9,635; slow Mon/Tue",
@@ -236,8 +236,8 @@
       "private": 2076,
       "weather": {
         "precip_prob": 15,
-        "temp": 45,
-        "precip_mm": 0.9,
+        "temp": 53,
+        "precip_mm": 0,
         "source": "open-meteo"
       },
       "why": "same weekday the last 3 years: ~$10,528; slow Mon/Tue",
@@ -261,7 +261,7 @@
       "private": 2412,
       "weather": {
         "precip_prob": 16,
-        "temp": 44,
+        "temp": 51,
         "precip_mm": 0,
         "source": "open-meteo"
       },
@@ -286,8 +286,8 @@
       "private": 2401,
       "weather": {
         "precip_prob": 19,
-        "temp": 46,
-        "precip_mm": 0.3,
+        "temp": 43,
+        "precip_mm": 0,
         "source": "open-meteo"
       },
       "why": "Christmas Eve; same day the last 3 years: ~$14,786",
@@ -311,8 +311,8 @@
       "private": 0,
       "weather": {
         "precip_prob": 26,
-        "temp": 43,
-        "precip_mm": 15,
+        "temp": 52,
+        "precip_mm": 10.2,
         "source": "open-meteo"
       },
       "why": "Closed: NY liquor stores can't sell on Christmas Day",
@@ -330,17 +330,17 @@
     },
     {
       "date": "2026-12-26",
-      "revenue": 10400,
-      "walkin": 6473,
-      "online": 1771,
+      "revenue": 10082,
+      "walkin": 6110,
+      "online": 1816,
       "private": 2156,
       "weather": {
         "precip_prob": 23,
-        "temp": 34,
-        "precip_mm": 0,
+        "temp": 53,
+        "precip_mm": 12.6,
         "source": "open-meteo"
       },
-      "why": "day after Christmas; same day the last 3 years: ~$10,818",
+      "why": "day after Christmas; same day the last 3 years: ~$10,818; rain likely (23%, 12.6 mm): walk-ins -11%, online +4%",
       "holiday": "day after Christmas",
       "last_year": {
         "date": "2025-12-26",
@@ -349,7 +349,7 @@
       "factors": {
         "history": 10818,
         "trend": 0.96,
-        "weather_walkin": 0.94,
+        "weather_walkin": 0.89,
         "signals": 1
       }
     },
@@ -361,7 +361,7 @@
       "private": 1187,
       "weather": {
         "precip_prob": 17,
-        "temp": 39,
+        "temp": 38,
         "precip_mm": 0,
         "source": "open-meteo"
       },
@@ -721,7 +721,7 @@
   "data_sources": {
     "sales_history": "Sample data",
     "invoices": "Sample data",
-    "bank_balance": "Sample data",
+    "starting_balance": "Sample data",
     "weather": "Open-Meteo forecast (16 days) + climatology",
     "supplier_prices": "estimated from NYC market prices (String)",
     "trends": "String scrape"

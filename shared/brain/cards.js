@@ -6,7 +6,7 @@ const card = (o, now) => ({ actions: ["approve", "edit", "skip"], created_at: no
 
 export function buildCards({ today, now, forecast, cash, order, invoices, signals = [], competitor = null, store }) {
   const cards = [];
-  const cushion = store.daily_opex * store.cushion_days;
+  const cushion = store.cushion_usd ?? 0;
   const invById = new Map(invoices.map((i) => [i.id, i]));
 
   // ---- cash warning: lowest balance in the next 4 weeks is under the cushion ----
@@ -16,21 +16,18 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
     const week = cash.days.filter((d) => d.date >= from && d.date <= low.date);
     const dueIds = week.flatMap((d) => d.invoices_due);
     const dueAmt = sum(dueIds.map((id) => invById.get(id)?.amount || 0));
-    const fixed = (cash.fixed || []).filter((f) => f.date >= from && f.date <= low.date);
     const salesWeek = sum(forecast.days.filter((d) => d.date >= from && d.date <= low.date).map((d) => d.revenue));
-    const drivers = [
-      ...fixed.map((f) => `${f.label} ${usd(f.amount)} (${fmtDay(f.date)})`),
-      dueIds.length ? `${dueIds.length} distributor invoices ${usd(dueAmt)}` : null,
-    ].filter(Boolean);
+    const keptWeek = sum(week.map((d) => d.inflow));
     const holdUntil = addDays(low.date, 2);
     cards.push(card({
       id: `cash-${low.date}`, type: "cash_warning",
       title: low.balance < 0 ? `Cash runs out on ${fmtDay(low.date)}` : `Cash gets tight on ${fmtDay(low.date)}`,
       // (low may be past the 4-week view: invoices already delivered are known commitments)
-      body: `Projected balance bottoms at ${usd(low.balance)} on ${fmtDay(low.date)}${low.balance >= 0 ? `, under your ${usd(cushion)} cushion` : ""}. That week: ${drivers.join(", ")}, while sales are only ~${usd(salesWeek)}. ` +
-        `Missing a 30-day due date puts the store on the NY SLA delinquent list (COD only). Approve and I'll pay every invoice on its due date, not early, and hold non-urgent reorders until ${fmtDay(holdUntil)}.`,
+      body: `${dueIds.length} supplier invoices totalling ${usd(dueAmt)} come due the week of ${fmtDay(from)}, but that week's ~${usd(salesWeek)} of sales leaves only ~${usd(keptWeek)} for suppliers. ` +
+        `Money for suppliers bottoms at ${usd(low.balance)} on ${fmtDay(low.date)}${low.balance >= 0 ? `, under your ${usd(cushion)} cushion` : ""}. ` +
+        `Missing a 30-day due date puts the store on NY's late-payer list (cash-only buying). Approve and I'll pay every invoice on its due date, not early, and hold non-urgent reorders until ${fmtDay(holdUntil)}.`,
       amount: low.balance,
-      payload: { low_point: low, invoices_due: dueIds, fixed, cushion, suggestion: "Pay on due dates, not early; hold non-urgent reorders until the low point passes", hold_until: holdUntil },
+      payload: { low_point: low, invoices_due: dueIds, cushion, suggestion: "Pay on due dates, not early; hold non-urgent reorders until the low point passes", hold_until: holdUntil },
     }, now));
   }
 
