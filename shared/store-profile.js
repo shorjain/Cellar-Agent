@@ -8,7 +8,9 @@ import { fetchMarkdown, fetchExtract, hostOf } from "./string-client.js";
 import { regionOf } from "./regions.js";
 
 const FACET_RE = /\[\s*\n?\s*([^\]\n]+?)\s*\n\s*(\d[\d,]*)\s*\n\s*\]\((https?:\/\/[^)\s]+)\)/g;
-const PRODUCT_RE = /#{2,4}\s*\[([^\]]+)\]\([^)]*\)[\s\S]{0,160}?\$(\d+(?:\.\d{2})?)/g;
+const PRODUCT_RE = /#{2,4}\s*\[([^\]]+)\]\(([^)\s]*)\)[\s\S]{0,160}?\$(\d+(?:\.\d{2})?)/g;
+const MAX_PAGES = 10;
+const MAX_PRODUCTS = 400;
 
 // Site labels the region patterns don't catch by name
 const ALIAS = {
@@ -62,8 +64,30 @@ export function parseFacets(md) {
 
 export function parseProducts(md) {
   const out = [];
-  for (const m of md.matchAll(PRODUCT_RE)) out.push({ name: m[1].trim(), price: Number(m[2]) });
+  for (const m of md.matchAll(PRODUCT_RE)) out.push({ name: m[1].trim(), url: m[2], price: Number(m[3]) });
   return out.filter((p) => p.price >= 5 && !/ticket|tasting|pour|gift card/i.test(p.name));
+}
+
+/** "Next" page link in a listing (City Hive: ?limit=30&skip=30; most shops render a [Next](...) link). */
+const nextLink = (md) => md.match(/\[(?:Next|Next page|›|»)\]\((https?:\/\/[^)\s]+)\)/i)?.[1] || null;
+
+/** Follow the shop's pages to collect real products (name, price, link), deduped, up to MAX_PRODUCTS. */
+async function crawlProducts(firstUrl, firstText, step) {
+  const seen = new Map();
+  const add = (list) => { for (const p of list) if (p.url && !seen.has(p.url)) seen.set(p.url, p); };
+  add(parseProducts(firstText));
+  let next = nextLink(firstText);
+  for (let page = 2; next && page <= MAX_PAGES && seen.size < MAX_PRODUCTS; page++) {
+    try {
+      const r = await fetchMarkdown(next);
+      const before = seen.size;
+      add(parseProducts(r.text));
+      if (seen.size === before) break; // the site ignored paging
+      step(`Reading your shelf: ${seen.size} wines so far`);
+      next = nextLink(r.text);
+    } catch { break; }
+  }
+  return [...seen.values()].slice(0, MAX_PRODUCTS);
 }
 
 function sectionNames(md) {
@@ -109,7 +133,7 @@ export async function readStore(input, step = () => {}) {
   if (tagline) step(`Found “${tagline}”`);
 
   let facets = {}, products = [], shopUrl = null, listing = "";
-  for (const path of ["/shop?type=wine", "/shop", "/collections/all", "/wine", ""]) {
+  for (const path of ["/shop?type=wine&limit=30", "/shop", "/collections/all", "/wine", ""]) {
     const url = base + path;
     try {
       step(`Reading the shop: ${url.replace(/^https?:\/\//, "")}`);
@@ -120,6 +144,7 @@ export async function readStore(input, step = () => {}) {
     } catch { /* try the next path */ }
   }
   if (shopUrl) sources.push(shopUrl);
+  const shelf = shopUrl ? await crawlProducts(shopUrl, listing, step) : products;
 
   let extracted = null;
   if (Object.keys(facets).length < 2) {
@@ -147,7 +172,7 @@ export async function readStore(input, step = () => {}) {
   const sum = Object.values(counts).reduce((a, b) => a + b, 0) || 1;
   const app_regions = Object.fromEntries(Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, Math.round((v / sum) * 1000) / 1000]));
   const app_region_counts = Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, Math.round(v)]));
-  const prices = products.map((p) => p.price).sort((a, b) => a - b);
+  const prices = shelf.map((p) => p.price).sort((a, b) => a - b);
 
   step(`${total ? `${total.toLocaleString("en-US")} wines` : "Catalog read"}${countries.length ? ` across ${countries.length} countries` : ""}`);
   return {
@@ -159,7 +184,8 @@ export async function readStore(input, step = () => {}) {
     countries: countries.slice(0, 12), regions: regions.slice(0, 15), styles: styles.slice(0, 12), grapes: grapes.slice(0, 12),
     app_regions, app_region_counts,
     price: prices.length ? { min: prices[0], median: prices[prices.length >> 1], max: prices.at(-1), sample: prices.length } : null,
-    sample_products: products.slice(0, 12),
+    sample_products: shelf.slice(0, 12),
+    products: shelf.map((p) => ({ name: p.name, price: p.price, url: p.url, region: regionOf(p.name) })),
     method: Object.keys(facets).length >= 2 ? "facets" : extracted ? "extract" : "partial",
     sources, scraped_at: new Date().toISOString(),
   };

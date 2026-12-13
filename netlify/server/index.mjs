@@ -13,6 +13,7 @@ import { addInvoice, removeInvoice } from "./chat-ui.mjs";
 import { readStore } from "../../shared/store-profile.js";
 import { saveOwnerData, getOwnerData } from "../../shared/owner-data.js";
 import { shopSimilarity } from "../../shared/brain/fit.js";
+import { storePriceChecks } from "../../shared/brain/pricecheck.js";
 
 export const config = { path: ["/api/pay/*", "/api/chat", "/api/chat/*", "/api/onboard/*"], scale: { max: 1 } };
 
@@ -193,7 +194,7 @@ async function invoice(req, url) {
 async function onboardSite(req) {
   if (req.method === "GET") {
     const o = await getOwnerData({ fresh: true });
-    return json({ profile: o.profile ? { ...o.profile, similar_shops: shopSimilarity(o.profile) } : null });
+    return json({ profile: o.profile ? summary(o.profile) : null });
   }
   if (req.method !== "POST") return json({ error: "POST {url}" }, 405);
   const body = await req.json().catch(() => ({}));
@@ -202,10 +203,11 @@ async function onboardSite(req) {
       const send = (event, data) => { try { c.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)); } catch { /* client left */ } };
       try {
         const profile = await readStore(body.url, (text) => send("step", { text }));
-        const similar = shopSimilarity(profile);
-        if (similar[0]) send("step", { text: `Most similar nearby shop: ${similar[0].store}` });
+        const out = summary(profile);
+        if (out.similar_shops[0]) send("step", { text: `Most similar nearby shop: ${out.similar_shops[0].store}` });
+        if (out.price_checks.checked) send("step", { text: `Price-checked ${out.price_checks.checked} of your wines: ${out.price_checks.matched} also sold nearby` });
         await saveOwnerData("profile", profile);
-        send("profile", { ...profile, similar_shops: similar });
+        send("profile", out);
       } catch (e) {
         send("error", { message: e.message || "Couldn't read that website" });
       }
@@ -213,4 +215,15 @@ async function onboardSite(req) {
     },
   });
   return new Response(stream, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache, no-transform" } });
+}
+
+/** Profile + derived facts for the onboarding screen (product list trimmed). */
+function summary(profile) {
+  const pc = storePriceChecks(profile);
+  const { products, ...rest } = profile;
+  return {
+    ...rest, shelf_count: products?.length || 0,
+    similar_shops: shopSimilarity(profile),
+    price_checks: { checked: pc.checked, matched: pc.matched, cheaper_elsewhere: pc.cheaper_elsewhere.length, cheaper_here: pc.cheaper_here, top: pc.cheaper_elsewhere.slice(0, 3) },
+  };
 }

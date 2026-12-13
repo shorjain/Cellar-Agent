@@ -122,7 +122,14 @@ export default function StoreSite({ disabled }) {
               Their sales count more in your trends and picks.
             </div>
           )}
-          <p className="text-xs text-muted">Read from {profile.sources?.map((s) => s.replace(/^https?:\/\//, "")).join(", ")}</p>
+          {profile.price_checks?.checked > 0 && (
+            <div className="rounded-xl bg-cream-100 p-3 text-sm">
+              Price-checked <strong>{profile.price_checks.checked}</strong> of your wines against nearby shops: <strong>{profile.price_checks.matched}</strong> also sold there,
+              {" "}{profile.price_checks.cheaper_elsewhere} cheaper there, {profile.price_checks.cheaper_here} cheaper at yours.
+              {profile.price_checks.top?.[0] && <div className="mt-1 text-muted">e.g. {profile.price_checks.top[0].name}: ${profile.price_checks.top[0].their_price} at {profile.price_checks.top[0].store.split(" ")[0]} vs your ${profile.price_checks.top[0].our_price}</div>}
+            </div>
+          )}
+          <p className="text-xs text-muted">Read {profile.shelf_count ? `${profile.shelf_count} wines from ` : ""}{profile.sources?.map((s) => s.replace(/^https?:\/\//, "")).join(", ")}</p>
         </div>
       )}
     </section>

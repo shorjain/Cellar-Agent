@@ -21,6 +21,7 @@ import { explainOrder } from "./why.js";
 import { buildPromo, promoCard } from "./promos.js";
 import { buildTrends } from "./trends.js";
 import { fitOf, shopSimilarity } from "./fit.js";
+import { priceCheckCards } from "./pricecheck.js";
 import { getOwnerData, dataVersion } from "../owner-data.js";
 
 export const DATA = { salesDaily, weatherHist, skuVelocity, catalog, supplierPrices, invoicesFile, trendSignals, competitor, settingsFile };
@@ -91,6 +92,11 @@ export async function brain(opts = {}) {
   const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash, order, invoices, signals: trendSignals, competitor, store });
   const promo = promoCard(buildPromo({ catalog: products, data, signals: trendSignals, competitor, order, today }), { today, now });
   if (promo) cards.push(promo);
+  // With the store's own shelf (read at onboarding), price checks are for ITS bottles, not the sample catalog
+  if (owner.profile?.products?.length) {
+    for (let i = cards.length - 1; i >= 0; i--) if (cards[i].id.startsWith("comp-")) cards.splice(i, 1);
+    cards.push(...priceCheckCards(owner.profile, { now }));
+  }
   const trends = buildTrends({ market: marketTrends, skus: data.skus, daily: data.daily, catalog, salesFile: data.from.sales?.file_name });
   fitTrends(trends, owner.profile);
   const v = { trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
@@ -145,6 +151,14 @@ function fitTrends(trends, profile) {
   for (const t of trends) {
     t.fit = fitOf(profile, t.name);
     if (short) for (const e of t.evidence || []) if (e.who === short) e.similar = true;
+    // "You carry N" from the store's real shelf (website facet counts), not the sample catalog
+    const n = profile.app_region_counts?.[t.name];
+    const you = (t.evidence || []).find((e) => e.who === "You");
+    if (you && n != null) {
+      you.text = you.text.replace(/carry (\d+|none)/, `carry ~${n}`);
+      you.gap = n <= 2;
+      if (t.you) t.you.carry = n;
+    }
   }
   const rank = (t) => (t.fit?.level === "fits" ? 0 : t.fit?.level === "off" ? 2 : 1);
   trends.sort((a, b) => rank(a) - rank(b));
