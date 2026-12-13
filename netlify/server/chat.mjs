@@ -1,0 +1,90 @@
+// "Ask your agent": Claude + the store's tools (shared/agent-tools.js), streamed to the phone.
+// On Netlify, AI Gateway injects ANTHROPIC_API_KEY + ANTHROPIC_BASE_URL, so no key is configured here.
+// Without credentials (or if the model call fails) it answers common questions straight from the tools.
+import Anthropic from "@anthropic-ai/sdk";
+import { TOOLS, runTool, SYSTEM_PROMPT } from "../../shared/agent-tools.js";
+import { cannedAnswer } from "./chat-fallback.mjs";
+
+const MODEL = "claude-sonnet-5-5";
+const MAX_TURNS = 8; // tool round-trips per question
+// Shown on a phone, read by a busy shop owner: keep it short. Kept separate from ENG1's SYSTEM_PROMPT.
+const PHONE = `Your reply is read on a phone in the shop. Keep it under about 80 words: the answer first in one sentence, then at most 3 short bullets with the key numbers. Skip background the owner already knows (they know the 30-day rule). Offer one follow-up only if it is clearly useful.`;
+
+export const hasModel = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+
+/** Keep only well-formed text turns from the client: user first, alternating, bounded. */
+export function cleanHistory(raw) {
+  const turns = (Array.isArray(raw) ? raw : [])
+    .filter((m) => (m?.role === "user" || m?.role === "assistant") && typeof m.content === "string" && m.content.trim())
+    .slice(-12)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, 4000) }));
+  while (turns.length && turns[0].role !== "user") turns.shift();
+  const out = [];
+  for (const t of turns) {
+    if (out.length && out.at(-1).role === t.role) out[out.length - 1] = t; // collapse repeats, keep latest
+    else out.push(t);
+  }
+  return out.at(-1)?.role === "user" ? out : [];
+}
+
+/**
+ * Run one question. send(event, data) streams: "tool" {name}, "text" {text}, "done" {mode}, "error" {message}.
+ * @param {import("@anthropic-ai/sdk").default.MessageParam[]} history
+ */
+export async function answer(history, send) {
+  const question = history.at(-1).content;
+  if (!hasModel()) {
+    await streamCanned(question, send);
+    return send("done", { mode: "offline" });
+  }
+  const client = new Anthropic();
+  const messages = [...history];
+  let wrote = false;
+  try {
+    for (let turn = 0; turn < MAX_TURNS; turn++) {
+      const stream = client.messages.stream({
+        model: MODEL,
+        max_tokens: 64000,
+        cache_control: { type: "ephemeral" }, // system + tools are identical on every request
+        system: [{ type: "text", text: SYSTEM_PROMPT }, { type: "text", text: PHONE }],
+        tools: TOOLS,
+        messages,
+      });
+      for await (const ev of stream) {
+        if (ev.type === "content_block_start" && ev.content_block.type === "tool_use") send("tool", { name: ev.content_block.name });
+        if (ev.type === "content_block_delta" && ev.delta.type === "text_delta") {
+          wrote = true;
+          send("text", { text: ev.delta.text });
+        }
+      }
+      const msg = await stream.finalMessage();
+      if (msg.stop_reason === "refusal") {
+        send("text", { text: (wrote ? "\n\n" : "") + "I can't help with that one. Ask me about sales, cash, orders or suppliers." });
+        break;
+      }
+      messages.push({ role: "assistant", content: msg.content }); // keep every block (thinking + tool_use) unchanged
+      if (msg.stop_reason !== "tool_use") break; // end_turn, or max_tokens: never run a cut-off tool call
+      const calls = msg.content.filter((b) => b.type === "tool_use");
+      const results = await Promise.all(calls.map(async (b) => {
+        const r = await runTool(b.name, b.input);
+        return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify(r.result), is_error: r.is_error };
+      }));
+      messages.push({ role: "user", content: results }); // all results in one user message
+      if (wrote) send("text", { text: "\n\n" });
+    }
+    send("done", { mode: "claude" });
+  } catch (e) {
+    console.error("[chat] model call failed:", e?.status || "", e?.message);
+    if (!wrote) {
+      await streamCanned(question, send);
+      return send("done", { mode: "offline" });
+    }
+    send("error", { message: "The agent lost its connection mid-answer. Try again." });
+  }
+}
+
+async function streamCanned(question, send) {
+  const { tool, text } = await cannedAnswer(question);
+  if (tool) send("tool", { name: tool });
+  send("text", { text });
+}

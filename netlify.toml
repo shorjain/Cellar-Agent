@@ -19,6 +19,10 @@
 # Netlify Server (netlify/server/index.mjs) handles /api/pay/*. Redirects run BEFORE the server,
 # so there is no "/*" catch-all: each app screen is listed explicitly instead.
 [[redirects]]
+  from = "/feed"
+  to = "/index.html"
+  status = 200
+[[redirects]]
   from = "/cash"
   to = "/index.html"
   status = 200
