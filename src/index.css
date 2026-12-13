@@ -46,6 +46,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .rise, .pop, .nudge, .sheet, .fade, .rain-drop { animation: none !important; }
 }
+/* order shop: hatched "missed sales", and the +$/−$ that floats up from the meter */
+.hatch { background: repeating-linear-gradient(135deg, #b9a58c 0 3px, transparent 3px 7px); box-shadow: inset 0 0 0 1px #b9a58c; }
+@keyframes floatup { 0% { opacity: 0; transform: translateY(4px); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
+.float-up { animation: floatup 1.3s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .float-up { animation: none; opacity: 0; } }
 @keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes ringfill { from { stroke-dashoffset: 69; } }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }

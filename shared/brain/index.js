@@ -17,6 +17,7 @@ import { buildForecast, lastYearWindow } from "./forecast.js";
 import { projectCash, orderInvoices } from "./cash.js";
 import { suggestOrder } from "./order.js";
 import { plannerContext } from "./planner.js";
+import { shopContext } from "./shop.js";
 import { buildCards } from "./cards.js";
 import { explainOrder } from "./why.js";
 import { buildPromo, promoCard } from "./promos.js";
@@ -109,7 +110,13 @@ export async function brain(opts = {}) {
       return { ok: proj.low_point.balance >= store.cash_floor, worst: proj.low_point };
     },
   });
-  const v = { planner, trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
+  // the order shop: every wine, scored live in the browser against the same forecast and cash
+  const shop = shopContext({
+    today, nowMin, store, startingCash, forecastDays: fc.days, invoices, products, skuVelocity: data.skus, supplierPrices, signals: trendSignals,
+    lyRevenue: (n) => lastYearWindow(data.daily, addDays(today, 1), n),
+    sample: data.sample || /^sample/i.test(data.from.sales?.file_name || ""),
+  });
+  const v = { planner, shop, trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });
   return v;
 }
