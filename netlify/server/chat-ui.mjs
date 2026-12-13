@@ -12,8 +12,8 @@ export const SCREENS = {
   agent: { path: "/activity", label: "Watch the agent check prices" },
   cash: { path: "/cash", label: "Open the cash plan" },
   pay: { path: "/pay", label: "Open bills" },
-  feed: { path: "/", label: "Open the feed" },
-  upload: { path: "/upload", label: "Upload invoices or sales" },
+  feed: { path: "/feed", label: "Open the feed" },
+  upload: { path: "/onboarding", label: "Add invoices or sales" },
 };
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;

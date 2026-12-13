@@ -27,7 +27,7 @@ export default function Balance() {
 
   return (
     <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
-      <button onClick={() => navigate("/")} className="text-sm font-semibold text-wine-700">‹ Feed</button>
+      <button onClick={() => navigate("/feed")} className="text-sm font-semibold text-wine-700">‹ Feed</button>
       {blocked && <EmptyState data={blocked} />}
       {!data && <p className="mt-8 text-muted">Loading…</p>}
       {data && !blocked && (

@@ -3,9 +3,8 @@ import { navigate } from "../App.jsx";
 
 // Three tabs. Cash, Pay and the agent log are opened from the feed, not from here.
 export const TABS = [
-  { path: "/", label: "Feed", icon: "M4 6h16M4 12h16M4 18h10", match: ["/", "/feed", "/cash", "/balance", "/pay", "/activity"] },
-  { path: "/ask", label: "Ask", icon: "M4 5h16v11H8l-4 4z", match: ["/ask"] },
-  { path: "/upload", label: "Upload", icon: "M12 16V4M7 9l5-5 5 5M4 20h16", match: ["/upload", "/your-data"] },
+  { path: "/", label: "Ask", icon: "M4 5h16v11H8l-4 4z", match: ["/", "/ask"] },
+  { path: "/feed", label: "Feed", icon: "M4 6h16M4 12h16M4 18h10", match: ["/feed", "/cash", "/balance", "/pay", "/activity"] },
 ];
 
 export default function TabBar({ path }) {

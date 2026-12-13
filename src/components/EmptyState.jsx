@@ -17,7 +17,7 @@ export default function EmptyState({ data }) {
       {missing.length === 1 && (
         <p className="mt-2 text-muted">Still needed: {missing[0] === "sales" ? "your sales export" : "your supplier invoices"}.</p>
       )}
-      <button onClick={() => navigate("/upload")}
+      <button onClick={() => navigate("/onboarding")}
         className="mt-5 h-14 w-full rounded-xl bg-wine-800 px-5 text-lg font-semibold text-cream-50 active:bg-wine-900">
         Upload files
       </button>
