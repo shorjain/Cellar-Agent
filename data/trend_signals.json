@@ -56,42 +56,6 @@
     "source": "web"
   },
   {
-    "category": "sparkling",
-    "sku": "SPK-001",
-    "score": 0.6,
-    "reason": "Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week",
-    "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
-    "scraped_at": "2026-12-12T22:19:42.028Z",
-    "source": "web"
-  },
-  {
-    "category": "sparkling",
-    "sku": "SPK-004",
-    "score": 0.4,
-    "reason": "Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week",
-    "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
-    "scraped_at": "2026-12-12T22:19:42.028Z",
-    "source": "web"
-  },
-  {
-    "category": "aperitif",
-    "sku": "APR-001",
-    "score": 0.4,
-    "reason": "Aperol 750ml mentioned 2x on NYC pages this week",
-    "source_url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
-    "scraped_at": "2026-12-12T22:19:42.028Z",
-    "source": "web"
-  },
-  {
-    "category": "aperitif",
-    "sku": "APR-002",
-    "score": 0.4,
-    "reason": "Campari 750ml mentioned 2x on NYC pages this week",
-    "source_url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
-    "scraped_at": "2026-12-12T22:19:42.028Z",
-    "source": "web"
-  },
-  {
     "category": "other",
     "score": 0.2,
     "reason": "NYU calendar: December 1-6, T-Sun Examination Period December 7-17, M-Th Examination Make-up Day December 18, F. W-Sun Examination Period",
@@ -112,42 +76,6 @@
     "score": 0.3,
     "reason": "Flatiron Wines sold 64 different spirits bottles in the last 3 days: 14% of what sold vs 9% of their shelf",
     "source_url": "https://nyc.flatiron-wines.com/collections/all-wines?sort_by=best-selling",
-    "source": "competitor",
-    "scraped_at": "2026-12-12T22:29:03.587Z"
-  },
-  {
-    "category": "sparkling",
-    "sku": "SPK-002",
-    "score": 0.3,
-    "reason": "Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11",
-    "source_url": "https://nyc.flatiron-wines.com/products/pierre-peters-cuvee-de-reserve-blanc-de-blancs-nv-750ml",
-    "source": "competitor",
-    "scraped_at": "2026-12-12T22:29:03.587Z"
-  },
-  {
-    "category": "spirits",
-    "sku": "SPR-001",
-    "score": 0.3,
-    "reason": "Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11",
-    "source_url": "https://nyc.flatiron-wines.com/products/buffalo-trace-bourbon",
-    "source": "competitor",
-    "scraped_at": "2026-12-12T22:29:03.587Z"
-  },
-  {
-    "category": "aperitif",
-    "sku": "APR-001",
-    "score": 0.3,
-    "reason": "Flatiron Wines & Spirits sold Aperol 750ml on 2026-12-11",
-    "source_url": "https://nyc.flatiron-wines.com/products/aperol-aperitivo",
-    "source": "competitor",
-    "scraped_at": "2026-12-12T22:29:03.587Z"
-  },
-  {
-    "category": "aperitif",
-    "sku": "APR-002",
-    "score": 0.3,
-    "reason": "Flatiron Wines & Spirits sold Campari 750ml on 2026-12-10",
-    "source_url": "https://nyc.flatiron-wines.com/products/campari-bitter",
     "source": "competitor",
     "scraped_at": "2026-12-12T22:29:03.587Z"
   }

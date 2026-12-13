@@ -1,17 +1,8 @@
 [
   {
     "date": "2026-12-05",
-    "sku": "SPR-003",
-    "name": "Casamigos Blanco Tequila 750ml",
-    "category": "spirits",
-    "qty": 1,
-    "unit_price": 57.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-05",
     "sku": "WHT-005",
-    "name": "Txomin Etxaniz Getariako Txakolina 2023",
+    "name": "Di Giovanna Grillo \"Camurria Orange\" 2024",
     "category": "wine_white",
     "qty": 2,
     "unit_price": 24.99,
@@ -20,43 +11,34 @@
   {
     "date": "2026-12-05",
     "sku": "RED-007",
-    "name": "Domaine Tempier Bandol Rouge 2020",
+    "name": "Bardino Douro Vinho Tinto 2018",
     "category": "wine_red",
     "qty": 1,
-    "unit_price": 64.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-05",
-    "sku": "SPR-003",
-    "name": "Casamigos Blanco Tequila 750ml",
-    "category": "spirits",
-    "qty": 2,
-    "unit_price": 57.99,
+    "unit_price": 35.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-05",
     "sku": "ROS-002",
-    "name": "Domaine Tempier Bandol Rosé 2024",
+    "name": "Ruth Lewandowski Sparkling Tasteful in Nature 2019",
     "category": "rose",
     "qty": 3,
-    "unit_price": 54.99,
+    "unit_price": 41.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-05",
     "sku": "SPK-002",
-    "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+    "name": "Claus Preisinger Ordinaire Sparkling Rose",
     "category": "sparkling",
     "qty": 3,
-    "unit_price": 79.99,
+    "unit_price": 41.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-05",
     "sku": "SPK-003",
-    "name": "Bisol Crede Prosecco Superiore 2023",
+    "name": "Thevenet Blanc de Blanc Brut NV",
     "category": "sparkling",
     "qty": 1,
     "unit_price": 23.99,
@@ -65,34 +47,25 @@
   {
     "date": "2026-12-05",
     "sku": "RED-007",
-    "name": "Domaine Tempier Bandol Rouge 2020",
+    "name": "Bardino Douro Vinho Tinto 2018",
     "category": "wine_red",
     "qty": 2,
-    "unit_price": 64.99,
+    "unit_price": 35.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-05",
-    "sku": "OTH-001",
-    "name": "Gift Box, 2-bottle (kraft)",
-    "category": "other",
-    "qty": 2,
-    "unit_price": 6,
-    "channel": "private"
-  },
-  {
-    "date": "2026-12-05",
     "sku": "SPK-002",
-    "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+    "name": "Claus Preisinger Ordinaire Sparkling Rose",
     "category": "sparkling",
     "qty": 3,
-    "unit_price": 79.99,
+    "unit_price": 41.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-05",
     "sku": "WHT-005",
-    "name": "Txomin Etxaniz Getariako Txakolina 2023",
+    "name": "Di Giovanna Grillo \"Camurria Orange\" 2024",
     "category": "wine_white",
     "qty": 3,
     "unit_price": 24.99,
@@ -101,34 +74,16 @@
   {
     "date": "2026-12-05",
     "sku": "RED-007",
-    "name": "Domaine Tempier Bandol Rouge 2020",
+    "name": "Bardino Douro Vinho Tinto 2018",
     "category": "wine_red",
     "qty": 2,
-    "unit_price": 64.99,
+    "unit_price": 35.99,
     "channel": "walkin"
-  },
-  {
-    "date": "2026-12-06",
-    "sku": "OTH-001",
-    "name": "Gift Box, 2-bottle (kraft)",
-    "category": "other",
-    "qty": 2,
-    "unit_price": 6,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-06",
-    "sku": "SPR-002",
-    "name": "Hendrick's Gin 750ml",
-    "category": "spirits",
-    "qty": 3,
-    "unit_price": 39.99,
-    "channel": "online"
   },
   {
     "date": "2026-12-06",
     "sku": "SPK-005",
-    "name": "Raventós i Blanc de Nit 2021",
+    "name": "Aphros Phaunus Pet Nat 2025",
     "category": "sparkling",
     "qty": 1,
     "unit_price": 27.99,
@@ -137,34 +92,34 @@
   {
     "date": "2026-12-06",
     "sku": "WHT-004",
-    "name": "Domaine Leflaive Mâcon-Verzé 2022",
+    "name": "Domaine Pellé Menetou-Salon Morogues Le Carroir Blanc 2018",
     "category": "wine_white",
     "qty": 3,
-    "unit_price": 56.99,
+    "unit_price": 29.99,
     "channel": "online"
   },
   {
     "date": "2026-12-06",
     "sku": "WHT-002",
-    "name": "Cloudy Bay Sauvignon Blanc 2024",
+    "name": "J Bouchon Pais Savage 2021",
     "category": "wine_white",
     "qty": 2,
-    "unit_price": 31.99,
+    "unit_price": 24.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-06",
     "sku": "RED-005",
-    "name": "Felsina Chianti Classico 2021",
+    "name": "Rogue Vine Pipeno Tinto 2025",
     "category": "wine_red",
     "qty": 1,
-    "unit_price": 27.99,
+    "unit_price": 25.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-06",
     "sku": "RED-006",
-    "name": "Catena Malbec 2022",
+    "name": "Casa de Saima Bairrada Baga Tonel 10 2020",
     "category": "wine_red",
     "qty": 3,
     "unit_price": 22.99,
@@ -173,7 +128,7 @@
   {
     "date": "2026-12-06",
     "sku": "SPK-005",
-    "name": "Raventós i Blanc de Nit 2021",
+    "name": "Aphros Phaunus Pet Nat 2025",
     "category": "sparkling",
     "qty": 3,
     "unit_price": 27.99,
@@ -182,52 +137,25 @@
   {
     "date": "2026-12-06",
     "sku": "RED-002",
-    "name": "Château de Pez Saint-Estèphe 2019",
+    "name": "Breton Bourgueil \"Clos Senechal\" 2020",
     "category": "wine_red",
     "qty": 2,
-    "unit_price": 69.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-06",
-    "sku": "APR-001",
-    "name": "Aperol 750ml",
-    "category": "aperitif",
-    "qty": 2,
-    "unit_price": 27.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-06",
-    "sku": "OTH-001",
-    "name": "Gift Box, 2-bottle (kraft)",
-    "category": "other",
-    "qty": 1,
-    "unit_price": 6,
-    "channel": "online"
-  },
-  {
-    "date": "2026-12-06",
-    "sku": "APR-003",
-    "name": "Cocchi Americano 750ml",
-    "category": "aperitif",
-    "qty": 1,
-    "unit_price": 23.99,
+    "unit_price": 39.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-07",
     "sku": "WHT-002",
-    "name": "Cloudy Bay Sauvignon Blanc 2024",
+    "name": "J Bouchon Pais Savage 2021",
     "category": "wine_white",
     "qty": 3,
-    "unit_price": 31.99,
+    "unit_price": 24.99,
     "channel": "online"
   },
   {
     "date": "2026-12-07",
     "sku": "SPK-005",
-    "name": "Raventós i Blanc de Nit 2021",
+    "name": "Aphros Phaunus Pet Nat 2025",
     "category": "sparkling",
     "qty": 2,
     "unit_price": 27.99,
@@ -236,70 +164,43 @@
   {
     "date": "2026-12-07",
     "sku": "RED-002",
-    "name": "Château de Pez Saint-Estèphe 2019",
+    "name": "Breton Bourgueil \"Clos Senechal\" 2020",
     "category": "wine_red",
     "qty": 3,
-    "unit_price": 69.99,
+    "unit_price": 39.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-07",
     "sku": "ROS-002",
-    "name": "Domaine Tempier Bandol Rosé 2024",
+    "name": "Ruth Lewandowski Sparkling Tasteful in Nature 2019",
     "category": "rose",
     "qty": 3,
-    "unit_price": 54.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-07",
-    "sku": "APR-001",
-    "name": "Aperol 750ml",
-    "category": "aperitif",
-    "qty": 1,
-    "unit_price": 27.99,
+    "unit_price": 41.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-07",
     "sku": "ROS-003",
-    "name": "Château Minuty M Rosé 2024",
+    "name": "Sulauze Aix en Provence Rose Pomponette 2021",
     "category": "rose",
     "qty": 1,
-    "unit_price": 22.99,
+    "unit_price": 21.99,
     "channel": "online"
-  },
-  {
-    "date": "2026-12-07",
-    "sku": "OTH-001",
-    "name": "Gift Box, 2-bottle (kraft)",
-    "category": "other",
-    "qty": 2,
-    "unit_price": 6,
-    "channel": "walkin"
   },
   {
     "date": "2026-12-07",
     "sku": "RED-004",
-    "name": "Marcarini Barolo La Serra 2019",
+    "name": "Abbatucci Vin de France \"Faustine\" Rouge 2021",
     "category": "wine_red",
     "qty": 1,
-    "unit_price": 84.99,
+    "unit_price": 44.99,
     "channel": "online"
   },
   {
     "date": "2026-12-07",
-    "sku": "APR-002",
-    "name": "Campari 750ml",
-    "category": "aperitif",
-    "qty": 3,
-    "unit_price": 34.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-07",
     "sku": "ROS-001",
-    "name": "Château d'Esclans Whispering Angel 2024",
+    "name": "Chateau de Pourcieux Cotes de Provence Rose 2024",
     "category": "rose",
     "qty": 1,
     "unit_price": 24.99,
@@ -308,16 +209,16 @@
   {
     "date": "2026-12-07",
     "sku": "WHT-003",
-    "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+    "name": "Domaine Thevenet Saint-Véran Clos de l'Ermitage Vieilles Vignes 2024",
     "category": "wine_white",
     "qty": 3,
-    "unit_price": 26.99,
+    "unit_price": 23.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-07",
     "sku": "RED-006",
-    "name": "Catena Malbec 2022",
+    "name": "Casa de Saima Bairrada Baga Tonel 10 2020",
     "category": "wine_red",
     "qty": 1,
     "unit_price": 22.99,
@@ -326,7 +227,7 @@
   {
     "date": "2026-12-08",
     "sku": "SPK-003",
-    "name": "Bisol Crede Prosecco Superiore 2023",
+    "name": "Thevenet Blanc de Blanc Brut NV",
     "category": "sparkling",
     "qty": 2,
     "unit_price": 23.99,
@@ -334,26 +235,8 @@
   },
   {
     "date": "2026-12-08",
-    "sku": "APR-002",
-    "name": "Campari 750ml",
-    "category": "aperitif",
-    "qty": 1,
-    "unit_price": 34.99,
-    "channel": "online"
-  },
-  {
-    "date": "2026-12-08",
-    "sku": "APR-002",
-    "name": "Campari 750ml",
-    "category": "aperitif",
-    "qty": 3,
-    "unit_price": 34.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-08",
     "sku": "SPK-003",
-    "name": "Bisol Crede Prosecco Superiore 2023",
+    "name": "Thevenet Blanc de Blanc Brut NV",
     "category": "sparkling",
     "qty": 1,
     "unit_price": 23.99,
@@ -362,7 +245,7 @@
   {
     "date": "2026-12-08",
     "sku": "SPK-005",
-    "name": "Raventós i Blanc de Nit 2021",
+    "name": "Aphros Phaunus Pet Nat 2025",
     "category": "sparkling",
     "qty": 3,
     "unit_price": 27.99,
@@ -371,133 +254,88 @@
   {
     "date": "2026-12-08",
     "sku": "RED-007",
-    "name": "Domaine Tempier Bandol Rouge 2020",
+    "name": "Bardino Douro Vinho Tinto 2018",
     "category": "wine_red",
     "qty": 2,
-    "unit_price": 64.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-08",
-    "sku": "APR-003",
-    "name": "Cocchi Americano 750ml",
-    "category": "aperitif",
-    "qty": 3,
-    "unit_price": 23.99,
+    "unit_price": 35.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-08",
     "sku": "RED-003",
-    "name": "Ridge Three Valleys Zinfandel 2022",
+    "name": "Domaine de Beaurenard Rasteau 2020",
     "category": "wine_red",
     "qty": 2,
-    "unit_price": 34.99,
+    "unit_price": 28.99,
     "channel": "private"
   },
   {
     "date": "2026-12-08",
     "sku": "SPK-004",
-    "name": "Billecart-Salmon Brut Rosé NV",
+    "name": "Schramsberg Brut Rose 2018",
     "category": "sparkling",
     "qty": 2,
-    "unit_price": 109.99,
+    "unit_price": 42.99,
     "channel": "walkin"
-  },
-  {
-    "date": "2026-12-08",
-    "sku": "SPR-004",
-    "name": "Lagavulin 16 Year 750ml",
-    "category": "spirits",
-    "qty": 3,
-    "unit_price": 109.99,
-    "channel": "online"
   },
   {
     "date": "2026-12-08",
     "sku": "WHT-004",
-    "name": "Domaine Leflaive Mâcon-Verzé 2022",
+    "name": "Domaine Pellé Menetou-Salon Morogues Le Carroir Blanc 2018",
     "category": "wine_white",
     "qty": 2,
-    "unit_price": 56.99,
+    "unit_price": 29.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-08",
     "sku": "WHT-005",
-    "name": "Txomin Etxaniz Getariako Txakolina 2023",
+    "name": "Di Giovanna Grillo \"Camurria Orange\" 2024",
     "category": "wine_white",
     "qty": 2,
     "unit_price": 24.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-09",
-    "sku": "APR-001",
-    "name": "Aperol 750ml",
-    "category": "aperitif",
-    "qty": 2,
-    "unit_price": 27.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-09",
     "sku": "WHT-005",
-    "name": "Txomin Etxaniz Getariako Txakolina 2023",
+    "name": "Di Giovanna Grillo \"Camurria Orange\" 2024",
     "category": "wine_white",
     "qty": 2,
     "unit_price": 24.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-09",
-    "sku": "BER-001",
-    "name": "Other Half Green Diamonds IPA 4pk",
-    "category": "beer",
-    "qty": 2,
-    "unit_price": 21.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-09",
     "sku": "WHT-002",
-    "name": "Cloudy Bay Sauvignon Blanc 2024",
+    "name": "J Bouchon Pais Savage 2021",
     "category": "wine_white",
     "qty": 2,
-    "unit_price": 31.99,
+    "unit_price": 24.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-09",
     "sku": "SPK-001",
-    "name": "Veuve Clicquot Yellow Label Brut NV",
+    "name": "Albert Mann Cremant d'Alsace 2023",
     "category": "sparkling",
     "qty": 1,
-    "unit_price": 69.99,
+    "unit_price": 38.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-09",
     "sku": "SPK-004",
-    "name": "Billecart-Salmon Brut Rosé NV",
+    "name": "Schramsberg Brut Rose 2018",
     "category": "sparkling",
     "qty": 3,
-    "unit_price": 109.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-09",
-    "sku": "SPR-001",
-    "name": "Buffalo Trace Bourbon 750ml",
-    "category": "spirits",
-    "qty": 3,
-    "unit_price": 34.99,
+    "unit_price": 42.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-09",
     "sku": "ROS-001",
-    "name": "Château d'Esclans Whispering Angel 2024",
+    "name": "Chateau de Pourcieux Cotes de Provence Rose 2024",
     "category": "rose",
     "qty": 2,
     "unit_price": 24.99,
@@ -505,17 +343,8 @@
   },
   {
     "date": "2026-12-09",
-    "sku": "SPR-003",
-    "name": "Casamigos Blanco Tequila 750ml",
-    "category": "spirits",
-    "qty": 2,
-    "unit_price": 57.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-09",
     "sku": "SPK-003",
-    "name": "Bisol Crede Prosecco Superiore 2023",
+    "name": "Thevenet Blanc de Blanc Brut NV",
     "category": "sparkling",
     "qty": 3,
     "unit_price": 23.99,
@@ -524,7 +353,7 @@
   {
     "date": "2026-12-09",
     "sku": "SPK-005",
-    "name": "Raventós i Blanc de Nit 2021",
+    "name": "Aphros Phaunus Pet Nat 2025",
     "category": "sparkling",
     "qty": 1,
     "unit_price": 27.99,
@@ -533,223 +362,160 @@
   {
     "date": "2026-12-09",
     "sku": "RED-004",
-    "name": "Marcarini Barolo La Serra 2019",
+    "name": "Abbatucci Vin de France \"Faustine\" Rouge 2021",
     "category": "wine_red",
     "qty": 3,
-    "unit_price": 84.99,
-    "channel": "online"
-  },
-  {
-    "date": "2026-12-10",
-    "sku": "APR-001",
-    "name": "Aperol 750ml",
-    "category": "aperitif",
-    "qty": 1,
-    "unit_price": 27.99,
+    "unit_price": 44.99,
     "channel": "online"
   },
   {
     "date": "2026-12-10",
     "sku": "RED-004",
-    "name": "Marcarini Barolo La Serra 2019",
+    "name": "Abbatucci Vin de France \"Faustine\" Rouge 2021",
     "category": "wine_red",
     "qty": 3,
-    "unit_price": 84.99,
+    "unit_price": 44.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-10",
     "sku": "ROS-002",
-    "name": "Domaine Tempier Bandol Rosé 2024",
+    "name": "Ruth Lewandowski Sparkling Tasteful in Nature 2019",
     "category": "rose",
     "qty": 1,
-    "unit_price": 54.99,
+    "unit_price": 41.99,
     "channel": "online"
   },
   {
     "date": "2026-12-10",
     "sku": "WHT-003",
-    "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+    "name": "Domaine Thevenet Saint-Véran Clos de l'Ermitage Vieilles Vignes 2024",
     "category": "wine_white",
     "qty": 3,
-    "unit_price": 26.99,
+    "unit_price": 23.99,
     "channel": "private"
   },
   {
     "date": "2026-12-10",
     "sku": "WHT-003",
-    "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+    "name": "Domaine Thevenet Saint-Véran Clos de l'Ermitage Vieilles Vignes 2024",
     "category": "wine_white",
     "qty": 3,
-    "unit_price": 26.99,
+    "unit_price": 23.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-10",
     "sku": "SPK-004",
-    "name": "Billecart-Salmon Brut Rosé NV",
+    "name": "Schramsberg Brut Rose 2018",
     "category": "sparkling",
     "qty": 3,
-    "unit_price": 109.99,
+    "unit_price": 42.99,
     "channel": "online"
   },
   {
     "date": "2026-12-10",
     "sku": "SPK-002",
-    "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+    "name": "Claus Preisinger Ordinaire Sparkling Rose",
     "category": "sparkling",
     "qty": 1,
-    "unit_price": 79.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-10",
-    "sku": "WHT-001",
-    "name": "William Fèvre Chablis 2023",
-    "category": "wine_white",
-    "qty": 3,
-    "unit_price": 36.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-10",
-    "sku": "SPR-004",
-    "name": "Lagavulin 16 Year 750ml",
-    "category": "spirits",
-    "qty": 3,
-    "unit_price": 109.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-10",
-    "sku": "SPK-005",
-    "name": "Raventós i Blanc de Nit 2021",
-    "category": "sparkling",
-    "qty": 3,
-    "unit_price": 27.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-10",
-    "sku": "SPR-005",
-    "name": "Del Maguey Vida Mezcal 750ml",
-    "category": "spirits",
-    "qty": 2,
     "unit_price": 41.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-10",
+    "sku": "WHT-001",
+    "name": "Tarasi Minadze Phersvi Tsolikauri Dry White 2019",
+    "category": "wine_white",
+    "qty": 3,
+    "unit_price": 25.99,
+    "channel": "walkin"
+  },
+  {
+    "date": "2026-12-10",
+    "sku": "SPK-005",
+    "name": "Aphros Phaunus Pet Nat 2025",
+    "category": "sparkling",
+    "qty": 3,
+    "unit_price": 27.99,
+    "channel": "walkin"
+  },
+  {
+    "date": "2026-12-10",
     "sku": "SPK-002",
-    "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+    "name": "Claus Preisinger Ordinaire Sparkling Rose",
     "category": "sparkling",
     "qty": 1,
-    "unit_price": 79.99,
+    "unit_price": 41.99,
     "channel": "online"
   },
   {
     "date": "2026-12-11",
     "sku": "WHT-003",
-    "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+    "name": "Domaine Thevenet Saint-Véran Clos de l'Ermitage Vieilles Vignes 2024",
     "category": "wine_white",
     "qty": 3,
-    "unit_price": 26.99,
+    "unit_price": 23.99,
     "channel": "online"
   },
   {
     "date": "2026-12-11",
     "sku": "SPK-001",
-    "name": "Veuve Clicquot Yellow Label Brut NV",
+    "name": "Albert Mann Cremant d'Alsace 2023",
     "category": "sparkling",
     "qty": 2,
-    "unit_price": 69.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-11",
-    "sku": "SPR-004",
-    "name": "Lagavulin 16 Year 750ml",
-    "category": "spirits",
-    "qty": 1,
-    "unit_price": 109.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-11",
-    "sku": "OTH-001",
-    "name": "Gift Box, 2-bottle (kraft)",
-    "category": "other",
-    "qty": 1,
-    "unit_price": 6,
+    "unit_price": 38.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-11",
     "sku": "SPK-004",
-    "name": "Billecart-Salmon Brut Rosé NV",
+    "name": "Schramsberg Brut Rose 2018",
     "category": "sparkling",
     "qty": 2,
-    "unit_price": 109.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-11",
-    "sku": "APR-001",
-    "name": "Aperol 750ml",
-    "category": "aperitif",
-    "qty": 1,
-    "unit_price": 27.99,
+    "unit_price": 42.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-11",
     "sku": "RED-005",
-    "name": "Felsina Chianti Classico 2021",
+    "name": "Rogue Vine Pipeno Tinto 2025",
     "category": "wine_red",
     "qty": 2,
-    "unit_price": 27.99,
+    "unit_price": 25.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-11",
     "sku": "SPK-001",
-    "name": "Veuve Clicquot Yellow Label Brut NV",
+    "name": "Albert Mann Cremant d'Alsace 2023",
     "category": "sparkling",
     "qty": 3,
-    "unit_price": 69.99,
+    "unit_price": 38.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-11",
     "sku": "SPK-001",
-    "name": "Veuve Clicquot Yellow Label Brut NV",
+    "name": "Albert Mann Cremant d'Alsace 2023",
     "category": "sparkling",
     "qty": 2,
-    "unit_price": 69.99,
-    "channel": "walkin"
-  },
-  {
-    "date": "2026-12-11",
-    "sku": "SPR-003",
-    "name": "Casamigos Blanco Tequila 750ml",
-    "category": "spirits",
-    "qty": 2,
-    "unit_price": 57.99,
+    "unit_price": 38.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-11",
     "sku": "ROS-002",
-    "name": "Domaine Tempier Bandol Rosé 2024",
+    "name": "Ruth Lewandowski Sparkling Tasteful in Nature 2019",
     "category": "rose",
     "qty": 2,
-    "unit_price": 54.99,
+    "unit_price": 41.99,
     "channel": "walkin"
   },
   {
     "date": "2026-12-11",
     "sku": "ROS-001",
-    "name": "Château d'Esclans Whispering Angel 2024",
+    "name": "Chateau de Pourcieux Cotes de Provence Rose 2024",
     "category": "rose",
     "qty": 3,
     "unit_price": 24.99,

@@ -1,52 +1,52 @@
 [
   {
     "sku": "RED-001",
-    "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+    "name": "Domaines Minchin Menetou-Salon 'La Tour Saint-Martin' Pommerais 2021",
     "category": "wine_red",
     "case_size": 12,
-    "cost": 19.5,
-    "price": 34.99,
+    "cost": 16.16,
+    "price": 28.99,
     "stock": 22
   },
   {
     "sku": "RED-002",
-    "name": "Château de Pez Saint-Estèphe 2019",
+    "name": "Breton Bourgueil \"Clos Senechal\" 2020",
     "category": "wine_red",
     "case_size": 12,
-    "cost": 41,
-    "price": 69.99,
+    "cost": 23.43,
+    "price": 39.99,
     "stock": 9
   },
   {
     "sku": "RED-003",
-    "name": "Ridge Three Valleys Zinfandel 2022",
+    "name": "Domaine de Beaurenard Rasteau 2020",
     "category": "wine_red",
     "case_size": 12,
-    "cost": 20,
-    "price": 34.99,
+    "cost": 16.57,
+    "price": 28.99,
     "stock": 31
   },
   {
     "sku": "RED-004",
-    "name": "Marcarini Barolo La Serra 2019",
+    "name": "Abbatucci Vin de France \"Faustine\" Rouge 2021",
     "category": "wine_red",
     "case_size": 6,
-    "cost": 48,
-    "price": 84.99,
+    "cost": 25.41,
+    "price": 44.99,
     "stock": 6
   },
   {
     "sku": "RED-005",
-    "name": "Felsina Chianti Classico 2021",
+    "name": "Rogue Vine Pipeno Tinto 2025",
     "category": "wine_red",
     "case_size": 12,
-    "cost": 16.5,
-    "price": 27.99,
+    "cost": 15.32,
+    "price": 25.99,
     "stock": 40
   },
   {
     "sku": "RED-006",
-    "name": "Catena Malbec 2022",
+    "name": "Casa de Saima Bairrada Baga Tonel 10 2020",
     "category": "wine_red",
     "case_size": 12,
     "cost": 13,
@@ -55,52 +55,52 @@
   },
   {
     "sku": "RED-007",
-    "name": "Domaine Tempier Bandol Rouge 2020",
+    "name": "Bardino Douro Vinho Tinto 2018",
     "category": "wine_red",
     "case_size": 12,
-    "cost": 39,
-    "price": 64.99,
+    "cost": 21.6,
+    "price": 35.99,
     "stock": 4
   },
   {
     "sku": "WHT-001",
-    "name": "William Fèvre Chablis 2023",
+    "name": "Tarasi Minadze Phersvi Tsolikauri Dry White 2019",
     "category": "wine_white",
     "case_size": 12,
-    "cost": 21,
-    "price": 36.99,
+    "cost": 14.76,
+    "price": 25.99,
     "stock": 18
   },
   {
     "sku": "WHT-002",
-    "name": "Cloudy Bay Sauvignon Blanc 2024",
+    "name": "J Bouchon Pais Savage 2021",
     "category": "wine_white",
     "case_size": 12,
-    "cost": 18,
-    "price": 31.99,
+    "cost": 14.06,
+    "price": 24.99,
     "stock": 35
   },
   {
     "sku": "WHT-003",
-    "name": "Dr. Loosen Erdener Treppchen Riesling Kabinett 2022",
+    "name": "Domaine Thevenet Saint-Véran Clos de l'Ermitage Vieilles Vignes 2024",
     "category": "wine_white",
     "case_size": 12,
-    "cost": 15.5,
-    "price": 26.99,
+    "cost": 13.78,
+    "price": 23.99,
     "stock": 20
   },
   {
     "sku": "WHT-004",
-    "name": "Domaine Leflaive Mâcon-Verzé 2022",
+    "name": "Domaine Pellé Menetou-Salon Morogues Le Carroir Blanc 2018",
     "category": "wine_white",
     "case_size": 12,
-    "cost": 34,
-    "price": 56.99,
+    "cost": 17.89,
+    "price": 29.99,
     "stock": 8
   },
   {
     "sku": "WHT-005",
-    "name": "Txomin Etxaniz Getariako Txakolina 2023",
+    "name": "Di Giovanna Grillo \"Camurria Orange\" 2024",
     "category": "wine_white",
     "case_size": 12,
     "cost": 14,
@@ -109,7 +109,7 @@
   },
   {
     "sku": "ROS-001",
-    "name": "Château d'Esclans Whispering Angel 2024",
+    "name": "Chateau de Pourcieux Cotes de Provence Rose 2024",
     "category": "rose",
     "case_size": 12,
     "cost": 15,
@@ -118,43 +118,43 @@
   },
   {
     "sku": "ROS-002",
-    "name": "Domaine Tempier Bandol Rosé 2024",
+    "name": "Ruth Lewandowski Sparkling Tasteful in Nature 2019",
     "category": "rose",
     "case_size": 12,
-    "cost": 32,
-    "price": 54.99,
+    "cost": 24.44,
+    "price": 41.99,
     "stock": 5
   },
   {
     "sku": "ROS-003",
-    "name": "Château Minuty M Rosé 2024",
+    "name": "Sulauze Aix en Provence Rose Pomponette 2021",
     "category": "rose",
     "case_size": 12,
-    "cost": 13,
-    "price": 22.99,
+    "cost": 12.43,
+    "price": 21.99,
     "stock": 12
   },
   {
     "sku": "SPK-001",
-    "name": "Veuve Clicquot Yellow Label Brut NV",
+    "name": "Albert Mann Cremant d'Alsace 2023",
     "category": "sparkling",
     "case_size": 12,
-    "cost": 42,
-    "price": 69.99,
+    "cost": 23.4,
+    "price": 38.99,
     "stock": 30
   },
   {
     "sku": "SPK-002",
-    "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+    "name": "Claus Preisinger Ordinaire Sparkling Rose",
     "category": "sparkling",
     "case_size": 12,
-    "cost": 48,
-    "price": 79.99,
+    "cost": 25.2,
+    "price": 41.99,
     "stock": 10
   },
   {
     "sku": "SPK-003",
-    "name": "Bisol Crede Prosecco Superiore 2023",
+    "name": "Thevenet Blanc de Blanc Brut NV",
     "category": "sparkling",
     "case_size": 12,
     "cost": 13.5,
@@ -163,16 +163,16 @@
   },
   {
     "sku": "SPK-004",
-    "name": "Billecart-Salmon Brut Rosé NV",
+    "name": "Schramsberg Brut Rose 2018",
     "category": "sparkling",
     "case_size": 6,
-    "cost": 68,
-    "price": 109.99,
+    "cost": 26.58,
+    "price": 42.99,
     "stock": 7
   },
   {
     "sku": "SPK-005",
-    "name": "Raventós i Blanc de Nit 2021",
+    "name": "Aphros Phaunus Pet Nat 2025",
     "category": "sparkling",
     "case_size": 12,
     "cost": 16,
@@ -180,93 +180,93 @@
     "stock": 16
   },
   {
-    "sku": "SPR-001",
-    "name": "Buffalo Trace Bourbon 750ml",
-    "category": "spirits",
+    "sku": "RED-008",
+    "name": "Macari Vineyards Cabernet Franc Lifeforce 2022",
+    "category": "wine_red",
     "case_size": 12,
-    "cost": 22,
-    "price": 34.99,
-    "stock": 28
+    "cost": 18.6,
+    "price": 29.99,
+    "stock": 42
   },
   {
-    "sku": "SPR-002",
-    "name": "Hendrick's Gin 750ml",
-    "category": "spirits",
+    "sku": "RED-009",
+    "name": "Elio Perrone Barbera D'Asti Tasmorcan 2023",
+    "category": "wine_red",
     "case_size": 12,
-    "cost": 26,
-    "price": 39.99,
-    "stock": 19
-  },
-  {
-    "sku": "SPR-003",
-    "name": "Casamigos Blanco Tequila 750ml",
-    "category": "spirits",
-    "case_size": 6,
-    "cost": 38,
-    "price": 57.99,
-    "stock": 14
-  },
-  {
-    "sku": "SPR-004",
-    "name": "Lagavulin 16 Year 750ml",
-    "category": "spirits",
-    "case_size": 6,
-    "cost": 72,
-    "price": 109.99,
-    "stock": 6
-  },
-  {
-    "sku": "SPR-005",
-    "name": "Del Maguey Vida Mezcal 750ml",
-    "category": "spirits",
-    "case_size": 12,
-    "cost": 27,
-    "price": 41.99,
-    "stock": 11
-  },
-  {
-    "sku": "APR-001",
-    "name": "Aperol 750ml",
-    "category": "aperitif",
-    "case_size": 6,
-    "cost": 17,
-    "price": 27.99,
-    "stock": 9
-  },
-  {
-    "sku": "APR-002",
-    "name": "Campari 750ml",
-    "category": "aperitif",
-    "case_size": 6,
-    "cost": 22,
-    "price": 34.99,
-    "stock": 12
-  },
-  {
-    "sku": "APR-003",
-    "name": "Cocchi Americano 750ml",
-    "category": "aperitif",
-    "case_size": 12,
-    "cost": 15,
+    "cost": 14.05,
     "price": 23.99,
-    "stock": 8
+    "stock": 31
   },
   {
-    "sku": "BER-001",
-    "name": "Other Half Green Diamonds IPA 4pk",
-    "category": "beer",
+    "sku": "RED-010",
+    "name": "Baptiste Cousin Dynamitage 2023",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 17.58,
+    "price": 29.99,
+    "stock": 47
+  },
+  {
+    "sku": "RED-011",
+    "name": "Paumanok Festival Red 2020",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 11.9,
+    "price": 19.99,
+    "stock": 39
+  },
+  {
+    "sku": "RED-012",
+    "name": "Georges Lignier Morey st. Denis 1er Cru Les Sorbes 2022",
+    "category": "wine_red",
     "case_size": 6,
-    "cost": 13,
-    "price": 21.99,
-    "stock": 24
+    "cost": 76.52,
+    "price": 127.99,
+    "stock": 54
   },
   {
-    "sku": "OTH-001",
-    "name": "Gift Box, 2-bottle (kraft)",
-    "category": "other",
-    "case_size": 25,
-    "cost": 2.1,
-    "price": 6,
-    "stock": 60
+    "sku": "RED-013",
+    "name": "Chateau Beauchene Cotes du Rhone Grande Reserve 2023",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 12.9,
+    "price": 21.99,
+    "stock": 38
+  },
+  {
+    "sku": "RED-014",
+    "name": "Bodegas Bhilar Phincas 2020",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 19.25,
+    "price": 31.99,
+    "stock": 56
+  },
+  {
+    "sku": "RED-015",
+    "name": "Durigutti Malbec 2018",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 10.02,
+    "price": 16.99,
+    "stock": 18
+  },
+  {
+    "sku": "RED-016",
+    "name": "Meishar Samson Merlot 2009",
+    "category": "wine_red",
+    "case_size": 12,
+    "cost": 12.2,
+    "price": 19.99,
+    "stock": 47
+  },
+  {
+    "sku": "RED-017",
+    "name": "Nino Negri Valtellina Superiore Valgella 2019",
+    "category": "wine_red",
+    "case_size": 6,
+    "cost": 46.48,
+    "price": 74.99,
+    "stock": 20
   }
 ]

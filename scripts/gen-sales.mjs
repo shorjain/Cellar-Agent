@@ -1,5 +1,5 @@
 // Generates SAMPLE sales history for a high-end NYC wine & liquor store near NYU, as a POS-style CSV export,
-// plus the 300-SKU catalog. Deterministic (seeded). Real NYC rain history from data/weather_history.json.
+// plus the 300-wine catalog (115 red, 110 white incl. 20 orange, 30 rosé, 45 sparkling; every one a real Some Good Wine bottle with a photo). Deterministic (seeded). Real NYC rain history from data/weather_history.json.
 //   node scripts/gen-sales.mjs            -> data/raw/sales_history_sample.csv (gitignored, ~15 MB) + data/catalog.json
 //   node scripts/import-sales.mjs data/raw/sales_history_sample.csv   -> summaries the brain reads
 //
@@ -31,32 +31,27 @@ const gauss = () => Math.sqrt(-2 * Math.log(rnd() || 1e-9)) * Math.cos(2 * Math.
 const pick = (a) => a[Math.floor(rnd() * a.length)];
 
 // ---------------- catalog: 300 SKUs ----------------
-const base = JSON.parse(await readFile(new URL("products.json", DATA), "utf8")); // the 30 SKUs used by the mocks
+const WINES = new Set(["wine_red", "wine_white", "rose", "sparkling"]);
+// the 30 best sellers (products.json); the shelf is wine only, so any non-wine leftovers are dropped
+const base = JSON.parse(await readFile(new URL("products.json", DATA), "utf8")).filter((p) => WINES.has(p.category));
 const GEN = {
-  wine_red: { n: 85, case: 12, price: [16, 140], names: [
+  wine_red: { n: 115, case: 12, price: [16, 140], names: [
     "Bourgogne Rouge", "Gevrey-Chambertin", "Chambolle-Musigny", "Morgon", "Fleurie", "Côtes du Rhône", "Châteauneuf-du-Pape", "Gigondas",
     "Crozes-Hermitage", "Cornas", "Saint-Émilion Grand Cru", "Pauillac", "Margaux", "Haut-Médoc", "Rioja Reserva", "Ribera del Duero",
     "Priorat", "Barbaresco", "Barolo", "Langhe Nebbiolo", "Brunello di Montalcino", "Rosso di Montalcino", "Chianti Classico Riserva",
     "Etna Rosso", "Aglianico del Vulture", "Napa Cabernet Sauvignon", "Sonoma Coast Pinot Noir", "Willamette Valley Pinot Noir",
     "Paso Robles Syrah", "Mendoza Malbec", "Barossa Shiraz", "Douro Tinto", "Blaufränkisch", "Cru Beaujolais", "Bandol Rouge", "Cahors Malbec"] },
-  wine_white: { n: 60, case: 12, price: [15, 120], names: [
+  wine_white: { n: 110, case: 12, price: [15, 120], names: [
     "Chablis Premier Cru", "Puligny-Montrachet", "Meursault", "Bourgogne Blanc", "Mâcon-Villages", "Sancerre", "Pouilly-Fumé", "Vouvray Sec",
     "Muscadet Sèvre et Maine", "Alsace Riesling", "Mosel Riesling Kabinett", "Grüner Veltliner", "Albariño Rías Baixas", "Txakolina",
     "Assyrtiko Santorini", "Soave Classico", "Etna Bianco", "Vermentino", "Sonoma Chardonnay", "Marlborough Sauvignon Blanc", "Chenin Blanc Swartland",
     "Orange Wine Skin-Contact", "Vinho Verde", "Gewürztraminer"] },
-  rose: { n: 50, case: 12, price: [15, 60], names: [
+  rose: { n: 30, case: 12, price: [15, 60], names: [
     "Provence Rosé", "Bandol Rosé", "Tavel Rosé", "Sancerre Rosé", "Côtes de Provence Rosé", "Rosé of Pinot Noir", "Txakoli Rosé",
     "Cerasuolo d'Abruzzo Rosato", "Navarra Rosado", "Rosé Magnum", "Long Island Rosé", "Grenache Rosé"] },
-  sparkling: { n: 35, case: 12, price: [16, 260], names: [
+  sparkling: { n: 45, case: 12, price: [16, 260], names: [
     "Champagne Brut NV", "Champagne Blanc de Blancs", "Champagne Rosé", "Grower Champagne Extra Brut", "Vintage Champagne",
     "Crémant de Bourgogne", "Crémant de Loire", "Prosecco Superiore", "Cava Brut Nature", "Franciacorta", "Pét-Nat", "Lambrusco"] },
-  spirits: { n: 40, case: 6, price: [28, 180], names: [
-    "Kentucky Straight Bourbon", "Rye Whiskey", "Islay Single Malt", "Speyside Single Malt 12yr", "Japanese Whisky", "Irish Whiskey",
-    "London Dry Gin", "New York Gin", "Blanco Tequila", "Reposado Tequila", "Añejo Tequila", "Mezcal Espadín", "Cognac VSOP",
-    "Armagnac", "Calvados", "Aged Rum", "Vodka"] },
-  aperitif: { n: 12, case: 6, price: [18, 45], names: ["Vermouth di Torino", "Dry Vermouth", "Amaro", "Lillet Blanc", "Suze", "Cynar", "Fernet", "Bitter Aperitivo"] },
-  beer: { n: 10, case: 6, price: [12, 26], names: ["Brooklyn Lager 6pk", "Hazy IPA 4pk", "Pilsner 6pk", "Belgian Tripel", "Dry Cider 4pk", "Stout 4pk"] },
-  other: { n: 8, case: 25, price: [4, 30], names: ["Gift Bag", "Wooden Gift Box", "Waiter's Corkscrew", "Tonic Water 4pk", "Wine Tote", "Chocolate Bar", "Ice Bag", "Gift Card Sleeve"] },
 };
 const PRODUCERS = ["Domaine Roulot", "Maison Joseph", "Clos Ste. Anne", "Bodega Alta", "Tenuta Rossa", "Weingut Kessler", "Hacienda Vieja", "Ferme de la Mer",
   "Cellier des Vignes", "Château Belair", "Quinta do Monte", "Azienda Bruno", "Mas de Lune", "Kelley Family", "Oak & Hollow", "Domaine Marchand",
@@ -84,6 +79,12 @@ for (const [cat, g] of Object.entries(GEN)) {
     have++;
   }
 }
+// Real bottles from Some Good Wine (scripts/apply-sgw-catalog.mjs): same SKUs and sales patterns, the shop's
+// own names and shelf prices. Without the map the generated names stay.
+try {
+  const { map } = JSON.parse(await readFile(new URL("sgw_catalog_map.json", DATA), "utf8"));
+  for (const p of catalog) { const m = map[p.sku]; if (m) Object.assign(p, { name: m.name, price: m.price, cost: m.cost }); }
+} catch { /* no map yet */ }
 // popularity: the 30 mock SKUs are the store's best sellers; the rest follow a long tail
 const pop = new Map(catalog.map((p, i) => [p.sku, i < 30 ? 2.2 + rnd() * 2 : 0.15 + rnd() ** 3 * 2.4]));
 // rosé shelf: ~40 SKUs in summer vs ~10 in winter. Top 10 all year, next 15 Apr-Oct, next 15 May-Sep;
@@ -95,7 +96,8 @@ const roseOnShelf = (sku, m, y = 2026) => { const t = roseTier.get(sku); return 
 // ---------------- demand multipliers ----------------
 const DOW = [1.0, 0.62, 0.6, 0.76, 0.96, 1.42, 1.56]; // Sun..Sat
 const YEAR = { 2020: 1.42, 2021: 1.2, 2022: 1.02, 2023: 1.0, 2024: 0.99, 2025: 0.99, 2026: 0.98 };
-const CAT_SHARE = { wine_red: 0.33, wine_white: 0.2, rose: 0.07, sparkling: 0.12, spirits: 0.17, aperitif: 0.04, beer: 0.04, other: 0.03 };
+// wine-only shop: the four wine categories split all the bottles (same relative mix as before)
+const CAT_SHARE = { wine_red: 0.46, wine_white: 0.28, rose: 0.1, sparkling: 0.16 };
 // month seasonality by category (index 0 = Jan)
 const CAT_MONTH = {
   wine_red:   [1.05, 1.1, 1.0, 0.9, 0.8, 0.7, 0.65, 0.7, 0.9, 1.05, 1.25, 1.35],

@@ -37,6 +37,29 @@ export function projectCash({ today, startingCash, forecastDays, invoices, store
   return { days, low_point: { date: low.date, balance: low.balance }, overdue: overdue.map((i) => i.id), end };
 }
 
+/**
+ * How far a week's sales land from what the forecast method would have said, from the owner's own history:
+ * for each of the last `weeks` weeks, actual ÷ (same week last year × the 4-week trend before it).
+ * Returns the 10th and 90th percentile of that ratio: a slow week and a strong week. Scales the forecast's
+ * sales into a likely range on the Finances chart. Falls back to ±15% without a year and a bit of history.
+ */
+export function salesBand(daily, { weeks = 52 } = {}) {
+  const rev = new Map(daily.map((d) => [d.date, d.revenue]));
+  const span = (from, n) => { let s = 0; for (let i = 0; i < n; i++) s += rev.get(addDays(from, i)) || 0; return s; };
+  const last = daily.at(-1)?.date;
+  const ratios = [];
+  for (let k = weeks; k >= 1 && last; k--) {
+    const start = addDays(last, -7 * k + 1);
+    const ly = span(addDays(start, -364), 7);
+    const recent = span(addDays(start, -28), 28), recentLy = span(addDays(start, -28 - 364), 28);
+    if (ly > 0 && recent > 0 && recentLy > 0) ratios.push(span(start, 7) / (ly * (recent / recentLy)));
+  }
+  if (ratios.length < 8) return { low: 0.85, high: 1.15, weeks: ratios.length, fallback: true };
+  ratios.sort((a, b) => a - b);
+  const q = (p) => ratios[Math.round(p * (ratios.length - 1))];
+  return { low: r2(Math.min(1, q(0.1))), high: r2(Math.max(1, q(0.9))), weeks: ratios.length };
+}
+
 /** First day the balance drops below `floor`, or null. */
 export const firstShortfall = (days, floor = 0) => days.find((d) => d.balance < floor) || null;
 

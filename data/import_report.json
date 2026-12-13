@@ -1,7 +1,7 @@
 {
   "sample": true,
   "source_file": "sales_history_sample.csv",
-  "imported_at": "2026-12-12T21:53:18.585Z",
+  "imported_at": "2026-12-13T10:29:27.023Z",
   "first_day": "2020-01-01",
   "last_day": "2026-12-11",
   "mapping": {
@@ -14,11 +14,11 @@
     "total": "Net Sales",
     "channel": "Order Type"
   },
-  "rows_in": 241762,
-  "rows_ok": 241762,
+  "rows_in": 240714,
+  "rows_ok": 240714,
   "rows_rejected": 0,
   "rejected_examples": [],
   "days": 2531,
   "skus": 300,
-  "revenue_total": 20351583
+  "revenue_total": 15417812
 }
