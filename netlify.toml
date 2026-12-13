@@ -43,6 +43,10 @@
   to = "/index.html"
   status = 200
 [[redirects]]
+  from = "/trends"
+  to = "/index.html"
+  status = 200
+[[redirects]]
   from = "/balance"
   to = "/index.html"
   status = 200

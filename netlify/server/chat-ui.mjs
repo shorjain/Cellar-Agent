@@ -7,12 +7,12 @@ import { CATEGORIES, dueOn } from "../../shared/schema.js";
 import suppliers from "../../data/suppliers.json" with { type: "json" };
 
 export const SCREENS = {
-  trends: { path: "/activity#trends", label: "See the trends" },
+  trends: { path: "/trends", label: "See the trends" },
   competitors: { path: "/activity#competitors", label: "See competitor prices" },
   agent: { path: "/activity", label: "Watch the agent check prices" },
-  cash: { path: "/cash", label: "Open the cash plan" },
+  cash: { path: "/balance", label: "Open balance" },
   pay: { path: "/pay", label: "Open bills" },
-  feed: { path: "/feed", label: "Open the feed" },
+  feed: { path: "/", label: "Back to today" },
   upload: { path: "/onboarding", label: "Add invoices or sales" },
 };
 

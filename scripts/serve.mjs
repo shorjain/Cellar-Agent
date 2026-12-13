@@ -7,15 +7,17 @@ import { extname, join } from "node:path";
 const root = new URL("../", import.meta.url).pathname;
 const routes = {};
 // Cellar Agent endpoints (no config.path -> served at the Netlify default URL)
-for (const f of ["forecast", "suggest-order", "cash", "data", "string-progress", "string-competitors"]) {
+for (const f of ["forecast", "suggest-order", "cash", "data", "today", "string-progress", "string-competitors"]) {
   const m = await import(join(root, "netlify/functions", f + ".js"));
   routes["/.netlify/functions/" + f] = m.default;
 }
+// Netlify Server (/api/pay, /api/chat, /api/onboard): chat answers offline (canned) without a model key
+const server = (await import(join(root, "netlify/server/index.mjs"))).default;
 const types = { ".js": "text/javascript", ".css": "text/css", ".html": "text/html", ".svg": "image/svg+xml", ".png": "image/png" };
 
 http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost:8888");
-  const fn = routes[url.pathname];
+  const fn = routes[url.pathname] || (url.pathname.startsWith("/api/") ? server : null);
   if (fn) {
     const chunks = [];
     for await (const c of req) chunks.push(c);

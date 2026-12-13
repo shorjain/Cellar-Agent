@@ -1,6 +1,6 @@
 // Router: path-based screens + bottom tab bar.
 import { useEffect, useState } from "react";
-import Feed from "./pages/Feed.jsx";
+import Trends from "./pages/Trends.jsx";
 import Balance from "./pages/Balance.jsx";
 import Pay from "./pages/Pay.jsx";
 import Agent from "./pages/Agent.jsx";
@@ -8,7 +8,6 @@ import Ask from "./pages/Ask.jsx";
 import Debug from "./pages/Debug.jsx";
 import Onboarding from "./pages/Onboarding.jsx";
 import { fetchDataStatus, forgetDataStatus } from "./lib/ownerData.js";
-import TabBar from "./components/TabBar.jsx";
 
 export function navigate(to) {
   history.pushState({}, "", to);
@@ -35,11 +34,6 @@ export default function App() {
   if (/^\/(onboarding|upload|your-data)/.test(path) || needsSetup) return <Onboarding />;
   if (!status) return null;
   const page = path.startsWith("/cash") || path.startsWith("/balance") ? <Balance /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
-    : path.startsWith("/feed") ? <Feed /> : <Ask />;
-  return (
-    <>
-      {page}
-      <TabBar path={path} />
-    </>
-  );
+    : path.startsWith("/trends") ? <Trends /> : <Ask />; // one screen: home (Ask) covers /, /feed, /ask
+  return page;
 }

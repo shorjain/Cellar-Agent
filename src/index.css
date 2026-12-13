@@ -46,3 +46,10 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .rise, .pop, .nudge, .sheet, .fade, .rain-drop { animation: none !important; }
 }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ringfill { from { stroke-dashoffset: 69; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.grow-bar { transform-origin: bottom; animation: grow 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ring-fill { animation: ringfill 1s ease-out both; }
+.live-dot { animation: blink 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .grow-bar, .ring-fill, .live-dot { animation: none !important; } }

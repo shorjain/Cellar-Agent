@@ -23,6 +23,7 @@ export const cellar = {
   forecast: () => get("forecast", OFFLINE),
   suggestOrder: (body = {}) => get("suggest-order", OFFLINE, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
   cash: () => get("cash", OFFLINE),
+  today: () => get("today", OFFLINE),
   competitors: () => get("string-competitors", competitorsMock),
   stringProgress: (since = 0) => get(`string-progress?since=${since}`, { ...progressMock, events: progressMock.events.filter((e) => e.seq > since) }),
   // static mocks (no endpoint yet)
