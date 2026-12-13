@@ -12,6 +12,7 @@ import { answer, cleanHistory, hasModel } from "./chat.mjs";
 import { addInvoice, removeInvoice } from "./chat-ui.mjs";
 import { readStore } from "../../shared/store-profile.js";
 import { readInvoiceDoc } from "./read-invoice.mjs";
+import { locateShop } from "./locate.mjs";
 import { saveOwnerData, getOwnerData } from "../../shared/owner-data.js";
 import { shopSimilarity } from "../../shared/brain/fit.js";
 import { storePriceChecks } from "../../shared/brain/pricecheck.js";
@@ -80,6 +81,7 @@ export default async (req) => {
   if (url.pathname === "/api/chat") return chat(req);
   if (url.pathname === "/api/chat/invoice") return invoice(req, url);
   if (url.pathname === "/api/onboard/site") return onboardSite(req);
+  if (url.pathname === "/api/onboard/locate") return onboardLocate(req);
   if (url.pathname === "/api/onboard/read-invoice") {
     if (req.method !== "POST") return json({ error: "POST {media_type, data, name}" }, 405);
     try {
@@ -219,6 +221,20 @@ async function onboardSite(req) {
       } catch (e) {
         send("error", { message: e.message || "Couldn't read that website" });
       }
+      try { c.close(); } catch { /* closed */ }
+    },
+  });
+  return new Response(stream, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache, no-transform" } });
+}
+
+// POST /api/onboard/locate {input} -> text/event-stream: "step" {text}, "shop" {name,lat,lon,...}, "nearby" {radius_mi, shops[]}.
+async function onboardLocate(req) {
+  if (req.method !== "POST") return json({ error: "POST {input}" }, 405);
+  const body = await req.json().catch(() => ({}));
+  const stream = new ReadableStream({
+    async start(c) {
+      const send = (event, data) => { try { c.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)); } catch { /* client left */ } };
+      try { await locateShop(String(body.input || ""), send); } catch (e) { send("error", { message: e.message || "Couldn't find that shop" }); }
       try { c.close(); } catch { /* closed */ }
     },
   });

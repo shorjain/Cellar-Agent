@@ -7,6 +7,7 @@ import Agent from "./pages/Agent.jsx";
 import Ask from "./pages/Ask.jsx";
 import Debug from "./pages/Debug.jsx";
 import Onboarding from "./pages/Onboarding.jsx";
+import Landing from "./pages/Landing.jsx";
 import { fetchDataStatus, forgetDataStatus } from "./lib/ownerData.js";
 
 export function navigate(to) {
@@ -31,7 +32,9 @@ export default function App() {
   }, []);
   if (path.startsWith("/debug")) return <Debug />;
   const needsSetup = status && !status.offline && (!status.sales || !status.invoices);
-  if (/^\/(onboarding|upload|your-data)/.test(path) || needsSetup) return <Onboarding />;
+  if (/^\/(onboarding|upload|your-data)/.test(path)) return <Onboarding />;
+  // New owners start on the landing page (Find your shop -> Get started -> onboarding); /welcome always shows it
+  if (path.startsWith("/welcome") || needsSetup) return <Landing />;
   if (!status) return null;
   const page = path.startsWith("/cash") || path.startsWith("/balance") ? <Balance /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
     : path.startsWith("/trends") ? <Trends /> : <Ask />; // one screen: home (Ask) covers /, /feed, /ask

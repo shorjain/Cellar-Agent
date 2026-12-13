@@ -7,6 +7,7 @@ import { parseInvoices, parseSales, saveData, fetchDataStatus, forgetDataStatus 
 import { shrink, toBase64 } from "../lib/images.js";
 import StoreSite from "../components/StoreSite.jsx";
 import { Importer, SalesPreview, InvoicePreview, startOver } from "./Data.jsx";
+import { peekPendingSite } from "../lib/shopMap.js";
 
 const STEPS = ["Your store", "Sales", "Invoices"];
 const SALES_SOURCES = ["Tally", "Square", "Lightspeed", "Clover", "Shopify POS", "Bottle POS", "mPower Beverage"];
@@ -18,6 +19,9 @@ const announce = () => { forgetDataStatus(); window.dispatchEvent(new Event("cel
 export default function Onboarding() {
   const [status, setStatus] = useState(null);
   const [step, setStep] = useState(0);
+  // A website handed over from the landing page: stay on step 1 while it's read (checked at first render,
+  // because step 1 takes it in its own effect, which runs before this one)
+  const [fromLanding] = useState(() => !!peekPendingSite());
   useEffect(() => {
     // Stay on onboarding until Finish, even once both files are in (the app only gates on missing data)
     if (!location.pathname.startsWith("/onboarding")) {
@@ -27,6 +31,7 @@ export default function Onboarding() {
     fetchDataStatus({ fresh: true }).then((s) => {
       setStatus(s);
       // returning owners land on the first step that still needs something
+      if (fromLanding) return;
       if (s.profile && !s.sales) setStep(1);
       else if (s.profile && s.sales && !s.invoices) setStep(2);
     });
