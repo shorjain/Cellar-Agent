@@ -1,0 +1,275 @@
+{
+ "scraped_at": "2026-12-13T01:40:27.764Z",
+ "trends": [
+  {
+   "id": "no_low",
+   "title": "Non-alcoholic wine",
+   "category": "other",
+   "direction": "up",
+   "score": 0.88,
+   "sources": [
+    {
+     "trusted": true,
+     "title": "IWSR Reports Consumers Prefer No-Alcohol To Low",
+     "publisher": "forbes.com",
+     "url": "https://www.forbes.com/sites/katedingwall/2021/04/30/iwsr-reports-consumers-prefer-no-alcohol-to-low-alcohol/",
+     "quote": "Collectively, those countries make up 75% of the global consumption of no- and low-alcohol beverages, according to IWSR data.",
+     "direction": "up"
+    },
+    {
+     "trusted": true,
+     "title": "U.S. Retail Sales of Nonalcoholic Wine Rose 18.4% in ...",
+     "publisher": "vinetur.com",
+     "url": "https://www.vinetur.com/en/20261205112660/us-retail-sales-of-nonalcoholic-wine-rose-184-in-four-weeks.html",
+     "quote": "Wine Meridian, non-alcoholic wine sales increased 18.4% in value and 12.6% in volume during the period. wine generated $132 million in U.S.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "Non",
+     "publisher": "barandrestaurant.com",
+     "url": "https://www.barandrestaurant.com/food-beverage/more-consumers-are-seeking-non-alcoholic-wines-giesen-0-experiences-high-demand",
+     "quote": "Giesen 0% – an alcohol-removed range of premium wines from New Zealand – has played a big part in the rising non-alcoholic beverage trend, as.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "The Zero Proof's Non",
+     "publisher": "thezeroproof.com",
+     "url": "https://thezeroproof.com/blogs/the-distiller/our-trend-predictions-for-non-alcoholic-beverages-in-2023?srsltid=AY6E962UTQuVbpevfGQbR37J1iF-9rooPcbuO4DA3E5MMvylesNv2rLf",
+     "quote": "The market for no- and low-alcohol beverages hit $11 billion last year, and are projected to grow by 7% (a 2% increase over the growth of the last 4 years).",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "Wine Industry Trends 2026",
+     "publisher": "sharevino.co",
+     "url": "https://sharevino.co/resources/wine-industry-trends",
+     "quote": "US non-alcoholic wine dollar sales rose 18.5% in the four weeks to October 10, 2026, with volume up 16.1% (NielsenIQ), and Southern Glazer's.",
+     "direction": "up"
+    }
+   ]
+  },
+  {
+   "id": "agave",
+   "title": "Tequila & mezcal",
+   "category": "spirits",
+   "direction": "up",
+   "score": 0.88,
+   "sources": [
+    {
+     "trusted": true,
+     "title": "How can the mezcal sector grow?",
+     "publisher": "thespiritsbusiness.com",
+     "url": "https://www.thespiritsbusiness.com/2024/05/how-can-the-mezcal-sector-grow/",
+     "quote": "But what will that look like? !mezcal pinas Mezcal accounts for only 3% of agave spirits volume, but it’s growing This feature was originally published in the February 2024 issue of The Spirits Business magazine.",
+     "direction": "up"
+    },
+    {
+     "trusted": true,
+     "title": "Ten Major Trends Shaping The Tequila Industry In 2026",
+     "publisher": "forbes.com",
+     "url": "https://www.forbes.com/sites/joemicallef/2026/01/03/ten-major-trends-shaping-the-tequila-industry-in-2026/",
+     "quote": "In the background is the famous Tequila Volcano or Volcán de Tequila Getty Agave Economics Remain The Strategic Core of Tequila Agave has always shaped Tequila, and in 2026, it continues to drive industry rationalization between growers (agaveros) and distillers.",
+     "direction": "up"
+    },
+    {
+     "trusted": true,
+     "title": "Tequila growth trend fuelled by novelty, exoticism, ...",
+     "publisher": "thedrinksbusiness.com",
+     "url": "https://www.thedrinksbusiness.com/2026/07/tequila-growth-trend-fuelled-by-novelty-exoticism-provenance-and-millennials/",
+     "quote": "The rate of return, he argues, is somewhere in the region of 15–35%, “based on verified transaction records provided by third parties, such as barrel purchases and subsequent sales of comparable aged tequila assets.",
+     "direction": "mixed"
+    },
+    {
+     "trusted": false,
+     "title": "The 6 Trends Shaping Tequila in 2026",
+     "publisher": "tequilareport.com",
+     "url": "https://www.tequilareport.com/the-6-trends-shaping-tequila-in-2026",
+     "quote": "Craft tequila brands are surging, growing 28.5% annually.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "The Tequila Boom isn't Over: Why Craft Tequila is Growing ...",
+     "publisher": "parkstreet.com",
+     "url": "https://www.parkstreet.com/the-tequila-boom-isnt-over-why-craft-tequila-is-growing-28-5/",
+     "quote": "Conversely, the craft tequila brands were up 28.5%.",
+     "direction": "up"
+    }
+   ]
+  },
+  {
+   "id": "sparkling",
+   "title": "Sparkling & Champagne",
+   "category": "sparkling",
+   "direction": "up",
+   "score": 0.5,
+   "sources": [
+    {
+     "trusted": true,
+     "title": "U.S. retail wine sales fell 3.6% in the four weeks through ...",
+     "publisher": "vinetur.com",
+     "url": "https://www.vinetur.com/en/20261124111844/us-retail-wine-sales-fell-36-in-the-four-weeks-through-nov-14.html",
+     "quote": "By contrast, sparkling wine continued to post gains, with sales rising 2.4% in value and 1.4% in volume.",
+     "direction": "up"
+    },
+    {
+     "trusted": true,
+     "title": "Fizz Flatlines Ahead of Holiday Season",
+     "publisher": "wine-searcher.com",
+     "url": "https://www.wine-searcher.com/m/2025/10/fizz-flatlines-ahead-of-holiday-season?srsltid=AY6E960lWbiClOWJ_8EvwNeN_hL-W6wKmayyhN_Ry1B-lPyhB8vfgRDT",
+     "quote": "Grassroots' top-selling Champagne went from $36.99 to $45.99 because of the tariffs, and pre-orders dropped in half, Root says.",
+     "direction": "down"
+    },
+    {
+     "trusted": true,
+     "title": "Sparkling wine's holiday spike in the US seems to be slowing",
+     "publisher": "theiwsr.com",
+     "url": "https://www.theiwsr.com/insight/sparkling-wines-holiday-spike-in-the-us-seems-to-be-slowing/",
+     "quote": "It’s more likely that we will see growth for Prosecco, although the relative size of its holiday spike versus its baseline yearly volume is likely to be more subdued than that of previous years.” The above analysis reflects IWSR data from the 2024 data release.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "How the wine world is set to change in 2026",
+     "publisher": "mercurynews.com",
+     "url": "https://www.mercurynews.com/2025/12/31/how-the-wine-world-is-set-to-change-in-2026/",
+     "quote": "It turns out that millennials and Gen Z indulge in sparkling wine much more than boomers do, according to a survey of almost 5,000 US adults released in early December by the Wine Market Council, a US market research company.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "2026 SommSelect Holiday Champagne Collection",
+     "publisher": "sommselect.com",
+     "url": "https://sommselect.com/blogs/tasting-notes/2026-sommselect-holiday-champagne-collection",
+     "quote": "The finest carry their philosophy.\\n2018 Champagne Bollinger, \\\"La Grande Année\\\" Brut\\nIn an era of increasingly modernized winemaking, Bollinger remains a guardian of Champagne's traditional craftsmanship.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "Champagne & Sparkling Sale",
+     "publisher": "shop.kermitlynch.com",
+     "url": "https://shop.kermitlynch.com/collection/champagne-sale-2026/",
+     "quote": "Take 20% off Champagne and sparkling wine, now through the end of the year!",
+     "direction": "mixed"
+    }
+   ]
+  },
+  {
+   "id": "aperitivo",
+   "title": "Spritz & aperitivo",
+   "category": "aperitif",
+   "direction": "up",
+   "score": 0.6,
+   "sources": [
+    {
+     "trusted": true,
+     "title": "Amaro Is A Trendy Cocktail Ingredient That Is Just Getting ...",
+     "publisher": "forbes.com",
+     "url": "https://www.forbes.com/sites/carissachesanek/2026/11/30/amaro-is-a-trendy-cocktail-ingredient-that-is-just-getting-started/",
+     "quote": "Bartenders predict that amaro's popularity will continue to rise through 2027.",
+     "direction": "up"
+    },
+    {
+     "trusted": true,
+     "title": "Why apéritifs are still a solid bet",
+     "publisher": "thespiritsbusiness.com",
+     "url": "https://www.thespiritsbusiness.com/2026/09/why-aperitifs-are-still-a-solid-bet/",
+     "quote": "In their quest to save money, consumers are looking to affordable bitters and spirit apéritifs, contributing to a rise in private-label offerings.” Last year, sales of category-leading Aperol exceeded 10 million nine-litre cases, following five years of steady growth, The Brand Champions 2026 report revealed.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "H1 2026 RESULTS",
+     "publisher": "camparigroup.com",
+     "url": "https://www.camparigroup.com/sites/default/files/downloads/2026%20H1_Investor%20Presentation.pdf",
+     "quote": "Strong growth in Aperol supported by focused investments and high single digit growth in Espolòn, in both Blanco USA +1.5% and Reposado.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "Non",
+     "publisher": "snsinsider.com",
+     "url": "https://www.snsinsider.com/blogs/non-alcoholic-bitter-aperitifs-industry",
+     "quote": "For example, Italian volumes of non-alcoholic aperitifs and cocktails fell 7.4% in 2025.",
+     "direction": "down"
+    }
+   ]
+  },
+  {
+   "id": "red",
+   "title": "Red wine",
+   "category": "wine_red",
+   "direction": "up",
+   "score": 1,
+   "sources": [
+    {
+     "trusted": true,
+     "title": "America Keeps Reaching for Red Wine",
+     "publisher": "winespectator.com",
+     "url": "https://www.winespectator.com/articles/america-keeps-reaching-for-red-wine-4452",
+     "quote": "For the third straight year, Americans are expected to drink more red wine than white, thanks to a projected 3 percent increase in red wine.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "Summer 2026 Wine Trends for Sommeliers & Buyers",
+     "publisher": "manzanoswinesusa.com",
+     "url": "https://manzanoswinesusa.com/en/blog/summer-2026-wine-trends-sommeliers-buyers",
+     "quote": "Chillable Reds Erase the Old Red-versus-White Divide One of the defining shifts of 2026 is the rise of the chillable red.",
+     "direction": "up"
+    }
+   ]
+  },
+  {
+   "id": "tariffs",
+   "title": "Tariffs on European wine",
+   "category": "other",
+   "direction": "down",
+   "score": -0.2,
+   "sources": [
+    {
+     "trusted": true,
+     "title": "Trump's 200% Tariffs Could Devastate the American Wine ...",
+     "publisher": "robbreport.com",
+     "url": "https://robbreport.com/food-drink/wine/trump-tariffs-wine-industry-effects-1236406670/",
+     "quote": "In the latest fallout from a tit-for-tat trade war that has markets reeling, the United States wine industry is bracing for the effects of 200 percent tariffs on European wine and spirits imports.",
+     "direction": "down"
+    },
+    {
+     "trusted": true,
+     "title": "European Wine Left Out of New U.S. Tariff Cuts",
+     "publisher": "vinetur.com",
+     "url": "https://www.vinetur.com/en/2026033098337/european-wine-left-out-of-new-us-tariff-cuts.html",
+     "quote": "With this fixed tariff rate, import costs for European wine in the U.S. remain stable at 15% over factory price.",
+     "direction": "mixed"
+    },
+    {
+     "trusted": false,
+     "title": "US wine shops and importers say Trump's threatened 200 ...",
+     "publisher": "mychamplainvalley.com",
+     "url": "https://www.mychamplainvalley.com/news/national-news/us-wine-shops-and-importers-say-trumps-threatened-200-tariff-on-european-wines-would-kill-demand/",
+     "quote": "US wine shops and importers say Trump's threatened 200% tariff on European wines would kill demand · My Champlain Valley News.",
+     "direction": "up"
+    },
+    {
+     "trusted": false,
+     "title": "US Tariffs on Bordeaux Wine 2026",
+     "publisher": "wein-sammeln.de",
+     "url": "https://wein-sammeln.de/en/blogs/our-wine-blog/us-tariffs-bordeaux-wine-2026?srsltid=AY6E9627Haq5nLuq2BEd21i5vtaQKEQctVpliZnaYjeMuRfRN0jAMenT",
+     "quote": "Fine Wine Investment and Tariffs: Effect on the Secondary Market Fine wine market observers like Liv-ex point to a cautious stabilization of the market for 2026, following several weaker years.",
+     "direction": "down"
+    },
+    {
+     "trusted": false,
+     "title": "Impact of duties and new consumers to be intercepted",
+     "publisher": "winenews.it",
+     "url": "https://winenews.it/en/impact-of-duties-and-new-consumers-to-be-intercepted-2026-forecasts-of-us-wine-market_579517/",
+     "quote": "For products from the European Union (which accounts for about 72% of U.S. wine imports), tariffs are currently set at 15% At 17.25 dollars,.",
+     "direction": "mixed"
+    }
+   ]
+  }
+ ]
+}
