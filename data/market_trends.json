@@ -1,0 +1,669 @@
+{
+ "built_at": "2026-12-13T01:40:49.209Z",
+ "as_of": {
+  "competitors": "2026-12-12",
+  "press": "2026-12-13T01:40:27.764Z",
+  "social": "2026-12-13T01:32:05.254Z"
+ },
+ "items": [
+  {
+   "id": "flatiron-Tuscany",
+   "kind": "nearby",
+   "region": "Tuscany",
+   "direction": "up",
+   "weight": 1.9553825237918676,
+   "stat": "45% sold",
+   "title": "Selling fast at Flatiron",
+   "detail": "13 of their 29 Tuscany bottles sold in 3 days (store average 23%).",
+   "sources": [
+    {
+     "title": "Salvioni, Brunello di Montalcino, 1997 · $350",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/salvioni-brunello-di-montalcino-1997",
+     "quote": "Last sold 2026-12-11 · now sold out"
+    },
+    {
+     "title": "Il Poggione, Brunello di Montalcino Riserva, 2007 · $185",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/il-poggione-brunello-di-montalcino-riserva-2007",
+     "quote": "Last sold 2026-12-11 · now sold out"
+    },
+    {
+     "title": "Valdicava, Brunello di Montalcino, 2015 · $145",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/valdicava-brunello-di-montalcino-2015",
+     "quote": "Last sold 2026-12-11 · now sold out"
+    },
+    {
+     "title": "Altesino, Brunello di Montalcino Montosoli, 2016 · $136",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/altesino-brunello-di-montalcino-montosoli-2016",
+     "quote": "Last sold 2026-12-10"
+    }
+   ]
+  },
+  {
+   "id": "flatiron-Northern Rhône",
+   "kind": "nearby",
+   "region": "Northern Rhône",
+   "direction": "up",
+   "weight": 1.327567399096151,
+   "stat": "30% sold",
+   "title": "Selling fast at Flatiron",
+   "detail": "7 of their 23 Northern Rhône bottles sold in 3 days (store average 23%).",
+   "sources": [
+    {
+     "title": "Domaine Jean-Louis Chave, Hermitage, 2000 · $685",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/domaine-jean-louis-chave-hermitage-2000-copy",
+     "quote": "Last sold 2026-12-10 · now sold out"
+    },
+    {
+     "title": "Domaine Jean-Louis Chave, Hermitage, 1999 · $685",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/domaine-jean-louis-chave-hermitage-1999",
+     "quote": "Last sold 2026-12-11 · now sold out"
+    },
+    {
+     "title": "Guigal, Cote-Rotie Chateau d'Ampuis, 1998 · $175",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/guigal-cote-rotie-chateau-dampuis-1998",
+     "quote": "Last sold 2026-12-10 · now sold out"
+    },
+    {
+     "title": "Guigal, Cote-Rotie Brune et Blonde, 1999 · $150",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/guigal-cote-rotie-brune-et-blonde-1999",
+     "quote": "Last sold 2026-12-10 · now sold out"
+    }
+   ]
+  },
+  {
+   "id": "flatiron-Bordeaux",
+   "kind": "nearby",
+   "region": "Bordeaux",
+   "direction": "up",
+   "weight": 1.4540023894862604,
+   "stat": "33% sold",
+   "title": "Selling fast at Flatiron",
+   "detail": "17 of their 51 Bordeaux bottles sold in 3 days (store average 23%).",
+   "sources": [
+    {
+     "title": "Chateau Haut-Bailly, Pessac-Leognan, 2005 · $240",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/chateau-haut-bailly-pessac-leognan-2005",
+     "quote": "Last sold 2026-12-11"
+    },
+    {
+     "title": "Chateau Leoville-Barton, Saint-Julien, 2000 · $200",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/chateau-leoville-barton-saint-julien-2000",
+     "quote": "Last sold 2026-12-11"
+    },
+    {
+     "title": "Chateau Beau-Sejour Becot, Saint-Emilion, 2009 · $160",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/chateau-beau-sejour-becot-saint-emilion-2009",
+     "quote": "Last sold 2026-12-11"
+    },
+    {
+     "title": "Chateau Pape Clement, Pessac-Leognan, 1999 · $140",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/chateau-pape-clement-pessac-leognan-1999",
+     "quote": "Last sold 2026-12-10"
+    }
+   ]
+  },
+  {
+   "id": "flatiron-Chablis",
+   "kind": "nearby",
+   "region": "Chablis",
+   "direction": "up",
+   "weight": 1.6963361210673038,
+   "stat": "39% sold",
+   "title": "Selling fast at Flatiron",
+   "detail": "7 of their 18 Chablis bottles sold in 3 days (store average 23%).",
+   "sources": [
+    {
+     "title": "Raveneau, Chablis 1er Cru Butteaux, 2023 · $399",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/raveneau-chablis-1er-cru-butteaux-2023-750ml",
+     "quote": "Last sold 2026-12-10"
+    },
+    {
+     "title": "J. Moreau & Fils, Chablis Grand Cru Valmur, 2015 · $110",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/j-moreau-fils-chablis-grand-cru-valmur-2015",
+     "quote": "Last sold 2026-12-10 · now sold out"
+    },
+    {
+     "title": "Billaud-Simon, Chablis Montee de Tonnerre, 2018 (lightly damaged labels) · $100",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/billaud-simon-chablis-montee-de-tonnerre-2018-lightly-damaged-labels",
+     "quote": "Last sold 2026-12-10 · now sold out"
+    },
+    {
+     "title": "Julien Brocard, Chablis 1er Cru Vaudevey, 2023 · $65",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/julien-brocard-chablis-1er-cru-vaudevey-2023",
+     "quote": "Last sold 2026-12-09"
+    }
+   ]
+  },
+  {
+   "id": "flatiron-Beaujolais",
+   "kind": "nearby",
+   "region": "Beaujolais",
+   "direction": "up",
+   "weight": 1.3631272401433692,
+   "stat": "31% sold",
+   "title": "Selling fast at Flatiron",
+   "detail": "10 of their 32 Beaujolais bottles sold in 3 days (store average 23%).",
+   "sources": [
+    {
+     "title": "Domaine de Vernus, Morgon Grand Cras, 2023 · $56",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/domaine-de-vernus-morgon-grand-cras-2023",
+     "quote": "Last sold 2026-12-10"
+    },
+    {
+     "title": "Daniel Bouland, Morgon Delys VV 1926, 2023 · $45",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/daniel-bouland-morgon-delys-vv-1926-2023-750ml",
+     "quote": "Last sold 2026-12-10"
+    },
+    {
+     "title": "Anne-Sophie Dubois, Fleurie Les Labourons, 2023 · $42",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/anne-sophie-dubois-fleurie-les-labourons-2023-750ml",
+     "quote": "Last sold 2026-12-11"
+    },
+    {
+     "title": "Thillardon, Chenas 'Les Vibrations', 2024 · $40",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/thillardon-chenas-les-vibrations-2024-750ml",
+     "quote": "Last sold 2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "flatiron-Etna & Sicily",
+   "kind": "nearby",
+   "region": "Etna & Sicily",
+   "direction": "up",
+   "weight": 2.0861773414368083,
+   "stat": "48% sold",
+   "title": "Selling fast at Flatiron",
+   "detail": "11 of their 23 Etna & Sicily bottles sold in 3 days (store average 23%).",
+   "sources": [
+    {
+     "title": "Arianna Occhipinti, Frappato IGT Terre Siciliane, 2024 · $64",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/arianna-occhipinti-frappato-igt-terre-siciliane-2024-750ml",
+     "quote": "Last sold 2026-12-11 · now sold out"
+    },
+    {
+     "title": "Benanti, Etna Bianco Contrada Rinazzo Superiore, 2022 · $60",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/benanti-etna-bianco-contrada-rinazzo-superiore-2022",
+     "quote": "Last sold 2026-12-11"
+    },
+    {
+     "title": "Amaro Nepeta, Amaro Sicilia, NV · $38",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/amaro-nepeta-amaro-sicilia-750ml",
+     "quote": "Last sold 2026-12-10"
+    },
+    {
+     "title": "Eduardo Torres Acosta, Terre Siciliane Bianco \"Versante Nord\", 2025 · $38",
+     "publisher": "Flatiron Wines & Spirits",
+     "url": "https://nyc.flatiron-wines.com/products/eduardo-torres-acosta-terre-siciliane-bianco-versante-nord-2025",
+     "quote": "Last sold 2026-12-09"
+    }
+   ]
+  },
+  {
+   "id": "chambers-Burgundy",
+   "kind": "nearby",
+   "region": "Burgundy",
+   "direction": "up",
+   "weight": 2.92,
+   "stat": "96 new",
+   "title": "Just landed at Chambers St.",
+   "detail": "Chambers Street Wines added 96 Burgundy bottles in 2 weeks; 76 already sold out.",
+   "sources": [
+    {
+     "title": "Roulot 2014 Meursault 1er Cru Clos des Boucheres 1.5L · $1,300",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/roulot-202014-meursault-1er-cru-clos-des-boucheres-15l",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Tremblay, Cecile 2023 Vosne-Romanee 1er Cru Les Rouges de Dessus · $800",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/tremblay-cecile-2023-vosne-romanee-1er-cru-les-rouges-de-dessus",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Tremblay, Cecile 2023 Vosne-Romanee 1er Cru Beaumonts · $800",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/tremblay-cecile-2023-vosne-romanee-1er-cru-beaumonts",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Tremblay, Cecile 2023 Chambolle-Musigny 1er Cru Les Feusselottes · $750",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/tremblay-cecile-2023-chambolle-musigny-1er-cru-les-feusselottes",
+     "quote": "New arrival · already sold out"
+    }
+   ]
+  },
+  {
+   "id": "chambers-Barolo & Barbaresco",
+   "kind": "nearby",
+   "region": "Barolo & Barbaresco",
+   "direction": "up",
+   "weight": 2.26,
+   "stat": "63 new",
+   "title": "Just landed at Chambers St.",
+   "detail": "Chambers Street Wines added 63 Barolo & Barbaresco bottles in 2 weeks; 38 already sold out.",
+   "sources": [
+    {
+     "title": "Cappellano 1935 Barolo · $600",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/cappellano-normal-bottles-1935-barolo-perfect-bottle-arrives-1126",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Gaja 1989 Barbaresco · $450",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/gaja-1989-barbaresco-arrives-1126",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Borgogno, Giacomo 1937 Barolo Riserva Speciale · $385",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/borgogno-giacomo-1937-barolo-riserva-speciale-arrives-1126",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Borgogno, Giacomo 1947 Barolo Riserva Speciale · $325",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/borgogno-giacomo-1947-barolo-riserva-speciale-arrives-1126",
+     "quote": "New arrival · already sold out"
+    }
+   ]
+  },
+  {
+   "id": "chambers-Champagne",
+   "kind": "nearby",
+   "region": "Champagne",
+   "direction": "up",
+   "weight": 1.76,
+   "stat": "38 new",
+   "title": "Just landed at Chambers St.",
+   "detail": "Chambers Street Wines added 38 Champagne bottles in 2 weeks; 20 already sold out.",
+   "sources": [
+    {
+     "title": "Selosse, Jacques NV Champagne Carelles Le Mesnil Blanc de Blancs [2026 release] · $900",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/selosse-jacques-nv-champagne-carelles-le-mesnil-blanc-de-blancs-2026-release",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Selosse, Jacques NV Champagne Grand Cru Blanc de Blancs Substance [disg. 02/2026] · $895",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/selosse-jacques-nv-champagne-grand-cru-blanc-de-blancs-substance-disg-022026",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Selosse, Jacques NV Champagne Grand Cru Rose [disg. 7/2025] · $825",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/selosse-jacques-nv-champagne-grand-cru-rose-disg-72025",
+     "quote": "New arrival · already sold out"
+    },
+    {
+     "title": "Collin, Ulysse NV Les Enfers Blanc de Blancs Extra Brut (Base '18 72m) · $595",
+     "publisher": "Chambers Street Wines",
+     "url": "https://chambersstwines.com/products/collin-ulysse-nv-les-enfers-blanc-de-blancs-extra-brut-base-18-72m",
+     "quote": "New arrival · already sold out"
+    }
+   ]
+  },
+  {
+   "id": "press-no_low",
+   "kind": "press",
+   "theme": "Non-alcoholic wine",
+   "category": "other",
+   "direction": "up",
+   "weight": 2.466666666666667,
+   "stat": "+18.4%",
+   "title": "In the trade press",
+   "detail": "5 outlets",
+   "sources": [
+    {
+     "title": "IWSR Reports Consumers Prefer No-Alcohol To Low",
+     "publisher": "forbes.com",
+     "url": "https://www.forbes.com/sites/katedingwall/2021/04/30/iwsr-reports-consumers-prefer-no-alcohol-to-low-alcohol/",
+     "quote": "Collectively, those countries make up 75% of the global consumption of no- and low-alcohol beverages, according to IWSR data."
+    },
+    {
+     "title": "U.S. Retail Sales of Nonalcoholic Wine Rose 18.4% in ...",
+     "publisher": "vinetur.com",
+     "url": "https://www.vinetur.com/en/20261205112660/us-retail-sales-of-nonalcoholic-wine-rose-184-in-four-weeks.html",
+     "quote": "Wine Meridian, non-alcoholic wine sales increased 18.4% in value and 12.6% in volume during the period. wine generated $132 million in U.S."
+    },
+    {
+     "title": "Non",
+     "publisher": "barandrestaurant.com",
+     "url": "https://www.barandrestaurant.com/food-beverage/more-consumers-are-seeking-non-alcoholic-wines-giesen-0-experiences-high-demand",
+     "quote": "Giesen 0% – an alcohol-removed range of premium wines from New Zealand – has played a big part in the rising non-alcoholic beverage trend, as."
+    },
+    {
+     "title": "The Zero Proof's Non",
+     "publisher": "thezeroproof.com",
+     "url": "https://thezeroproof.com/blogs/the-distiller/our-trend-predictions-for-non-alcoholic-beverages-in-2023?srsltid=AY6E962UTQuVbpevfGQbR37J1iF-9rooPcbuO4DA3E5MMvylesNv2rLf",
+     "quote": "The market for no- and low-alcohol beverages hit $11 billion last year, and are projected to grow by 7% (a 2% increase over the growth of the last 4 years)."
+    },
+    {
+     "title": "Wine Industry Trends 2026",
+     "publisher": "sharevino.co",
+     "url": "https://sharevino.co/resources/wine-industry-trends",
+     "quote": "US non-alcoholic wine dollar sales rose 18.5% in the four weeks to October 10, 2026, with volume up 16.1% (NielsenIQ), and Southern Glazer's."
+    }
+   ]
+  },
+  {
+   "id": "press-agave",
+   "kind": "press",
+   "theme": "Tequila & mezcal",
+   "category": "spirits",
+   "direction": "up",
+   "weight": 1.88,
+   "stat": "+28.5%",
+   "title": "In the trade press",
+   "detail": "3 outlets",
+   "sources": [
+    {
+     "title": "Tequila growth trend fuelled by novelty, exoticism, ...",
+     "publisher": "thedrinksbusiness.com",
+     "url": "https://www.thedrinksbusiness.com/2026/07/tequila-growth-trend-fuelled-by-novelty-exoticism-provenance-and-millennials/",
+     "quote": "The rate of return, he argues, is somewhere in the region of 15–35%, “based on verified transaction records provided by third parties, such as barrel purchases and subsequent sales of comparable aged tequila assets."
+    },
+    {
+     "title": "The 6 Trends Shaping Tequila in 2026",
+     "publisher": "tequilareport.com",
+     "url": "https://www.tequilareport.com/the-6-trends-shaping-tequila-in-2026",
+     "quote": "Craft tequila brands are surging, growing 28.5% annually."
+    },
+    {
+     "title": "The Tequila Boom isn't Over: Why Craft Tequila is Growing ...",
+     "publisher": "parkstreet.com",
+     "url": "https://www.parkstreet.com/the-tequila-boom-isnt-over-why-craft-tequila-is-growing-28-5/",
+     "quote": "Conversely, the craft tequila brands were up 28.5%."
+    }
+   ]
+  },
+  {
+   "id": "press-sparkling",
+   "kind": "press",
+   "theme": "Sparkling & Champagne",
+   "category": "sparkling",
+   "direction": "up",
+   "weight": 1.6666666666666665,
+   "stat": "+2.4%",
+   "title": "In the trade press",
+   "detail": "4 outlets",
+   "sources": [
+    {
+     "title": "U.S. retail wine sales fell 3.6% in the four weeks through ...",
+     "publisher": "vinetur.com",
+     "url": "https://www.vinetur.com/en/20261124111844/us-retail-wine-sales-fell-36-in-the-four-weeks-through-nov-14.html",
+     "quote": "By contrast, sparkling wine continued to post gains, with sales rising 2.4% in value and 1.4% in volume."
+    },
+    {
+     "title": "Fizz Flatlines Ahead of Holiday Season",
+     "publisher": "wine-searcher.com",
+     "url": "https://www.wine-searcher.com/m/2025/10/fizz-flatlines-ahead-of-holiday-season?srsltid=AY6E960lWbiClOWJ_8EvwNeN_hL-W6wKmayyhN_Ry1B-lPyhB8vfgRDT",
+     "quote": "Grassroots' top-selling Champagne went from $36.99 to $45.99 because of the tariffs, and pre-orders dropped in half, Root says."
+    },
+    {
+     "title": "Sparkling wine's holiday spike in the US seems to be slowing",
+     "publisher": "theiwsr.com",
+     "url": "https://www.theiwsr.com/insight/sparkling-wines-holiday-spike-in-the-us-seems-to-be-slowing/",
+     "quote": "It’s more likely that we will see growth for Prosecco, although the relative size of its holiday spike versus its baseline yearly volume is likely to be more subdued than that of previous years.” The above analysis reflects IWSR data from the 2024 data release."
+    },
+    {
+     "title": "How the wine world is set to change in 2026",
+     "publisher": "mercurynews.com",
+     "url": "https://www.mercurynews.com/2025/12/31/how-the-wine-world-is-set-to-change-in-2026/",
+     "quote": "It turns out that millennials and Gen Z indulge in sparkling wine much more than boomers do, according to a survey of almost 5,000 US adults released in early December by the Wine Market Council, a US market research company."
+    }
+   ]
+  },
+  {
+   "id": "press-aperitivo",
+   "kind": "press",
+   "theme": "Spritz & aperitivo",
+   "category": "aperitif",
+   "direction": "up",
+   "weight": 1.7999999999999998,
+   "stat": "Rising",
+   "title": "In the trade press",
+   "detail": "4 outlets",
+   "sources": [
+    {
+     "title": "Amaro Is A Trendy Cocktail Ingredient That Is Just Getting ...",
+     "publisher": "forbes.com",
+     "url": "https://www.forbes.com/sites/carissachesanek/2026/11/30/amaro-is-a-trendy-cocktail-ingredient-that-is-just-getting-started/",
+     "quote": "Bartenders predict that amaro's popularity will continue to rise through 2027."
+    },
+    {
+     "title": "Why apéritifs are still a solid bet",
+     "publisher": "thespiritsbusiness.com",
+     "url": "https://www.thespiritsbusiness.com/2026/09/why-aperitifs-are-still-a-solid-bet/",
+     "quote": "In their quest to save money, consumers are looking to affordable bitters and spirit apéritifs, contributing to a rise in private-label offerings.” Last year, sales of category-leading Aperol exceeded 10 million nine-litre cases, following five years of steady growth, The Brand Champions 2026 report revealed."
+    },
+    {
+     "title": "H1 2026 RESULTS",
+     "publisher": "camparigroup.com",
+     "url": "https://www.camparigroup.com/sites/default/files/downloads/2026%20H1_Investor%20Presentation.pdf",
+     "quote": "Strong growth in Aperol supported by focused investments and high single digit growth in Espolòn, in both Blanco USA +1.5% and Reposado."
+    },
+    {
+     "title": "Non",
+     "publisher": "snsinsider.com",
+     "url": "https://www.snsinsider.com/blogs/non-alcoholic-bitter-aperitifs-industry",
+     "quote": "For example, Italian volumes of non-alcoholic aperitifs and cocktails fell 7.4% in 2025."
+    }
+   ]
+  },
+  {
+   "id": "press-tariffs",
+   "kind": "press",
+   "theme": "Tariffs on European wine",
+   "category": "other",
+   "direction": "news",
+   "weight": 1.3333333333333333,
+   "stat": "5 outlets",
+   "title": "In the trade press",
+   "detail": "5 outlets",
+   "sources": [
+    {
+     "title": "Trump's 200% Tariffs Could Devastate the American Wine ...",
+     "publisher": "robbreport.com",
+     "url": "https://robbreport.com/food-drink/wine/trump-tariffs-wine-industry-effects-1236406670/",
+     "quote": "In the latest fallout from a tit-for-tat trade war that has markets reeling, the United States wine industry is bracing for the effects of 200 percent tariffs on European wine and spirits imports."
+    },
+    {
+     "title": "European Wine Left Out of New U.S. Tariff Cuts",
+     "publisher": "vinetur.com",
+     "url": "https://www.vinetur.com/en/2026033098337/european-wine-left-out-of-new-us-tariff-cuts.html",
+     "quote": "With this fixed tariff rate, import costs for European wine in the U.S. remain stable at 15% over factory price."
+    },
+    {
+     "title": "US wine shops and importers say Trump's threatened 200 ...",
+     "publisher": "mychamplainvalley.com",
+     "url": "https://www.mychamplainvalley.com/news/national-news/us-wine-shops-and-importers-say-trumps-threatened-200-tariff-on-european-wines-would-kill-demand/",
+     "quote": "US wine shops and importers say Trump's threatened 200% tariff on European wines would kill demand · My Champlain Valley News."
+    },
+    {
+     "title": "US Tariffs on Bordeaux Wine 2026",
+     "publisher": "wein-sammeln.de",
+     "url": "https://wein-sammeln.de/en/blogs/our-wine-blog/us-tariffs-bordeaux-wine-2026?srsltid=AY6E9627Haq5nLuq2BEd21i5vtaQKEQctVpliZnaYjeMuRfRN0jAMenT",
+     "quote": "Fine Wine Investment and Tariffs: Effect on the Secondary Market Fine wine market observers like Liv-ex point to a cautious stabilization of the market for 2026, following several weaker years."
+    },
+    {
+     "title": "Impact of duties and new consumers to be intercepted",
+     "publisher": "winenews.it",
+     "url": "https://winenews.it/en/impact-of-duties-and-new-consumers-to-be-intercepted-2026-forecasts-of-us-wine-market_579517/",
+     "quote": "For products from the European Union (which accounts for about 72% of U.S. wine imports), tariffs are currently set at 15% At 17.25 dollars,."
+    }
+   ]
+  },
+  {
+   "id": "social-reddit",
+   "kind": "social",
+   "theme": "What collectors are opening",
+   "direction": "mixed",
+   "weight": 1.2,
+   "stat": "11 posts",
+   "title": "On Reddit this week",
+   "detail": "Top posts on r/wine, r/naturalwine, r/Champagne and r/whiskey that name a bottle.",
+   "sources": [
+    {
+     "title": "1974 Chateau Montelena Cabernet Sauvignon",
+     "publisher": "r/wine",
+     "url": "https://www.reddit.com/r/wine/comments/1yf92z8/1974_chateau_montelena_cabernet_sauvignon/"
+    },
+    {
+     "title": "Italian Wine Journey – Day 3: 2014 Tenuta delle Terre Nere Calderara Sottana",
+     "publisher": "r/wine",
+     "url": "https://www.reddit.com/r/wine/comments/1yfchxq/italian_wine_journey_day_3_2014_tenuta_delle/"
+    },
+    {
+     "title": "Trimbach - Riesling - Cuvée Frédéric Émile - 1992 - Magnum",
+     "publisher": "r/wine",
+     "url": "https://www.reddit.com/r/wine/comments/1yj96ch/trimbach_riesling_cuvée_frédéric_émile_1992_magnum/"
+    },
+    {
+     "title": "Sangiovese Saturdays",
+     "publisher": "r/wine",
+     "url": "https://www.reddit.com/r/wine/comments/1yjg4c7/sangiovese_saturdays/"
+    },
+    {
+     "title": "Little Fluffy Clouds",
+     "publisher": "r/naturalwine",
+     "url": "https://www.reddit.com/r/naturalwine/comments/1yfnsoq/little_fluffy_clouds/"
+    },
+    {
+     "title": "JNK Vitovska 2018",
+     "publisher": "r/naturalwine",
+     "url": "https://www.reddit.com/r/naturalwine/comments/1yi96yk/jnk_vitovska_2018/"
+    }
+   ]
+  },
+  {
+   "id": "social-German Riesling-1992_magnum/",
+   "kind": "social",
+   "region": "German Riesling",
+   "direction": "mixed",
+   "weight": 0.3,
+   "stat": "",
+   "title": "Talked about",
+   "detail": "",
+   "sources": [
+    {
+     "title": "Trimbach - Riesling - Cuvée Frédéric Émile - 1992 - Magnum",
+     "publisher": "r/wine",
+     "url": "https://www.reddit.com/r/wine/comments/1yj96ch/trimbach_riesling_cuvée_frédéric_émile_1992_magnum/"
+    }
+   ]
+  },
+  {
+   "id": "social-Tuscany-e_saturdays/",
+   "kind": "social",
+   "region": "Tuscany",
+   "direction": "mixed",
+   "weight": 0.3,
+   "stat": "",
+   "title": "Talked about",
+   "detail": "",
+   "sources": [
+    {
+     "title": "Sangiovese Saturdays",
+     "publisher": "r/wine",
+     "url": "https://www.reddit.com/r/wine/comments/1yjg4c7/sangiovese_saturdays/"
+    }
+   ]
+  },
+  {
+   "id": "social-Pét-nat & natural-tural_wines/",
+   "kind": "social",
+   "region": "Pét-nat & natural",
+   "direction": "mixed",
+   "weight": 0.3,
+   "stat": "",
+   "title": "Talked about",
+   "detail": "",
+   "sources": [
+    {
+     "title": "Natural Wine Stores Natural Wine Stores",
+     "publisher": "r/naturalwine",
+     "url": "https://www.reddit.com/r/naturalwine/comments/nlyt01/favorite_wine_stores_for_natural_wines/"
+    }
+   ]
+  },
+  {
+   "id": "social-Pét-nat & natural-e_producers/",
+   "kind": "social",
+   "region": "Pét-nat & natural",
+   "direction": "mixed",
+   "weight": 0.3,
+   "stat": "",
+   "title": "Talked about",
+   "detail": "",
+   "sources": [
+    {
+     "title": "Natural Wine Producers Natural Wine Producers",
+     "publisher": "r/naturalwine",
+     "url": "https://www.reddit.com/r/naturalwine/comments/nmopih/favorite_natural_wine_producers/"
+    }
+   ]
+  },
+  {
+   "id": "social-Champagne-non_vintage/",
+   "kind": "social",
+   "region": "Champagne",
+   "direction": "mixed",
+   "weight": 0.3,
+   "stat": "",
+   "title": "Talked about",
+   "detail": "",
+   "sources": [
+    {
+     "title": "Gosset Champagne Grand Rosé Brut Non Vintage",
+     "publisher": "r/Champagne",
+     "url": "https://www.reddit.com/r/Champagne/comments/1yihhms/gosset_champagne_grand_rosé_brut_non_vintage/"
+    }
+   ]
+  },
+  {
+   "id": "social-Champagne-ouses_still/",
+   "kind": "social",
+   "region": "Champagne",
+   "direction": "mixed",
+   "weight": 0.3,
+   "stat": "",
+   "title": "Talked about",
+   "detail": "",
+   "sources": [
+    {
+     "title": "Are any of the big Champagne houses still family-owned?",
+     "publisher": "r/Champagne",
+     "url": "https://www.reddit.com/r/Champagne/comments/1yf4tma/are_any_of_the_big_champagne_houses_still/"
+    }
+   ]
+  }
+ ]
+}

@@ -194,12 +194,14 @@ export function summarizeSkus(rows, asOf) {
   const skus = new Map();
   for (const r of rows) {
     let s = skus.get(r.sku);
-    if (!s) skus.set(r.sku, (s = { sku: r.sku, name: r.name, category: r.category, price: r.unit_price, last_8w: 0, next_4w_ly: 0, total: 0, by_month: Array(12).fill(0), last_sold: r.date }));
+    if (!s) skus.set(r.sku, (s = { sku: r.sku, name: r.name, category: r.category, price: r.unit_price, last_8w: 0, last_4w: 0, ly_4w: 0, next_4w_ly: 0, total: 0, by_month: Array(12).fill(0), last_sold: r.date }));
     const t = Date.parse(r.date + "T00:00:00Z");
     s.total += r.qty;
     s.by_month[new Date(t).getUTCMonth()] += r.qty;
     if (t > asOfT - 56 * DAY && t <= asOfT) s.last_8w += r.qty;
     if (t >= ly0 && t <= ly1) s.next_4w_ly += r.qty;
+    if (t > asOfT - 28 * DAY && t <= asOfT) s.last_4w += r.qty;
+    if (t > asOfT - 364 * DAY - 28 * DAY && t <= asOfT - 364 * DAY) s.ly_4w += r.qty; // same 4 weeks a year earlier
     if (r.date >= s.last_sold) { s.last_sold = r.date; s.price = r.unit_price; s.name = r.name; }
   }
   const r3 = (n) => Math.round(n * 1000) / 1000;
@@ -207,6 +209,8 @@ export function summarizeSkus(rows, asOf) {
     sku: s.sku, name: s.name, category: s.category, price: s.price, last_sold: s.last_sold, total_bottles: s.total,
     per_day_last_8w: r3(s.last_8w / 56),
     per_day_next_4w_last_year: r3(s.next_4w_ly / 28),
+    per_day_last_4w: r3(s.last_4w / 28),
+    per_day_same_4w_last_year: firstT <= asOfT - 364 * DAY - 28 * DAY ? r3(s.ly_4w / 28) : null,
     per_day_by_month: s.by_month.map((q, m) => r3(monthDays[m] ? q / monthDays[m] : 0)),
   })).sort((a, b) => b.total_bottles - a.total_bottles);
 }

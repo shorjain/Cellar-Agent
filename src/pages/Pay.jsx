@@ -26,6 +26,13 @@ export default function Pay() {
   const later = queue.filter((i) => !soon.includes(i));
   const dueSoon = soon.reduce((s, i) => s + i.amount, 0);
 
+  const unpaidSoon = soon.filter((i) => !i.transfer);
+  const [paying, setPaying] = useState(false);
+  const payAll = async () => {
+    setPaying(true);
+    for (const inv of unpaidSoon) await pay.approve(inv).catch(() => null);
+    setPaying(false);
+  };
   const approve = async (inv, opts = {}) => {
     await pay.approve(inv, { ...opts, ...(bounceNext ? { simulate: "fail" } : {}) });
     setBounceNext(false);
@@ -36,7 +43,7 @@ export default function Pay() {
       <header className="flex items-center justify-between gap-2">
         <div>
           <button onClick={() => navigate("/")} className="text-sm font-semibold text-wine-700">‹ Feed</button>
-          <h1 className="font-display text-3xl text-wine-950">Payments</h1>
+          <h1 className="font-display text-3xl text-wine-950">Bills</h1>
         </div>
         <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">Sandbox · no money moves</span>
       </header>
@@ -47,6 +54,17 @@ export default function Pay() {
           <div className="text-sm font-medium text-muted">Due in the next 7 days</div>
           <div className="text-5xl font-bold">{usd(dueSoon)}</div>
           <div className="mt-1 text-base text-muted">{soon.length} invoice{soon.length === 1 ? "" : "s"} this week · {later.length} later</div>
+          {unpaidSoon.length > 0 ? (
+            <button onClick={payAll} disabled={paying}
+              className="press mt-4 h-14 w-full rounded-2xl bg-wine-800 text-lg font-bold text-cream-50 disabled:opacity-60">
+              {paying ? "Paying…" : `Pay all ${unpaidSoon.length} · ${usd(unpaidSoon.reduce((s, i) => s + i.amount, 0))}`}
+            </button>
+          ) : soon.length > 0 && (
+            <div className="mt-4 flex items-center gap-3 rounded-2xl bg-emerald-50 p-3 text-emerald-900">
+              <span className="pop grid h-9 w-9 place-items-center rounded-full bg-emerald-600 font-bold text-white">✓</span>
+              <span className="font-semibold">All of this week's bills are on their way</span>
+            </div>
+          )}
         </section>
       )}
 

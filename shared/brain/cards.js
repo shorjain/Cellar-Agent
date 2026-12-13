@@ -2,33 +2,13 @@
 // situation (so an approval in the UI sticks across refreshes) and change when the situation changes.
 import { addDays, daysBetween, fmtDay, r0, sum, usd } from "./util.js";
 
+const usd2 = (n) => "$" + Number(n).toFixed(2);
 const card = (o, now) => ({ actions: ["approve", "edit", "skip"], created_at: now, status: "pending", ...o });
 
 export function buildCards({ today, now, forecast, cash, order, invoices, signals = [], competitor = null, store }) {
   const cards = [];
   const cushion = store.cushion_usd ?? 0;
   const invById = new Map(invoices.map((i) => [i.id, i]));
-
-  // ---- cash warning: lowest balance in the next 4 weeks is under the cushion ----
-  const low = cash.low_point;
-  if (low.balance < cushion) {
-    const from = addDays(low.date, -6);
-    const week = cash.days.filter((d) => d.date >= from && d.date <= low.date);
-    const dueIds = week.flatMap((d) => d.invoices_due);
-    const dueAmt = sum(dueIds.map((id) => invById.get(id)?.amount || 0));
-    const salesWeek = sum(forecast.days.filter((d) => d.date >= from && d.date <= low.date).map((d) => d.revenue));
-    const keptWeek = sum(week.map((d) => d.inflow));
-    const holdUntil = addDays(low.date, 2);
-    cards.push(card({
-      id: `cash-${low.date}`, type: "cash_warning",
-      title: low.balance < 0 ? `Cash runs out on ${fmtDay(low.date)}` : `Cash gets tight on ${fmtDay(low.date)}`,
-      // (low may be past the 4-week view: invoices already delivered are known commitments)
-      body: `${dueIds.length} bills (${usd(dueAmt)}) come due the week of ${fmtDay(from)}, but that week's sales leave only ~${usd(keptWeek)} for suppliers. ` +
-        `Approve and I'll pay each bill on its due date (not early) and hold non-urgent reorders until ${fmtDay(holdUntil)}.`,
-      amount: low.balance,
-      payload: { low_point: low, invoices_due: dueIds, cushion, suggestion: "Pay on due dates, not early; hold non-urgent reorders until the low point passes", hold_until: holdUntil },
-    }, now));
-  }
 
   // ---- order ----
   if (order.lines.length) {
@@ -54,8 +34,8 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
     const suppliers = new Set(soon.map((i) => i.supplier)).size;
     cards.push(card({
       id: `bills-${today}-${soon.length}-${Math.round(total)}`, type: "payment",
-      title: `This week's bills: ${soon.length} invoice${soon.length > 1 ? "s" : ""}`,
-      body: `${suppliers} supplier${suppliers > 1 ? "s" : ""}, due ${fmtDay(soon[0].due_on)} to ${fmtDay(soon.at(-1).due_on)}. Each one is due 30 days after delivery under NY law. Approve once and I'll pay them all. Payments are mocked in this demo.`,
+      title: `${soon.length} bill${soon.length > 1 ? "s" : ""} due this week`,
+      body: `${suppliers} supplier${suppliers > 1 ? "s" : ""} · 30-day rule · mocked payments`,
       amount: r0(total), actions: ["approve", "skip"],
       payload: { invoices: soon, week_end: weekEnd },
     }, now));
@@ -67,8 +47,8 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
   if (undercut) {
     cards.push(card({
       id: `comp-${undercut.sku}-${undercut.their_price}`, type: "trend",
-      title: `${undercut.store.split(" ")[0]} is ${usd(undercut.diff)} under you on ${undercut.name.replace(/ 750ml$/, "")}`,
-      body: `${undercut.store} sells it for ${usd(undercut.their_price)}${undercut.on_sale ? " (on sale)" : ""} vs your ${usd(undercut.our_price)}. Approve to match their price on the shelf tag; skip to keep your margin.`,
+      title: `${undercut.name.replace(/ 750ml$/, "")}: ${usd(undercut.diff)} cheaper at ${undercut.store.split(" ")[0]}`,
+      body: `${usd2(undercut.their_price)} there vs ${usd2(undercut.our_price)} here.`,
       actions: ["approve", "skip"], payload: { match: undercut, signal: { category: "other", score: 0, reason: "competitor price", source_url: undercut.url } },
     }, now));
   } else {
@@ -81,8 +61,8 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
   if (rain) {
     cards.push(card({
       id: `rain-${rain.date}`, type: "info",
-      title: `Rain ${fmtDay(rain.date)}: walk-ins down ~${Math.round((1 - rain.factors.weather_walkin) * 100)}%`,
-      body: `${rain.weather.precip_prob}% chance of rain (Open-Meteo). On days like this your walk-ins drop by about half, so I expect ${usd(rain.walkin)} walk-in and ${usd(rain.online)} online. Good day to push delivery.`,
+      title: `Walk-ins −${Math.round((1 - rain.factors.weather_walkin) * 100)}%`,
+      body: `Rain ${fmtDay(rain.date)}. Push delivery.`,
       actions: ["approve", "skip"], payload: { source: "open-meteo", forecast_day: rain },
     }, now));
   }

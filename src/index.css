@@ -27,3 +27,22 @@ body {
   font-family: var(--font-sans);
   -webkit-tap-highlight-color: transparent;
 }
+
+/* ---- motion: cards rise in, numbers count up, rain falls. Off for people who ask for less motion. ---- */
+@keyframes rise { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes fall { from { transform: translateY(-40px); } to { transform: translateY(220px); } }
+@keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes sheet { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.pop { animation: pop 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.nudge { animation: nudge 1.8s ease-in-out infinite; }
+.sheet { animation: sheet 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.fade { animation: fade 0.25s ease-out both; }
+.rain-drop { position: absolute; top: 0; width: 2px; height: 18px; border-radius: 2px; background: linear-gradient(transparent, rgba(255, 255, 255, 0.7)); animation: fall linear infinite; }
+.press { transition: transform 0.12s ease; }
+.press:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) {
+  .rise, .pop, .nudge, .sheet, .fade, .rain-drop { animation: none !important; }
+}

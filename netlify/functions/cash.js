@@ -19,5 +19,12 @@ export default async (req) => {
     status: b.cash.status, days: b.cash.days, low_point: b.cash.low_point, low_point_45: b.cash.low_point_45,
     invoices: [...b.invoices.filter((i) => i.status === "paid" && i.due_on >= addDays(b.today, -14)), ...open.filter((i) => i.due_on <= end)], later: open.filter((i) => i.due_on > end),
     cards: b.cards, data_sources: dataSources(b),
+    trends: b.trends,
+    // recent activity for the Balance screen: sales in, bills received, bills paid (newest first)
+    recent: [
+      ...b.data.daily.slice(-5).map((d) => ({ date: d.date, kind: "sales", label: "Sales", amount: Math.round(d.revenue) })),
+      ...b.invoices.filter((i) => i.delivered_on <= b.today && i.delivered_on >= addDays(b.today, -10)).map((i) => ({ date: i.delivered_on, kind: "bill", label: i.supplier, amount: -i.amount, id: i.id })),
+      ...b.invoices.filter((i) => i.status === "paid" && i.due_on < b.today && i.due_on >= addDays(b.today, -10)).map((i) => ({ date: i.due_on, kind: "paid", label: i.supplier, amount: -i.amount, id: i.id })),
+    ].sort((x, y) => (x.date < y.date ? 1 : x.date > y.date ? -1 : 0)).slice(0, 20),
   });
 };

@@ -1,7 +1,7 @@
 // Router: path-based screens + bottom tab bar.
 import { useEffect, useState } from "react";
 import Feed from "./pages/Feed.jsx";
-import Cash from "./pages/Cash.jsx";
+import Balance from "./pages/Balance.jsx";
 import Pay from "./pages/Pay.jsx";
 import Agent from "./pages/Agent.jsx";
 import Ask from "./pages/Ask.jsx";
@@ -23,7 +23,7 @@ export default function App() {
   }, []);
   if (path.startsWith("/debug")) return <Debug />;
   const page = path.startsWith("/upload") || path.startsWith("/your-data") ? <Data />
-    : path.startsWith("/cash") ? <Cash /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
+    : path.startsWith("/cash") || path.startsWith("/balance") ? <Balance /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
     : path.startsWith("/ask") ? <Ask /> : <Feed />;
   return (
     <>

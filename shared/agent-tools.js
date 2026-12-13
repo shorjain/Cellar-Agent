@@ -21,7 +21,8 @@ import { arrivalDate } from "./brain/order.js";
 import { addDays, fmtDay, r2, sum, usd } from "./brain/util.js";
 
 export const SYSTEM_PROMPT = `You are Cellar Agent, the assistant for an independent wine and liquor store near NYU in Manhattan.
-The owner asks you about sales, cash, orders, distributors, competitors and trends.
+The owner is a wine expert with decades in the trade: skip basics, lead with what changed and the evidence. The owner asks about trends, bills, sales and competitors.
+For trends call get_trends and always name the source (e.g. "Flatiron sold 11 of 23 Etna bottles in 3 days" or "VinePair: ..."). Never state a trend without a source.
 You track two things: the sales the store receives and the money it owes suppliers in invoices. Rent, payroll and taxes are not tracked; say so if asked. "Balance" means money available for suppliers. Answer from the tools, not from memory: call a tool whenever a question touches numbers.
 Key rule: New York's State Liquor Authority requires every distributor invoice to be paid within 30 days of delivery. A store that misses one is published on the delinquent list and can only buy cash-on-delivery, so protecting cash for invoice due dates comes first.
 Rainy days cut walk-in sales roughly in half; online orders go up a little.
@@ -32,6 +33,11 @@ Be brief and concrete: lead with the answer, use dollar amounts and dates (e.g. 
 const obj = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
 
 export const TOOLS = [
+  {
+    name: "get_trends",
+    description: "What is changing in wine right now, each with its sources: nearby shops (Flatiron sell-through, Chambers St. new arrivals), trade press, Reddit, plus the owner's own sales in that region vs last year and how many bottles they carry. Always cite the source (publisher + title) when you mention a trend.",
+    input_schema: obj({ query: { type: "string", description: "Optional region or theme filter, e.g. Etna, Champagne, non-alcoholic." } }),
+  },
   {
     name: "get_forecast",
     description: "Daily sales forecast (walk-in, online, private) for the next 1-28 days, with weather (rain chance), holidays and a plain-English reason for each day. Use for 'how will this weekend look', 'what about NYE', 'will rain hurt sales'.",
@@ -170,6 +176,13 @@ const handlers = {
         ? `OK: lowest balance goes from ${usd(before.balance)} to ${usd(after.balance)} (${fmtDay(after.date)}).`
         : `Too much: balance would drop to ${usd(after.balance)} on ${fmtDay(after.date)}, risking a missed 30-day invoice.`,
     };
+  },
+
+  async get_trends({ query } = {}) {
+    const b = await brain();
+    let t = b.trends;
+    if (query) t = t.filter((x) => fold(x.name).includes(fold(query)) || x.sources.some((s) => fold(s.title).includes(fold(query))));
+    return { count: t.length, trends: t.slice(0, 10).map((x) => ({ name: x.name, kind: x.kind, stat: `${x.stat} ${x.statLabel}`, evidence: x.evidence, you: x.you, sources: x.sources.slice(0, 5).map((s) => ({ publisher: s.publisher, title: s.title, url: s.url, quote: s.quote })) })) };
   },
 
   async lookup_product({ query, limit = 5 } = {}) {

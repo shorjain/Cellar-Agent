@@ -1,398 +1,437 @@
 {
   "sample": true,
-  "generated_at": "2026-12-13T00:24:15.546Z",
+  "generated_at": "2026-12-13T01:42:11.006Z",
   "today": "2026-12-12",
   "lines": [
     {
       "sku": "SPK-004",
       "name": "Billecart-Salmon Brut Rosé NV",
       "supplier": "Opici Wines & Spirits",
-      "cases": 4,
+      "cases": 14,
       "case_size": 6,
       "unit_price": 63.09,
-      "total": 1514.16,
-      "reason": "Sells ~72 btl in the next 17 days, 7 on hand, runs out Mon, Dec 14. Opici Wines & Spirits is cheapest that delivers in time ($63.09 vs $66.3), arrives Mon, Dec 14 · Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week · trimmed to protect cash",
+      "total": 5299.56,
+      "reason": "Sells ~72 btl in the next 17 days, 7 on hand, runs out Mon, Dec 14. Opici Wines & Spirits is cheapest that delivers in time ($63.09 vs $66.3), arrives Mon, Dec 14 · Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week",
       "arrives": "2026-12-14",
       "runs_out": "2026-12-14",
       "needed_btl": 79,
       "stock": 7,
       "demand_per_day": 4.26,
-      "price_basis": "est_from_nyc_retail"
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.786,
+        "last_year_per_day": 4.464,
+        "ratio": 2.5,
+        "trend": [
+          {
+            "reason": "Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week",
+            "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+            "host": "flatiron-wines.com"
+          }
+        ],
+        "sources": [
+          "Your sales file",
+          "String · flatiron-wines.com"
+        ]
+      }
     },
     {
       "sku": "RED-004",
       "name": "Marcarini Barolo La Serra 2019",
       "supplier": "Opici Wines & Spirits",
-      "cases": 2,
+      "cases": 7,
       "case_size": 6,
       "unit_price": 62.98,
-      "total": 755.76,
-      "reason": "Sells ~39 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($62.98 vs $64.04), arrives Mon, Dec 14 · trimmed to protect cash",
+      "total": 2645.16,
+      "reason": "Sells ~39 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($62.98 vs $64.04), arrives Mon, Dec 14",
       "arrives": "2026-12-14",
       "runs_out": "2026-12-15",
       "needed_btl": 40,
       "stock": 6,
       "demand_per_day": 2.27,
-      "price_basis": "est_from_nyc_retail"
-    },
-    {
-      "sku": "SPR-004",
-      "name": "Lagavulin 16 Year 750ml",
-      "supplier": "Opici Wines & Spirits",
-      "cases": 3,
-      "case_size": 6,
-      "unit_price": 59.11,
-      "total": 1063.98,
-      "reason": "Sells ~46 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($59.11 vs $65.45), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-15",
-      "needed_btl": 49,
-      "stock": 6,
-      "demand_per_day": 2.71,
-      "price_basis": "est_from_nyc_retail"
-    },
-    {
-      "sku": "RED-002",
-      "name": "Château de Pez Saint-Estèphe 2019",
-      "supplier": "Skurnik Wines & Spirits",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 37.1,
-      "total": 445.2,
-      "reason": "Sells ~41 btl in the next 16 days, 9 on hand, runs out Thu, Dec 17. Skurnik Wines & Spirits is cheapest that delivers in time ($37.1 vs $37.94), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-17",
-      "needed_btl": 40,
-      "stock": 9,
-      "demand_per_day": 2.53,
-      "price_basis": "est_from_nyc_retail"
-    },
-    {
-      "sku": "WHT-004",
-      "name": "Domaine Leflaive Mâcon-Verzé 2022",
-      "supplier": "Breakthru Beverage NY",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 50.17,
-      "total": 602.04,
-      "reason": "Sells ~32 btl in the next 17 days, 8 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($50.17 vs $50.18), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-17",
-      "needed_btl": 30,
-      "stock": 8,
-      "demand_per_day": 1.86,
-      "price_basis": "est_from_nyc_retail"
-    },
-    {
-      "sku": "SPK-002",
-      "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
-      "supplier": "Breakthru Beverage NY",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 52.72,
-      "total": 632.64,
-      "reason": "Sells ~38 btl in the next 17 days, 10 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($52.72 vs $55.15), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-17",
-      "needed_btl": 35,
-      "stock": 10,
-      "demand_per_day": 2.21,
-      "price_basis": "est_from_nyc_retail"
-    },
-    {
-      "sku": "SPK-005",
-      "name": "Raventós i Blanc de Nit 2021",
-      "supplier": "Opici Wines & Spirits",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 17.17,
-      "total": 206.04,
-      "reason": "Sells ~42 btl in the next 17 days, 16 on hand, runs out Fri, Dec 18. Opici Wines & Spirits is cheapest that delivers in time ($17.17 vs $18.07), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-18",
-      "needed_btl": 34,
-      "stock": 16,
-      "demand_per_day": 2.49,
-      "price_basis": "est_from_nyc_retail"
-    },
-    {
-      "sku": "SPR-002",
-      "name": "Hendrick's Gin 750ml",
-      "supplier": "Breakthru Beverage NY",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 22.32,
-      "total": 267.84,
-      "reason": "Sells ~62 btl in the next 17 days, 19 on hand, runs out Fri, Dec 18. Breakthru Beverage NY is cheapest that delivers in time ($22.32 vs $23.51), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-18",
-      "needed_btl": 54,
-      "stock": 19,
-      "demand_per_day": 3.62,
-      "price_basis": "est_from_nyc_retail"
-    },
-    {
-      "sku": "SPR-001",
-      "name": "Buffalo Trace Bourbon 750ml",
-      "supplier": "Skurnik Wines & Spirits",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 23.88,
-      "total": 286.56,
-      "reason": "Sells ~54 btl in the next 17 days, 28 on hand, runs out Sat, Dec 19. Skurnik Wines & Spirits is cheapest that delivers in time ($23.88 vs $27.71), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-19",
-      "needed_btl": 37,
-      "stock": 28,
-      "demand_per_day": 3.2,
-      "price_basis": "est_from_nyc_retail"
-    }
-  ],
-  "total": 5774.22,
-  "by_supplier": [
-    {
-      "supplier": "Skurnik Wines & Spirits",
-      "total": 731.76,
-      "min_order_usd": 600,
-      "meets_min": true,
-      "arrives": "2026-12-14"
-    },
-    {
-      "supplier": "Opici Wines & Spirits",
-      "total": 3539.94,
-      "min_order_usd": 800,
-      "meets_min": true,
-      "arrives": "2026-12-14"
-    },
-    {
-      "supplier": "Breakthru Beverage NY",
-      "total": 1502.52,
-      "min_order_usd": 1000,
-      "meets_min": true,
-      "arrives": "2026-12-14"
-    }
-  ],
-  "deferred": [
-    {
-      "sku": "RED-005",
-      "name": "Felsina Chianti Classico 2021",
-      "supplier": "Empire Merchants",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 21.24,
-      "total": 254.88,
-      "reason": "Sells ~39 btl in the next 16 days, 40 on hand. Empire Merchants is cheapest that delivers in time ($21.24 vs $21.42), arrives Mon, Dec 14",
-      "arrives": "2026-12-14",
-      "runs_out": null,
-      "needed_btl": 7,
-      "stock": 40,
-      "demand_per_day": 2.44,
       "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$2,276 on Wed, Jan 13)"
-    },
-    {
-      "sku": "RED-003",
-      "name": "Ridge Three Valleys Zinfandel 2022",
-      "supplier": "T. Edward Wines",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 20.6,
-      "total": 247.2,
-      "reason": "Sells ~29 btl in the next 16 days, 31 on hand. T. Edward Wines is cheapest that delivers in time ($20.6 vs $20.82), arrives Mon, Dec 14",
-      "arrives": "2026-12-14",
-      "runs_out": null,
-      "needed_btl": 4,
-      "stock": 31,
-      "demand_per_day": 1.79,
-      "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$2,021 on Wed, Jan 13)"
-    },
-    {
-      "sku": "RED-001",
-      "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
-      "supplier": "Southern Glazer's (NY)",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 26.37,
-      "total": 316.44,
-      "reason": "Sells ~22 btl in the next 17 days, 22 on hand, runs out Tue, Dec 29. Southern Glazer's (NY) is cheapest that delivers in time ($26.37 vs $27.23), arrives Mon, Dec 14",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-29",
-      "needed_btl": 5,
-      "stock": 22,
-      "demand_per_day": 1.3,
-      "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$1,774 on Wed, Jan 13)"
-    },
-    {
-      "sku": "SPK-003",
-      "name": "Bisol Crede Prosecco Superiore 2023",
-      "supplier": "Winebow",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 15.71,
-      "total": 188.52,
-      "reason": "Sells ~54 btl in the next 17 days, 44 on hand, runs out Thu, Dec 24. Winebow is cheapest that delivers in time ($15.71 vs $16.2), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-24",
-      "needed_btl": 20,
-      "stock": 44,
-      "demand_per_day": 3.16,
-      "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$1,457 on Wed, Jan 13)"
-    },
-    {
-      "sku": "ROS-002",
-      "name": "Domaine Tempier Bandol Rosé 2024",
-      "supplier": "Skurnik Wines & Spirits",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 36.4,
-      "total": 436.8,
-      "reason": "Sells ~7 btl in the next 17 days, 5 on hand, runs out Tue, Dec 22. Skurnik Wines & Spirits is cheapest that delivers in time ($36.4 vs $36.65), arrives Mon, Dec 14",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-22",
-      "needed_btl": 4,
-      "stock": 5,
-      "demand_per_day": 0.4,
-      "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$1,269 on Wed, Jan 13)"
-    },
-    {
-      "sku": "WHT-002",
-      "name": "Cloudy Bay Sauvignon Blanc 2024",
-      "supplier": "Lauber Imports",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 21.06,
-      "total": 252.72,
-      "reason": "Sells ~58 btl in the next 17 days, 35 on hand, runs out Sun, Dec 20. Lauber Imports is cheapest that delivers in time ($21.06 vs $24.5), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-20",
-      "needed_btl": 33,
-      "stock": 35,
-      "demand_per_day": 3.4,
-      "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$832 on Wed, Jan 13)"
-    },
-    {
-      "sku": "APR-002",
-      "name": "Campari 750ml",
-      "supplier": "Empire Merchants",
-      "cases": 1,
-      "case_size": 6,
-      "unit_price": 22.13,
-      "total": 132.78,
-      "reason": "Sells ~19 btl in the next 16 days, 12 on hand, runs out Sun, Dec 20. Empire Merchants is cheapest that delivers in time ($22.13 vs $23.42), arrives Mon, Dec 14 · Campari 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-20",
-      "needed_btl": 12,
-      "stock": 12,
-      "demand_per_day": 1.21,
-      "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$579 on Wed, Jan 13)"
-    },
-    {
-      "sku": "OTH-001",
-      "name": "Gift Box, 2-bottle (kraft)",
-      "supplier": "Breakthru Beverage NY",
-      "cases": 1,
-      "case_size": 25,
-      "unit_price": 2.16,
-      "total": 54,
-      "reason": "Sells ~108 btl in the next 17 days, 60 on hand, runs out Sun, Dec 20. Breakthru Beverage NY is cheapest that delivers in time ($2.16 vs $2.08), arrives Mon, Dec 14 · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-20",
-      "needed_btl": 68,
-      "stock": 60,
-      "demand_per_day": 6.37,
-      "price_basis": "sample",
-      "why": "held back so cash stays above $0 (lowest -$447 on Wed, Jan 13)"
-    },
-    {
-      "sku": "SPK-001",
-      "name": "Veuve Clicquot Yellow Label Brut NV",
-      "supplier": "Empire Merchants",
-      "cases": 1,
-      "case_size": 12,
-      "unit_price": 43.97,
-      "total": 527.64,
-      "reason": "Sells ~65 btl in the next 17 days, 30 on hand, runs out Sat, Dec 19. Empire Merchants is cheapest that delivers in time ($43.97 vs $45.26), arrives Mon, Dec 14 · Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week · trimmed to protect cash",
-      "arrives": "2026-12-14",
-      "runs_out": "2026-12-19",
-      "needed_btl": 47,
-      "stock": 30,
-      "demand_per_day": 3.81,
-      "price_basis": "est_from_nyc_retail",
-      "why": "held back so cash stays above $0 (lowest -$393 on Wed, Jan 13)"
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.786,
+        "last_year_per_day": 2.679,
+        "ratio": 1.5,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
     },
     {
       "sku": "RED-007",
       "name": "Domaine Tempier Bandol Rouge 2020",
       "supplier": "Southern Glazer's (NY)",
-      "cases": 1,
+      "cases": 3,
       "case_size": 12,
       "unit_price": 47.26,
-      "total": 567.12,
-      "reason": "Sells ~26 btl in the next 16 days, 4 on hand, runs out Tue, Dec 15. Southern Glazer's (NY) is cheapest that delivers in time ($47.26 vs $47.92), arrives Mon, Dec 14 · trimmed to protect cash",
+      "total": 1701.36,
+      "reason": "Sells ~26 btl in the next 16 days, 4 on hand, runs out Tue, Dec 15. Southern Glazer's (NY) is cheapest that delivers in time ($47.26 vs $47.92), arrives Mon, Dec 14",
       "arrives": "2026-12-14",
       "runs_out": "2026-12-15",
       "needed_btl": 28,
       "stock": 4,
       "demand_per_day": 1.64,
       "price_basis": "est_from_nyc_retail",
-      "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.393,
+        "last_year_per_day": 1.893,
+        "ratio": 1.36,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "SPR-004",
+      "name": "Lagavulin 16 Year 750ml",
+      "supplier": "Opici Wines & Spirits",
+      "cases": 9,
+      "case_size": 6,
+      "unit_price": 59.11,
+      "total": 3191.94,
+      "reason": "Sells ~46 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($59.11 vs $65.45), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-15",
+      "needed_btl": 49,
+      "stock": 6,
+      "demand_per_day": 2.71,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.518,
+        "last_year_per_day": 3.071,
+        "ratio": 2.02,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
     },
     {
       "sku": "SPR-005",
       "name": "Del Maguey Vida Mezcal 750ml",
       "supplier": "Southern Glazer's (NY)",
-      "cases": 2,
+      "cases": 6,
       "case_size": 12,
       "unit_price": 24.89,
-      "total": 597.36,
-      "reason": "Sells ~65 btl in the next 17 days, 11 on hand, runs out Wed, Dec 16. Southern Glazer's (NY) is cheapest that delivers in time ($24.89 vs $27.37), arrives Mon, Dec 14 · trimmed to protect cash",
+      "total": 1792.08,
+      "reason": "Sells ~65 btl in the next 17 days, 11 on hand, runs out Wed, Dec 16. Southern Glazer's (NY) is cheapest that delivers in time ($24.89 vs $27.37), arrives Mon, Dec 14",
       "arrives": "2026-12-14",
       "runs_out": "2026-12-16",
       "needed_btl": 66,
       "stock": 11,
       "demand_per_day": 3.81,
       "price_basis": "est_from_nyc_retail",
-      "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+      "why": {
+        "pace": "up",
+        "recent_per_day": 2.018,
+        "last_year_per_day": 4.321,
+        "ratio": 2.14,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "RED-002",
+      "name": "Château de Pez Saint-Estèphe 2019",
+      "supplier": "Skurnik Wines & Spirits",
+      "cases": 4,
+      "case_size": 12,
+      "unit_price": 37.1,
+      "total": 1780.8,
+      "reason": "Sells ~40 btl in the next 16 days, 9 on hand, runs out Thu, Dec 17. Skurnik Wines & Spirits is cheapest that delivers in time ($37.1 vs $37.94), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-17",
+      "needed_btl": 40,
+      "stock": 9,
+      "demand_per_day": 2.53,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 2.857,
+        "last_year_per_day": 2.929,
+        "ratio": 1.03,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "WHT-004",
+      "name": "Domaine Leflaive Mâcon-Verzé 2022",
+      "supplier": "Breakthru Beverage NY",
+      "cases": 3,
+      "case_size": 12,
+      "unit_price": 50.17,
+      "total": 1806.12,
+      "reason": "Sells ~32 btl in the next 17 days, 8 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($50.17 vs $50.18), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-17",
+      "needed_btl": 30,
+      "stock": 8,
+      "demand_per_day": 1.86,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 2.446,
+        "last_year_per_day": 2.286,
+        "ratio": 0.93,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "SPK-002",
+      "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+      "supplier": "Breakthru Beverage NY",
+      "cases": 3,
+      "case_size": 12,
+      "unit_price": 52.72,
+      "total": 1897.92,
+      "reason": "Sells ~38 btl in the next 17 days, 10 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($52.72 vs $55.15), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-17",
+      "needed_btl": 35,
+      "stock": 10,
+      "demand_per_day": 2.21,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.714,
+        "last_year_per_day": 2.357,
+        "ratio": 1.38,
+        "trend": [
+          {
+            "reason": "Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11",
+            "source_url": "https://nyc.flatiron-wines.com/products/pierre-peters-cuvee-de-reserve-blanc-de-blancs-nv-750ml",
+            "host": "nyc.flatiron-wines.com"
+          }
+        ],
+        "sources": [
+          "Your sales file",
+          "String · nyc.flatiron-wines.com"
+        ]
+      }
+    },
+    {
+      "sku": "SPR-003",
+      "name": "Casamigos Blanco Tequila 750ml",
+      "supplier": "Winebow",
+      "cases": 10,
+      "case_size": 6,
+      "unit_price": 31.32,
+      "total": 1879.2,
+      "reason": "Sells ~58 btl in the next 17 days, 14 on hand, runs out Thu, Dec 17. Winebow is cheapest that delivers in time ($31.32 vs $32.31), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-17",
+      "needed_btl": 55,
+      "stock": 14,
+      "demand_per_day": 3.4,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 2.625,
+        "last_year_per_day": 3.857,
+        "ratio": 1.47,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "SPK-005",
+      "name": "Raventós i Blanc de Nit 2021",
+      "supplier": "Opici Wines & Spirits",
+      "cases": 3,
+      "case_size": 12,
+      "unit_price": 17.17,
+      "total": 618.12,
+      "reason": "Sells ~42 btl in the next 17 days, 16 on hand, runs out Fri, Dec 18. Opici Wines & Spirits is cheapest that delivers in time ($17.17 vs $18.07), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-18",
+      "needed_btl": 34,
+      "stock": 16,
+      "demand_per_day": 2.49,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.393,
+        "last_year_per_day": 2.821,
+        "ratio": 2.03,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "SPR-002",
+      "name": "Hendrick's Gin 750ml",
+      "supplier": "Breakthru Beverage NY",
+      "cases": 5,
+      "case_size": 12,
+      "unit_price": 22.32,
+      "total": 1339.2,
+      "reason": "Sells ~62 btl in the next 17 days, 19 on hand, runs out Fri, Dec 18. Breakthru Beverage NY is cheapest that delivers in time ($22.32 vs $23.51), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-18",
+      "needed_btl": 54,
+      "stock": 19,
+      "demand_per_day": 3.62,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 2.768,
+        "last_year_per_day": 4.107,
+        "ratio": 1.48,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
     },
     {
       "sku": "APR-001",
       "name": "Aperol 750ml",
       "supplier": "Southern Glazer's (NY)",
-      "cases": 1,
+      "cases": 4,
       "case_size": 6,
       "unit_price": 20.45,
-      "total": 122.7,
-      "reason": "Sells ~23 btl in the next 17 days, 9 on hand, runs out Fri, Dec 18. Southern Glazer's (NY) is cheapest that delivers in time ($20.45 vs $19.73), arrives Mon, Dec 14 · Aperol 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
+      "total": 490.8,
+      "reason": "Sells ~23 btl in the next 17 days, 9 on hand, runs out Fri, Dec 18. Southern Glazer's (NY) is cheapest that delivers in time ($20.45 vs $19.73), arrives Mon, Dec 14 · Aperol 750ml mentioned 2x on NYC pages this week",
       "arrives": "2026-12-14",
       "runs_out": "2026-12-18",
       "needed_btl": 19,
       "stock": 9,
       "demand_per_day": 1.36,
       "price_basis": "est_from_nyc_retail",
-      "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+      "why": {
+        "pace": "up",
+        "recent_per_day": 0.875,
+        "last_year_per_day": 1.429,
+        "ratio": 1.63,
+        "trend": [
+          {
+            "reason": "Aperol 750ml mentioned 2x on NYC pages this week",
+            "source_url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
+            "host": "yelp.com"
+          },
+          {
+            "reason": "Flatiron Wines & Spirits sold Aperol 750ml on 2026-12-11",
+            "source_url": "https://nyc.flatiron-wines.com/products/aperol-aperitivo",
+            "host": "nyc.flatiron-wines.com"
+          }
+        ],
+        "sources": [
+          "Your sales file",
+          "String · yelp.com, nyc.flatiron-wines.com"
+        ]
+      }
     },
     {
       "sku": "WHT-005",
       "name": "Txomin Etxaniz Getariako Txakolina 2023",
       "supplier": "T. Edward Wines",
-      "cases": 1,
+      "cases": 2,
       "case_size": 12,
       "unit_price": 14.37,
-      "total": 172.44,
-      "reason": "Sells ~27 btl in the next 16 days, 15 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($14.37 vs $14.42), arrives Mon, Dec 14 · trimmed to protect cash",
+      "total": 344.88,
+      "reason": "Sells ~27 btl in the next 16 days, 15 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($14.37 vs $14.42), arrives Mon, Dec 14",
       "arrives": "2026-12-14",
       "runs_out": "2026-12-19",
       "needed_btl": 17,
       "stock": 15,
       "demand_per_day": 1.68,
       "price_basis": "est_from_nyc_retail",
-      "why": "below T. Edward Wines's $400 minimum after the cash cap"
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.125,
+        "last_year_per_day": 2.036,
+        "ratio": 1.81,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "SPK-001",
+      "name": "Veuve Clicquot Yellow Label Brut NV",
+      "supplier": "Empire Merchants",
+      "cases": 4,
+      "case_size": 12,
+      "unit_price": 43.97,
+      "total": 2110.56,
+      "reason": "Sells ~65 btl in the next 17 days, 30 on hand, runs out Sat, Dec 19. Empire Merchants is cheapest that delivers in time ($43.97 vs $45.26), arrives Mon, Dec 14 · Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-19",
+      "needed_btl": 47,
+      "stock": 30,
+      "demand_per_day": 3.81,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 2.625,
+        "last_year_per_day": 3.857,
+        "ratio": 1.47,
+        "trend": [
+          {
+            "reason": "Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week",
+            "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+            "host": "flatiron-wines.com"
+          }
+        ],
+        "sources": [
+          "Your sales file",
+          "String · flatiron-wines.com"
+        ]
+      }
+    },
+    {
+      "sku": "SPR-001",
+      "name": "Buffalo Trace Bourbon 750ml",
+      "supplier": "Skurnik Wines & Spirits",
+      "cases": 4,
+      "case_size": 12,
+      "unit_price": 23.88,
+      "total": 1146.24,
+      "reason": "Sells ~54 btl in the next 17 days, 28 on hand, runs out Sat, Dec 19. Skurnik Wines & Spirits is cheapest that delivers in time ($23.88 vs $27.71), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-19",
+      "needed_btl": 37,
+      "stock": 28,
+      "demand_per_day": 3.2,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 3.125,
+        "last_year_per_day": 3.429,
+        "ratio": 1.1,
+        "trend": [
+          {
+            "reason": "Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11",
+            "source_url": "https://nyc.flatiron-wines.com/products/buffalo-trace-bourbon",
+            "host": "nyc.flatiron-wines.com"
+          }
+        ],
+        "sources": [
+          "Your sales file",
+          "String · nyc.flatiron-wines.com"
+        ]
+      }
     },
     {
       "sku": "APR-003",
@@ -409,441 +448,810 @@
       "stock": 8,
       "demand_per_day": 1,
       "price_basis": "est_from_nyc_retail",
-      "why": "below T. Edward Wines's $400 minimum after the cash cap"
+      "why": {
+        "pace": "up",
+        "recent_per_day": 0.714,
+        "last_year_per_day": 1.107,
+        "ratio": 1.55,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
     },
     {
-      "sku": "SPR-003",
-      "name": "Casamigos Blanco Tequila 750ml",
-      "supplier": "Winebow",
+      "sku": "WHT-002",
+      "name": "Cloudy Bay Sauvignon Blanc 2024",
+      "supplier": "Lauber Imports",
+      "cases": 3,
+      "case_size": 12,
+      "unit_price": 21.06,
+      "total": 758.16,
+      "reason": "Sells ~58 btl in the next 17 days, 35 on hand, runs out Sun, Dec 20. Lauber Imports is cheapest that delivers in time ($21.06 vs $24.5), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-20",
+      "needed_btl": 33,
+      "stock": 35,
+      "demand_per_day": 3.39,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.536,
+        "last_year_per_day": 4.179,
+        "ratio": 2.72,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "APR-002",
+      "name": "Campari 750ml",
+      "supplier": "Empire Merchants",
       "cases": 2,
       "case_size": 6,
-      "unit_price": 31.32,
-      "total": 375.84,
-      "reason": "Sells ~58 btl in the next 17 days, 14 on hand, runs out Thu, Dec 17. Winebow is cheapest that delivers in time ($31.32 vs $32.31), arrives Mon, Dec 14 · trimmed to protect cash",
+      "unit_price": 22.13,
+      "total": 265.56,
+      "reason": "Sells ~19 btl in the next 16 days, 12 on hand, runs out Sun, Dec 20. Empire Merchants is cheapest that delivers in time ($22.13 vs $23.42), arrives Mon, Dec 14 · Campari 750ml mentioned 2x on NYC pages this week",
       "arrives": "2026-12-14",
-      "runs_out": "2026-12-17",
-      "needed_btl": 55,
-      "stock": 14,
-      "demand_per_day": 3.4,
+      "runs_out": "2026-12-20",
+      "needed_btl": 12,
+      "stock": 12,
+      "demand_per_day": 1.21,
       "price_basis": "est_from_nyc_retail",
-      "why": "below Winebow's $750 minimum after the cash cap"
+      "why": {
+        "pace": "up",
+        "recent_per_day": 0.839,
+        "last_year_per_day": 1.25,
+        "ratio": 1.49,
+        "trend": [
+          {
+            "reason": "Campari 750ml mentioned 2x on NYC pages this week",
+            "source_url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
+            "host": "yelp.com"
+          },
+          {
+            "reason": "Flatiron Wines & Spirits sold Campari 750ml on 2026-12-10",
+            "source_url": "https://nyc.flatiron-wines.com/products/campari-bitter",
+            "host": "nyc.flatiron-wines.com"
+          }
+        ],
+        "sources": [
+          "Your sales file",
+          "String · yelp.com, nyc.flatiron-wines.com"
+        ]
+      }
+    },
+    {
+      "sku": "OTH-001",
+      "name": "Gift Box, 2-bottle (kraft)",
+      "supplier": "Breakthru Beverage NY",
+      "cases": 3,
+      "case_size": 25,
+      "unit_price": 2.16,
+      "total": 162,
+      "reason": "Sells ~108 btl in the next 17 days, 60 on hand, runs out Sun, Dec 20. Breakthru Beverage NY is cheapest that delivers in time ($2.16 vs $2.08), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-20",
+      "needed_btl": 68,
+      "stock": 60,
+      "demand_per_day": 6.37,
+      "price_basis": "sample",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 6.214,
+        "last_year_per_day": 7.214,
+        "ratio": 1.16,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "ROS-002",
+      "name": "Domaine Tempier Bandol Rosé 2024",
+      "supplier": "Skurnik Wines & Spirits",
+      "cases": 1,
+      "case_size": 12,
+      "unit_price": 36.4,
+      "total": 436.8,
+      "reason": "Sells ~7 btl in the next 17 days, 5 on hand, runs out Tue, Dec 22. Skurnik Wines & Spirits is cheapest that delivers in time ($36.4 vs $36.65), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-22",
+      "needed_btl": 4,
+      "stock": 5,
+      "demand_per_day": 0.4,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 0.625,
+        "last_year_per_day": 0.5,
+        "ratio": 0.8,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "SPK-003",
+      "name": "Bisol Crede Prosecco Superiore 2023",
+      "supplier": "Winebow",
+      "cases": 2,
+      "case_size": 12,
+      "unit_price": 15.71,
+      "total": 377.04,
+      "reason": "Sells ~54 btl in the next 17 days, 44 on hand, runs out Thu, Dec 24. Winebow is cheapest that delivers in time ($15.71 vs $16.2), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-24",
+      "needed_btl": 20,
+      "stock": 44,
+      "demand_per_day": 3.16,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "up",
+        "recent_per_day": 1.786,
+        "last_year_per_day": 3.571,
+        "ratio": 2,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "RED-001",
+      "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+      "supplier": "Southern Glazer's (NY)",
+      "cases": 1,
+      "case_size": 12,
+      "unit_price": 26.37,
+      "total": 316.44,
+      "reason": "Sells ~22 btl in the next 17 days, 22 on hand, runs out Tue, Dec 29. Southern Glazer's (NY) is cheapest that delivers in time ($26.37 vs $27.23), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": "2026-12-29",
+      "needed_btl": 5,
+      "stock": 22,
+      "demand_per_day": 1.3,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 1.482,
+        "last_year_per_day": 1.536,
+        "ratio": 1.04,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "RED-003",
+      "name": "Ridge Three Valleys Zinfandel 2022",
+      "supplier": "T. Edward Wines",
+      "cases": 1,
+      "case_size": 12,
+      "unit_price": 20.6,
+      "total": 247.2,
+      "reason": "Sells ~29 btl in the next 16 days, 31 on hand. T. Edward Wines is cheapest that delivers in time ($20.6 vs $20.82), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": null,
+      "needed_btl": 4,
+      "stock": 31,
+      "demand_per_day": 1.79,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 3.036,
+        "last_year_per_day": 2.071,
+        "ratio": 0.68,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "RED-005",
+      "name": "Felsina Chianti Classico 2021",
+      "supplier": "Empire Merchants",
+      "cases": 1,
+      "case_size": 12,
+      "unit_price": 21.24,
+      "total": 254.88,
+      "reason": "Sells ~39 btl in the next 16 days, 40 on hand. Empire Merchants is cheapest that delivers in time ($21.24 vs $21.42), arrives Mon, Dec 14",
+      "arrives": "2026-12-14",
+      "runs_out": null,
+      "needed_btl": 7,
+      "stock": 40,
+      "demand_per_day": 2.44,
+      "price_basis": "est_from_nyc_retail",
+      "why": {
+        "pace": "usual",
+        "recent_per_day": 2.929,
+        "last_year_per_day": 2.821,
+        "ratio": 0.96,
+        "trend": [],
+        "sources": [
+          "Your sales file"
+        ]
+      }
+    },
+    {
+      "sku": "NEW-paltrinieri-lambrusco-di-sorbara-radice-",
+      "name": "Paltrinieri, Lambrusco di Sorbara Radice, 2025",
+      "supplier": "Polaner Selections",
+      "cases": 1,
+      "case_size": 12,
+      "unit_price": 17.41,
+      "total": 208.92,
+      "reason": "New for you: selling at Flatiron Wines & Spirits (last sold 2026-12-10), carried by Polaner Selections",
+      "arrives": "2026-12-14",
+      "runs_out": null,
+      "needed_btl": 12,
+      "stock": 0,
+      "demand_per_day": null,
+      "price_basis": "est_from_nyc_retail",
+      "is_new": true,
+      "why": {
+        "pace": "new",
+        "new": {
+          "store": "Flatiron Wines & Spirits",
+          "retail": 25.99,
+          "url": "https://nyc.flatiron-wines.com/products/paltrinieri-lambrusco-di-sorbara-radice-2025",
+          "last_sold": "2026-12-10",
+          "distributor": "Polaner"
+        },
+        "trend": [
+          {
+            "reason": "Sparkling: 100 mentions across 7 of 12 NYC bar/retailer/forum pages (27% of drink talk vs 17% expected from normal chatter + your sales mix)",
+            "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+            "host": "flatiron-wines.com"
+          }
+        ],
+        "sources": [
+          "String · nyc.flatiron-wines.com",
+          "String · flatiron-wines.com"
+        ]
+      }
     }
   ],
-  "capped_by_cash": true,
+  "total": 31278.78,
+  "by_supplier": [
+    {
+      "supplier": "Southern Glazer's (NY)",
+      "total": 4300.68,
+      "min_order_usd": 1500,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "Skurnik Wines & Spirits",
+      "total": 3363.84,
+      "min_order_usd": 600,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "T. Edward Wines",
+      "total": 799.92,
+      "min_order_usd": 400,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "Opici Wines & Spirits",
+      "total": 11754.78,
+      "min_order_usd": 800,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "Empire Merchants",
+      "total": 2631,
+      "min_order_usd": 1200,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "Lauber Imports",
+      "total": 758.16,
+      "min_order_usd": 500,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "Breakthru Beverage NY",
+      "total": 5205.24,
+      "min_order_usd": 1000,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "Winebow",
+      "total": 2256.24,
+      "min_order_usd": 750,
+      "meets_min": true,
+      "arrives": "2026-12-14"
+    },
+    {
+      "supplier": "Polaner Selections",
+      "total": 208.92,
+      "min_order_usd": 500,
+      "meets_min": false,
+      "arrives": "2026-12-14"
+    }
+  ],
+  "deferred": [],
+  "capped_by_cash": false,
   "cash_after": {
-    "date": "2027-01-10",
-    "balance": 1458.44
+    "date": "2027-01-13",
+    "balance": 22863.83
   },
-  "cutoff_time": "16:00",
+  "cutoff_time": "13:00",
   "notes": [
     "Moved Polaner Selections items to distributors already over their minimum",
     "Moved Republic National (RNDC) items to distributors already over their minimum"
   ],
+  "why_summary": {
+    "last_year_ratio": 1.28,
+    "runs_out_within_week": 16,
+    "up_count": 16,
+    "new_count": 1
+  },
+  "meta": {
+    "cutoff_time": "13:00",
+    "arrives_first": "2026-12-14",
+    "arrives_last": "2026-12-14",
+    "bills_due_first": "2027-01-13",
+    "bills_due_last": "2027-01-13"
+  },
   "card": {
     "actions": [
       "approve",
       "edit",
       "skip"
     ],
-    "created_at": "2026-12-13T00:24:15.545Z",
+    "created_at": "2026-12-13T01:42:11.003Z",
     "status": "pending",
-    "id": "order-2026-12-12-9-5774",
+    "id": "order-2026-12-12-25-31279",
     "type": "order",
-    "title": "Holiday + NYE order: 9 items, $5,774",
-    "body": "Cheapest distributor for each item that still arrives before it runs out. Approve before 4pm for delivery Mon, Dec 14. Kept small enough that supplier money stays above $0 when these bills come due. 15 items held back until cash frees up.",
-    "amount": 5774.22,
+    "title": "Holiday + NYE order: 25 items, $31,279",
+    "body": "Cheapest distributor for each item that still arrives before it runs out. Approve before 1pm for delivery Mon, Dec 14.",
+    "amount": 31278.78,
     "payload": {
       "lines": [
         {
           "sku": "SPK-004",
           "name": "Billecart-Salmon Brut Rosé NV",
           "supplier": "Opici Wines & Spirits",
-          "cases": 4,
+          "cases": 14,
           "case_size": 6,
           "unit_price": 63.09,
-          "total": 1514.16,
-          "reason": "Sells ~72 btl in the next 17 days, 7 on hand, runs out Mon, Dec 14. Opici Wines & Spirits is cheapest that delivers in time ($63.09 vs $66.3), arrives Mon, Dec 14 · Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week · trimmed to protect cash",
+          "total": 5299.56,
+          "reason": "Sells ~72 btl in the next 17 days, 7 on hand, runs out Mon, Dec 14. Opici Wines & Spirits is cheapest that delivers in time ($63.09 vs $66.3), arrives Mon, Dec 14 · Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week",
           "arrives": "2026-12-14",
           "runs_out": "2026-12-14",
           "needed_btl": 79,
           "stock": 7,
           "demand_per_day": 4.26,
-          "price_basis": "est_from_nyc_retail"
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.786,
+            "last_year_per_day": 4.464,
+            "ratio": 2.5,
+            "trend": [
+              {
+                "reason": "Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week",
+                "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+                "host": "flatiron-wines.com"
+              }
+            ],
+            "sources": [
+              "Your sales file",
+              "String · flatiron-wines.com"
+            ]
+          }
         },
         {
           "sku": "RED-004",
           "name": "Marcarini Barolo La Serra 2019",
           "supplier": "Opici Wines & Spirits",
-          "cases": 2,
+          "cases": 7,
           "case_size": 6,
           "unit_price": 62.98,
-          "total": 755.76,
-          "reason": "Sells ~39 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($62.98 vs $64.04), arrives Mon, Dec 14 · trimmed to protect cash",
+          "total": 2645.16,
+          "reason": "Sells ~39 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($62.98 vs $64.04), arrives Mon, Dec 14",
           "arrives": "2026-12-14",
           "runs_out": "2026-12-15",
           "needed_btl": 40,
           "stock": 6,
           "demand_per_day": 2.27,
-          "price_basis": "est_from_nyc_retail"
-        },
-        {
-          "sku": "SPR-004",
-          "name": "Lagavulin 16 Year 750ml",
-          "supplier": "Opici Wines & Spirits",
-          "cases": 3,
-          "case_size": 6,
-          "unit_price": 59.11,
-          "total": 1063.98,
-          "reason": "Sells ~46 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($59.11 vs $65.45), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-15",
-          "needed_btl": 49,
-          "stock": 6,
-          "demand_per_day": 2.71,
-          "price_basis": "est_from_nyc_retail"
-        },
-        {
-          "sku": "RED-002",
-          "name": "Château de Pez Saint-Estèphe 2019",
-          "supplier": "Skurnik Wines & Spirits",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 37.1,
-          "total": 445.2,
-          "reason": "Sells ~41 btl in the next 16 days, 9 on hand, runs out Thu, Dec 17. Skurnik Wines & Spirits is cheapest that delivers in time ($37.1 vs $37.94), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-17",
-          "needed_btl": 40,
-          "stock": 9,
-          "demand_per_day": 2.53,
-          "price_basis": "est_from_nyc_retail"
-        },
-        {
-          "sku": "WHT-004",
-          "name": "Domaine Leflaive Mâcon-Verzé 2022",
-          "supplier": "Breakthru Beverage NY",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 50.17,
-          "total": 602.04,
-          "reason": "Sells ~32 btl in the next 17 days, 8 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($50.17 vs $50.18), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-17",
-          "needed_btl": 30,
-          "stock": 8,
-          "demand_per_day": 1.86,
-          "price_basis": "est_from_nyc_retail"
-        },
-        {
-          "sku": "SPK-002",
-          "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
-          "supplier": "Breakthru Beverage NY",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 52.72,
-          "total": 632.64,
-          "reason": "Sells ~38 btl in the next 17 days, 10 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($52.72 vs $55.15), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-17",
-          "needed_btl": 35,
-          "stock": 10,
-          "demand_per_day": 2.21,
-          "price_basis": "est_from_nyc_retail"
-        },
-        {
-          "sku": "SPK-005",
-          "name": "Raventós i Blanc de Nit 2021",
-          "supplier": "Opici Wines & Spirits",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 17.17,
-          "total": 206.04,
-          "reason": "Sells ~42 btl in the next 17 days, 16 on hand, runs out Fri, Dec 18. Opici Wines & Spirits is cheapest that delivers in time ($17.17 vs $18.07), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-18",
-          "needed_btl": 34,
-          "stock": 16,
-          "demand_per_day": 2.49,
-          "price_basis": "est_from_nyc_retail"
-        },
-        {
-          "sku": "SPR-002",
-          "name": "Hendrick's Gin 750ml",
-          "supplier": "Breakthru Beverage NY",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 22.32,
-          "total": 267.84,
-          "reason": "Sells ~62 btl in the next 17 days, 19 on hand, runs out Fri, Dec 18. Breakthru Beverage NY is cheapest that delivers in time ($22.32 vs $23.51), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-18",
-          "needed_btl": 54,
-          "stock": 19,
-          "demand_per_day": 3.62,
-          "price_basis": "est_from_nyc_retail"
-        },
-        {
-          "sku": "SPR-001",
-          "name": "Buffalo Trace Bourbon 750ml",
-          "supplier": "Skurnik Wines & Spirits",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 23.88,
-          "total": 286.56,
-          "reason": "Sells ~54 btl in the next 17 days, 28 on hand, runs out Sat, Dec 19. Skurnik Wines & Spirits is cheapest that delivers in time ($23.88 vs $27.71), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-19",
-          "needed_btl": 37,
-          "stock": 28,
-          "demand_per_day": 3.2,
-          "price_basis": "est_from_nyc_retail"
-        }
-      ],
-      "by_supplier": [
-        {
-          "supplier": "Skurnik Wines & Spirits",
-          "total": 731.76,
-          "min_order_usd": 600,
-          "meets_min": true,
-          "arrives": "2026-12-14"
-        },
-        {
-          "supplier": "Opici Wines & Spirits",
-          "total": 3539.94,
-          "min_order_usd": 800,
-          "meets_min": true,
-          "arrives": "2026-12-14"
-        },
-        {
-          "supplier": "Breakthru Beverage NY",
-          "total": 1502.52,
-          "min_order_usd": 1000,
-          "meets_min": true,
-          "arrives": "2026-12-14"
-        }
-      ],
-      "cutoff_time": "16:00",
-      "deferred": [
-        {
-          "sku": "RED-005",
-          "name": "Felsina Chianti Classico 2021",
-          "supplier": "Empire Merchants",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 21.24,
-          "total": 254.88,
-          "reason": "Sells ~39 btl in the next 16 days, 40 on hand. Empire Merchants is cheapest that delivers in time ($21.24 vs $21.42), arrives Mon, Dec 14",
-          "arrives": "2026-12-14",
-          "runs_out": null,
-          "needed_btl": 7,
-          "stock": 40,
-          "demand_per_day": 2.44,
           "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$2,276 on Wed, Jan 13)"
-        },
-        {
-          "sku": "RED-003",
-          "name": "Ridge Three Valleys Zinfandel 2022",
-          "supplier": "T. Edward Wines",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 20.6,
-          "total": 247.2,
-          "reason": "Sells ~29 btl in the next 16 days, 31 on hand. T. Edward Wines is cheapest that delivers in time ($20.6 vs $20.82), arrives Mon, Dec 14",
-          "arrives": "2026-12-14",
-          "runs_out": null,
-          "needed_btl": 4,
-          "stock": 31,
-          "demand_per_day": 1.79,
-          "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$2,021 on Wed, Jan 13)"
-        },
-        {
-          "sku": "RED-001",
-          "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
-          "supplier": "Southern Glazer's (NY)",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 26.37,
-          "total": 316.44,
-          "reason": "Sells ~22 btl in the next 17 days, 22 on hand, runs out Tue, Dec 29. Southern Glazer's (NY) is cheapest that delivers in time ($26.37 vs $27.23), arrives Mon, Dec 14",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-29",
-          "needed_btl": 5,
-          "stock": 22,
-          "demand_per_day": 1.3,
-          "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$1,774 on Wed, Jan 13)"
-        },
-        {
-          "sku": "SPK-003",
-          "name": "Bisol Crede Prosecco Superiore 2023",
-          "supplier": "Winebow",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 15.71,
-          "total": 188.52,
-          "reason": "Sells ~54 btl in the next 17 days, 44 on hand, runs out Thu, Dec 24. Winebow is cheapest that delivers in time ($15.71 vs $16.2), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-24",
-          "needed_btl": 20,
-          "stock": 44,
-          "demand_per_day": 3.16,
-          "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$1,457 on Wed, Jan 13)"
-        },
-        {
-          "sku": "ROS-002",
-          "name": "Domaine Tempier Bandol Rosé 2024",
-          "supplier": "Skurnik Wines & Spirits",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 36.4,
-          "total": 436.8,
-          "reason": "Sells ~7 btl in the next 17 days, 5 on hand, runs out Tue, Dec 22. Skurnik Wines & Spirits is cheapest that delivers in time ($36.4 vs $36.65), arrives Mon, Dec 14",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-22",
-          "needed_btl": 4,
-          "stock": 5,
-          "demand_per_day": 0.4,
-          "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$1,269 on Wed, Jan 13)"
-        },
-        {
-          "sku": "WHT-002",
-          "name": "Cloudy Bay Sauvignon Blanc 2024",
-          "supplier": "Lauber Imports",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 21.06,
-          "total": 252.72,
-          "reason": "Sells ~58 btl in the next 17 days, 35 on hand, runs out Sun, Dec 20. Lauber Imports is cheapest that delivers in time ($21.06 vs $24.5), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-20",
-          "needed_btl": 33,
-          "stock": 35,
-          "demand_per_day": 3.4,
-          "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$832 on Wed, Jan 13)"
-        },
-        {
-          "sku": "APR-002",
-          "name": "Campari 750ml",
-          "supplier": "Empire Merchants",
-          "cases": 1,
-          "case_size": 6,
-          "unit_price": 22.13,
-          "total": 132.78,
-          "reason": "Sells ~19 btl in the next 16 days, 12 on hand, runs out Sun, Dec 20. Empire Merchants is cheapest that delivers in time ($22.13 vs $23.42), arrives Mon, Dec 14 · Campari 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-20",
-          "needed_btl": 12,
-          "stock": 12,
-          "demand_per_day": 1.21,
-          "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$579 on Wed, Jan 13)"
-        },
-        {
-          "sku": "OTH-001",
-          "name": "Gift Box, 2-bottle (kraft)",
-          "supplier": "Breakthru Beverage NY",
-          "cases": 1,
-          "case_size": 25,
-          "unit_price": 2.16,
-          "total": 54,
-          "reason": "Sells ~108 btl in the next 17 days, 60 on hand, runs out Sun, Dec 20. Breakthru Beverage NY is cheapest that delivers in time ($2.16 vs $2.08), arrives Mon, Dec 14 · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-20",
-          "needed_btl": 68,
-          "stock": 60,
-          "demand_per_day": 6.37,
-          "price_basis": "sample",
-          "why": "held back so cash stays above $0 (lowest -$447 on Wed, Jan 13)"
-        },
-        {
-          "sku": "SPK-001",
-          "name": "Veuve Clicquot Yellow Label Brut NV",
-          "supplier": "Empire Merchants",
-          "cases": 1,
-          "case_size": 12,
-          "unit_price": 43.97,
-          "total": 527.64,
-          "reason": "Sells ~65 btl in the next 17 days, 30 on hand, runs out Sat, Dec 19. Empire Merchants is cheapest that delivers in time ($43.97 vs $45.26), arrives Mon, Dec 14 · Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week · trimmed to protect cash",
-          "arrives": "2026-12-14",
-          "runs_out": "2026-12-19",
-          "needed_btl": 47,
-          "stock": 30,
-          "demand_per_day": 3.81,
-          "price_basis": "est_from_nyc_retail",
-          "why": "held back so cash stays above $0 (lowest -$393 on Wed, Jan 13)"
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.786,
+            "last_year_per_day": 2.679,
+            "ratio": 1.5,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
         },
         {
           "sku": "RED-007",
           "name": "Domaine Tempier Bandol Rouge 2020",
           "supplier": "Southern Glazer's (NY)",
-          "cases": 1,
+          "cases": 3,
           "case_size": 12,
           "unit_price": 47.26,
-          "total": 567.12,
-          "reason": "Sells ~26 btl in the next 16 days, 4 on hand, runs out Tue, Dec 15. Southern Glazer's (NY) is cheapest that delivers in time ($47.26 vs $47.92), arrives Mon, Dec 14 · trimmed to protect cash",
+          "total": 1701.36,
+          "reason": "Sells ~26 btl in the next 16 days, 4 on hand, runs out Tue, Dec 15. Southern Glazer's (NY) is cheapest that delivers in time ($47.26 vs $47.92), arrives Mon, Dec 14",
           "arrives": "2026-12-14",
           "runs_out": "2026-12-15",
           "needed_btl": 28,
           "stock": 4,
           "demand_per_day": 1.64,
           "price_basis": "est_from_nyc_retail",
-          "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.393,
+            "last_year_per_day": 1.893,
+            "ratio": 1.36,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "SPR-004",
+          "name": "Lagavulin 16 Year 750ml",
+          "supplier": "Opici Wines & Spirits",
+          "cases": 9,
+          "case_size": 6,
+          "unit_price": 59.11,
+          "total": 3191.94,
+          "reason": "Sells ~46 btl in the next 17 days, 6 on hand, runs out Tue, Dec 15. Opici Wines & Spirits is cheapest that delivers in time ($59.11 vs $65.45), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-15",
+          "needed_btl": 49,
+          "stock": 6,
+          "demand_per_day": 2.71,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.518,
+            "last_year_per_day": 3.071,
+            "ratio": 2.02,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
         },
         {
           "sku": "SPR-005",
           "name": "Del Maguey Vida Mezcal 750ml",
           "supplier": "Southern Glazer's (NY)",
-          "cases": 2,
+          "cases": 6,
           "case_size": 12,
           "unit_price": 24.89,
-          "total": 597.36,
-          "reason": "Sells ~65 btl in the next 17 days, 11 on hand, runs out Wed, Dec 16. Southern Glazer's (NY) is cheapest that delivers in time ($24.89 vs $27.37), arrives Mon, Dec 14 · trimmed to protect cash",
+          "total": 1792.08,
+          "reason": "Sells ~65 btl in the next 17 days, 11 on hand, runs out Wed, Dec 16. Southern Glazer's (NY) is cheapest that delivers in time ($24.89 vs $27.37), arrives Mon, Dec 14",
           "arrives": "2026-12-14",
           "runs_out": "2026-12-16",
           "needed_btl": 66,
           "stock": 11,
           "demand_per_day": 3.81,
           "price_basis": "est_from_nyc_retail",
-          "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+          "why": {
+            "pace": "up",
+            "recent_per_day": 2.018,
+            "last_year_per_day": 4.321,
+            "ratio": 2.14,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "RED-002",
+          "name": "Château de Pez Saint-Estèphe 2019",
+          "supplier": "Skurnik Wines & Spirits",
+          "cases": 4,
+          "case_size": 12,
+          "unit_price": 37.1,
+          "total": 1780.8,
+          "reason": "Sells ~40 btl in the next 16 days, 9 on hand, runs out Thu, Dec 17. Skurnik Wines & Spirits is cheapest that delivers in time ($37.1 vs $37.94), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-17",
+          "needed_btl": 40,
+          "stock": 9,
+          "demand_per_day": 2.53,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 2.857,
+            "last_year_per_day": 2.929,
+            "ratio": 1.03,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "WHT-004",
+          "name": "Domaine Leflaive Mâcon-Verzé 2022",
+          "supplier": "Breakthru Beverage NY",
+          "cases": 3,
+          "case_size": 12,
+          "unit_price": 50.17,
+          "total": 1806.12,
+          "reason": "Sells ~32 btl in the next 17 days, 8 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($50.17 vs $50.18), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-17",
+          "needed_btl": 30,
+          "stock": 8,
+          "demand_per_day": 1.86,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 2.446,
+            "last_year_per_day": 2.286,
+            "ratio": 0.93,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "SPK-002",
+          "name": "Pierre Péters Cuvée de Réserve Blanc de Blancs NV",
+          "supplier": "Breakthru Beverage NY",
+          "cases": 3,
+          "case_size": 12,
+          "unit_price": 52.72,
+          "total": 1897.92,
+          "reason": "Sells ~38 btl in the next 17 days, 10 on hand, runs out Thu, Dec 17. Breakthru Beverage NY is cheapest that delivers in time ($52.72 vs $55.15), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-17",
+          "needed_btl": 35,
+          "stock": 10,
+          "demand_per_day": 2.21,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.714,
+            "last_year_per_day": 2.357,
+            "ratio": 1.38,
+            "trend": [
+              {
+                "reason": "Flatiron Wines & Spirits sold Pierre Péters Cuvée de Réserve Blanc de Blancs NV on 2026-12-11",
+                "source_url": "https://nyc.flatiron-wines.com/products/pierre-peters-cuvee-de-reserve-blanc-de-blancs-nv-750ml",
+                "host": "nyc.flatiron-wines.com"
+              }
+            ],
+            "sources": [
+              "Your sales file",
+              "String · nyc.flatiron-wines.com"
+            ]
+          }
+        },
+        {
+          "sku": "SPR-003",
+          "name": "Casamigos Blanco Tequila 750ml",
+          "supplier": "Winebow",
+          "cases": 10,
+          "case_size": 6,
+          "unit_price": 31.32,
+          "total": 1879.2,
+          "reason": "Sells ~58 btl in the next 17 days, 14 on hand, runs out Thu, Dec 17. Winebow is cheapest that delivers in time ($31.32 vs $32.31), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-17",
+          "needed_btl": 55,
+          "stock": 14,
+          "demand_per_day": 3.4,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 2.625,
+            "last_year_per_day": 3.857,
+            "ratio": 1.47,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "SPK-005",
+          "name": "Raventós i Blanc de Nit 2021",
+          "supplier": "Opici Wines & Spirits",
+          "cases": 3,
+          "case_size": 12,
+          "unit_price": 17.17,
+          "total": 618.12,
+          "reason": "Sells ~42 btl in the next 17 days, 16 on hand, runs out Fri, Dec 18. Opici Wines & Spirits is cheapest that delivers in time ($17.17 vs $18.07), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-18",
+          "needed_btl": 34,
+          "stock": 16,
+          "demand_per_day": 2.49,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.393,
+            "last_year_per_day": 2.821,
+            "ratio": 2.03,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "SPR-002",
+          "name": "Hendrick's Gin 750ml",
+          "supplier": "Breakthru Beverage NY",
+          "cases": 5,
+          "case_size": 12,
+          "unit_price": 22.32,
+          "total": 1339.2,
+          "reason": "Sells ~62 btl in the next 17 days, 19 on hand, runs out Fri, Dec 18. Breakthru Beverage NY is cheapest that delivers in time ($22.32 vs $23.51), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-18",
+          "needed_btl": 54,
+          "stock": 19,
+          "demand_per_day": 3.62,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 2.768,
+            "last_year_per_day": 4.107,
+            "ratio": 1.48,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
         },
         {
           "sku": "APR-001",
           "name": "Aperol 750ml",
           "supplier": "Southern Glazer's (NY)",
-          "cases": 1,
+          "cases": 4,
           "case_size": 6,
           "unit_price": 20.45,
-          "total": 122.7,
-          "reason": "Sells ~23 btl in the next 17 days, 9 on hand, runs out Fri, Dec 18. Southern Glazer's (NY) is cheapest that delivers in time ($20.45 vs $19.73), arrives Mon, Dec 14 · Aperol 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
+          "total": 490.8,
+          "reason": "Sells ~23 btl in the next 17 days, 9 on hand, runs out Fri, Dec 18. Southern Glazer's (NY) is cheapest that delivers in time ($20.45 vs $19.73), arrives Mon, Dec 14 · Aperol 750ml mentioned 2x on NYC pages this week",
           "arrives": "2026-12-14",
           "runs_out": "2026-12-18",
           "needed_btl": 19,
           "stock": 9,
           "demand_per_day": 1.36,
           "price_basis": "est_from_nyc_retail",
-          "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+          "why": {
+            "pace": "up",
+            "recent_per_day": 0.875,
+            "last_year_per_day": 1.429,
+            "ratio": 1.63,
+            "trend": [
+              {
+                "reason": "Aperol 750ml mentioned 2x on NYC pages this week",
+                "source_url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
+                "host": "yelp.com"
+              },
+              {
+                "reason": "Flatiron Wines & Spirits sold Aperol 750ml on 2026-12-11",
+                "source_url": "https://nyc.flatiron-wines.com/products/aperol-aperitivo",
+                "host": "nyc.flatiron-wines.com"
+              }
+            ],
+            "sources": [
+              "Your sales file",
+              "String · yelp.com, nyc.flatiron-wines.com"
+            ]
+          }
         },
         {
           "sku": "WHT-005",
           "name": "Txomin Etxaniz Getariako Txakolina 2023",
           "supplier": "T. Edward Wines",
-          "cases": 1,
+          "cases": 2,
           "case_size": 12,
           "unit_price": 14.37,
-          "total": 172.44,
-          "reason": "Sells ~27 btl in the next 16 days, 15 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($14.37 vs $14.42), arrives Mon, Dec 14 · trimmed to protect cash",
+          "total": 344.88,
+          "reason": "Sells ~27 btl in the next 16 days, 15 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($14.37 vs $14.42), arrives Mon, Dec 14",
           "arrives": "2026-12-14",
           "runs_out": "2026-12-19",
           "needed_btl": 17,
           "stock": 15,
           "demand_per_day": 1.68,
           "price_basis": "est_from_nyc_retail",
-          "why": "below T. Edward Wines's $400 minimum after the cash cap"
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.125,
+            "last_year_per_day": 2.036,
+            "ratio": 1.81,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "SPK-001",
+          "name": "Veuve Clicquot Yellow Label Brut NV",
+          "supplier": "Empire Merchants",
+          "cases": 4,
+          "case_size": 12,
+          "unit_price": 43.97,
+          "total": 2110.56,
+          "reason": "Sells ~65 btl in the next 17 days, 30 on hand, runs out Sat, Dec 19. Empire Merchants is cheapest that delivers in time ($43.97 vs $45.26), arrives Mon, Dec 14 · Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-19",
+          "needed_btl": 47,
+          "stock": 30,
+          "demand_per_day": 3.81,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 2.625,
+            "last_year_per_day": 3.857,
+            "ratio": 1.47,
+            "trend": [
+              {
+                "reason": "Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week",
+                "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+                "host": "flatiron-wines.com"
+              }
+            ],
+            "sources": [
+              "Your sales file",
+              "String · flatiron-wines.com"
+            ]
+          }
+        },
+        {
+          "sku": "SPR-001",
+          "name": "Buffalo Trace Bourbon 750ml",
+          "supplier": "Skurnik Wines & Spirits",
+          "cases": 4,
+          "case_size": 12,
+          "unit_price": 23.88,
+          "total": 1146.24,
+          "reason": "Sells ~54 btl in the next 17 days, 28 on hand, runs out Sat, Dec 19. Skurnik Wines & Spirits is cheapest that delivers in time ($23.88 vs $27.71), arrives Mon, Dec 14 · Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-19",
+          "needed_btl": 37,
+          "stock": 28,
+          "demand_per_day": 3.2,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 3.125,
+            "last_year_per_day": 3.429,
+            "ratio": 1.1,
+            "trend": [
+              {
+                "reason": "Flatiron Wines & Spirits sold Buffalo Trace Bourbon 750ml on 2026-12-11",
+                "source_url": "https://nyc.flatiron-wines.com/products/buffalo-trace-bourbon",
+                "host": "nyc.flatiron-wines.com"
+              }
+            ],
+            "sources": [
+              "Your sales file",
+              "String · nyc.flatiron-wines.com"
+            ]
+          }
         },
         {
           "sku": "APR-003",
@@ -860,30 +1268,360 @@
           "stock": 8,
           "demand_per_day": 1,
           "price_basis": "est_from_nyc_retail",
-          "why": "below T. Edward Wines's $400 minimum after the cash cap"
+          "why": {
+            "pace": "up",
+            "recent_per_day": 0.714,
+            "last_year_per_day": 1.107,
+            "ratio": 1.55,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
         },
         {
-          "sku": "SPR-003",
-          "name": "Casamigos Blanco Tequila 750ml",
-          "supplier": "Winebow",
+          "sku": "WHT-002",
+          "name": "Cloudy Bay Sauvignon Blanc 2024",
+          "supplier": "Lauber Imports",
+          "cases": 3,
+          "case_size": 12,
+          "unit_price": 21.06,
+          "total": 758.16,
+          "reason": "Sells ~58 btl in the next 17 days, 35 on hand, runs out Sun, Dec 20. Lauber Imports is cheapest that delivers in time ($21.06 vs $24.5), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-20",
+          "needed_btl": 33,
+          "stock": 35,
+          "demand_per_day": 3.39,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.536,
+            "last_year_per_day": 4.179,
+            "ratio": 2.72,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "APR-002",
+          "name": "Campari 750ml",
+          "supplier": "Empire Merchants",
           "cases": 2,
           "case_size": 6,
-          "unit_price": 31.32,
-          "total": 375.84,
-          "reason": "Sells ~58 btl in the next 17 days, 14 on hand, runs out Thu, Dec 17. Winebow is cheapest that delivers in time ($31.32 vs $32.31), arrives Mon, Dec 14 · trimmed to protect cash",
+          "unit_price": 22.13,
+          "total": 265.56,
+          "reason": "Sells ~19 btl in the next 16 days, 12 on hand, runs out Sun, Dec 20. Empire Merchants is cheapest that delivers in time ($22.13 vs $23.42), arrives Mon, Dec 14 · Campari 750ml mentioned 2x on NYC pages this week",
           "arrives": "2026-12-14",
-          "runs_out": "2026-12-17",
-          "needed_btl": 55,
-          "stock": 14,
-          "demand_per_day": 3.4,
+          "runs_out": "2026-12-20",
+          "needed_btl": 12,
+          "stock": 12,
+          "demand_per_day": 1.21,
           "price_basis": "est_from_nyc_retail",
-          "why": "below Winebow's $750 minimum after the cash cap"
+          "why": {
+            "pace": "up",
+            "recent_per_day": 0.839,
+            "last_year_per_day": 1.25,
+            "ratio": 1.49,
+            "trend": [
+              {
+                "reason": "Campari 750ml mentioned 2x on NYC pages this week",
+                "source_url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
+                "host": "yelp.com"
+              },
+              {
+                "reason": "Flatiron Wines & Spirits sold Campari 750ml on 2026-12-10",
+                "source_url": "https://nyc.flatiron-wines.com/products/campari-bitter",
+                "host": "nyc.flatiron-wines.com"
+              }
+            ],
+            "sources": [
+              "Your sales file",
+              "String · yelp.com, nyc.flatiron-wines.com"
+            ]
+          }
+        },
+        {
+          "sku": "OTH-001",
+          "name": "Gift Box, 2-bottle (kraft)",
+          "supplier": "Breakthru Beverage NY",
+          "cases": 3,
+          "case_size": 25,
+          "unit_price": 2.16,
+          "total": 162,
+          "reason": "Sells ~108 btl in the next 17 days, 60 on hand, runs out Sun, Dec 20. Breakthru Beverage NY is cheapest that delivers in time ($2.16 vs $2.08), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-20",
+          "needed_btl": 68,
+          "stock": 60,
+          "demand_per_day": 6.37,
+          "price_basis": "sample",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 6.214,
+            "last_year_per_day": 7.214,
+            "ratio": 1.16,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "ROS-002",
+          "name": "Domaine Tempier Bandol Rosé 2024",
+          "supplier": "Skurnik Wines & Spirits",
+          "cases": 1,
+          "case_size": 12,
+          "unit_price": 36.4,
+          "total": 436.8,
+          "reason": "Sells ~7 btl in the next 17 days, 5 on hand, runs out Tue, Dec 22. Skurnik Wines & Spirits is cheapest that delivers in time ($36.4 vs $36.65), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-22",
+          "needed_btl": 4,
+          "stock": 5,
+          "demand_per_day": 0.4,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 0.625,
+            "last_year_per_day": 0.5,
+            "ratio": 0.8,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "SPK-003",
+          "name": "Bisol Crede Prosecco Superiore 2023",
+          "supplier": "Winebow",
+          "cases": 2,
+          "case_size": 12,
+          "unit_price": 15.71,
+          "total": 377.04,
+          "reason": "Sells ~54 btl in the next 17 days, 44 on hand, runs out Thu, Dec 24. Winebow is cheapest that delivers in time ($15.71 vs $16.2), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-24",
+          "needed_btl": 20,
+          "stock": 44,
+          "demand_per_day": 3.16,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "up",
+            "recent_per_day": 1.786,
+            "last_year_per_day": 3.571,
+            "ratio": 2,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "RED-001",
+          "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+          "supplier": "Southern Glazer's (NY)",
+          "cases": 1,
+          "case_size": 12,
+          "unit_price": 26.37,
+          "total": 316.44,
+          "reason": "Sells ~22 btl in the next 17 days, 22 on hand, runs out Tue, Dec 29. Southern Glazer's (NY) is cheapest that delivers in time ($26.37 vs $27.23), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": "2026-12-29",
+          "needed_btl": 5,
+          "stock": 22,
+          "demand_per_day": 1.3,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 1.482,
+            "last_year_per_day": 1.536,
+            "ratio": 1.04,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "RED-003",
+          "name": "Ridge Three Valleys Zinfandel 2022",
+          "supplier": "T. Edward Wines",
+          "cases": 1,
+          "case_size": 12,
+          "unit_price": 20.6,
+          "total": 247.2,
+          "reason": "Sells ~29 btl in the next 16 days, 31 on hand. T. Edward Wines is cheapest that delivers in time ($20.6 vs $20.82), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": null,
+          "needed_btl": 4,
+          "stock": 31,
+          "demand_per_day": 1.79,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 3.036,
+            "last_year_per_day": 2.071,
+            "ratio": 0.68,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "RED-005",
+          "name": "Felsina Chianti Classico 2021",
+          "supplier": "Empire Merchants",
+          "cases": 1,
+          "case_size": 12,
+          "unit_price": 21.24,
+          "total": 254.88,
+          "reason": "Sells ~39 btl in the next 16 days, 40 on hand. Empire Merchants is cheapest that delivers in time ($21.24 vs $21.42), arrives Mon, Dec 14",
+          "arrives": "2026-12-14",
+          "runs_out": null,
+          "needed_btl": 7,
+          "stock": 40,
+          "demand_per_day": 2.44,
+          "price_basis": "est_from_nyc_retail",
+          "why": {
+            "pace": "usual",
+            "recent_per_day": 2.929,
+            "last_year_per_day": 2.821,
+            "ratio": 0.96,
+            "trend": [],
+            "sources": [
+              "Your sales file"
+            ]
+          }
+        },
+        {
+          "sku": "NEW-paltrinieri-lambrusco-di-sorbara-radice-",
+          "name": "Paltrinieri, Lambrusco di Sorbara Radice, 2025",
+          "supplier": "Polaner Selections",
+          "cases": 1,
+          "case_size": 12,
+          "unit_price": 17.41,
+          "total": 208.92,
+          "reason": "New for you: selling at Flatiron Wines & Spirits (last sold 2026-12-10), carried by Polaner Selections",
+          "arrives": "2026-12-14",
+          "runs_out": null,
+          "needed_btl": 12,
+          "stock": 0,
+          "demand_per_day": null,
+          "price_basis": "est_from_nyc_retail",
+          "is_new": true,
+          "why": {
+            "pace": "new",
+            "new": {
+              "store": "Flatiron Wines & Spirits",
+              "retail": 25.99,
+              "url": "https://nyc.flatiron-wines.com/products/paltrinieri-lambrusco-di-sorbara-radice-2025",
+              "last_sold": "2026-12-10",
+              "distributor": "Polaner"
+            },
+            "trend": [
+              {
+                "reason": "Sparkling: 100 mentions across 7 of 12 NYC bar/retailer/forum pages (27% of drink talk vs 17% expected from normal chatter + your sales mix)",
+                "source_url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+                "host": "flatiron-wines.com"
+              }
+            ],
+            "sources": [
+              "String · nyc.flatiron-wines.com",
+              "String · flatiron-wines.com"
+            ]
+          }
         }
       ],
-      "capped_by_cash": true,
+      "by_supplier": [
+        {
+          "supplier": "Southern Glazer's (NY)",
+          "total": 4300.68,
+          "min_order_usd": 1500,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "Skurnik Wines & Spirits",
+          "total": 3363.84,
+          "min_order_usd": 600,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "T. Edward Wines",
+          "total": 799.92,
+          "min_order_usd": 400,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "Opici Wines & Spirits",
+          "total": 11754.78,
+          "min_order_usd": 800,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "Empire Merchants",
+          "total": 2631,
+          "min_order_usd": 1200,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "Lauber Imports",
+          "total": 758.16,
+          "min_order_usd": 500,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "Breakthru Beverage NY",
+          "total": 5205.24,
+          "min_order_usd": 1000,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "Winebow",
+          "total": 2256.24,
+          "min_order_usd": 750,
+          "meets_min": true,
+          "arrives": "2026-12-14"
+        },
+        {
+          "supplier": "Polaner Selections",
+          "total": 208.92,
+          "min_order_usd": 500,
+          "meets_min": false,
+          "arrives": "2026-12-14"
+        }
+      ],
+      "cutoff_time": "13:00",
+      "deferred": [],
+      "capped_by_cash": false,
       "cash_after": {
-        "date": "2027-01-10",
-        "balance": 1458.44
+        "date": "2027-01-13",
+        "balance": 22863.83
+      },
+      "why_summary": {
+        "last_year_ratio": 1.28,
+        "runs_out_within_week": 16,
+        "up_count": 16,
+        "new_count": 1
+      },
+      "meta": {
+        "cutoff_time": "13:00",
+        "arrives_first": "2026-12-14",
+        "arrives_last": "2026-12-14",
+        "bills_due_first": "2027-01-13",
+        "bills_due_last": "2027-01-13"
       }
     }
   }

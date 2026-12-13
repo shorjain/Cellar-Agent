@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "generated_at": "2026-12-13T00:24:15.546Z",
+  "generated_at": "2026-12-13T01:42:11.006Z",
   "today": "2026-12-12",
   "days": [
     {
@@ -280,12 +280,12 @@
     },
     {
       "date": "2026-12-24",
-      "revenue": 14268,
-      "walkin": 9620,
-      "online": 2247,
+      "revenue": 14396,
+      "walkin": 9756,
+      "online": 2239,
       "private": 2401,
       "weather": {
-        "precip_prob": 19,
+        "precip_prob": 14,
         "temp": 43,
         "precip_mm": 0,
         "source": "open-meteo"
@@ -299,7 +299,7 @@
       "factors": {
         "history": 14786,
         "trend": 0.96,
-        "weather_walkin": 0.95,
+        "weather_walkin": 0.96,
         "signals": 1
       }
     },
@@ -310,7 +310,7 @@
       "online": 0,
       "private": 0,
       "weather": {
-        "precip_prob": 26,
+        "precip_prob": 23,
         "temp": 52,
         "precip_mm": 10.2,
         "source": "open-meteo"
@@ -324,23 +324,23 @@
       "factors": {
         "history": 0,
         "trend": 0.96,
-        "weather_walkin": 0.87,
+        "weather_walkin": 0.89,
         "signals": 1
       }
     },
     {
       "date": "2026-12-26",
-      "revenue": 10082,
-      "walkin": 6110,
-      "online": 1816,
+      "revenue": 10175,
+      "walkin": 6213,
+      "online": 1806,
       "private": 2156,
       "weather": {
-        "precip_prob": 23,
+        "precip_prob": 20,
         "temp": 53,
         "precip_mm": 12.6,
         "source": "open-meteo"
       },
-      "why": "day after Christmas; same day the last 3 years: ~$10,818; rain likely (23%, 12.6 mm): walk-ins -11%, online +4%",
+      "why": "day after Christmas; same day the last 3 years: ~$10,818",
       "holiday": "day after Christmas",
       "last_year": {
         "date": "2025-12-26",
@@ -349,18 +349,18 @@
       "factors": {
         "history": 10818,
         "trend": 0.96,
-        "weather_walkin": 0.89,
+        "weather_walkin": 0.9,
         "signals": 1
       }
     },
     {
       "date": "2026-12-27",
-      "revenue": 7527,
-      "walkin": 5214,
-      "online": 1126,
+      "revenue": 7276,
+      "walkin": 4948,
+      "online": 1141,
       "private": 1187,
       "weather": {
-        "precip_prob": 17,
+        "precip_prob": 35,
         "temp": 38,
         "precip_mm": 0,
         "source": "open-meteo"
@@ -374,7 +374,7 @@
       "factors": {
         "history": 7785,
         "trend": 0.96,
-        "weather_walkin": 0.95,
+        "weather_walkin": 0.91,
         "signals": 1
       }
     },

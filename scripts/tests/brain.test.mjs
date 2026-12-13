@@ -153,7 +153,7 @@ test("suggestOrder: trims so projected cash never goes below the floor", () => {
   assert.ok(tight.deferred.length + tight.lines.length >= 1);
 });
 
-test("buildCards: stable ids, schema-valid, cash warning only when under the cushion", () => {
+test("buildCards: stable ids, schema-valid, one bills card, no cash-guard or order cards", () => {
   const p = projectCash({ today, startingCash: 1500, forecastDays: fc, invoices: [{ id: "I1", supplier: "X", amount: 500, delivered_on: "2026-11-16", due_on: "2026-12-16", status: "scheduled" }], store: STORE, horizon: 28 });
   const order = suggestOrder(baseOrder());
   const args = { today, now: "2026-12-14T15:00:00Z", forecast: { days: fc }, cash: p, order, invoices: [{ id: "I1", supplier: "X", amount: 500, delivered_on: "2026-11-16", due_on: "2026-12-16", status: "scheduled" }], store: STORE };
@@ -164,8 +164,7 @@ test("buildCards: stable ids, schema-valid, cash warning only when under the cus
   assert.deepEqual(bills.payload.invoices.map((i) => i.id), ["I1"]);
   assert.equal(c1.filter((c) => c.type === "payment").length, 1); // one card for the week, not one per invoice
   assert.ok(!c1.some((c) => /is moving/.test(c.title)));
-  assert.ok(c1.find((c) => c.type === "order").payload.lines.length);
-  assert.equal(!!c1.find((c) => c.type === "cash_warning"), p.low_point.balance < STORE.cushion_usd);
+  assert.ok(!c1.some((c) => c.type === "cash_warning")); // no cash-guard card: the feed is bills (30-day rule) + trends
   assert.equal(firstShortfall(p.days, 1e9)?.date, today);
 });
 
@@ -189,4 +188,21 @@ test("buildForecast with ~14 months: uses last year only, not zeros for missing 
   const f = buildForecast({ daily, weatherHistory: dry, today: "2026-12-12", days: 10 });
   assert.ok(f.days.every((d) => d.revenue === 1000), f.days.map((d) => d.revenue).join(","));
   assert.match(f.days[0].why, /last 1 year:/);
+});
+
+test("buildTrends: every trend cites sources; region trends add the owner's own numbers", async () => {
+  const { buildTrends } = await import("../../shared/brain/trends.js");
+  const market = { items: [
+    { id: "flatiron-Etna & Sicily", kind: "nearby", region: "Etna & Sicily", direction: "up", weight: 2, stat: "48% sold", detail: "11 of 23", sources: [{ title: "Terre Nere Etna Rosso", publisher: "Flatiron", url: "https://x/1" }] },
+    { id: "press-no_low", kind: "press", theme: "Non-alcoholic wine", category: "other", direction: "up", weight: 2, stat: "+18%", sources: [{ title: "A", publisher: "vinepair.com", url: "https://x/2", quote: "rose 18%" }, { title: "B", publisher: "forbes.com", url: "https://x/3", quote: "up" }] },
+  ] };
+  const skus = [{ sku: "R1", name: "Terre Nere Etna Rosso 2022", per_day_last_4w: 2, per_day_same_4w_last_year: 1 }];
+  const catalog = [{ sku: "R1", name: "Terre Nere Etna Rosso 2022", stock: 5 }];
+  const t = buildTrends({ market, skus, daily: [], catalog, salesFile: "sales.csv" });
+  assert.equal(t.length, 2);
+  assert.ok(t.every((x) => x.sources.length >= 1 && x.sources.every((s) => s.title && s.publisher)));
+  const etna = t.find((x) => x.name === "Etna & Sicily");
+  assert.equal(etna.you.change, 100);
+  assert.equal(etna.you.carry, 1);
+  assert.ok(etna.sources.some((s) => s.publisher === "You"));
 });

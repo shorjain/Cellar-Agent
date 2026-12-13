@@ -10,6 +10,7 @@ import invoicesFile from "../../data/invoices.json" with { type: "json" };
 import trendSignals from "../../data/trend_signals.json" with { type: "json" };
 import competitor from "../../data/competitor_insights.json" with { type: "json" };
 import settingsFile from "../../data/settings.json" with { type: "json" };
+import marketTrends from "../../data/market_trends.json" with { type: "json" };
 import { todayNY, nowMinutesNY, addDays, daysBetween, r2 } from "./util.js";
 import { fetchWeatherForecast } from "./weather.js";
 import { buildForecast, lastYearWindow } from "./forecast.js";
@@ -17,6 +18,7 @@ import { projectCash, orderInvoices } from "./cash.js";
 import { suggestOrder } from "./order.js";
 import { buildCards } from "./cards.js";
 import { explainOrder } from "./why.js";
+import { buildTrends } from "./trends.js";
 import { getOwnerData, dataVersion } from "../owner-data.js";
 
 export const DATA = { salesDaily, weatherHist, skuVelocity, catalog, supplierPrices, invoicesFile, trendSignals, competitor, settingsFile };
@@ -85,7 +87,8 @@ export async function brain(opts = {}) {
   explainOrder(order, { data, catalog: products, signals: trendSignals, today, nowMin, termsDays: store.payment_terms_days });
   const now = new Date().toISOString();
   const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash, order, invoices, signals: trendSignals, competitor, store });
-  const v = { today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
+  const trends = buildTrends({ market: marketTrends, skus: data.skus, daily: data.daily, catalog, salesFile: data.from.sales?.file_name });
+  const v = { trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });
   return v;
 }
