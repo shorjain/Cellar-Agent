@@ -9,6 +9,7 @@ export const TOOL_LABEL = {
   lookup_product: "Looking up products",
   get_competitor_prices: "Checking competitors",
   get_trends: "Checking trends",
+  show_in_app: "Getting it ready",
 };
 
 /**
