@@ -32,7 +32,7 @@ export default function Feed() {
     }));
   }, []);
   useEffect(() => {
-    cellar.cash().then((c) => setSource({ cards: c.cards?.length ? c.cards : cellar.cards(), sample: c.sample !== false }));
+    cellar.cash().then((c) => setSource({ cards: c.cards?.length ? c.cards : cellar.cards(), sample: c.sample !== false, status: c.status }));
   }, []);
   const pay = usePay();
   // A bounced supplier payment becomes a red card at the top of the feed.
@@ -58,7 +58,8 @@ export default function Feed() {
     return () => clearTimeout(t);
   }, [toast]);
 
-  const paidElsewhere = (c) => c.type === "payment" && pay.byInvoice[c.payload?.invoice?.id]?.invoice_status === "paid";
+  const isPaid = (inv) => pay.byInvoice[inv?.id]?.invoice_status === "paid";
+  const paidElsewhere = (c) => c.type === "payment" && (c.payload?.invoices ? c.payload.invoices.every(isPaid) : isPaid(c.payload?.invoice));
   const pending = feed.cards.filter((c) => c.status === "pending" && !paidElsewhere(c)).sort(byRank);
   const needs = pending.filter((c) => NEEDS_YOU.includes(c.type));
   const fyi = pending.filter((c) => !NEEDS_YOU.includes(c.type));
@@ -75,6 +76,10 @@ export default function Feed() {
     if (card.type === "order") {
       const last = invoices.map((i) => i.due_on).sort().at(-1);
       setToast(`Order sent to ${invoices.length} supplier${invoices.length > 1 ? "s" : ""} (mock). ${invoices.length} invoice${invoices.length > 1 ? "s" : ""} scheduled, last due ${fmtDay(last)}.`);
+    } else if (card.type === "payment" && card.payload?.invoices) {
+      const list = card.payload.invoices.filter((i) => !isPaid(i));
+      for (const inv of list) await pay.approve(inv).catch(() => null);
+      setToast(`Paying ${list.length} bill${list.length === 1 ? "" : "s"}, ${usd(list.reduce((s, i) => s + i.amount, 0))} (sandbox). Track them in Pay.`);
     } else if (card.type === "payment") {
       const inv = card.payload.invoice;
       const t = await pay.approve(inv).catch(() => null);
@@ -106,6 +111,7 @@ export default function Feed() {
             </>
           )}
         </h1>
+        {source?.status && <StatusLine status={source.status} />}
         {source && needs.length === 0 && (
           <p className="mt-2 text-lg text-muted">I'll keep watching prices, weather and cash, and ping you when something needs a yes.</p>
         )}
@@ -197,5 +203,21 @@ function ScheduledInvoices({ invoices }) {
         ))}
       </ul>
     </section>
+  );
+}
+
+/** One line: are supplier bills covered? Tap for the day-by-day view. */
+function StatusLine({ status }) {
+  const ok = status.ok;
+  return (
+    <button onClick={() => navigate("/cash")}
+      className={`mt-4 flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-left ${ok ? "bg-emerald-50 text-emerald-900" : "bg-red-50 text-red-900"}`}>
+      <span className={`h-3 w-3 shrink-0 rounded-full ${ok ? "bg-emerald-600" : "bg-red-600"}`} aria-hidden />
+      <span className="text-base">
+        {ok
+          ? <>Supplier bills are covered through <strong>{fmtDay(status.covered_through)}</strong>.</>
+          : <>Bills covered through <strong>{fmtDay(status.covered_through)}</strong>, then {usd(status.short_by)} short of your cushion on <strong>{fmtDay(status.short_on)}</strong>.</>}
+      </span>
+    </button>
   );
 }

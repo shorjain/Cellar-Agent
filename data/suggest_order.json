@@ -1,6 +1,6 @@
 {
   "sample": true,
-  "generated_at": "2026-12-13T00:09:05.927Z",
+  "generated_at": "2026-12-13T00:10:14.982Z",
   "today": "2026-12-12",
   "lines": [
     {
@@ -455,12 +455,12 @@
       "edit",
       "skip"
     ],
-    "created_at": "2026-12-13T00:09:05.926Z",
+    "created_at": "2026-12-13T00:10:14.981Z",
     "status": "pending",
     "id": "order-2026-12-12-20-9627",
     "type": "order",
     "title": "Holiday + NYE order: 20 items, $9,627",
-    "body": "Cheapest distributor for each item that still delivers before it runs out. Approve before 4pm for delivery Mon, Dec 14. Southern Glazer's (NY) $1,604, Skurnik Wines & Spirits $1,169, T. Edward Wines $627, Opici Wines & Spirits $3,918, Breakthru Beverage NY $1,557, Winebow $752. Trimmed so cash never dips below $0 when these invoices come due (lowest $1,326 on Wed, Jan 13). Held back: 4 items.",
+    "body": "Cheapest distributor for each item that still arrives before it runs out. Approve before 4pm for delivery Mon, Dec 14. Kept small enough that supplier money stays above $0 when these bills come due. 4 items held back until cash frees up.",
     "amount": 9626.94,
     "payload": {
       "lines": [

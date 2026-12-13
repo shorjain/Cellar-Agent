@@ -1,6 +1,6 @@
 // Turns forecast + cash + order + signals into AgentCards for the owner's feed. Ids are stable for the same
 // situation (so an approval in the UI sticks across refreshes) and change when the situation changes.
-import { addDays, daysBetween, fmtDay, sum, usd } from "./util.js";
+import { addDays, daysBetween, fmtDay, r0, sum, usd } from "./util.js";
 
 const card = (o, now) => ({ actions: ["approve", "edit", "skip"], created_at: now, status: "pending", ...o });
 
@@ -23,9 +23,8 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
       id: `cash-${low.date}`, type: "cash_warning",
       title: low.balance < 0 ? `Cash runs out on ${fmtDay(low.date)}` : `Cash gets tight on ${fmtDay(low.date)}`,
       // (low may be past the 4-week view: invoices already delivered are known commitments)
-      body: `${dueIds.length} supplier invoices totalling ${usd(dueAmt)} come due the week of ${fmtDay(from)}, but that week's ~${usd(salesWeek)} of sales leaves only ~${usd(keptWeek)} for suppliers. ` +
-        `Money for suppliers bottoms at ${usd(low.balance)} on ${fmtDay(low.date)}${low.balance >= 0 ? `, under your ${usd(cushion)} cushion` : ""}. ` +
-        `Missing a 30-day due date puts the store on NY's late-payer list (cash-only buying). Approve and I'll pay every invoice on its due date, not early, and hold non-urgent reorders until ${fmtDay(holdUntil)}.`,
+      body: `${dueIds.length} bills (${usd(dueAmt)}) come due the week of ${fmtDay(from)}, but that week's sales leave only ~${usd(keptWeek)} for suppliers. ` +
+        `Approve and I'll pay each bill on its due date (not early) and hold non-urgent reorders until ${fmtDay(holdUntil)}.`,
       amount: low.balance,
       payload: { low_point: low, invoices_due: dueIds, cushion, suggestion: "Pay on due dates, not early; hold non-urgent reorders until the low point passes", hold_until: holdUntil },
     }, now));
@@ -39,30 +38,31 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
     cards.push(card({
       id: `order-${today}-${order.lines.length}-${Math.round(order.total)}`, type: "order",
       title: `${nye ? "Holiday + NYE" : "Next 2 weeks"} order: ${order.lines.length} item${order.lines.length > 1 ? "s" : ""}, ${usd(order.total)}`,
-      body: `Cheapest distributor for each item that still delivers before it runs out. ${cutoffMsg} for delivery ${fmtDay(arrive[0])}${arrive.at(-1) !== arrive[0] ? `-${fmtDay(arrive.at(-1))}` : ""}. ` +
-        order.by_supplier.map((s) => `${s.supplier} ${usd(s.total)}`).join(", ") + "." +
-        (order.capped_by_cash ? ` Trimmed so cash never dips below $0 when these invoices come due (lowest ${usd(order.cash_after.balance)} on ${fmtDay(order.cash_after.date)}).` : "") +
-        (order.deferred.length ? ` Held back: ${order.deferred.length} item${order.deferred.length > 1 ? "s" : ""}.` : ""),
+      body: `Cheapest distributor for each item that still arrives before it runs out. ${cutoffMsg} for delivery ${fmtDay(arrive[0])}.` +
+        (order.capped_by_cash ? ` Kept small enough that supplier money stays above $0 when these bills come due.` : "") +
+        (order.deferred.length ? ` ${order.deferred.length} item${order.deferred.length > 1 ? "s" : ""} held back until cash frees up.` : ""),
       amount: order.total,
       payload: { lines: order.lines, by_supplier: order.by_supplier, cutoff_time: order.cutoff_time, deferred: order.deferred, capped_by_cash: order.capped_by_cash, cash_after: order.cash_after },
     }, now));
   }
 
-  // ---- payments due in the next 7 days (largest first, max 3) ----
-  const soon = invoices.filter((i) => i.status !== "paid" && i.due_on >= today && i.due_on <= addDays(today, 7)).sort((a, b) => b.amount - a.amount).slice(0, 3);
-  for (const inv of soon.sort((a, b) => (a.due_on < b.due_on ? -1 : 1))) {
-    const days = daysBetween(today, inv.due_on);
+  // ---- this week's bills: one card, one approval ----
+  const weekEnd = addDays(today, 7);
+  const soon = invoices.filter((i) => i.status !== "paid" && i.due_on >= today && i.due_on <= weekEnd).sort((a, b) => (a.due_on < b.due_on ? -1 : a.due_on > b.due_on ? 1 : b.amount - a.amount));
+  if (soon.length) {
+    const total = sum(soon.map((i) => i.amount));
+    const suppliers = new Set(soon.map((i) => i.supplier)).size;
     cards.push(card({
-      id: `pay-${inv.id}`, type: "payment",
-      title: `Pay ${inv.supplier} ${usd(inv.amount)} on ${fmtDay(inv.due_on)}`,
-      body: `Invoice ${inv.id}, delivered ${fmtDay(inv.delivered_on)}. Due ${days === 0 ? "today" : `in ${days} day${days > 1 ? "s" : ""}`} under NY's 30-day rule; I'll pay it on the due date so cash stays in the account longest. Payments are mocked in this demo.`,
-      amount: inv.amount, payload: { invoice: inv, pay_on: inv.due_on },
+      id: `bills-${today}-${soon.length}-${Math.round(total)}`, type: "payment",
+      title: `This week's bills: ${soon.length} invoice${soon.length > 1 ? "s" : ""}`,
+      body: `${suppliers} supplier${suppliers > 1 ? "s" : ""}, due ${fmtDay(soon[0].due_on)} to ${fmtDay(soon.at(-1).due_on)}. Each one is due 30 days after delivery under NY law. Approve once and I'll pay them all. Payments are mocked in this demo.`,
+      amount: r0(total), actions: ["approve", "skip"],
+      payload: { invoices: soon, week_end: weekEnd },
     }, now));
   }
 
   // ---- trends: strongest web/competitor category signal + one product-level competitor signal ----
-  const cat = signals.filter((s) => !s.sku && s.score >= 0.2).sort((a, b) => b.score - a.score)[0];
-  if (cat) cards.push(card({ id: `trend-${cat.category}-${cat.source || "web"}`, type: "trend", title: `${cat.category.replace("_", " ").replace(/^\w/, (c) => c.toUpperCase())} is moving in NYC`, body: cat.reason, actions: ["approve", "skip"], payload: { signal: cat } }, now));
+  // trends only show up when they ask for a decision (category trends already shape the forecast and order)
   const undercut = competitor?.price_matches?.filter((m) => m.diff > 2).sort((a, b) => b.diff - a.diff)[0];
   if (undercut) {
     cards.push(card({
@@ -82,7 +82,7 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
     cards.push(card({
       id: `rain-${rain.date}`, type: "info",
       title: `Rain ${fmtDay(rain.date)}: walk-ins down ~${Math.round((1 - rain.factors.weather_walkin) * 100)}%`,
-      body: `Open-Meteo shows a ${rain.weather.precip_prob}% chance of rain (${rain.weather.precip_mm} mm). On rainy days like this your walk-ins have run about half of normal, so I forecast ${usd(rain.walkin)} walk-in and ${usd(rain.online)} online. Good day for a delivery promo.`,
+      body: `${rain.weather.precip_prob}% chance of rain (Open-Meteo). On days like this your walk-ins drop by about half, so I expect ${usd(rain.walkin)} walk-in and ${usd(rain.online)} online. Good day to push delivery.`,
       actions: ["approve", "skip"], payload: { source: "open-meteo", forecast_day: rain },
     }, now));
   }

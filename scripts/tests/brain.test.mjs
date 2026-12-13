@@ -160,7 +160,10 @@ test("buildCards: stable ids, schema-valid, cash warning only when under the cus
   const c1 = buildCards(args), c2 = buildCards({ ...args, now: "2026-12-14T16:00:00Z" });
   assert.deepEqual(c1.map((c) => c.id), c2.map((c) => c.id));
   assert.deepEqual(validateAll("AgentCard", c1), []);
-  assert.ok(c1.find((c) => c.id === "pay-I1"));
+  const bills = c1.find((c) => c.id.startsWith("bills-"));
+  assert.deepEqual(bills.payload.invoices.map((i) => i.id), ["I1"]);
+  assert.equal(c1.filter((c) => c.type === "payment").length, 1); // one card for the week, not one per invoice
+  assert.ok(!c1.some((c) => /is moving/.test(c.title)));
   assert.ok(c1.find((c) => c.type === "order").payload.lines.length);
   assert.equal(!!c1.find((c) => c.type === "cash_warning"), p.low_point.balance < STORE.cushion_usd);
   assert.equal(firstShortfall(p.days, 1e9)?.date, today);

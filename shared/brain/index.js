@@ -62,6 +62,12 @@ export async function brain(opts = {}) {
   const horizon = Math.min(EXTENDED, Math.max(HORIZON, daysBetween(today, cash45.low_point.date) + 2));
   const cash = projectCash({ ...base, horizon });
   cash.low_point_45 = cash45.low_point;
+  // one-line status for the top of the app: covered through <date>, or short on <date>
+  const cushion = store.cushion_usd ?? 0;
+  const shortDay = cash45.days.find((d) => d.balance < cushion);
+  cash.status = shortDay
+    ? { ok: false, covered_through: addDays(shortDay.date, -1), short_on: shortDay.date, low: cash45.low_point, short_by: Math.round(cushion - cash45.low_point.balance), cushion }
+    : { ok: true, covered_through: cash45.end, low: cash45.low_point, cushion };
 
   const products = catalog.filter((p) => !(opts.exclude_skus || []).includes(p.sku));
   const order = suggestOrder({

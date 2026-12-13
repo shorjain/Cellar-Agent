@@ -1,4 +1,4 @@
-// Calendar of what has to be paid each day. Red days: the bank balance is under the cushion.
+// Calendar of what has to be paid each day. Red days: money for suppliers is under the cushion.
 import { kusd } from "../lib/cashView.js";
 import { addDays } from "../../shared/schema.js";
 import { todayNY } from "../lib/format.js";
