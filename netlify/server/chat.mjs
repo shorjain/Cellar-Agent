@@ -5,13 +5,16 @@ import Anthropic from "@anthropic-ai/sdk";
 import { TOOLS, runTool, SYSTEM_PROMPT } from "../../shared/agent-tools.js";
 import { ownerReady } from "../../shared/brain/index.js";
 import { cannedAnswer } from "./chat-fallback.mjs";
-import { SHOW_TOOL, showInApp } from "./chat-ui.mjs";
+import { SHOW_TOOL, SALES_TOOL, showInApp, salesHistory } from "./chat-ui.mjs";
 
 const MODEL = "claude-sonnet-5-5";
 const MAX_TURNS = 8; // tool round-trips per question
 // Shown on a phone, read by a busy shop owner: keep it short. Kept separate from ENG1's SYSTEM_PROMPT.
 const PHONE = `Your reply is read on a phone in the shop. Keep it under about 80 words: the answer first in one sentence, then at most 3 short bullets with the key numbers. Skip background the owner already knows (they know the 30-day rule). Offer one follow-up only if it is clearly useful.
-When the owner asks what to order (for any period), call show_in_app with view "order" so the real order card appears (coverage_days 28 for "next month"); then write ONE plain sentence under 30 words (no bullets, no item names): the main reason for the order. The app shows the card first and lists the data sources under your text, so don't describe the card, don't say where it is, and don't list sources. When they ask about bills to pay this week, show view "bills". Add a link with show_in_app when a screen would help. Never repeat the card's line items in text.`;
+When the owner asks what to order (for any period), call show_in_app with view "order" so the real order card appears (coverage_days 28 for "next month"); then write ONE plain sentence under 30 words (no bullets, no item names): the main reason for the order. The app shows the card first and lists the data sources under your text, so don't describe the card, don't say where it is, and don't list sources. When they ask about bills to pay this week, show view "bills". Add a link with show_in_app when a screen would help. Never repeat the card's line items in text.
+When the owner asks to change the order ("drop the Lagavulin", "add 2 cases of Veuve"), look up the SKU with lookup_product, then call show_in_app view "order" again with the same coverage_days and the full list of changes so far; reply with one short line on what changed.
+For questions about past sales ("what sold best last December"), use get_sales_history and answer with the top 3 to 5 products and the period's revenue.
+When the owner sends a photo of a supplier invoice, read it and call show_in_app view "invoice" with what you can read; say in one line what you found and ask them to check it. If the photo is not an invoice, say so.`;
 
 export const hasModel = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 
@@ -27,7 +30,17 @@ export function cleanHistory(raw) {
     if (out.length && out.at(-1).role === t.role) out[out.length - 1] = t; // collapse repeats, keep latest
     else out.push(t);
   }
-  return out.at(-1)?.role === "user" ? out : [];
+  if (out.at(-1)?.role !== "user") return [];
+  // A photo (e.g. a supplier invoice) may ride on the newest question only.
+  const img = Array.isArray(raw) ? raw.at(-1)?.image : null;
+  if (img && /^image\/(jpeg|png|webp|gif)$/.test(img.media_type) && typeof img.data === "string" && img.data.length < 6_000_000) {
+    const last = out.at(-1);
+    out[out.length - 1] = {
+      role: "user",
+      content: [{ type: "image", source: { type: "base64", media_type: img.media_type, data: img.data } }, { type: "text", text: last.content }],
+    };
+  }
+  return out;
 }
 
 /**
@@ -35,13 +48,20 @@ export function cleanHistory(raw) {
  * @param {import("@anthropic-ai/sdk").default.MessageParam[]} history
  */
 export async function answer(history, send) {
-  const question = history.at(-1).content;
+  const last = history.at(-1).content;
+  const question = typeof last === "string" ? last : last.find((b) => b.type === "text")?.text || "";
+  const hasPhoto = typeof last !== "string";
   const ready = await ownerReady();
   if (!ready.ready) {
     send("text", { text: `Upload your files first. I need your ${ready.missing.map((k) => (k === "sales" ? "sales export" : "supplier invoices")).join(" and ")} before I can answer. Tap Upload at the bottom.` });
     return send("done", { mode: "empty" });
   }
   if (!hasModel()) {
+    if (hasPhoto) {
+      send("text", { text: "Reading invoice photos needs the AI model, which isn't connected here. You can add invoices from a file on the Upload tab." });
+      send("link", { path: "/upload", label: "Upload invoices" });
+      return send("done", { mode: "offline" });
+    }
     await streamCanned(question, send);
     return send("done", { mode: "offline" });
   }
@@ -55,7 +75,7 @@ export async function answer(history, send) {
         max_tokens: 64000,
         cache_control: { type: "ephemeral" }, // system + tools are identical on every request
         system: [{ type: "text", text: SYSTEM_PROMPT }, { type: "text", text: PHONE }],
-        tools: [...TOOLS, SHOW_TOOL],
+        tools: [...TOOLS, SALES_TOOL, SHOW_TOOL],
         messages,
       });
       for await (const ev of stream) {
@@ -79,6 +99,13 @@ export async function answer(history, send) {
             const ui = await showInApp(b.input);
             for (const [event, data] of ui.events) send(event, data);
             return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify(ui.result) };
+          } catch (e) {
+            return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify({ error: e.message }), is_error: true };
+          }
+        }
+        if (b.name === SALES_TOOL.name) {
+          try {
+            return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify(await salesHistory(b.input)) };
           } catch (e) {
             return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify({ error: e.message }), is_error: true };
           }

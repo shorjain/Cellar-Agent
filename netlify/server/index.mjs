@@ -9,8 +9,9 @@
 import { getStore } from "@netlify/blobs";
 import { createTransfer, statusAt, MODE } from "./payments.mjs";
 import { answer, cleanHistory, hasModel } from "./chat.mjs";
+import { addInvoice, removeInvoice } from "./chat-ui.mjs";
 
-export const config = { path: ["/api/pay/*", "/api/chat"], scale: { max: 1 } };
+export const config = { path: ["/api/pay/*", "/api/chat", "/api/chat/*"], scale: { max: 1 } };
 
 const KEY = "transfers";
 let cache = null; // { [id]: Transfer } — the single instance keeps the live copy, Blobs keeps it across restarts
@@ -72,6 +73,7 @@ const json = (data, status = 200) =>
 export default async (req) => {
   const url = new URL(req.url);
   if (url.pathname === "/api/chat") return chat(req);
+  if (url.pathname === "/api/chat/invoice") return invoice(req, url);
   if (!url.pathname.startsWith("/api/pay/")) {
     // Local `netlify dev` doesn't apply config.path, so the server sees the app's own requests too:
     // hand them to the Vite dev server ([dev] targetPort in netlify.toml).
@@ -165,4 +167,19 @@ async function chat(req) {
     },
   });
   return new Response(stream, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache, no-transform" } });
+}
+
+// POST /api/chat/invoice {invoice} -> owner approved an invoice read from a photo; add it to their bills.
+// DELETE /api/chat/invoice?id= -> undo.
+async function invoice(req, url) {
+  try {
+    if (req.method === "POST") {
+      const body = await req.json().catch(() => ({}));
+      return json({ invoice: await addInvoice(body.invoice || {}) }, 201);
+    }
+    if (req.method === "DELETE") return json({ removed: await removeInvoice(url.searchParams.get("id") || "") });
+    return json({ error: "POST {invoice} or DELETE ?id=" }, 405);
+  } catch (e) {
+    return json({ error: e.message }, 400);
+  }
 }
