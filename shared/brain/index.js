@@ -97,8 +97,7 @@ export async function brain(opts = {}) {
     for (let i = cards.length - 1; i >= 0; i--) if (cards[i].id.startsWith("comp-")) cards.splice(i, 1);
     cards.push(...priceCheckCards(owner.profile, { now }));
   }
-  const trends = buildTrends({ market: marketTrends, skus: data.skus, daily: data.daily, catalog, salesFile: data.from.sales?.file_name });
-  fitTrends(trends, owner.profile);
+  const trends = fitTrends(buildTrends({ market: marketTrends, skus: data.skus, daily: data.daily, catalog, salesFile: data.from.sales?.file_name }), owner.profile);
   const v = { trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });
   return v;
@@ -142,8 +141,8 @@ export const dataSources = (b) => ({
 });
 export { r2 };
 
-/** With a store profile: tag each trend with how well it fits the shop, mark the most similar nearby shop,
- *  and put fitting trends first and off-focus ones last (order otherwise unchanged). */
+/** With a store profile: keep only trends that fit the shop (strongest first), mark the most similar nearby shop,
+ *  and use the shop's real shelf counts for "You carry N". Without a profile, trends pass through unchanged. */
 function fitTrends(trends, profile) {
   if (!profile || !trends?.length) return trends;
   const top = shopSimilarity(profile)[0];
@@ -160,7 +159,6 @@ function fitTrends(trends, profile) {
       if (t.you) t.you.carry = n;
     }
   }
-  const rank = (t) => (t.fit?.level === "fits" ? 0 : t.fit?.level === "off" ? 2 : 1);
-  trends.sort((a, b) => rank(a) - rank(b));
-  return trends;
+  // Only what fits the shop's shelf (or partly fits), strongest fit first
+  return trends.filter((t) => t.fit?.level === "fits" || t.fit?.level === "some").sort((a, b) => (b.fit.score || 0) - (a.fit.score || 0));
 }

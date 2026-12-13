@@ -204,8 +204,6 @@ async function onboardSite(req) {
       try {
         const profile = await readStore(body.url, (text) => send("step", { text }));
         const out = summary(profile);
-        if (out.similar_shops[0]) send("step", { text: `Most similar nearby shop: ${out.similar_shops[0].store}` });
-        if (out.price_checks.checked) send("step", { text: `Price-checked ${out.price_checks.checked} of your wines: ${out.price_checks.matched} also sold nearby` });
         await saveOwnerData("profile", profile);
         send("profile", out);
       } catch (e) {

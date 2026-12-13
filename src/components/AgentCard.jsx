@@ -176,7 +176,6 @@ function LineWhy({ l }) {
   const rows = [];
   if (w.pace === "new" && w.new) {
     rows.push(<>{w.new.store} sells it for {usd(w.new.retail, true)} (last sold {fmtDay(w.new.last_sold)}) <Src href={w.new.url}>String · {host(w.new.url)}</Src></>);
-    if (w.new.fit) rows.push(<>✓ Fits your shop: {w.new.fit}{w.new.similar ? `, and ${w.new.store} is the shop most like yours` : ""}</>);
     rows.push(<>Carried by {l.supplier}, one of your distributors. Your cost is estimated from NYC shelf prices.</>);
     rows.push(<>One case to try. You don't stock this brand yet.</>);
   } else {

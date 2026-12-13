@@ -25,6 +25,26 @@ async function stream(url, body, on) {
 
 const pct = (n, total) => (total ? Math.round((n / total) * 100) : 0);
 
+/** Count bars for one category (type / country / region), top 6. */
+function Counts({ title, items, total }) {
+  if (!items?.length) return null;
+  const max = Math.max(total || 0, ...items.map((c) => c.count));
+  return (
+    <div>
+      <div className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</div>
+      <ul className="mt-1 space-y-1">
+        {items.slice(0, 6).map((c) => (
+          <li key={c.name} className="flex items-center gap-2 text-sm">
+            <span className="w-28 shrink-0 truncate">{c.name}</span>
+            <span className="h-2 flex-1 overflow-hidden rounded-full bg-cream-200"><span className="block h-full rounded-full bg-wine-700" style={{ width: `${pct(c.count, max)}%` }} /></span>
+            <span className="w-12 text-right tabular-nums text-muted">{c.count.toLocaleString("en-US")}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function StoreSite({ disabled }) {
   const [url, setUrl] = useState("");
   const [profile, setProfile] = useState(null);
@@ -87,49 +107,11 @@ export default function StoreSite({ disabled }) {
         <div className="mt-4 space-y-3">
           <div>
             <div className="text-lg font-semibold text-ink">{profile.name}</div>
-            {profile.tagline && <div className="text-sm text-muted">{profile.tagline}</div>}
-            {total > 0 && <div className="mt-1 text-sm font-medium text-ink">{total.toLocaleString("en-US")} wines on the shelf</div>}
+            {total > 0 && <div className="text-sm font-medium text-ink">{total.toLocaleString("en-US")} wines</div>}
           </div>
-          {(profile.specialties?.length > 0 || profile.island) && (
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted">Your specialties</div>
-              <div className="mt-1 flex flex-wrap gap-1.5">
-                {profile.specialties.map((s) => <span key={s} className="rounded-full bg-emerald-100 px-2.5 py-1 text-sm font-semibold text-emerald-900">{s}</span>)}
-                {profile.island && <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-sm font-semibold text-emerald-900">Island wines</span>}
-              </div>
-            </div>
-          )}
-          {profile.countries?.length > 0 && (
-            <div>
-              <div className="text-xs font-semibold uppercase tracking-wide text-muted">Where it's from</div>
-              <ul className="mt-1 space-y-1">
-                {profile.countries.slice(0, 5).map((c) => (
-                  <li key={c.name} className="flex items-center gap-2 text-sm">
-                    <span className="w-28 shrink-0 truncate">{c.name}</span>
-                    <span className="h-2 flex-1 overflow-hidden rounded-full bg-cream-200"><span className="block h-full rounded-full bg-wine-700" style={{ width: `${pct(c.count, total)}%` }} /></span>
-                    <span className="w-10 text-right tabular-nums text-muted">{pct(c.count, total)}%</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {profile.regions?.length > 0 && (
-            <div className="text-sm"><span className="font-semibold">Top regions:</span> {profile.regions.slice(0, 6).map((r) => `${r.name} (${r.count})`).join(", ")}</div>
-          )}
-          {profile.similar_shops?.[0] && (
-            <div className="rounded-xl bg-cream-100 p-3 text-sm">
-              Most similar nearby shop: <strong>{profile.similar_shops[0].store}</strong> ({Math.round(profile.similar_shops[0].similarity * 100)}% match).
-              Their sales count more in your trends and picks.
-            </div>
-          )}
-          {profile.price_checks?.checked > 0 && (
-            <div className="rounded-xl bg-cream-100 p-3 text-sm">
-              Price-checked <strong>{profile.price_checks.checked}</strong> of your wines against nearby shops: <strong>{profile.price_checks.matched}</strong> also sold there,
-              {" "}{profile.price_checks.cheaper_elsewhere} cheaper there, {profile.price_checks.cheaper_here} cheaper at yours.
-              {profile.price_checks.top?.[0] && <div className="mt-1 text-muted">e.g. {profile.price_checks.top[0].name}: ${profile.price_checks.top[0].their_price} at {profile.price_checks.top[0].store.split(" ")[0]} vs your ${profile.price_checks.top[0].our_price}</div>}
-            </div>
-          )}
-          <p className="text-xs text-muted">Read {profile.shelf_count ? `${profile.shelf_count} wines from ` : ""}{profile.sources?.map((s) => s.replace(/^https?:\/\//, "")).join(", ")}</p>
+          <Counts title="By type" items={profile.styles} total={total} />
+          <Counts title="By country" items={profile.countries} total={total} />
+          <Counts title="By region" items={profile.regions} total={total} />
         </div>
       )}
     </section>

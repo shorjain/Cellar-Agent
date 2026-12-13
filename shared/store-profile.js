@@ -32,7 +32,7 @@ const SPECIALTY = [
 ];
 export const ISLAND_RE = /\b(island|etna|sicil|sardini|corsic|canary|canarias|tenerife|lanzarote|santorini|crete|madeira|mallorca|majorca|pantelleria|aeolian|lipari)/i;
 
-const toAppRegions = (label) => {
+export const toAppRegions = (label) => {
   const key = label.toLowerCase().trim();
   if (ALIAS[key]) return ALIAS[key];
   const r = regionOf(label);
