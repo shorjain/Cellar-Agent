@@ -42,7 +42,7 @@ export function buildCards({ today, now, forecast, cash, order, invoices, signal
         (order.capped_by_cash ? ` Kept small enough that supplier money stays above $0 when these bills come due.` : "") +
         (order.deferred.length ? ` ${order.deferred.length} item${order.deferred.length > 1 ? "s" : ""} held back until cash frees up.` : ""),
       amount: order.total,
-      payload: { lines: order.lines, by_supplier: order.by_supplier, cutoff_time: order.cutoff_time, deferred: order.deferred, capped_by_cash: order.capped_by_cash, cash_after: order.cash_after },
+      payload: { lines: order.lines, by_supplier: order.by_supplier, cutoff_time: order.cutoff_time, deferred: order.deferred, capped_by_cash: order.capped_by_cash, cash_after: order.cash_after, why_summary: order.why_summary, meta: order.meta },
     }, now));
   }
 
