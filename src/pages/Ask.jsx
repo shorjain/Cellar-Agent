@@ -5,6 +5,7 @@ import { cellar } from "../lib/cellar.js";
 import { loadFeedState, useFeed } from "../lib/feedStore.js";
 import { usePay } from "../lib/pay.js";
 import AgentCard from "../components/AgentCard.jsx";
+import PromoCard, { PromoEmail } from "../components/PromoCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
 import DateEditor from "../components/DateEditor.jsx";
 import { ask, TOOL_LABEL } from "../lib/chat.js";
@@ -18,7 +19,7 @@ const SUGGESTIONS = [
   "Which bills are due this week?",
   "What sold best last December?",
   PHOTO,
-  "Where are competitors cheaper than me?",
+  "What should I put on sale?",
 ];
 const NEEDS_YOU = ["cash_warning", "order", "payment"];
 const KEY = "cellar.chat.v1";
@@ -53,7 +54,9 @@ export default function Ask() {
   const feed = useFeed(chatCards);
   const pay = usePay();
 
+  const [emailing, setEmailing] = useState(null);
   const approveCard = async (card) => {
+    if (card.type === "promo") return setEmailing(card);
     if (card.type === "payment") {
       const invs = card.payload?.invoices || (card.payload?.invoice ? [card.payload.invoice] : []);
       const open = invs.filter((i) => pay.byInvoice[i.id]?.invoice_status !== "paid");
@@ -218,6 +221,14 @@ export default function Ask() {
         </section>
       )}
 
+      {emailing && (
+        <PromoEmail card={emailing} onClose={() => setEmailing(null)}
+          onSend={() => {
+            feed.approve(emailing);
+            setNotes((n) => ({ ...n, [emailing.id]: "Sale email queued · demo, nothing was sent." }));
+            setEmailing(null);
+          }} />
+      )}
       {editing?.type === "order" && (
         <OrderEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
       )}
@@ -267,6 +278,7 @@ function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
       </div>
     );
   }
+  if (card.type === "promo") return <PromoCard card={card} onPush={onApprove} onSkip={onSkip} />;
   return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onSkip={onSkip} hideBody />;
 }
 

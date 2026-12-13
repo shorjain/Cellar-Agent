@@ -18,6 +18,7 @@ import { projectCash, orderInvoices } from "./cash.js";
 import { suggestOrder } from "./order.js";
 import { buildCards } from "./cards.js";
 import { explainOrder } from "./why.js";
+import { buildPromo, promoCard } from "./promos.js";
 import { buildTrends } from "./trends.js";
 import { getOwnerData, dataVersion } from "../owner-data.js";
 
@@ -87,6 +88,8 @@ export async function brain(opts = {}) {
   explainOrder(order, { data, catalog: products, signals: trendSignals, today, nowMin, termsDays: store.payment_terms_days });
   const now = new Date().toISOString();
   const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash, order, invoices, signals: trendSignals, competitor, store });
+  const promo = promoCard(buildPromo({ catalog: products, data, signals: trendSignals, competitor, order, today }), { today, now });
+  if (promo) cards.push(promo);
   const trends = buildTrends({ market: marketTrends, skus: data.skus, daily: data.daily, catalog, salesFile: data.from.sales?.file_name });
   const v = { trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });

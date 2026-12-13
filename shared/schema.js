@@ -5,7 +5,7 @@
 export const CATEGORIES = ["wine_red", "wine_white", "rose", "sparkling", "spirits", "aperitif", "beer", "other"];
 export const CHANNELS = ["walkin", "online", "private"];
 export const INVOICE_STATUSES = ["scheduled", "approved", "paid", "failed"];
-export const CARD_TYPES = ["order", "cash_warning", "payment", "trend", "info"];
+export const CARD_TYPES = ["order", "cash_warning", "payment", "trend", "info", "promo"];
 export const CARD_ACTIONS = ["approve", "edit", "skip"];
 export const CARD_STATUSES = ["pending", "approved", "edited", "skipped"];
 /** NY SLA: distributor invoices are due 30 days after delivery. */
