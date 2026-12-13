@@ -91,3 +91,19 @@ test("on the sample data: every wine joins, the empty cart is covered, the best 
   assert.ok(m.low.balance >= c.cushion);
   assert.ok(typeof shopContext === "function");
 });
+
+test("each wine carries its why: base pace, trend steps with sources, and research news that exists", async () => {
+  const b = await brain({ today: TODAY, offline: true, sampleOnly: true });
+  const s = b.shop;
+  assert.ok(s.season.scale > 0 && s.season.last_year > 0);
+  for (const it of s.items) {
+    assert.ok(it.why, it.sku);
+    // the trend steps multiply out to the same factor the demand rate uses
+    if (it.matched) assert.ok(Math.abs(it.why.trend.reduce((a, t) => a + t.pct, 0) - it.trend) < 0.02, it.sku);
+    for (const id of it.why.news) assert.ok(s.news[id], id);
+  }
+  // a wine from a region selling fast nearby gets a sourced nearby-demand step
+  const tus = s.items.find((i) => i.matched && i.why.region === "Tuscany");
+  const step = tus.why.trend.find((t) => t.news_id);
+  assert.ok(step && step.pct > 0 && step.url);
+});

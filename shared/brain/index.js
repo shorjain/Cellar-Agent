@@ -115,6 +115,7 @@ export async function brain(opts = {}) {
     today, nowMin, store, startingCash, forecastDays: fc.days, invoices, products, skuVelocity: data.skus, supplierPrices, signals: trendSignals,
     lyRevenue: (n) => lastYearWindow(data.daily, addDays(today, 1), n),
     sample: data.sample || /^sample/i.test(data.from.sales?.file_name || ""),
+    market: marketTrends,
   });
   const v = { planner, shop, trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });

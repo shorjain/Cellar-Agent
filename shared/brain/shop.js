@@ -11,9 +11,36 @@
 import { skuDemand, arrivalDate } from "./order.js";
 import { projectCash, orderInvoices } from "./cash.js";
 import { addDays, daysBetween, r2, sum, clamp } from "./util.js";
+import { regionOf } from "../regions.js";
 
 export const SHOP_DAYS = 45; // forecast window: long enough to reach a bill due 30 days after a 1-3 day delivery
 const DEFAULT_DELIVERY_DAYS = 2;
+const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const SHOP_LABEL = { flatiron: "Flatiron Wines", chambers: "Chambers Street Wines" };
+
+/**
+ * Market research (data/market_trends.json, from String scrapes of nearby shops, trade press and Reddit) as
+ * {news: {id: item}, regionSig: {region: TrendSignal-like}}. A region selling fast at a nearby shop nudges demand
+ * for the wines from that region (score from the item's weight, so +7% to +15% through skuDemand's 0.2 x score).
+ */
+function research(market) {
+  const news = {}, regionSig = {}, byRegion = {}, byCategory = {};
+  for (const i of market?.items || []) {
+    const sources = (i.sources || []).slice(0, 3).map((s) => ({ title: s.title, publisher: s.publisher || host(s.url), url: s.url, quote: s.quote || null }));
+    news[i.id] = { id: i.id, kind: i.kind, title: i.title, detail: i.detail || "", stat: i.stat || "", direction: i.direction, about: i.region || i.theme || "", sources };
+    if (i.region) (byRegion[i.region] ||= []).push(i.id);
+    if (i.kind === "press" && i.category && i.direction !== "news") (byCategory[i.category] ||= []).push(i.id);
+    if (i.kind === "nearby" && i.region && i.direction === "up") {
+      const score = r2(clamp(0.25 * (i.weight || 0), 0, 0.75));
+      if (!regionSig[i.region] || score > regionSig[i.region].score) {
+        const who = SHOP_LABEL[i.id.split("-")[0]] || "a nearby shop";
+        regionSig[i.region] = { score, reason: `${i.region} is selling fast at ${who}: ${i.detail}`, source_url: i.sources?.[0]?.url || null, news_id: i.id };
+      }
+    }
+  }
+  return { news, regionSig, byRegion, byCategory };
+}
+
 const norm = (s = "") => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
 /**
@@ -25,6 +52,7 @@ export function shopContext(o) {
   const days = o.forecastDays.slice(0, SHOP_DAYS);
   const fcRev = sum(days.map((d) => d.revenue));
   const ly = o.lyRevenue(days.length);
+  const R = research(o.market);
   // join on sku first, then on the normalized name (sales files and catalogs name the same wine differently)
   const velBy = new Map(), velByName = new Map();
   for (const v of skuVelocity) { velBy.set(v.sku, v); velByName.set(norm(v.name), v); }
@@ -48,8 +76,13 @@ export function shopContext(o) {
       cutoff_time: store.order?.cutoff_time || "16:00", delivery_days: DEFAULT_DELIVERY_DAYS, estimated: true,
     };
     const arrives = arrivalDate(today, nowMin, best);
-    const dem = v ? skuDemand({ sku: v, forecastDays: days, lyRevenueWindow: ly, nDays: days.length, signals }) : { total: 0, sigMult: 1 };
-    const catSig = signals.find((s) => !s.sku && s.category === p.category);
+    // a wine from a region that's selling fast nearby gets that region's signal (unless it has its own)
+    const region = regionOf(p.name);
+    const rSig = region && R.regionSig[region];
+    const sigs = v && rSig && !signals.some((s) => s.sku === v.sku) ? [...signals, { sku: v.sku, category: p.category, ...rSig }] : signals;
+    const dem = v ? skuDemand({ sku: v, forecastDays: days, lyRevenueWindow: ly, nDays: days.length, signals: sigs }) : { total: 0, sigMult: 1 };
+    const catSigs = signals.filter((s) => !s.sku && s.category === p.category);
+    const catSig = [...catSigs].sort((a, b) => Math.abs(b.score) - Math.abs(a.score))[0];
     items.push({
       sku: p.sku, name: p.name, category: p.category, stock: p.stock || 0,
       price: p.price, cost: r2(best.price_per_btl ?? p.cost), case_size: best.case_size || p.case_size || 12,
@@ -60,6 +93,7 @@ export function shopContext(o) {
       trend: r2((dem.sigMult || 1) - 1),
       trend_reason: dem.skuSig?.reason || (dem.sigMult !== 1 ? catSig?.reason : null) || null,
       matched: !!v,
+      why: whyOf({ v, region, dem, catSigs, catSig, R, category: p.category }),
     });
   }
   return {
@@ -69,7 +103,30 @@ export function shopContext(o) {
     days: days.map((d) => ({ date: d.date, revenue: Math.round(d.revenue) })),
     invoices: o.invoices.filter((i) => i.status !== "paid" && i.status !== "failed")
       .map(({ id, supplier, amount, delivered_on, due_on, status }) => ({ id, supplier, amount, delivered_on, due_on, status })),
+    // the store-wide season factor every wine's pace is scaled by (forecast vs the same days last year)
+    season: { scale: ly > 0 ? r2(fcRev / ly) : 1, forecast: Math.round(fcRev), last_year: Math.round(ly) },
+    news: R.news,
     matched, total: items.length, items,
+  };
+}
+
+/**
+ * The parts of one wine's demand estimate, for the card's "why" panel: base pace (which history it came from),
+ * each trend adjustment with its source, and the research items about its region or category (news ids).
+ */
+function whyOf({ v, region, dem, catSigs, catSig, R, category }) {
+  const lyRate = v?.per_day_next_4w_last_year ?? null, recent = v?.per_day_last_8w ?? null;
+  const fromLy = lyRate > 0;
+  const trend = [];
+  if (dem.skuSig?.score) trend.push({ pct: r2(0.2 * dem.skuSig.score), reason: dem.skuSig.reason, url: dem.skuSig.source_url || null, news_id: dem.skuSig.news_id || null });
+  const catSum = clamp(sum(catSigs.map((s) => s.score)), -1, 1);
+  if (v && catSum) trend.push({ pct: r2(0.1 * catSum), reason: catSig.reason, url: catSig.source_url || null });
+  const news = [...(region ? R.byRegion[region] || [] : []), ...(R.byCategory[category] || [])];
+  return {
+    region: region || null,
+    base: v ? r2(fromLy ? lyRate : recent) : 0, base_from: v ? (fromLy ? "last_year" : "recent") : null,
+    last_year: lyRate, recent,
+    trend, news: [...new Set(news)].slice(0, 4),
   };
 }
 

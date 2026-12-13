@@ -1,4 +1,4 @@
-// Onboarding, 3 steps: your store (website) -> your sales -> your supplier invoices. Then the app opens on Ask.
+// Onboarding, 3 steps: your store (website) -> your sales -> your supplier invoices. Then the app opens on Stock up (/restock).
 // Each data step has a file option, "connect" options (not wired yet: they say so), and Load sample data.
 import { useEffect, useState } from "react";
 import { navigate } from "../App.jsx";
@@ -102,9 +102,9 @@ export default function Onboarding() {
             {`Next: ${STEPS[step + 1]}`}
           </button>
         ) : (
-          <button onClick={() => { announce(); navigate("/home"); }} disabled={!done}
+          <button onClick={() => { announce(); navigate("/restock"); }} disabled={!done}
             className="h-14 flex-1 rounded-xl bg-wine-800 text-lg font-semibold text-cream-50 disabled:opacity-40">
-            {done ? "Finish: open Cellar Agent" : "Add sales and invoices to finish"}
+            {done ? "Finish: start stocking up" : "Add sales and invoices to finish"}
           </button>
         )}
       </div>
