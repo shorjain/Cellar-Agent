@@ -15,7 +15,7 @@ export default function TrendCard({ trend, i, onOpen }) {
   const up = trend.direction === "up", down = trend.direction === "down";
   return (
     <button onClick={() => onOpen(trend)} style={stagger(i, 150)}
-      className={`rise press block w-full overflow-hidden rounded-3xl border border-cream-300 bg-cream-50 p-5 text-left shadow-sm ${trend.fit?.level === "off" ? "opacity-70" : ""}`}>
+      className="rise press block w-full overflow-hidden rounded-3xl border border-cream-300 bg-cream-50 p-5 text-left shadow-sm">
       <div className="flex items-center justify-between">
         <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide ${k.tone}`}>
           <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d={k.icon} /></svg>
@@ -41,12 +41,7 @@ export default function TrendCard({ trend, i, onOpen }) {
           </span>
         ))}
       </div>
-      {trend.fit?.level === "fits" && (
-        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-emerald-900">✓ Fits your shop · {trend.fit.reason}</p>
-      )}
-      {trend.fit?.level === "off" && (
-        <p className="mt-3 inline-flex rounded-full bg-stone-200 px-2.5 py-1 text-xs font-semibold text-stone-700">Not your focus</p>
-      )}
+
       {publishers.length > 0 && (
         <p className="mt-3 truncate text-xs text-muted">{publishers.slice(0, 3).join(" · ")}{publishers.length > 3 ? ` +${publishers.length - 3}` : ""}</p>
       )}

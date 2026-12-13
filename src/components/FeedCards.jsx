@@ -76,7 +76,7 @@ export function PriceCard({ card, onMatch, onSkip, i = 0 }) {
       <h3 className="mt-3 font-display text-2xl leading-tight text-wine-950">{m.name.replace(/ 750ml$/, "")}</h3>
       <div className="mt-3 flex items-end gap-6">
         <div><div className="text-xs uppercase tracking-wide text-muted">{m.store.split(" ")[0]}</div><div className="text-3xl font-bold tabular-nums text-emerald-700">{usd(m.their_price, true)}</div></div>
-        <div><div className="text-xs uppercase tracking-wide text-muted">You</div><div className="text-3xl font-bold tabular-nums text-ink">{usd(m.our_price, true)}</div></div>
+        <div><div className="text-xs uppercase tracking-wide text-muted">{m.our_url ? <a href={m.our_url} target="_blank" rel="noreferrer" className="underline">You</a> : "You"}</div><div className="text-3xl font-bold tabular-nums text-ink">{usd(m.our_price, true)}</div></div>
         {m.url && <a href={m.url} target="_blank" rel="noreferrer" className="mb-1 ml-auto text-xs font-semibold text-wine-700 underline">Their listing</a>}
       </div>
       <div className="mt-4 flex gap-2">
