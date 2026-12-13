@@ -72,5 +72,5 @@ export default async (req) => {
   const lw = afford.low_with_order;
   if (lw) findings.push({ goal: "afford", id: "after", text: lw.balance >= 0 ? "You can pay every bill on time, even with this order." : "This order would leave you short next month. Trim it.", show: "balance" });
 
-  return json({ sample: false, generated_at: new Date().toISOString(), today: b.today, sell, buy, afford, findings, cards: b.cards, trends: b.trends, starting_balance: balance });
+  return json({ sample: false, generated_at: new Date().toISOString(), today: b.today, sell, buy, afford, findings, cards: b.cards, trends: b.trends, planner: b.planner, starting_balance: balance });
 };
