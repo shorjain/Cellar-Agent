@@ -443,6 +443,7 @@ function Steps({ tools, pending }) {
 
 /** Greeting, the three job tabs, and the open job's panel: what the agent found, one picture, one action. */
 function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onEdit, notes, onAsk, busy, name }) {
+  const [detail, setDetail] = useState(false); // Buy: bottles + price checks behind a link
   if (today?.blocked) return null; // App shows onboarding until both files are in
   const find = (id) => feed.cards.find((c) => c.id === id);
   const bills = feed.cards.find((c) => c.type === "payment" && c.payload?.invoices);
@@ -463,7 +464,19 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
             <TrendSuggestions trends={today.trends} onSources={onTrend} onAsk={onAsk} busy={busy} onAll={() => navigate("/trends")}
               Avatar={() => <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-wine-900 text-cream-50"><LogoMark className="h-5 w-5" /></span>} />
           )}
-          {open !== "trends" && <>
+          {open === "buy" && order && (
+            <div className="p-4 md:p-5">
+              <ChatCard card={order} note={notes[order.id]} onApprove={onApprove} onEdit={onEdit} onSkip={feed.skip} onUndo={feed.undo} />
+            </div>
+          )}
+          {open === "buy" && (
+            <button onClick={() => setDetail(!detail)} aria-expanded={detail}
+              className="flex w-full items-center justify-between border-t border-cream-200 px-5 py-3.5 text-sm font-semibold text-wine-800 hover:bg-cream-100">
+              {detail ? "Hide bottles & price checks" : "See bottles & price checks"}
+              <span className={`transition-transform ${detail ? "rotate-180" : ""}`}>▾</span>
+            </button>
+          )}
+          {(open === "afford" || (open === "buy" && detail)) && <div className={open === "buy" ? "fade border-t border-cream-200" : ""}>
           <ul className="divide-y divide-cream-200">
             {today.findings.filter((f) => f.goal === open).map((f, i) => {
               const card = f.card_id ? find(f.card_id) : null;
@@ -477,10 +490,10 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
             })}
           </ul>
           <div className="border-t border-cream-200 pt-4">
-            {open === "buy" && order && <BuyList order={order} done={order.status === "approved"} note={notes[order.id]} onApprove={() => onApprove(order)} onEdit={() => onEdit(order)} />}
+            {open === "buy" && order && <BuyList order={order} listOnly />}
             {open === "afford" && <AffordBar afford={today.afford} billsPaid={billsPaid} onPayAll={() => bills && onApprove(bills)} onActivity={() => navigate("/balance")} />}
           </div>
-          </>}
+          </div>}
           <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
             <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`text-sm font-semibold ${g.text} disabled:opacity-40`}>Ask: {GOAL_Q[open]} →</button>
             {open === "afford" && <button onClick={() => navigate("/pay")} className="shrink-0 text-sm font-semibold text-muted">All bills</button>}
