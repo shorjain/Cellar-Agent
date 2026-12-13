@@ -10,7 +10,7 @@ import OrderEditor from "../components/OrderEditor.jsx";
 import DateEditor from "../components/DateEditor.jsx";
 import { ask, TOOL_LABEL } from "../lib/chat.js";
 import { shrink } from "../lib/images.js";
-import { greeting, usd, fmtDay } from "../lib/format.js";
+import { usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
 
@@ -159,8 +159,7 @@ export default function Ask() {
 
       {empty ? (
         <section className="mt-10">
-          <h1 className="font-display text-4xl leading-tight text-wine-950">{greeting()}.<br /><span className="text-wine-700">What do you want to know?</span></h1>
-          <p className="mt-3 text-base text-muted">I can see your sales, bills, supplier prices, competitors and trends, and pull up anything you need to approve.</p>
+          <h1 className="font-display text-4xl leading-tight text-wine-950">Hi Jeremy</h1>
           <ul className="mt-6 space-y-2">
             {SUGGESTIONS.map((s) => (
               <li key={s}>
