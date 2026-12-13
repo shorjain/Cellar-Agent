@@ -1,8 +1,9 @@
 // Onboarding step 1: the store's website. String reads it live (steps stream in), and the agent learns what
 // the shop carries, so outside signals only count when they fit (e.g. Etna for an island-wine shop, not vodka).
 import { useEffect, useState } from "react";
+import { takePendingSite } from "../lib/shopMap.js";
 
-async function stream(url, body, on) {
+export async function stream(url, body, on) {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
   if (!r.ok || !(r.headers.get("content-type") || "").includes("event-stream")) throw new Error(`server ${r.status}`);
   const reader = r.body.getReader();
@@ -53,17 +54,21 @@ export default function StoreSite({ disabled, onSaved }) {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    // Coming from the landing page's "Find your shop": read that website right away
+    const pending = takePendingSite();
+    if (pending) { setUrl(pending); read(null, pending); return; }
     fetch("/api/onboard/site").then((r) => (r.ok ? r.json() : null)).then((j) => {
       if (j?.profile) { setProfile(j.profile); setUrl(j.profile.url); }
     }).catch(() => {});
   }, []);
 
-  const read = async (e) => {
+  const read = async (e, override) => {
     e?.preventDefault();
-    if (!url.trim() || busy) return;
+    const target = (override ?? url).trim();
+    if (!target || busy) return;
     setBusy(true); setError(""); setSteps([]); setProfile(null);
     try {
-      await stream("/api/onboard/site", { url }, (ev, d) => {
+      await stream("/api/onboard/site", { url: target }, (ev, d) => {
         if (ev === "step") setSteps((s) => [...s, d.text]);
         if (ev === "profile") { setProfile(d); onSaved?.(d); }
         if (ev === "error") setError(d.message);

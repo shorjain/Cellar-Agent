@@ -1,0 +1,184 @@
+{
+ "sample": true,
+ "_note": "Sample data: wine & liquor shops within 0.5 mi of the sample shop, from OpenStreetMap (ODbL), snapshot 2026-12-13. Used only when the live lookup cannot run.",
+ "shop": {
+  "name": "Your shop (Sample data)",
+  "lat": 40.7308,
+  "lon": -73.9973,
+  "address": "Greenwich Village, New York"
+ },
+ "radius_mi": 0.5,
+ "source": "OpenStreetMap",
+ "shops": [
+  {
+   "name": "Some Good Wine",
+   "lat": 40.7319721,
+   "lon": -73.9954261,
+   "address": "13 East 8th Street",
+   "website": "https://www.somegoodwine.com",
+   "kind": "alcohol",
+   "dist_mi": 0.13,
+   "insight": null
+  },
+  {
+   "name": "Waverly Wine & Spirits",
+   "lat": 40.733327,
+   "lon": -73.9995459,
+   "address": null,
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.21,
+   "insight": null
+  },
+  {
+   "name": "Warehouse Wines",
+   "lat": 40.7299756,
+   "lon": -73.9931167,
+   "address": "735 Broadway",
+   "website": "https://warehousewinesandspirits.com",
+   "kind": "alcohol",
+   "dist_mi": 0.23,
+   "insight": null
+  },
+  {
+   "name": "Village Vintner",
+   "lat": 40.7349818,
+   "lon": -73.9983437,
+   "address": null,
+   "website": "https://villagevintnernyc.com",
+   "kind": "alcohol",
+   "dist_mi": 0.29,
+   "insight": null
+  },
+  {
+   "name": "Jones Street Wine",
+   "lat": 40.7320382,
+   "lon": -74.0027018,
+   "address": "23 Jones Street",
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.3,
+   "insight": null
+  },
+  {
+   "name": "Carmine Liquor",
+   "lat": 40.7299538,
+   "lon": -74.0031563,
+   "address": null,
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.31,
+   "insight": null
+  },
+  {
+   "name": "Astor Wines & Spirits",
+   "lat": 40.7279648,
+   "lon": -73.9928069,
+   "address": "399 Lafayette Street",
+   "website": "https://www.astorwines.com",
+   "kind": "alcohol",
+   "dist_mi": 0.31,
+   "insight": null
+  },
+  {
+   "name": "Terry's",
+   "lat": 40.7351225,
+   "lon": -74.0004155,
+   "address": "35 Greenwich Avenue",
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.34,
+   "insight": null
+  },
+  {
+   "name": "Soho Wines & Spirits",
+   "lat": 40.726247,
+   "lon": -74.0003047,
+   "address": "461 West Broadway",
+   "website": "https://www.sohowines.com/",
+   "kind": "alcohol",
+   "dist_mi": 0.35,
+   "insight": null
+  },
+  {
+   "name": "Pure Wine",
+   "lat": 40.730933,
+   "lon": -73.9898038,
+   "address": null,
+   "website": "https://purewinenyc.com",
+   "kind": "alcohol",
+   "dist_mi": 0.39,
+   "insight": null
+  },
+  {
+   "name": "Pride Wine & Spirts",
+   "lat": 40.733246,
+   "lon": -74.0047195,
+   "address": null,
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.42,
+   "insight": null
+  },
+  {
+   "name": "The Wne Hut",
+   "lat": 40.726835,
+   "lon": -74.0037126,
+   "address": "197 6th Avenue",
+   "website": "https://www.thewinehutnyc.com",
+   "kind": "alcohol",
+   "dist_mi": 0.43,
+   "insight": null
+  },
+  {
+   "name": "USQ Wines",
+   "lat": 40.7337381,
+   "lon": -73.9900749,
+   "address": null,
+   "website": null,
+   "kind": "wine",
+   "dist_mi": 0.43,
+   "insight": null
+  },
+  {
+   "name": "Union Square Wine & Spirits",
+   "lat": 40.734024,
+   "lon": -73.9900208,
+   "address": "140 4th Avenue",
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.44,
+   "insight": "98 wines online · 9 on sale"
+  },
+  {
+   "name": "St. Marks Wine & Liquor",
+   "lat": 40.7290496,
+   "lon": -73.9890871,
+   "address": "16 Saint Marks Place",
+   "website": "https://shop.stmarkswine.com",
+   "kind": "alcohol",
+   "dist_mi": 0.45,
+   "insight": null
+  },
+  {
+   "name": "Spring Street",
+   "lat": 40.7251973,
+   "lon": -74.0028271,
+   "address": "187 Spring Street",
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.48,
+   "insight": null
+  },
+  {
+   "name": "Sea Grape",
+   "lat": 40.7335078,
+   "lon": -74.0061607,
+   "address": null,
+   "website": null,
+   "kind": "alcohol",
+   "dist_mi": 0.5,
+   "insight": null
+  }
+ ]
+}

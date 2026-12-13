@@ -61,3 +61,42 @@ body {
 @keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .grow-x { transform-origin: left; animation: growx 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) { .grow-x { animation: none !important; } }
+
+/* ---- landing map markers (ShopMap). MapLibre positions the root element with transform, so only children animate. ---- */
+@keyframes cm-pulse { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes cm-drop { 0% { transform: translateY(-18px) scale(0.3); opacity: 0; } 70% { transform: translateY(2px) scale(1.15); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes cm-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.cm-shop { position: relative; width: 22px; height: 22px; pointer-events: none; }
+.cm-shop-dot { position: absolute; inset: 0; border-radius: 9999px; background: var(--color-wine-800); border: 3px solid #fff; box-shadow: 0 4px 14px rgba(74, 11, 28, 0.45); animation: cm-drop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.cm-shop-pulse { position: absolute; inset: 0; border-radius: 9999px; background: var(--color-wine-700); animation: cm-pulse 1.8s ease-out infinite; }
+.cm-shop-label { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; border-radius: 9999px; background: var(--color-wine-900); color: var(--color-cream-50); padding: 4px 10px; font: 600 13px/1.2 var(--font-sans); box-shadow: 0 6px 18px rgba(42, 6, 16, 0.3); animation: cm-in 0.4s 0.3s both; }
+.cm-comp { position: relative; width: 14px; height: 14px; padding: 0; border: 0; background: none; cursor: pointer; }
+.cm-comp-dot { position: absolute; inset: 0; border-radius: 9999px; background: var(--color-cream-50); border: 3px solid var(--color-ink); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); animation: cm-drop 0.5s var(--d, 0ms) cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.cm-comp-known .cm-comp-dot { border-color: var(--color-wine-700); background: var(--color-wine-100); }
+.cm-comp-label { position: absolute; left: calc(100% + 6px); top: 50%; translate: 0 -50%; white-space: nowrap; border-radius: 8px; background: rgba(255, 252, 246, 0.95); color: var(--color-ink); padding: 3px 8px; font: 600 12px/1.2 var(--font-sans); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15); opacity: 0; pointer-events: none; transition: opacity 0.15s; }
+.cm-comp:hover .cm-comp-label, .cm-comp:focus-visible .cm-comp-label { opacity: 1; }
+.cm-comp-known .cm-comp-label { opacity: 1; animation: cm-in 0.4s calc(var(--d, 0ms) + 300ms) both; color: var(--color-wine-900); }
+.cm-pop { font-family: var(--font-sans); color: var(--color-ink); }
+.cm-pop-name { font-weight: 700; font-size: 14px; }
+.cm-pop-meta { margin-top: 2px; font-size: 12px; color: var(--color-muted); }
+.cm-pop-insight { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--color-wine-800); }
+.cm-pop-link { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--color-wine-800); text-decoration: underline; }
+.maplibregl-popup-content { border-radius: 12px; padding: 10px 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .cm-shop-pulse { display: none; }
+  .cm-shop-dot, .cm-shop-label, .cm-comp-dot, .cm-comp-label { animation: none !important; }
+}
+
+/* ---- landing Get started: the wine glass fills, then the button glows ---- */
+@keyframes glass-fill { from { transform: translateY(15px); } to { transform: translateY(5.5px); } }
+@keyframes glass-wave { from { transform: translateX(0); } to { transform: translateX(-12px); } }
+@keyframes cta-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(138, 28, 54, 0.45), 0 14px 30px rgba(74, 11, 28, 0.28); } 50% { box-shadow: 0 0 0 12px rgba(138, 28, 54, 0), 0 14px 30px rgba(74, 11, 28, 0.28); } }
+@keyframes cta-arrow { 0%, 100% { transform: none; } 50% { transform: translateX(4px); } }
+.glass-liquid { animation: glass-fill 1.8s 0.35s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.glass-wave { animation: glass-wave 1.1s linear infinite; }
+.cta-glow { animation: rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both, cta-glow 2.2s 2.1s ease-in-out infinite; }
+.cta-arrow { display: inline-block; animation: cta-arrow 1.4s 2.1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .glass-liquid { animation: none; transform: translateY(5.5px); }
+  .glass-wave, .cta-glow, .cta-arrow { animation: none !important; }
+}
