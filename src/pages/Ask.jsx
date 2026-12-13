@@ -282,7 +282,7 @@ function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
   return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onSkip={onSkip} hideBody />;
 }
 
-/** Shrink a phone photo to ~1600px JPEG so it uploads fast; also a small preview for the bubble. */
+/** Shrink a phone photo to a small JPEG (readable invoice text, under the gateway's size cap); also a bubble preview. */
 async function shrink(file) {
   const url = URL.createObjectURL(file);
   try {
@@ -294,8 +294,15 @@ async function shrink(file) {
       c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
       return c.toDataURL("image/jpeg", q);
     };
-    const full = draw(1600, 0.82);
-    return { media_type: "image/jpeg", data: full.split(",")[1], preview: draw(360, 0.7) };
+    // AI Gateway caps request size on smaller plans: step quality, then size, down until the photo is ~90 KB.
+    const LIMIT = 120_000; // base64 characters
+    let max = 1280, q = 0.72, out = draw(max, q);
+    while (out.length > LIMIT && max >= 640) {
+      if (q > 0.45) q -= 0.1;
+      else { max = Math.round(max * 0.85); q = 0.6; }
+      out = draw(max, q);
+    }
+    return { media_type: "image/jpeg", data: out.split(",")[1], preview: draw(360, 0.7) };
   } finally {
     URL.revokeObjectURL(url);
   }

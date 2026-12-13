@@ -17,6 +17,10 @@ For questions about past sales ("what sold best last December"), use get_sales_h
 When the owner sends a photo of a supplier invoice, read it and call show_in_app view "invoice" with what you can read; say in one line what you found and ask them to check it. If the photo is not an invoice, say so.
 When the owner asks what to put on sale, what isn't selling, or how to move stock, call show_in_app view "promo"; then one short sentence on the main reason.`;
 
+// The API rejects duplicate tool names, so keep the first definition of each (shared TOOLS can change under us).
+const uniqueTools = (list) => list.filter((t, i) => list.findIndex((x) => x.name === t.name) === i);
+const CHAT_TOOLS = uniqueTools([...TOOLS, SALES_TOOL, SHOW_TOOL]);
+
 export const hasModel = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 
 /** Keep only well-formed text turns from the client: user first, alternating, bounded. */
@@ -76,7 +80,7 @@ export async function answer(history, send) {
         max_tokens: 64000,
         cache_control: { type: "ephemeral" }, // system + tools are identical on every request
         system: [{ type: "text", text: SYSTEM_PROMPT }, { type: "text", text: PHONE }],
-        tools: [...TOOLS, SALES_TOOL, SHOW_TOOL],
+        tools: CHAT_TOOLS,
         messages,
       });
       for await (const ev of stream) {
