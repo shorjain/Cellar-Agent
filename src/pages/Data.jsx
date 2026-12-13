@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { navigate } from "../App.jsx";
 import { usd, fmtDay } from "../lib/format.js";
 import { readText, parseInvoices, parseSales, saveData, clearData, fetchDataStatus, forgetDataStatus } from "../lib/ownerData.js";
+import StoreSite from "../components/StoreSite.jsx";
 
 async function startOver() {
   await clearData();
@@ -35,6 +36,8 @@ export default function Data() {
         Files are read on this phone; only the totals are saved.
       </p>
       {offline && <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Can't reach the server, so files can be checked here but not saved.</p>}
+
+      <StoreSite disabled={offline} />
 
       <Importer
         kind="sales" title="Sales" current={status?.sales}

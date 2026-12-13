@@ -10,6 +10,7 @@ import suppliersMeta from "../../data/suppliers.json" with { type: "json" };
 import { arrivalDate } from "./order.js";
 import { addDays, daysBetween, r2 } from "./util.js";
 import { lastYearWindow } from "./forecast.js";
+import { fitOf, shopSimilarity } from "./fit.js";
 
 const UP = 1.3; // last year's pace must beat the recent pace by 30% to earn the up arrow
 const WHOLESALE_RATIO = 0.67; // same as scripts/string/parse.mjs
@@ -39,24 +40,33 @@ function lineWhy(line, sku, signals) {
   };
 }
 
-function newPicks({ catalog, signals, today, nowMin, existing }) {
+function newPicks({ catalog, signals, today, nowMin, existing, profile }) {
   const brands = new Set(catalog.map((p) => brandOf(p.name)));
   const catScore = {};
   for (const t of signals) if (!t.sku) catScore[t.category] = Math.max(catScore[t.category] ?? -1, t.score);
   const recentCutoff = addDays(today, -7);
   const seen = new Set(existing);
+  const sim = Object.fromEntries(shopSimilarity(profile).map((s) => [s.store, s.similarity]));
+  const topShop = shopSimilarity(profile)[0]?.store;
   const pool = competitorProducts
     .filter((p) => p.available !== false && p.last_sold && p.last_sold >= recentCutoff && p.price >= 18 && p.price <= 90)
-    .filter((p) => ["sparkling", "wine_red", "wine_white", "rose", "aperitif"].includes(p.category) && (catScore[p.category] ?? 0) > 0)
-    .filter((p) => !brands.has(brandOf(p.name)) && ourSupplier(p.distributor))
-    .map((p) => ({ p, score: (catScore[p.category] ?? 0) + (p.last_sold >= addDays(today, -3) ? 0.2 : 0) + (p.new_arrival ? 0.05 : 0) }))
+    .filter((p) => ["sparkling", "wine_red", "wine_white", "rose", "aperitif"].includes(p.category))
+    // With a store profile: it must fit what the shop carries. Without one: its category must be trending.
+    .map((p) => ({ p, fit: profile ? fitOf(profile, p.name) : null }))
+    .filter(({ p, fit }) => (profile ? fit?.level === "fits" : (catScore[p.category] ?? 0) > 0))
+    .filter(({ p }) => !brands.has(brandOf(p.name)) && ourSupplier(p.distributor))
+    .map(({ p, fit }) => ({
+      p, fit,
+      score: (profile ? fit.score + (sim[p.store] || 0) * 0.6 : catScore[p.category] ?? 0) + (p.last_sold >= addDays(today, -3) ? 0.2 : 0) + (p.new_arrival ? 0.05 : 0),
+    }))
     .sort((a, b) => b.score - a.score || b.p.last_sold.localeCompare(a.p.last_sold));
   const picks = [];
   const cats = new Set();
-  for (const { p } of pool) {
+  for (const { p, fit } of pool) {
     if (picks.length >= MAX_NEW) break;
-    if (cats.has(p.category) || seen.has(brandOf(p.name))) continue; // one per category, one per brand
-    cats.add(p.category);
+    const group = fit?.region || p.category;
+    if (cats.has(group) || seen.has(brandOf(p.name))) continue; // one per region (or category), one per brand
+    cats.add(group);
     seen.add(brandOf(p.name));
     const sup = ourSupplier(p.distributor);
     const caseSize = p.category === "aperitif" ? 6 : 12;
@@ -70,7 +80,11 @@ function newPicks({ catalog, signals, today, nowMin, existing }) {
       price_basis: "est_from_nyc_retail", is_new: true,
       why: {
         pace: "new",
-        new: { store: p.store, retail: p.price, url: p.url, last_sold: p.last_sold, distributor: cleanName(p.distributor) },
+        new: {
+          store: p.store, retail: p.price, url: p.url, last_sold: p.last_sold, distributor: cleanName(p.distributor),
+          ...(fit && { fit: fit.reason, region: fit.region }),
+          ...(profile && sim[p.store] != null && { similar: p.store === topShop, similarity: sim[p.store] }),
+        },
         trend: trend ? [{ reason: trend.reason, source_url: trend.source_url, host: host(trend.source_url) }] : [],
         sources: [`String · ${host(p.url)}`, ...(trend ? [`String · ${host(trend.source_url)}`] : [])],
       },
@@ -80,12 +94,12 @@ function newPicks({ catalog, signals, today, nowMin, existing }) {
 }
 
 /** Adds why/meta to the order in place and appends the "new for you" picks. */
-export function explainOrder(order, { data, catalog, signals, today, nowMin, termsDays = 30 }) {
+export function explainOrder(order, { data, catalog, signals, today, nowMin, termsDays = 30, profile = null }) {
   if (!order?.lines?.length) return order;
   const bySku = Object.fromEntries((data.skus || []).map((s) => [s.sku, s]));
   for (const l of order.lines) l.why = lineWhy(l, bySku[l.sku], signals);
 
-  const picks = newPicks({ catalog, signals, today, nowMin, existing: order.lines.map((l) => brandOf(l.name)) });
+  const picks = newPicks({ catalog, signals, today, nowMin, profile, existing: order.lines.map((l) => brandOf(l.name)) });
   if (picks.length) {
     order.lines.push(...picks);
     order.total = r2(order.lines.reduce((s, l) => s + l.total, 0));

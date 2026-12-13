@@ -10,8 +10,11 @@ import { getStore } from "@netlify/blobs";
 import { createTransfer, statusAt, MODE } from "./payments.mjs";
 import { answer, cleanHistory, hasModel } from "./chat.mjs";
 import { addInvoice, removeInvoice } from "./chat-ui.mjs";
+import { readStore } from "../../shared/store-profile.js";
+import { saveOwnerData, getOwnerData } from "../../shared/owner-data.js";
+import { shopSimilarity } from "../../shared/brain/fit.js";
 
-export const config = { path: ["/api/pay/*", "/api/chat", "/api/chat/*"], scale: { max: 1 } };
+export const config = { path: ["/api/pay/*", "/api/chat", "/api/chat/*", "/api/onboard/*"], scale: { max: 1 } };
 
 const KEY = "transfers";
 let cache = null; // { [id]: Transfer } — the single instance keeps the live copy, Blobs keeps it across restarts
@@ -74,6 +77,7 @@ export default async (req) => {
   const url = new URL(req.url);
   if (url.pathname === "/api/chat") return chat(req);
   if (url.pathname === "/api/chat/invoice") return invoice(req, url);
+  if (url.pathname === "/api/onboard/site") return onboardSite(req);
   if (!url.pathname.startsWith("/api/pay/")) {
     // Local `netlify dev` doesn't apply config.path, so the server sees the app's own requests too:
     // hand them to the Vite dev server ([dev] targetPort in netlify.toml).
@@ -182,4 +186,31 @@ async function invoice(req, url) {
   } catch (e) {
     return json({ error: e.message }, 400);
   }
+}
+
+// POST /api/onboard/site {url} -> text/event-stream: "step" {text} as String reads the site, then "profile" {...}.
+// GET  /api/onboard/site       -> { profile } saved earlier (or null).
+async function onboardSite(req) {
+  if (req.method === "GET") {
+    const o = await getOwnerData({ fresh: true });
+    return json({ profile: o.profile ? { ...o.profile, similar_shops: shopSimilarity(o.profile) } : null });
+  }
+  if (req.method !== "POST") return json({ error: "POST {url}" }, 405);
+  const body = await req.json().catch(() => ({}));
+  const stream = new ReadableStream({
+    async start(c) {
+      const send = (event, data) => { try { c.enqueue(enc.encode(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`)); } catch { /* client left */ } };
+      try {
+        const profile = await readStore(body.url, (text) => send("step", { text }));
+        const similar = shopSimilarity(profile);
+        if (similar[0]) send("step", { text: `Most similar nearby shop: ${similar[0].store}` });
+        await saveOwnerData("profile", profile);
+        send("profile", { ...profile, similar_shops: similar });
+      } catch (e) {
+        send("error", { message: e.message || "Couldn't read that website" });
+      }
+      try { c.close(); } catch { /* closed */ }
+    },
+  });
+  return new Response(stream, { headers: { "content-type": "text/event-stream", "cache-control": "no-cache, no-transform" } });
 }
