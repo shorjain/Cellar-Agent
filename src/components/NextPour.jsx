@@ -97,7 +97,7 @@ export default function NextPour({ today, order, notes, onApprove, onUpdate, onU
         </button>
       )}
 
-      <div className="sticky bottom-[5.5rem] z-10 border-t border-cream-200 bg-white/95 px-4 py-3 backdrop-blur md:px-5 lg:bottom-0">
+      <div className="sticky bottom-0 z-10 border-t border-cream-200 bg-white/95 px-4 py-3 backdrop-blur md:px-5">
         {approved ? (
           <div className="flex items-center justify-between gap-3 rounded-2xl bg-emerald-50 px-4 py-3 text-emerald-900">
             <span className="min-w-0 text-sm font-semibold">✓ Ordered · {notes?.[order.id] || "sent to your distributors (sandbox)"}</span>

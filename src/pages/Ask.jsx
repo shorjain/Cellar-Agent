@@ -57,6 +57,13 @@ export default function Ask() {
     }
   };
   const [editing, setEditing] = useState(null);
+  const [chatOpen, setChatOpen] = useState(false); // the agent chat lives in a drawer on the right
+  useEffect(() => {
+    if (!chatOpen) return;
+    const onKey = (e) => e.key === "Escape" && setChatOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [chatOpen]);
   const [notes, setNotes] = useState({}); // card id -> what approving did
   const chatCards = messages.flatMap((m) => (m.cards || []).map((c) => c.card));
   const [today, setToday] = useState(null);
@@ -92,6 +99,7 @@ export default function Ask() {
   }, [messages]);
 
   const send = async (text, image = null) => {
+    setChatOpen(true);
     const q = text.trim();
     if (!q || busy) return;
     setDraft("");
@@ -140,7 +148,7 @@ export default function Ask() {
   const empty = messages.length === 0;
 
   return (
-    <main className="mx-auto min-h-dvh max-w-2xl px-4 pb-28 pt-5 md:px-8 md:pt-8 lg:grid lg:max-w-7xl lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:pb-8 xl:grid-cols-[minmax(0,1fr)_460px]">
+    <main className="mx-auto min-h-dvh max-w-4xl px-4 pb-10 pt-5 md:px-8 md:pt-8">
       <div className="min-w-0">
         <header className="flex items-center justify-between text-wine-900">
           <Logo />
@@ -153,8 +161,21 @@ export default function Ask() {
           onApprove={approveCard} onEdit={setEditing} notes={notes} onAsk={(q) => send(q)} busy={busy} name={shopName(dataStatus)} profile={dataStatus?.profile} />
       </div>
 
-      <aside className="-mx-4 mt-10 md:mx-0 lg:sticky lg:top-8 lg:mt-0 lg:h-[calc(100dvh-4rem)]">
-        <div className="flex min-h-[28rem] flex-col bg-wine-900 text-cream-50 shadow-xl md:rounded-[28px] lg:h-full">
+      {/* collapsed: a tab on the right edge; open: the chat slides in from the right */}
+      <button onClick={() => setChatOpen(true)} aria-label="Open your agent" aria-expanded={chatOpen}
+        className={`press fixed right-0 top-auto bottom-24 z-30 flex flex-col items-center gap-2 rounded-l-2xl bg-wine-900 px-1.5 py-2.5 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:px-2.5 sm:py-4 text-cream-50 shadow-xl transition-transform duration-300 hover:bg-wine-800 ${chatOpen ? "translate-x-full" : ""}`}>
+        <span className="relative grid h-8 w-8 place-items-center rounded-full bg-cream-50 text-wine-900">
+          <LogoMark className="h-5 w-5" />
+          <span className={`live-dot absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-wine-900 ${busy ? "bg-amber-300" : "bg-emerald-400"}`} />
+        </span>
+        <span className="hidden rotate-180 text-xs font-bold tracking-wide [writing-mode:vertical-rl] sm:block">Ask your agent</span>
+        <svg viewBox="0 0 24 24" className="h-4 w-4 opacity-70" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M15 6l-6 6 6 6" /></svg>
+      </button>
+      <div onClick={() => setChatOpen(false)} aria-hidden="true"
+        className={`fixed inset-0 z-30 bg-wine-950/30 backdrop-blur-[2px] transition-opacity duration-300 ${chatOpen ? "opacity-100" : "pointer-events-none opacity-0"}`} />
+      <aside aria-label="Your agent" aria-hidden={!chatOpen} inert={chatOpen ? undefined : ""}
+        className={`fixed inset-y-0 right-0 z-40 w-full p-0 transition-transform duration-300 ease-out sm:w-[440px] sm:p-3 ${chatOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <div className="flex h-full flex-col bg-wine-900 text-cream-50 shadow-2xl sm:rounded-[28px]">
           <div className="flex items-center justify-between px-5 pb-2 pt-5">
             <span className="flex items-center gap-2.5">
               <span className="relative grid h-10 w-10 place-items-center rounded-full bg-cream-50 text-wine-900">
@@ -166,9 +187,14 @@ export default function Ask() {
                 <span className="block text-xs text-cream-50/60">{busy ? "Working…" : "Knows your sales, stock and bills"}</span>
               </span>
             </span>
-            {!empty && (
-              <button onClick={() => { setMessages([]); setMode(null); }} className="h-9 rounded-full px-3 text-sm font-semibold text-cream-50/80 ring-1 ring-white/20 active:bg-white/10">New chat</button>
-            )}
+            <span className="flex items-center gap-2">
+              {!empty && (
+                <button onClick={() => { setMessages([]); setMode(null); }} className="h-9 rounded-full px-3 text-sm font-semibold text-cream-50/80 ring-1 ring-white/20 active:bg-white/10">New chat</button>
+              )}
+              <button onClick={() => setChatOpen(false)} aria-label="Close your agent" className="grid h-9 w-9 place-items-center rounded-full text-cream-50/80 ring-1 ring-white/20 hover:bg-white/10">
+                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M9 6l6 6-6 6" /></svg>
+              </button>
+            </span>
           </div>
 
           <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 pb-6 pt-3" aria-live="polite">
@@ -241,7 +267,7 @@ export default function Ask() {
           </div>
 
           <form onSubmit={(e) => { e.preventDefault(); send(draft); }}
-            className="fixed inset-x-0 bottom-0 z-20 bg-wine-950/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur lg:static lg:rounded-b-[28px] lg:bg-black/15 lg:pb-4">
+            className="bg-black/15 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 sm:rounded-b-[28px] sm:pb-4">
             <div className="mx-auto flex max-w-2xl items-end gap-2">
               <input ref={photoRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPhoto} />
               <button type="button" onClick={() => photoRef.current?.click()} disabled={busy} aria-label="Add an invoice photo"
