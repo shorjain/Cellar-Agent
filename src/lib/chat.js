@@ -15,13 +15,14 @@ export const TOOL_LABEL = {
 
 /**
  * @param {{role:"user"|"assistant", content:string}[]} messages  conversation ending with the user's question
- * @param {(event:"tool"|"text"|"done"|"error", data:any) => void} on
+ * @param {(event:"tool"|"text"|"action"|"done"|"error", data:any) => void} on
+ * @param {object} [extra]  more body fields, e.g. {stock} from the Stock up screen (its cart, for the order agent)
  */
-export async function ask(messages, on) {
+export async function ask(messages, on, extra = {}) {
   const r = await fetch("/api/chat", {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify({ messages }),
+    body: JSON.stringify({ messages, ...extra }),
   });
   if (!r.ok || !(r.headers.get("content-type") || "").includes("event-stream")) throw new Error(`chat ${r.status}`);
   const reader = r.body.getReader();

@@ -1,10 +1,6 @@
 // Router: path-based screens + bottom tab bar.
 import { useEffect, useState } from "react";
-import Trends from "./pages/Trends.jsx";
-import Balance from "./pages/Balance.jsx";
 import Pay from "./pages/Pay.jsx";
-import Agent from "./pages/Agent.jsx";
-import Ask from "./pages/Ask.jsx";
 import Debug from "./pages/Debug.jsx";
 import Onboarding from "./pages/Onboarding.jsx";
 import Landing from "./pages/Landing.jsx";
@@ -39,7 +35,8 @@ export default function App() {
   // The app's screens stay behind it until both files are in.
   if (path === "/" || path.startsWith("/welcome") || needsSetup) return <Landing />;
   if (!status) return null;
-  const page = path.startsWith("/cash") || path.startsWith("/balance") ? <Balance /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
-    : path.startsWith("/trends") ? <Trends /> : path.startsWith("/restock") ? <Order /> : path.startsWith("/orders") ? <Orders /> : <Ask />; // one screen: home (Ask) covers /home, /feed, /ask
+  // The app is three screens: landing/onboarding -> Stock up (/restock) -> Orders, with Pay behind Orders.
+  // Every other path (old /home, /trends, /cash links) opens Stock up.
+  const page = path.startsWith("/pay") ? <Pay /> : path.startsWith("/orders") ? <Orders /> : <Order status={status} />;
   return page;
 }

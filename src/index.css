@@ -135,3 +135,12 @@ body {
 .tw-halo { transform-box: fill-box; transform-origin: center; animation: twhalo 3.2s ease-in-out infinite; }
 .tw-arc { animation: fade 0.6s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .tw-node, .tw-halo, .tw-arc { animation: none !important; } }
+
+/* Cellar Agent mascot: the bottle bobs, blinks now and then, and the launcher wiggles when it has something to say */
+@keyframes agent-bob { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-1.5px) rotate(-3deg); } }
+@keyframes agent-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+@keyframes agent-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.agent-bob { animation: agent-bob 2.6s ease-in-out infinite; transform-box: view-box; }
+.agent-blink { animation: agent-blink 4.2s ease-in-out infinite; transform-box: view-box; }
+.agent-launch:hover .agent-bob { animation: agent-wiggle 0.5s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .agent-bob, .agent-blink { animation: none !important; } }

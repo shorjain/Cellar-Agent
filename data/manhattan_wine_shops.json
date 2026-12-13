@@ -1,0 +1,2013 @@
+{
+ "built_at": "2026-12-13T12:04:38.348Z",
+ "source": "OpenStreetMap (Overpass), shop=wine|alcohol",
+ "area": "Manhattan south of 120th St",
+ "bounds": {
+  "south": 40.698,
+  "west": -74.025,
+  "north": 40.82,
+  "east": -73.905
+ },
+ "shops": [
+  {
+   "name": "The Corkery Wine & Spirit",
+   "lat": 40.703667,
+   "lon": -74.012745,
+   "address": "15 Bridge Street",
+   "website": "https://www.corkerywine.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Royal Wine Merchants",
+   "lat": 40.704595,
+   "lon": -74.010428,
+   "address": "13 South William Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "NY Wine Exchange",
+   "lat": 40.70526,
+   "lon": -74.013953,
+   "address": "9",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wall Street Wine Merchants",
+   "lat": 40.705941,
+   "lon": -74.007386,
+   "address": "79 Pine Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Pasanella + Son Vintners",
+   "lat": 40.707209,
+   "lon": -74.00165,
+   "address": "115 South Street",
+   "website": "https://pasanellaandson.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "La Petite Cave",
+   "lat": 40.707494,
+   "lon": -74.00753,
+   "address": "83 Maiden Lane",
+   "website": "https://lapetitecavenyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "West Street",
+   "lat": 40.708367,
+   "lon": -74.015085,
+   "address": "56 West street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "simply wine",
+   "lat": 40.708799,
+   "lon": -74.009542,
+   "address": "55 Liberty Street",
+   "website": "https://simplywine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Maiden Lane Wine & Liquor",
+   "lat": 40.709504,
+   "lon": -74.009576,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Bulls & Bears Winery",
+   "lat": 40.710399,
+   "lon": -74.016453,
+   "address": "South End Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & Liquor",
+   "lat": 40.710851,
+   "lon": -74.006882,
+   "address": "120 Nassau Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & liquor shop",
+   "lat": 40.712057,
+   "lon": -73.998113,
+   "address": "51 Madison Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Madison",
+   "lat": 40.712061,
+   "lon": -73.998333,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Madison Liquor",
+   "lat": 40.712732,
+   "lon": -73.990478,
+   "address": "195 Madison Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sam Wai",
+   "lat": 40.713362,
+   "lon": -73.997023,
+   "address": "17 East Broadway",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & liquor shop",
+   "lat": 40.714409,
+   "lon": -73.991142,
+   "address": "135b",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Chambers Street Wines",
+   "lat": 40.714582,
+   "lon": -74.006898,
+   "address": "79 Chambers Street",
+   "website": "https://chambersstwines.com/",
+   "kind": "wine"
+  },
+  {
+   "name": "FranklyWines",
+   "lat": 40.714677,
+   "lon": -74.010106,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Broadway Spirits",
+   "lat": 40.714977,
+   "lon": -74.005834,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "City Hall Fine Wines",
+   "lat": 40.715211,
+   "lon": -74.007931,
+   "address": "158 Church Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Archive",
+   "lat": 40.715322,
+   "lon": -74.011491,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & liquor shop",
+   "lat": 40.715397,
+   "lon": -73.99875,
+   "address": "49 Mott Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "China Moutai",
+   "lat": 40.716202,
+   "lon": -73.99503,
+   "address": "49 Chrystie Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "LES Wine & Spirits",
+   "lat": 40.716682,
+   "lon": -73.99022,
+   "address": "55 Ludlow Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Tribeca Wine Merchants",
+   "lat": 40.717076,
+   "lon": -74.008923,
+   "address": "40 Hudson Street",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "World Wine Group",
+   "lat": 40.717455,
+   "lon": -73.995549,
+   "address": "90 Bowery",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Tribeca Wines",
+   "lat": 40.717704,
+   "lon": -74.007298,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Walker Liquor",
+   "lat": 40.71776,
+   "lon": -74.000846,
+   "address": "101 Lafayette Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Brite Buy Wines & Spirits",
+   "lat": 40.717763,
+   "lon": -74.003991,
+   "address": "68 Franklin Street",
+   "website": "https://sites.google.com/view/britebuywinesandspirits",
+   "kind": "alcohol"
+  },
+  {
+   "name": "R & S 49 Liquor",
+   "lat": 40.71835,
+   "lon": -73.995774,
+   "address": "92 Elizabeth Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "East Village Wine & Liquors",
+   "lat": 40.718706,
+   "lon": -73.985151,
+   "address": "80 Clinton Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Liquors on Allen",
+   "lat": 40.718947,
+   "lon": -73.990798,
+   "address": "101 Allen Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Enoteca Di Palo",
+   "lat": 40.719229,
+   "lon": -73.996653,
+   "address": "200 Grand Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "East Village Wine",
+   "lat": 40.719962,
+   "lon": -73.983848,
+   "address": "183 Stanton Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Spirited Away",
+   "lat": 40.720511,
+   "lon": -73.996036,
+   "address": "177 Mott Street",
+   "website": "https://www.spiritedaway.co",
+   "kind": "wine"
+  },
+  {
+   "name": "Granyette Wine & Spirts",
+   "lat": 40.720731,
+   "lon": -73.998663,
+   "address": "184 Lafayette Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Mashbill Wines and Spirits",
+   "lat": 40.721319,
+   "lon": -73.980719,
+   "address": "24 Avenue C",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "September Wines & Spirits",
+   "lat": 40.721341,
+   "lon": -73.987835,
+   "address": null,
+   "website": "https://septemberwines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Discovery Wines",
+   "lat": 40.721964,
+   "lon": -73.983615,
+   "address": "16 Avenue B",
+   "website": "https://www.discoverywines.com",
+   "kind": "wine"
+  },
+  {
+   "name": "Anthony Liquors",
+   "lat": 40.721989,
+   "lon": -73.996579,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Hudson Wine Spirits",
+   "lat": 40.722134,
+   "lon": -74.008453,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Spring",
+   "lat": 40.723391,
+   "lon": -74.005951,
+   "address": null,
+   "website": "https://winespring.us",
+   "kind": "wine"
+  },
+  {
+   "name": "Bowery & Vine | Wine & Spirits",
+   "lat": 40.723576,
+   "lon": -73.992553,
+   "address": "269 Bowery",
+   "website": "https://www.boweryandvine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Alphabet City Wine Company",
+   "lat": 40.72382,
+   "lon": -73.978863,
+   "address": "100 Avenue C",
+   "website": "https://www.abcwinecompany.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Fine Liquors & Wines",
+   "lat": 40.724295,
+   "lon": -73.98461,
+   "address": "58 Avenue A",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Urban",
+   "lat": 40.724399,
+   "lon": -73.987859,
+   "address": "45 1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Marty's Wine & Liquor",
+   "lat": 40.724554,
+   "lon": -73.975579,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Spring Street",
+   "lat": 40.725197,
+   "lon": -74.002827,
+   "address": "187 Spring Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Amor y Amargo General Store",
+   "lat": 40.725618,
+   "lon": -73.984033,
+   "address": "95 Avenue A",
+   "website": "https://www.amoryamargo.com/pages/general-store",
+   "kind": "alcohol"
+  },
+  {
+   "name": "World of Wines",
+   "lat": 40.725843,
+   "lon": -73.977787,
+   "address": "159 Avenue C",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Soho Wines & Spirits",
+   "lat": 40.726247,
+   "lon": -74.000305,
+   "address": "461 West Broadway",
+   "website": "https://www.sohowines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "The Wne Hut",
+   "lat": 40.726835,
+   "lon": -74.003713,
+   "address": "197 6th Avenue",
+   "website": "https://www.thewinehutnyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "S & P Liquor & Wine",
+   "lat": 40.727032,
+   "lon": -73.989028,
+   "address": "89 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "East Village Wines",
+   "lat": 40.727798,
+   "lon": -73.984932,
+   "address": null,
+   "website": "https://www.eastvillagewines.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Astor Wines & Spirits",
+   "lat": 40.727965,
+   "lon": -73.992807,
+   "address": "399 Lafayette Street",
+   "website": "https://www.astorwines.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sakaya",
+   "lat": 40.728699,
+   "lon": -73.986336,
+   "address": "324 East 9th Street",
+   "website": "https://www.sakayanyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "St. Marks Wine & Liquor",
+   "lat": 40.72905,
+   "lon": -73.989087,
+   "address": "16 Saint Marks Place",
+   "website": "https://shop.stmarkswine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Bee Wine & Liquors",
+   "lat": 40.729084,
+   "lon": -73.978131,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Convive Wines",
+   "lat": 40.729189,
+   "lon": -73.981056,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Carmine Liquor",
+   "lat": 40.729954,
+   "lon": -74.003156,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Atmis Liquor Store",
+   "lat": 40.729958,
+   "lon": -73.986404,
+   "address": "166 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Warehouse Wines",
+   "lat": 40.729976,
+   "lon": -73.993117,
+   "address": "735 Broadway",
+   "website": "https://warehousewinesandspirits.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "LE DU Wines",
+   "lat": 40.730571,
+   "lon": -74.009206,
+   "address": "600 Washington Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Pure Wine",
+   "lat": 40.730933,
+   "lon": -73.989804,
+   "address": null,
+   "website": "https://purewinenyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine on 1st",
+   "lat": 40.730946,
+   "lon": -73.982633,
+   "address": "224 1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Some Good Wine",
+   "lat": 40.731972,
+   "lon": -73.995426,
+   "address": "13 East 8th Street",
+   "website": "https://www.somegoodwine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Jones Street Wine",
+   "lat": 40.732038,
+   "lon": -74.002702,
+   "address": "23 Jones Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Taste Wine Co.",
+   "lat": 40.732977,
+   "lon": -73.987185,
+   "address": "113 3rd Avenue",
+   "website": "https://www.tastewineco.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Pride Wine & Spirts",
+   "lat": 40.733246,
+   "lon": -74.004719,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Waverly Wine & Spirits",
+   "lat": 40.733327,
+   "lon": -73.999546,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sea Grape",
+   "lat": 40.733508,
+   "lon": -74.006161,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "USQ Wines",
+   "lat": 40.733738,
+   "lon": -73.990075,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Union Square Wine & Spirits",
+   "lat": 40.734024,
+   "lon": -73.990021,
+   "address": "140 4th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sunny's Wine & Spirits",
+   "lat": 40.734357,
+   "lon": -73.986158,
+   "address": "161 3rd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Rouge & Blanc",
+   "lat": 40.734485,
+   "lon": -73.979878,
+   "address": "336 1st Avenue",
+   "website": "https://rougenblanc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Village Vintner",
+   "lat": 40.734982,
+   "lon": -73.998344,
+   "address": null,
+   "website": "https://villagevintnernyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Terry's",
+   "lat": 40.735123,
+   "lon": -74.000415,
+   "address": "35 Greenwich Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Aloha Fine Wines & Spirits",
+   "lat": 40.735703,
+   "lon": -73.982735,
+   "address": "333 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Liquor Up & Wine Down",
+   "lat": 40.73659,
+   "lon": -73.978986,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Winsome Wines",
+   "lat": 40.736778,
+   "lon": -73.984887,
+   "address": "236 3rd Avenue",
+   "website": "https://winsomewines.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Morton Williams Wine & Spirits",
+   "lat": 40.737684,
+   "lon": -73.979872,
+   "address": "311 East 23rd Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Elman's Wines & Spirits",
+   "lat": 40.737936,
+   "lon": -73.983561,
+   "address": "279 3rd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Flatiron Wines & Spirits",
+   "lat": 40.737984,
+   "lon": -73.990233,
+   "address": "873 Broadway",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Manley’s",
+   "lat": 40.738262,
+   "lon": -74.004203,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Welcome Wine & Spirits",
+   "lat": 40.738691,
+   "lon": -73.980075,
+   "address": "424 2nd Avenue",
+   "website": "https://www.welcomewineandspirits.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Gallery Inc",
+   "lat": 40.738773,
+   "lon": -73.995556,
+   "address": "576 6th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "MCF Rare Wine Ltd",
+   "lat": 40.738811,
+   "lon": -74.002054,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Morton Williams Wine & Spirits",
+   "lat": 40.739222,
+   "lon": -73.987365,
+   "address": "270 Park Avenue South",
+   "website": "https://mwwinepark.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "North Village Wine & Liquor",
+   "lat": 40.739286,
+   "lon": -74.001776,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Heaven",
+   "lat": 40.739814,
+   "lon": -73.982204,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & Spirits Market",
+   "lat": 40.741642,
+   "lon": -73.993485,
+   "address": "676 6th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Buy Rite Liquor",
+   "lat": 40.742266,
+   "lon": -73.980878,
+   "address": null,
+   "website": "https://www.americaswineshop.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Chelsea Wine Vault",
+   "lat": 40.742342,
+   "lon": -74.005308,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "111 Lex Wine & Liquors",
+   "lat": 40.742374,
+   "lon": -73.982475,
+   "address": "111 Lexington Avenue",
+   "website": "https://111lexliquors.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Empire State of Wine",
+   "lat": 40.74265,
+   "lon": -73.991793,
+   "address": null,
+   "website": "https://www.esow.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Chelsea Wine Cellar",
+   "lat": 40.74284,
+   "lon": -73.996914,
+   "address": "200 West 21st Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Kips Bay Wine & Liquor",
+   "lat": 40.743418,
+   "lon": -73.977116,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "NYC Wine Merchants",
+   "lat": 40.74393,
+   "lon": -73.9923,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Madison Spirits and Wines",
+   "lat": 40.743973,
+   "lon": -73.985253,
+   "address": "23 East 28th Street",
+   "website": "https://madisonspiritswines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Windsor Wine Shop",
+   "lat": 40.74476,
+   "lon": -73.979057,
+   "address": "474 3rd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Vino Fine Wine & Spirits",
+   "lat": 40.744777,
+   "lon": -73.981118,
+   "address": "184 Lexington Avenue",
+   "website": "https://www.vinosite.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "House of Wine and Liquor",
+   "lat": 40.745132,
+   "lon": -73.977119,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & Liquior",
+   "lat": 40.745583,
+   "lon": -73.991078,
+   "address": "795A Avenue Of The Americas",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Brian Wine & Liquors",
+   "lat": 40.746171,
+   "lon": -73.978032,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "De Lauren Wines",
+   "lat": 40.746329,
+   "lon": -73.997497,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Violetta Wines",
+   "lat": 40.746778,
+   "lon": -73.983463,
+   "address": null,
+   "website": "https://www.violettawines.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "London Terrace Wines",
+   "lat": 40.746909,
+   "lon": -74.001252,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "The Bottlenose Wine Co.",
+   "lat": 40.747242,
+   "lon": -73.974328,
+   "address": "703 2nd Avenue",
+   "website": "https://bottlenosewines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "1936 Wine & Spirits",
+   "lat": 40.747363,
+   "lon": -73.981596,
+   "address": "61 East 34th Street",
+   "website": "https://1936wineandspirits.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "De Lauren Wine",
+   "lat": 40.747507,
+   "lon": -73.996636,
+   "address": "332 8th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Flynn Liquors",
+   "lat": 40.747617,
+   "lon": -73.976989,
+   "address": "558 3rd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Liquors",
+   "lat": 40.748104,
+   "lon": -73.992969,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Urban Barley",
+   "lat": 40.748135,
+   "lon": -73.989242,
+   "address": "875 6th Avenue",
+   "website": "https://www.beermenus.com/places/42385-urban-barley",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Epic Spirits",
+   "lat": 40.748197,
+   "lon": -73.989198,
+   "address": "6th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "City Beer",
+   "lat": 40.748608,
+   "lon": -73.975505,
+   "address": "200 East 39th Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sussex Wine & Spirits",
+   "lat": 40.749525,
+   "lon": -73.972172,
+   "address": "300 East 42nd Street",
+   "website": "https://www.sussexwine.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Spirits",
+   "lat": 40.749766,
+   "lon": -73.992553,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "The Wine Shop",
+   "lat": 40.749823,
+   "lon": -73.97705,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & Liquor",
+   "lat": 40.749842,
+   "lon": -73.995409,
+   "address": "403 8th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Threes Brewing",
+   "lat": 40.751006,
+   "lon": -73.995655,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Park Avenue Liquor",
+   "lat": 40.751077,
+   "lon": -73.980775,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Shop by Death Ave",
+   "lat": 40.751132,
+   "lon": -74.001909,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Wine & Spirits",
+   "lat": 40.751651,
+   "lon": -73.97356,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Wine & Liquor",
+   "lat": 40.752573,
+   "lon": -73.98971,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Wine & Spirits",
+   "lat": 40.753797,
+   "lon": -73.979848,
+   "address": "4 West 43rd Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "34th Street Wine and Spirit",
+   "lat": 40.754204,
+   "lon": -73.99869,
+   "address": "460 West 34th Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Diplomat Wine & Liquor",
+   "lat": 40.754674,
+   "lon": -73.968957,
+   "address": "633 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "La Cava Wine Bar",
+   "lat": 40.754824,
+   "lon": -73.968816,
+   "address": "939 2nd Avenue",
+   "website": "https://www.lacavanyc.com/",
+   "kind": "wine"
+  },
+  {
+   "name": "Bryant Park Wines",
+   "lat": 40.754876,
+   "lon": -73.98462,
+   "address": "108 West 42nd Street",
+   "website": "https://bryantparkwinesnyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Beekman Liquors",
+   "lat": 40.755028,
+   "lon": -73.973648,
+   "address": "500 Lexington Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sofia Wine Bar",
+   "lat": 40.755066,
+   "lon": -73.969251,
+   "address": "242 East 50th Street",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Wine & liquor shop",
+   "lat": 40.755131,
+   "lon": -73.991092,
+   "address": "594 8th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Amster Wine",
+   "lat": 40.75528,
+   "lon": -73.995176,
+   "address": "475 9th Avenue",
+   "website": "https://www.amsterwine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Fine Wine on 1st",
+   "lat": 40.755308,
+   "lon": -73.965364,
+   "address": "945 1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Hudson Yards Wines & Spirits",
+   "lat": 40.755358,
+   "lon": -73.994633,
+   "address": "486 9th Avenue",
+   "website": "https://hudsonyardswine.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "39th Wine Inc.",
+   "lat": 40.756288,
+   "lon": -73.993703,
+   "address": "354 West 39th Street",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "First Avenue Wine & Spirits",
+   "lat": 40.756441,
+   "lon": -73.964059,
+   "address": "1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Wisdom",
+   "lat": 40.756602,
+   "lon": -73.980029,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Odyssey Wine & Spirits",
+   "lat": 40.756744,
+   "lon": -73.997309,
+   "address": "490 10th Avenue",
+   "website": "https://odysseywine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Upstairs Wine",
+   "lat": 40.75681,
+   "lon": -73.990478,
+   "address": "625 8th Avenue",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Ambassador Wine & Spirits",
+   "lat": 40.757156,
+   "lon": -73.966623,
+   "address": "1020 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sutton Wine Shop",
+   "lat": 40.758339,
+   "lon": -73.962582,
+   "address": "403 East 57th Street",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "American First Liquors",
+   "lat": 40.75885,
+   "lon": -73.962767,
+   "address": "1059 1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Manhattan Plaza Winery",
+   "lat": 40.7589,
+   "lon": -73.992487,
+   "address": "589 9th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Treehaus Wine and Liquor",
+   "lat": 40.759075,
+   "lon": -73.995636,
+   "address": "566 10th Avenue",
+   "website": "https://treehauswine.business.site",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Dante’s Cellar",
+   "lat": 40.760028,
+   "lon": -73.969976,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Reidy Wine & Liquor",
+   "lat": 40.760061,
+   "lon": -73.98742,
+   "address": "762 8th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & liquor shop",
+   "lat": 40.760115,
+   "lon": -73.97288,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "1st Avenue Wine & Spirits",
+   "lat": 40.760575,
+   "lon": -73.961507,
+   "address": "1103 1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Crush Wine & Spirits",
+   "lat": 40.760653,
+   "lon": -73.96802,
+   "address": "153 East 57th Street",
+   "website": "https://www.crushwineco.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Grace Wine & Spirits",
+   "lat": 40.760751,
+   "lon": -73.994422,
+   "address": "610 10th Avenue",
+   "website": "https://gracewine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Grand Cru",
+   "lat": 40.761328,
+   "lon": -73.997712,
+   "address": "570 11th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "City Wine Gallery",
+   "lat": 40.761405,
+   "lon": -73.963992,
+   "address": "1143 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Aldo Sohn Wine Bar",
+   "lat": 40.762047,
+   "lon": -73.981225,
+   "address": "151 West 52nd Street",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Cork & Bottle Wine & Spirit",
+   "lat": 40.762317,
+   "lon": -73.959751,
+   "address": "1158 1st Avenue",
+   "website": "http://corkandbottlenyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine&Liquor",
+   "lat": 40.762464,
+   "lon": -73.985747,
+   "address": "840 8th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Sherry Lehmann Wine & Spirits",
+   "lat": 40.762912,
+   "lon": -73.969445,
+   "address": "505 Park Avenue",
+   "website": "https://www.sherry-lehmann.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & liquor shop",
+   "lat": 40.763538,
+   "lon": -73.982981,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Embassy Wines & Spirits",
+   "lat": 40.763915,
+   "lon": -73.967126,
+   "address": "796 Lexington Avenue",
+   "website": "https://embassywinesandspirits.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Adriatic Wine & Liquor",
+   "lat": 40.764081,
+   "lon": -73.992016,
+   "address": "714 10th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & liquor shop",
+   "lat": 40.764133,
+   "lon": -73.964474,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Central Perk Wine & Spirits",
+   "lat": 40.765015,
+   "lon": -73.976444,
+   "address": "1420 6th Avenue",
+   "website": "https://centralperkwinenyc.com/",
+   "kind": "wine"
+  },
+  {
+   "name": "Westerly Liquor",
+   "lat": 40.765282,
+   "lon": -73.984161,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "58 Wine and Liquor",
+   "lat": 40.765294,
+   "lon": -73.97769,
+   "address": "120 West 58th Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Oak & Steel",
+   "lat": 40.765513,
+   "lon": -73.979581,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Ardesia Wine Bar",
+   "lat": 40.766094,
+   "lon": -73.991802,
+   "address": "510 West 52nd Street",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Dr. Wine",
+   "lat": 40.76616,
+   "lon": -73.957506,
+   "address": "1287 1st Avenue",
+   "website": "https://drwine.business.site/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "East River Wine & Liquors",
+   "lat": 40.767288,
+   "lon": -73.953175,
+   "address": "1366 York Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Whiskey & Wine Off 69",
+   "lat": 40.767298,
+   "lon": -73.95973,
+   "address": "1321 2nd Avenue",
+   "website": "https://whiskeyandwineoff69.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Columbus Circle Wines",
+   "lat": 40.767451,
+   "lon": -73.981444,
+   "address": "1802 Broadway",
+   "website": "https://www.columbuscirclewines.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Garnet Wines & Liquors",
+   "lat": 40.768048,
+   "lon": -73.963733,
+   "address": "929 Lexington Avenue",
+   "website": "https://www.garnetwine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "In Vino Veritas",
+   "lat": 40.769115,
+   "lon": -73.955305,
+   "address": "1375 1st Avenue",
+   "website": "https://www.invinoveritas.nyc/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Abbey Road Wines & Spirits",
+   "lat": 40.769416,
+   "lon": -73.988571,
+   "address": "877 10th Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Big Apple Wine & Spirits",
+   "lat": 40.769662,
+   "lon": -73.957415,
+   "address": "1408 2nd Avenue",
+   "website": "https://bigappleliquors.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "76 Liquors",
+   "lat": 40.770932,
+   "lon": -73.953946,
+   "address": "1473 1st Avenue",
+   "website": "https://www.76liquors.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine at 79",
+   "lat": 40.771087,
+   "lon": -73.950433,
+   "address": "1490 York Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Barrel to Bottles",
+   "lat": 40.771398,
+   "lon": -73.956242,
+   "address": "1456 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Beer Depot",
+   "lat": 40.771481,
+   "lon": -73.956177,
+   "address": "1458 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "First Ave Liquors",
+   "lat": 40.771873,
+   "lon": -73.952803,
+   "address": null,
+   "website": "https://firstaveliquors.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "McCabes Wine & Spirits",
+   "lat": 40.772988,
+   "lon": -73.957992,
+   "address": "1349 3rd Avenue",
+   "website": "https://www.mccabewine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Somm Cellars",
+   "lat": 40.773,
+   "lon": -73.992884,
+   "address": "8 Riverside Boulevard",
+   "website": "https://sommcellarswine.com",
+   "kind": "wine"
+  },
+  {
+   "name": "West End Wine & Spirits",
+   "lat": 40.773056,
+   "lon": -73.989655,
+   "address": "33 West End Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Emporium ",
+   "lat": 40.774311,
+   "lon": -73.954585,
+   "address": "2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Story",
+   "lat": 40.774666,
+   "lon": -73.951238,
+   "address": "1585 1st Avenue",
+   "website": "https://winestorynyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "67 Wine & Spirits",
+   "lat": 40.774673,
+   "lon": -73.980569,
+   "address": "179 Columbus Avenue",
+   "website": "https://67wine.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Pinnacle Wine & Spirits",
+   "lat": 40.774865,
+   "lon": -73.987825,
+   "address": "110 West End Avenue",
+   "website": "https://pinnaclewinenyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Eli's List",
+   "lat": 40.775114,
+   "lon": -73.956447,
+   "address": "1415 3rd Avenue",
+   "website": "https://elislist.com/",
+   "kind": "wine"
+  },
+  {
+   "name": "Le French Wine Shop",
+   "lat": 40.775523,
+   "lon": -73.983612,
+   "address": "161 Amsterdam Avenue",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Crown Wines & Liquors",
+   "lat": 40.77559,
+   "lon": -73.953645,
+   "address": "1587 2nd Avenue",
+   "website": "https://crownwinesnyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Central Wine & Liquor",
+   "lat": 40.776268,
+   "lon": -73.979251,
+   "address": "227 Columbus Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Yorkshire Wines & Spirits",
+   "lat": 40.776275,
+   "lon": -73.949517,
+   "address": "1646 1st Avenue",
+   "website": "https://www.yorkshirewines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Central Liquors",
+   "lat": 40.776299,
+   "lon": -73.979343,
+   "address": "227 Columbus Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Bottle and Soul",
+   "lat": 40.776499,
+   "lon": -73.957946,
+   "address": "1200 Lexington Avenue",
+   "website": "https://bottleandsoul.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Park East Wines & Spirits",
+   "lat": 40.776775,
+   "lon": -73.946739,
+   "address": "1657 York Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Vintage Grape",
+   "lat": 40.777129,
+   "lon": -73.95496,
+   "address": "1479 Lexington Avenue",
+   "website": "https://vintagegrapewines.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Ehrlich Wines & Spirits",
+   "lat": 40.777279,
+   "lon": -73.982833,
+   "address": "222 Amsterdam Avenue",
+   "website": "https://elrichwinesnyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Renaissance",
+   "lat": 40.777362,
+   "lon": -73.988189,
+   "address": "161 Freedom Place",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Bin 70 Wine",
+   "lat": 40.777809,
+   "lon": -73.985649,
+   "address": "200 West End Avenue",
+   "website": "https://bin70wineny.com",
+   "kind": "wine"
+  },
+  {
+   "name": "Acker, Merrill and Condit",
+   "lat": 40.777886,
+   "lon": -73.980353,
+   "address": null,
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Acker Merrall & Condit",
+   "lat": 40.778149,
+   "lon": -73.980978,
+   "address": "160 West 72nd Street",
+   "website": "https://www.ackerwines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Imperial Wines & Liquors",
+   "lat": 40.778545,
+   "lon": -73.948374,
+   "address": "1705 1st Avenue",
+   "website": "https://imperial-wines.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "World of Wines",
+   "lat": 40.778587,
+   "lon": -73.956442,
+   "address": "1252 Lexington Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Amsterdam Wine Co.",
+   "lat": 40.778993,
+   "lon": -73.981115,
+   "address": "271 Amsterdam Avenue",
+   "website": "https://amsterdamwine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Corks on Columbus",
+   "lat": 40.77911,
+   "lon": -73.977318,
+   "address": "313 Columbus Avenue",
+   "website": "https://www.corksoncolumbus.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "East End Wine and Liquors",
+   "lat": 40.779585,
+   "lon": -73.950727,
+   "address": "1709 2nd Avenue",
+   "website": "https://eastendwineandliquors.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Eastside Cellars",
+   "lat": 40.779667,
+   "lon": -73.947571,
+   "address": "1743 1st Avenue",
+   "website": "https://eastsidecellars.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Pour",
+   "lat": 40.780585,
+   "lon": -73.979938,
+   "address": "321 Amsterdam Avenue",
+   "website": "https://www.pourwines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Mister Wright Fine Wines & Spirits",
+   "lat": 40.780913,
+   "lon": -73.952129,
+   "address": "1593 3rd Avenue",
+   "website": "https://www.misterwrightfinewines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Vintage on 2nd",
+   "lat": 40.781197,
+   "lon": -73.949094,
+   "address": "1752 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Uptown Wine Shop",
+   "lat": 40.782158,
+   "lon": -73.953474,
+   "address": "1361 Lexington Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine Castle",
+   "lat": 40.783035,
+   "lon": -73.951135,
+   "address": "1650 3rd Avenue",
+   "website": "https://www.winecastle.biz",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Normandie Wines",
+   "lat": 40.783328,
+   "lon": -73.947507,
+   "address": "1834 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Rose Wine & Liquor",
+   "lat": 40.783466,
+   "lon": -73.974137,
+   "address": "479 Columbus Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "79th Street Wine & Spirits",
+   "lat": 40.783526,
+   "lon": -73.979665,
+   "address": "230 West 79th Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "West Coast Wines & Liquor, Inc.",
+   "lat": 40.78446,
+   "lon": -73.952146,
+   "address": "1440 Lexington Avenue",
+   "website": "https://www.westcoastwinesandliquor.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "West Side Wines",
+   "lat": 40.784564,
+   "lon": -73.973352,
+   "address": "481 Columbus Avenue",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Best Bottles",
+   "lat": 40.784652,
+   "lon": -73.979049,
+   "address": "2246 Broadway",
+   "website": "https://www.bestbottlesnyc.com",
+   "kind": "wine"
+  },
+  {
+   "name": "K&D Wines & Spirits",
+   "lat": 40.785748,
+   "lon": -73.955025,
+   "address": "1343 Madison Avenue",
+   "website": "https://www.kdwine.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Vinyl Wine",
+   "lat": 40.786067,
+   "lon": -73.950624,
+   "address": "1491 Lexington Avenue",
+   "website": "https://www.vinylwineshop.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "86th Corner Wine & Liquor",
+   "lat": 40.786418,
+   "lon": -73.972483,
+   "address": "536 Columbus Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Mitchell's Wines & Liquors",
+   "lat": 40.787717,
+   "lon": -73.975551,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Rivera Liquor Store",
+   "lat": 40.788673,
+   "lon": -73.940977,
+   "address": "2025 1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "NYC Wine & Spirits",
+   "lat": 40.789167,
+   "lon": -73.976133,
+   "address": "2381 Broadway",
+   "website": "https://nycwineandspirits.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Roman's Wines & Spirits, Inc.",
+   "lat": 40.78969,
+   "lon": -73.946465,
+   "address": "176 East 103rd Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Mercedez Liquor Store",
+   "lat": 40.790771,
+   "lon": -73.949056,
+   "address": "102 East 103rd Street",
+   "website": "https://www.facebook.com/mercedesliquorstore",
+   "kind": "alcohol"
+  },
+  {
+   "name": "New Westlane Wines & Liquors",
+   "lat": 40.79107,
+   "lon": -73.968511,
+   "address": "689 Columbus Avenue",
+   "website": "https://www.newwestlanewines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "The Wine Place",
+   "lat": 40.791122,
+   "lon": -73.974714,
+   "address": "2447 Broadway",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Wine & Liquor",
+   "lat": 40.791122,
+   "lon": -73.942304,
+   "address": "2073 2nd Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Beck’s",
+   "lat": 40.791127,
+   "lon": -73.939195,
+   "address": "2105 1st Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Columbus Wine & Spirits",
+   "lat": 40.7927,
+   "lon": -73.967948,
+   "address": "730 Columbus Avenue",
+   "website": "https://www.columbuswines.com/",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Roma Wine & Liquors",
+   "lat": 40.793731,
+   "lon": -73.970838,
+   "address": "726 Amsterdam Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Lexington Wine & Liquor",
+   "lat": 40.794026,
+   "lon": -73.94479,
+   "address": "1755 Lexington Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Luna Liquors",
+   "lat": 40.794407,
+   "lon": -73.943203,
+   "address": "175 East 110th Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Luna",
+   "lat": 40.794503,
+   "lon": -73.944016,
+   "address": "158 East 110th Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Whole Foods Wine Store",
+   "lat": 40.794652,
+   "lon": -73.966573,
+   "address": "808 Columbus Avenue",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "East River Wines & Spirits",
+   "lat": 40.795123,
+   "lon": -73.93285,
+   "address": null,
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Cork & Barrel",
+   "lat": 40.796305,
+   "lon": -73.970251,
+   "address": "2616 Broadway",
+   "website": "https://corkandbarrelnyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "100 St Wine & Liquor",
+   "lat": 40.797489,
+   "lon": -73.969391,
+   "address": "2648 Broadway",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Grape Collective",
+   "lat": 40.798496,
+   "lon": -73.969317,
+   "address": "2675 Broadway",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "Adel Wines & Liquors",
+   "lat": 40.798709,
+   "lon": -73.963022,
+   "address": "925 Columbus Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Mac Wine & Spirits",
+   "lat": 40.799224,
+   "lon": -73.952064,
+   "address": "25 Malcolm X Boulevard",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Christina’s",
+   "lat": 40.799284,
+   "lon": -73.943588,
+   "address": "84 East 116th Street",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Riverside Wine & Liquor",
+   "lat": 40.800073,
+   "lon": -73.967784,
+   "address": "2728 Broadway",
+   "website": "https://riversideliquorsny.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "Broadway Cellar",
+   "lat": 40.800671,
+   "lon": -73.967681,
+   "address": "2746 Broadway",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Manhattan Valley Wines & Spirits",
+   "lat": 40.800858,
+   "lon": -73.961936,
+   "address": "984 Columbus Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "107 Wine & Spirits",
+   "lat": 40.800977,
+   "lon": -73.965547,
+   "address": "948 Amsterdam Avenue",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Cathedral Wine & Liquor",
+   "lat": 40.801215,
+   "lon": -73.957962,
+   "address": "301 Cathederal Parkway",
+   "website": null,
+   "kind": "alcohol"
+  },
+  {
+   "name": "Martin Brothers Wine & Spirits",
+   "lat": 40.802528,
+   "lon": -73.968242,
+   "address": "2781 Broadway",
+   "website": null,
+   "kind": "wine"
+  },
+  {
+   "name": "The Winery",
+   "lat": 40.80439,
+   "lon": -73.954836,
+   "address": "257 West 116th Street",
+   "website": "https://www.thewinerynyc.com",
+   "kind": "alcohol"
+  },
+  {
+   "name": "International Wine & Spirits",
+   "lat": 40.80638,
+   "lon": -73.965429,
+   "address": "2903 Broadway",
+   "website": "https://internationalwinesnyc.com/",
+   "kind": "alcohol"
+  }
+ ]
+}

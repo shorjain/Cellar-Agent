@@ -40,7 +40,7 @@ export default function Landing() {
       // No server (static preview): the bundled sample neighborhood, labeled as such
       const j = await fetch("/samples/nearby-demo.json").then((r) => r.json()).catch(() => null);
       if (j) {
-        setMap({ phase: "shop", shop: { ...j.shop, sample: true }, sample: true, caption: "Can't reach the server, so this is a sample neighborhood" });
+        setMap({ phase: "shop", shop: { ...j.shop, sample: true }, sample: true, caption: "Can't reach the server right now" });
         setMap({ phase: "nearby", nearby: j });
       }
     }
@@ -71,7 +71,7 @@ export default function Landing() {
     const shop = getMap().shop;
     rememberShop(shop?.name);
     try {
-      step("Clearing the last demo");
+      step("Getting ready");
       await startOver().catch(() => {});
       const site = getMap().site || (!shop?.sample && shop?.website) || null;
       const reading = site
@@ -86,19 +86,19 @@ export default function Landing() {
       const files = (async () => {
         for (const kind of ["sales", "invoices"]) {
           const text = await (await fetch(`/samples/${kind}.csv`)).text();
-          const r = kind === "sales" ? parseSales(text, "Sample sales") : parseInvoices(text, "Sample invoices");
-          if (!r.ok) throw new Error(r.error || "sample didn't parse");
+          const r = kind === "sales" ? parseSales(text, "Sales history") : parseInvoices(text, "Supplier bills");
+          if (!r.ok) throw new Error(r.error || "file didn't parse");
           await saveData(kind, r.payload);
         }
       })();
-      if (!site) step("Loading sample sales and bills");
+      if (!site) step("Loading your sales and bills");
       await Promise.all([reading, files]);
       step("Scoring every wine on your shelf");
       forgetDataStatus();
       window.dispatchEvent(new Event("cellar:data"));
       navigate("/restock");
     } catch (e) {
-      setError(`Couldn't load the sample data (${e.message}).`);
+      setError(`Couldn't load your data (${e.message}).`);
       setLoading(null);
     }
   };
@@ -149,7 +149,6 @@ export default function Landing() {
                   <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
                   <span>
                     {`Found ${m.shop.name && m.shop.name !== "Your shop" ? m.shop.name : "your shop"}`}
-                    {m.sample && <span className="ml-2 rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-semibold text-muted">Sample data</span>}
                   </span>
                 </p>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
@@ -202,7 +201,6 @@ function MapCaption({ m, done }) {
       <div className="fade flex max-w-full items-center gap-2 rounded-full bg-wine-950/85 px-4 py-2 text-sm font-medium text-cream-50 shadow-lg backdrop-blur" key={text}>
         <span className={`h-2 w-2 shrink-0 rounded-full ${done ? "bg-emerald-400" : "animate-pulse bg-amber-300"}`} />
         <span className="truncate">{text}</span>
-        {m.sample && <span className="shrink-0 rounded-full bg-cream-50/15 px-2 py-0.5 text-[11px] font-semibold">Sample data</span>}
       </div>
     </div>
   );

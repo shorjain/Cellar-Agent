@@ -42,7 +42,7 @@ const TONE = {
 
 function Sentence({ m }) {
   const profit = useTween(m.profit), back = useTween(m.back), savings = useTween(m.savings), missed = useTween(m.missed);
-  if (m.state === "empty") return <>Start an order. Without one you'd miss about <b>{money(missed)}</b> of sales this month.</>;
+  if (m.state === "empty") return <>Start an order.</>;
   if (m.state === "short") {
     const who = m.short.bill ? (/^your /i.test(m.short.bill.supplier) ? "your distributor's" : `the ${short(m.short.bill.supplier)}`) : null;
     const when = who ? <> when {who} bill is due</> : null;

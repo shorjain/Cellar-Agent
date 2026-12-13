@@ -2,10 +2,11 @@
 // Input: a website, a Google Maps link (incl. maps.app.goo.gl short links) or a street address.
 // locateShop(input, send) streams: "step" {text} -> "shop" {...} -> "nearby" {...}.
 import insights from "../../data/competitor_insights.json" with { type: "json" };
+import { nearbyFromFile, byWebsite } from "../../shared/manhattan-shops.js";
 
 export const RADIUS_MI = 0.5;
 const UA = "CellarAgent/0.1 (+https://cellar-agent.netlify.app)";
-const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://z.overpass-api.de/api/interpreter"];
+const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://z.overpass-api.de/api/interpreter"];
 // Demo fallback (the sample shop in data/settings.json): used only when the lookups can't run, and labeled sample.
 const DEMO = { name: "Your shop (Sample data)", lat: 40.7308, lon: -73.9973, address: "Greenwich Village, New York" };
 
@@ -181,6 +182,8 @@ const overpassNearby = (lat, lon, radiusMi) =>
 
 /** A wine shop in NYC whose OpenStreetMap entry lists this website (for sites that block plain fetches). */
 async function byWebsiteTag(host) {
+  const known = byWebsite(host); // Manhattan shops are already on file
+  if (known) return { lat: known.lat, lon: known.lon, name: known.name, address: known.address };
   const re = host.replace(/^www\./, "").replace(/[.*+?^${}()|[\]\\]/g, "\\\\$&");
   const els = await overpass(`[out:json][timeout:15];nwr["shop"~"^(wine|alcohol)$"]["website"~"${re}",i](40.49,-74.26,40.92,-73.70);out center tags 1;`, 15000);
   const e = els[0];
@@ -202,8 +205,9 @@ function insightFor(name) {
 }
 
 export async function nearbyShops(shop, radiusMi = RADIUS_MI) {
-  const els = await overpassNearby(shop.lat, shop.lon, radiusMi);
-  const all = els.map((e) => {
+  // Manhattan below 120th St comes from the file (data/manhattan_wine_shops.json): instant, no Overpass wait.
+  const onFile = nearbyFromFile(shop, radiusMi);
+  const all = onFile ? onFile.map(({ dist_mi, ...s }) => s) : (await overpassNearby(shop.lat, shop.lon, radiusMi)).map((e) => {
     const t = e.tags || {};
     const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
     const address = [t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" ") || null;

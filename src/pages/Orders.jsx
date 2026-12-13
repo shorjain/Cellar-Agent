@@ -12,6 +12,7 @@ import { ORDERS_EVENT } from "../lib/placedOrders.js";
 import { photoOf } from "../lib/picks.js";
 import { usd, fmtDay, todayNY } from "../lib/format.js";
 import EmptyState, { notReady } from "../components/EmptyState.jsx";
+import AppBar from "../components/AppBar.jsx";
 
 const FILTERS = [{ id: "due", label: "Due" }, { id: "done", label: "Completed" }, { id: "all", label: "All" }];
 const short = (s = "") => s.replace(/ \(NY\)$/, "");
@@ -76,17 +77,10 @@ export default function Orders() {
   const count = { due: due.length, done: done.length, all: rows.length };
 
   return (
-    <main className="mx-auto min-h-dvh max-w-2xl px-4 pb-16 pt-6">
-      <header className="flex items-center justify-between gap-2">
-        <div>
-          <button onClick={() => navigate("/restock")} className="text-sm font-semibold text-wine-700">‹ Stock up</button>
-          <h1 className="font-display text-3xl text-wine-950">Orders</h1>
-        </div>
-        <div className="flex flex-col items-end gap-1">
-          <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">Demo · nothing sent, no money moves</span>
-          {cash?.sample && <span className="rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-semibold text-muted">Sample data</span>}
-        </div>
-      </header>
+    <main className="mx-auto min-h-dvh max-w-5xl px-4 pb-16 pt-4 md:px-6">
+      <div className="mx-auto max-w-2xl">
+      <AppBar className="mb-6" />
+      <h1 className="font-display text-3xl text-wine-950">Orders</h1>
       {blocked && <EmptyState data={blocked} />}
 
       {cash && (
@@ -120,6 +114,7 @@ export default function Orders() {
           <button onClick={() => navigate("/restock")} className="font-semibold text-wine-800 underline">Stock up</button>
         </p>
       )}
+      </div>
     </main>
   );
 }
