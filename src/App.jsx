@@ -6,6 +6,7 @@ import Pay from "./pages/Pay.jsx";
 import Agent from "./pages/Agent.jsx";
 import Ask from "./pages/Ask.jsx";
 import Debug from "./pages/Debug.jsx";
+import Data from "./pages/Data.jsx";
 import TabBar from "./components/TabBar.jsx";
 
 export function navigate(to) {
@@ -21,6 +22,7 @@ export default function App() {
     return () => window.removeEventListener("popstate", on);
   }, []);
   if (path.startsWith("/debug")) return <Debug />;
+  if (path.startsWith("/your-data")) return <><Data /><TabBar path={path} /></>;
   return (
     <>
       {path.startsWith("/cash") ? <Cash /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent /> : path.startsWith("/feed") ? <Feed /> : <Ask />}

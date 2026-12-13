@@ -9,5 +9,5 @@ export default async (req) => {
   const today = new URL(req.url).searchParams.get("today") || undefined;
   const b = await brain({ today });
   const { days, rain_effect, trend_vs_last_year, history_through } = b.forecast;
-  return json({ sample: true, generated_at: new Date().toISOString(), today: b.today, days, rain_effect, trend_vs_last_year, history_through, data_sources: dataSources(b) });
+  return json({ sample: b.data.sample, generated_at: new Date().toISOString(), today: b.today, days, rain_effect, trend_vs_last_year, history_through, data_sources: dataSources(b) });
 };

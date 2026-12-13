@@ -1,5 +1,6 @@
-// Wires the brain to the data in /data. Used by the forecast / suggest-order / cash Netlify functions and by
-// shared/agent-tools.js (chatbot). Results are memoized for 5 minutes per (today, options).
+// Wires the brain to the data. The owner's imported invoices and sales (shared/owner-data.js) win; anything not
+// imported falls back to the sample in /data. Used by the forecast / suggest-order / cash functions and by
+// shared/agent-tools.js (chat). Results are memoized for 5 minutes per (today, options, data version).
 import salesDaily from "../../data/sales_daily.json" with { type: "json" };
 import weatherHist from "../../data/weather_history.json" with { type: "json" };
 import skuVelocity from "../../data/sku_velocity.json" with { type: "json" };
@@ -15,6 +16,7 @@ import { buildForecast, lastYearWindow } from "./forecast.js";
 import { projectCash, orderInvoices } from "./cash.js";
 import { suggestOrder } from "./order.js";
 import { buildCards } from "./cards.js";
+import { getOwnerData, dataVersion } from "../owner-data.js";
 
 export const DATA = { salesDaily, weatherHist, skuVelocity, catalog, supplierPrices, invoicesFile, trendSignals, competitor, settingsFile };
 const HORIZON = 28, EXTENDED = 45;
@@ -38,18 +40,20 @@ export async function brain(opts = {}) {
   const today = opts.today || todayNY();
   const nowMin = opts.nowMin ?? nowMinutesNY();
   if (opts.coverage_days) store.order = { ...store.order, coverage_days: Number(opts.coverage_days) };
-  const key = JSON.stringify({ today, h: Math.floor(nowMin / 60), o: opts });
+  const owner = opts.sampleOnly ? {} : await getOwnerData();
+  const key = JSON.stringify({ today, h: Math.floor(nowMin / 60), o: opts, d: dataVersion(owner) });
   const hit = memo.get(key);
   if (hit && Date.now() - hit.at < 300000) return hit.v;
 
+  const data = activeData(owner);
   let weatherForecast = new Map(), weatherSource = "climatology (Open-Meteo unavailable)";
   if (!opts.offline) {
     try { weatherForecast = await fetchWeatherForecast({ lat: store.lat, lon: store.lon }); weatherSource = "Open-Meteo forecast (16 days) + climatology"; } catch { /* climatology only */ }
   }
-  const fc = buildForecast({ daily: salesDaily.days, weatherHistory: weatherHist.days, weatherForecast, signals: trendSignals, today, days: EXTENDED });
+  const fc = buildForecast({ daily: data.daily, weatherHistory: weatherHist.days, weatherForecast, signals: trendSignals, today, days: EXTENDED });
 
   // invoices that came due before today are assumed paid on time (the agent pays on due dates)
-  const invoices = [...invoicesFile, ...(opts.extraInvoices || [])].map((i) => (i.status === "scheduled" || i.status === "approved") && i.due_on < today ? { ...i, status: "paid" } : i);
+  const invoices = [...data.invoices, ...(opts.extraInvoices || [])].map((i) => (i.status === "scheduled" || i.status === "approved") && i.due_on < today ? { ...i, status: "paid" } : i);
   const startingCash = opts.startingCash ?? store.starting_cash;
   const base = { today, startingCash, forecastDays: fc.days, invoices, store };
   // invoices already on the books reach past 4 weeks: find the low over 45 days, and show at least 4 weeks
@@ -61,8 +65,8 @@ export async function brain(opts = {}) {
 
   const products = catalog.filter((p) => !(opts.exclude_skus || []).includes(p.sku));
   const order = suggestOrder({
-    today, nowMin, forecastDays: fc.days, products, skuVelocity: skuVelocity.skus, supplierPrices, signals: trendSignals, store,
-    lyRevenue: (n) => lastYearWindow(salesDaily.days, addDays(today, 1), n),
+    today, nowMin, forecastDays: fc.days, products, skuVelocity: data.skus, supplierPrices, signals: trendSignals, store,
+    lyRevenue: (n) => lastYearWindow(data.daily, addDays(today, 1), n),
     cashCheck: (lines) => {
       const arrivals = Object.fromEntries(lines.map((l) => [l.supplier, l.arrives]));
       const extra = orderInvoices(lines, arrivals, store.payment_terms_days);
@@ -73,15 +77,27 @@ export async function brain(opts = {}) {
   });
   const now = new Date().toISOString();
   const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash, order, invoices, signals: trendSignals, competitor, store });
-  const v = { today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash };
+  const v = { today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });
   return v;
 }
 
-/** What the store's sample/live status is, for labels in the UI. */
+/** Owner's imported data where present, the sample otherwise. */
+export function activeData(owner = {}) {
+  const sales = owner.sales, inv = owner.invoices;
+  return {
+    daily: sales?.daily || salesDaily.days,
+    skus: sales?.skus || skuVelocity.skus,
+    invoices: inv?.list || invoicesFile,
+    from: { sales: sales ? { file_name: sales.file_name, imported_at: sales.imported_at } : null, invoices: inv ? { file_name: inv.file_name, imported_at: inv.imported_at } : null },
+    sample: !sales || !inv,
+  };
+}
+
+/** Where each number comes from, for labels in the UI. */
 export const dataSources = (b) => ({
-  sales_history: salesDaily.sample ? "Sample data" : "store POS export",
-  invoices: "Sample data",
+  sales_history: b.data.from.sales ? `your file: ${b.data.from.sales.file_name}` : "Sample data",
+  invoices: b.data.from.invoices ? `your file: ${b.data.from.invoices.file_name}` : "Sample data",
   starting_balance: settingsFile.sample && !process.env.STARTING_CASH_USD ? "Sample data" : "owner",
   weather: b.weatherSource,
   supplier_prices: supplierPrices.some((p) => p.price_basis === "est_from_nyc_retail") ? "estimated from NYC market prices (String)" : "Sample data",

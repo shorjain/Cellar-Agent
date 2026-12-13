@@ -15,7 +15,7 @@
 //   }
 // Notes: claude-sonnet-5-5 rejects forced tool_choice ("any"/"tool"): leave tool_choice unset (auto).
 // Check msg.stop_reason === "refusal" before reading content. Every tool is read-only: nothing is ordered or paid from chat.
-import { brain, DATA } from "./brain/index.js";
+import { brain, DATA, dataSources } from "./brain/index.js";
 import { projectCash, orderInvoices } from "./brain/cash.js";
 import { arrivalDate } from "./brain/order.js";
 import { addDays, fmtDay, r2, sum, usd } from "./brain/util.js";
@@ -26,7 +26,7 @@ You track two things: the sales the store receives and the money it owes supplie
 Key rule: New York's State Liquor Authority requires every distributor invoice to be paid within 30 days of delivery. A store that misses one is published on the delinquent list and can only buy cash-on-delivery, so protecting cash for invoice due dates comes first.
 Rainy days cut walk-in sales roughly in half; online orders go up a little.
 You can explain and run what-ifs, but you cannot place orders or pay bills from chat: the owner approves those as cards in the feed. Payments are mocked in this demo.
-Sales history, invoices and the bank balance are sample data; supplier prices are estimated from NYC market prices; competitor and trend data were scraped from the web. Say so if the owner asks where a number comes from.
+Sales and invoices are either the owner's imported files or sample data: get_cash_projection returns data_sources, so say "sample data" when that's what it is. Supplier prices are estimated from NYC market prices; competitor and trend data were scraped from the web. Say so if the owner asks where a number comes from.
 Be brief and concrete: lead with the answer, use dollar amounts and dates (e.g. "Thu, Dec 17"), and keep replies to a few short sentences or a small list.`;
 
 const obj = (properties, required = []) => ({ type: "object", properties, required, additionalProperties: false });
@@ -118,6 +118,7 @@ const handlers = {
       today: b.today, starting_balance: b.startingCash, cushion: b.store.cushion_usd,
       low_point_28d: b.cash.low_point, low_point_45d: b.cash.low_point_45,
       days: b.cash.days.slice(0, days + 1).map((d) => ({ date: d.date, in: d.inflow, out: Math.round(d.outflow), balance: Math.round(d.balance), invoices_due: d.invoices_due.length })),
+      data_sources: dataSources(b),
       note: "in = sales received (after card fees), out = supplier invoices paid on their due date (delivery + 30 days). Rent, payroll and taxes are not tracked. Sample data.",
     };
   },
@@ -173,7 +174,8 @@ const handlers = {
 
   async lookup_product({ query, limit = 5 } = {}) {
     const q = fold(query).split(/\s+/).filter(Boolean);
-    const vel = new Map(DATA.skuVelocity.skus.map((s) => [s.sku, s]));
+    const b = await brain();
+    const vel = new Map(b.data.skus.map((s) => [s.sku, s]));
     const hits = DATA.catalog
       .map((p) => ({ p, score: q.filter((w) => fold(`${p.sku} ${p.name} ${p.category}`).includes(w)).length }))
       .filter((x) => x.score === q.length)

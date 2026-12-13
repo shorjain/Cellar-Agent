@@ -66,12 +66,23 @@ export function buildForecast({ daily, weatherHistory, weatherForecast = new Map
   const byDate = new Map(daily.map((d) => [d.date, d]));
   const wxHist = new Map(weatherHistory.map((w) => [w.date, w]));
   const effects = learnRainEffect(daily, wxHist);
-  const lastDay = daily.at(-1).date;
+  let firstDay = daily[0].date, lastDay = daily[0].date;
+  for (const d of daily) { if (d.date < firstDay) firstDay = d.date; if (d.date > lastDay) lastDay = d.date; }
 
-  // business level now vs k years ago: trailing 56 days ending at the last history day
-  const level = (end) => sum(Array.from({ length: 56 }, (_, i) => byDate.get(addDays(end, -i))?.revenue || 0));
-  const levelNow = level(lastDay);
-  const levelRatio = Array.from({ length: YEARS_BACK + 1 }, (_, k) => (k ? levelNow / Math.max(1, level(addDays(lastDay, -364 * k))) : 1));
+  // business level now vs k years ago: the last 8 weeks vs the same weeks k years earlier, using only days
+  // that exist in both (a 13-month export still compares ~4 weeks); a year needs >= 4 weeks of overlap
+  const levelRatio = Array.from({ length: YEARS_BACK + 1 }, (_, k) => {
+    if (!k) return 1;
+    let now = 0, then = 0, n = 0;
+    for (let i = 0; i < 56; i++) {
+      const then_d = addDays(lastDay, -i - 364 * k);
+      if (then_d < firstDay) break;
+      now += byDate.get(addDays(lastDay, -i))?.revenue || 0;
+      then += byDate.get(then_d)?.revenue || 0;
+      n++;
+    }
+    return n >= 28 && then > 0 ? now / then : null;
+  });
 
   // category signals -> small revenue multiplier, weighted by each category's share of sales
   const catScore = {};
@@ -94,12 +105,26 @@ export function buildForecast({ daily, weatherHistory, weatherForecast = new Map
     for (let k = 1; k <= YEARS_BACK; k++) {
       const pd = priorDay(date, k);
       const h = byDate.get(pd);
-      if (pd > lastDay) continue;
+      if (pd > lastDay || pd < firstDay || levelRatio[k] == null) continue;
+      // a missing day inside the history is a day the store was closed (e.g. Christmas)
       if (!h) { samples.push({ k, date: pd, revenue: 0, walkin: 0, online: 0, private: 0, cat: {}, closed: true }); continue; }
       const dw = deweather(h);
       samples.push({ k, date: pd, revenue: h.revenue, walkin: dw.walkin * levelRatio[k], online: dw.online * levelRatio[k], private: (h.private || 0) * levelRatio[k], cat: h.cat || {} });
     }
-    const closed = samples.length > 0 && samples.every((s) => s.closed);
+    // short history (under a year): fall back to the same weekday over the last 4 weeks
+    let recent = false;
+    if (!samples.length) {
+      recent = true;
+      for (let back = 0, n = 0; n < 4 && back < 10; back++) {
+        const pd = addDays(lastDay, -((dow(lastDay) - dow(date) + 7) % 7) - 7 * back);
+        const h = byDate.get(pd);
+        if (!h || holidayLabel(pd)) continue;
+        const dw = deweather(h);
+        samples.push({ k: 0, date: pd, revenue: h.revenue, walkin: dw.walkin, online: dw.online, private: h.private || 0, cat: h.cat || {} });
+        n++;
+      }
+    }
+    const closed = date.slice(5) === "12-25" || (samples.length > 0 && samples.every((s) => s.closed));
     const w = weatherForecast.get(date) || climatology(date, weatherHistory);
     const wm = weatherMultipliers(w, effects);
     const baseWalk = mean(samples.map((s) => s.walkin));
@@ -121,8 +146,8 @@ export function buildForecast({ daily, weatherHistory, weatherForecast = new Map
     if (closed) why.push("Closed: NY liquor stores can't sell on Christmas Day");
     else {
       if (hol) why.push(hol);
-      why.push(`same ${hol ? "day" : "weekday"} the last ${samples.length} years: ~${usd(mean(samples.map((s) => s.walkin + s.online + s.private)))}`);
-      const trend = levelRatio[1] - 1;
+      why.push(`same ${hol ? "day" : "weekday"} ${recent ? `the last ${samples.length} weeks` : `the last ${samples.length} year${samples.length > 1 ? "s" : ""}`}: ~${usd(mean(samples.map((s) => s.walkin + s.online + s.private)))}`);
+      const trend = recent ? 0 : (levelRatio[1] ?? 1) - 1;
       if (Math.abs(trend) >= 0.05) why.push(`business ${trend > 0 ? "up" : "down"} ${Math.round(Math.abs(trend) * 100)}% vs last year`);
       if (w.source === "open-meteo" && wm.walkin <= 0.9) why.push(`rain likely (${w.precip_prob}%${w.precip_mm ? `, ${w.precip_mm} mm` : ""}): walk-ins ${Math.round((wm.walkin - 1) * 100)}%, online +${Math.round((wm.online - 1) * 100)}%`);
       else if (w.source === "climate" && wm.walkin <= 0.85) why.push(`typical rain risk for this week (${w.precip_prob}%): walk-ins ${Math.round((wm.walkin - 1) * 100)}%`);
@@ -142,10 +167,10 @@ export function buildForecast({ daily, weatherHistory, weatherForecast = new Map
       why: why.join("; "),
       holiday: hol,
       last_year: lastYear ? { date: lastYear.date, revenue: lastYear.revenue } : null,
-      factors: { history: r0(baseWalk + baseOnline + basePriv), trend: Math.round(levelRatio[1] * 100) / 100, weather_walkin: Math.round(wm.walkin * 100) / 100, signals: Math.round(sig * 100) / 100 },
+      factors: { history: r0(baseWalk + baseOnline + basePriv), trend: Math.round((levelRatio[1] ?? 1) * 100) / 100, weather_walkin: Math.round(wm.walkin * 100) / 100, signals: Math.round(sig * 100) / 100 },
     });
   }
-  return { days: out, rain_effect: effects, trend_vs_last_year: Math.round((levelRatio[1] - 1) * 1000) / 1000, history_through: lastDay };
+  return { days: out, rain_effect: effects, trend_vs_last_year: levelRatio[1] == null ? null : Math.round((levelRatio[1] - 1) * 1000) / 1000, history_through: lastDay };
 }
 
 /** Revenue of the same window last year (for scaling SKU demand). */
