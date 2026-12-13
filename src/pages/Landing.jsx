@@ -93,10 +93,10 @@ export default function Landing() {
       })();
       if (!site) step("Loading sample sales and bills");
       await Promise.all([reading, files]);
-      step("Opening your agent");
+      step("Scoring every wine on your shelf");
       forgetDataStatus();
       window.dispatchEvent(new Event("cellar:data"));
-      navigate("/home");
+      navigate("/restock");
     } catch (e) {
       setError(`Couldn't load the sample data (${e.message}).`);
       setLoading(null);

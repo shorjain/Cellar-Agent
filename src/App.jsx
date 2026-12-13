@@ -9,6 +9,7 @@ import Debug from "./pages/Debug.jsx";
 import Onboarding from "./pages/Onboarding.jsx";
 import Landing from "./pages/Landing.jsx";
 import Order from "./pages/Order.jsx";
+import Orders from "./pages/Orders.jsx";
 import { fetchDataStatus, forgetDataStatus } from "./lib/ownerData.js";
 
 export function navigate(to) {
@@ -34,11 +35,11 @@ export default function App() {
   if (path.startsWith("/debug")) return <Debug />;
   const needsSetup = status && !status.offline && (!status.sales || !status.invoices);
   if (/^\/(onboarding|upload|your-data)/.test(path)) return <Onboarding />;
-  // Everyone starts on the landing page: find your shop, then load sample data (or your own files) -> /home.
+  // Everyone starts on the landing page: find your shop, then load sample data (or your own files) -> /restock.
   // The app's screens stay behind it until both files are in.
   if (path === "/" || path.startsWith("/welcome") || needsSetup) return <Landing />;
   if (!status) return null;
   const page = path.startsWith("/cash") || path.startsWith("/balance") ? <Balance /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
-    : path.startsWith("/trends") ? <Trends /> : path.startsWith("/restock") ? <Order /> : <Ask />; // one screen: home (Ask) covers /home, /feed, /ask
+    : path.startsWith("/trends") ? <Trends /> : path.startsWith("/restock") ? <Order /> : path.startsWith("/orders") ? <Orders /> : <Ask />; // one screen: home (Ask) covers /home, /feed, /ask
   return page;
 }

@@ -1,18 +1,21 @@
-// Restock: the whole catalog as a shop. Search and sort the wines, add cases, and the meter on top shows what the
+// Stock up (route /restock): the whole catalog as a shop. Search and sort the wines, add cases, and the meter on top shows what the
 // order does: does it sell back before its bills are due (net-30), and does the balance stay above the cushion.
 // Each card carries two numbers: when the shelf runs out (time) and what the next case earns by its bill day (money).
-// All scoring is shared/brain/shop.js, re-run in the browser on every click and hover.
+// All scoring is shared/brain/shop.js, re-run in the browser on every click. The meter only moves on a click
+// (no hover preview: a ghost "one more case" under the pointer made the chart jump after every add).
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cellar } from "../lib/cellar.js";
 import { navigate } from "../App.jsx";
-import { meter, nextCase, bestOrder, runsOutIn, perWeek } from "../../shared/brain/shop.js";
+import { meter, nextCase, bestOrder, runsOutIn } from "../../shared/brain/shop.js";
 import OrderMeter, { money, day } from "../components/OrderMeter.jsx";
 import { photoOf, CAT_COLOR } from "../lib/picks.js";
+import WhyPanel from "../components/WhyPanel.jsx";
+import { usePay } from "../lib/pay.js";
+import { placeOrder, placedOrders, withPlaced, owedSummary, ORDERS_EVENT } from "../lib/placedOrders.js";
 
 const SORTS = [
-  { id: "best", label: "Best next case" },
+  { id: "best", label: "Best value" },
   { id: "soon", label: "Runs out soonest" },
-  { id: "slow", label: "Slowest" },
   { id: "trend", label: "Trending" },
   { id: "az", label: "A–Z" },
 ];
@@ -51,12 +54,14 @@ function NextValue({ v }) {
   );
 }
 
-function Card({ it, ctx, cases, onAdd, onRemove, onHover }) {
+function Card({ it, ctx, cases, onAdd, onRemove, open, onToggle }) {
   const v = nextCase(ctx, it, cases);
   const out = runsOutIn(ctx, it);
   const trend = Math.round(it.trend * 100);
-  return (
-    <div className={`group relative flex flex-col rounded-2xl bg-white p-3 shadow-sm ring-1 transition ${cases ? "ring-2 ring-wine-700" : "ring-cream-300 hover:shadow-md"}`}>
+  const ref = useRef(null);
+  useEffect(() => { if (open) ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [open]);
+  const body = (
+    <div className={`flex flex-col ${open ? "self-start sm:sticky sm:top-72" : "h-full"}`}>
       <div className="relative grid h-32 place-items-center rounded-xl bg-cream-100">
         <Bottle it={it} />
         {cases > 0 && <span className="pop absolute left-2 top-2 rounded-full bg-wine-800 px-2 py-0.5 text-[11px] font-bold text-white">{cases} cs</span>}
@@ -79,87 +84,125 @@ function Card({ it, ctx, cases, onAdd, onRemove, onHover }) {
             <button aria-label={`One less case of ${it.name}`} onClick={onRemove}
               className="press grid h-8 w-8 place-items-center rounded-full text-lg font-bold text-wine-800 ring-1 ring-cream-300 hover:bg-cream-100">−</button>
           )}
-          <button aria-label={`Add a case of ${it.name}`} onClick={onAdd} onMouseEnter={() => onHover(it.sku)} onMouseLeave={() => onHover(null)} onFocus={() => onHover(it.sku)} onBlur={() => onHover(null)}
+          <button aria-label={`Add a case of ${it.name}`} onClick={onAdd}
             className={`press grid h-8 min-w-8 place-items-center rounded-full px-2 text-lg font-bold text-white shadow-sm ${v.covered ? "bg-cream-300 text-muted hover:bg-muted hover:text-white" : "bg-wine-800 hover:bg-wine-900"}`}>+</button>
         </div>
       </div>
+      <button onClick={onToggle} aria-expanded={open}
+        className={`press mt-2 flex h-8 items-center justify-center gap-1.5 rounded-full text-[12px] font-semibold ${open ? "bg-wine-800 text-white" : "bg-cream-100 text-wine-800 hover:bg-cream-200"}`}>
+        <svg viewBox="0 0 20 20" className="h-3.5 w-3.5" aria-hidden="true"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M10 9v5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="10" cy="6.2" r="1.2" fill="currentColor" /></svg>
+        {open ? "Hide the why" : it.why?.news?.length ? "Why · math + news" : "Why · the math"}
+      </button>
+    </div>
+  );
+  return (
+    <div ref={ref} className={`group relative rounded-2xl bg-white p-3 shadow-sm ring-1 transition ${open ? "col-span-full scroll-mt-72" : ""} ${cases ? "ring-2 ring-wine-700" : open ? "ring-wine-100 shadow-md" : "ring-cream-300 hover:shadow-md"}`}>
+      {open ? (
+        <div className="grid gap-4 sm:grid-cols-[200px_minmax(0,1fr)]">
+          {body}
+          <WhyPanel ctx={ctx} it={it} cases={cases} onClose={onToggle} />
+        </div>
+      ) : body}
     </div>
   );
 }
 
-function Cart({ ctx, m, cart, setCases, onApprove, approved }) {
+function Cart({ ctx, m, setCases, onApprove, placed }) {
   const byId = useMemo(() => new Map(ctx.items.map((i) => [i.sku, i])), [ctx]);
   const lines = [...m.lines].sort((a, b) => b.total - a.total);
   return (
-    <aside className="rounded-3xl bg-white p-4 shadow-sm ring-1 ring-cream-300">
-      <div className="flex items-baseline justify-between">
+    // header and the approve button stay put; the lines scroll between them, so Approve is always on screen
+    <aside className="flex flex-col rounded-3xl bg-white p-4 shadow-sm ring-1 ring-cream-300 lg:max-h-[calc(100dvh-18rem)]">
+      <div className="flex shrink-0 items-baseline justify-between">
         <h3 className="font-display text-lg font-semibold text-ink">Your order</h3>
         <span className="text-xs font-semibold text-muted tabular-nums">{m.cases} case{m.cases === 1 ? "" : "s"}</span>
       </div>
+      {placed && !lines.length && <Placed o={placed} />}
       {!lines.length ? (
-        <p className="mt-3 rounded-2xl bg-cream-100 p-4 text-sm text-muted">Tap <b className="text-wine-800">+</b> on a wine, or start from <b>Best order</b>.</p>
+        !placed && <p className="mt-3 rounded-2xl bg-cream-100 p-4 text-sm text-muted">Tap <b className="text-wine-800">+</b> on a wine, or add the <b>agent's pick</b>.</p>
       ) : (
-        <ul className="no-scrollbar mt-3 max-h-[42vh] space-y-1.5 overflow-y-auto pr-1">
-          {lines.map((l) => {
-            const it = byId.get(l.sku);
-            const fully = l.sells_in_time >= l.units;
-            return (
-              <li key={l.sku} className="fade flex items-center gap-2 rounded-xl px-1 py-1 hover:bg-cream-100">
-                <div className="grid h-10 w-7 shrink-0 place-items-center"><Bottle it={it} className="h-10" /></div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[13px] font-semibold text-ink" title={l.name}>{l.name}</p>
-                  <p className="text-[11px] text-muted tabular-nums">
-                    {money(l.total)} · <span className={fully ? "text-emerald-700" : "text-amber-700"}>{l.sells_in_time}/{l.units} sell in time</span>
-                  </p>
-                </div>
-                <div className="flex items-center gap-1">
-                  <button aria-label="One less case" onClick={() => setCases(l.sku, l.cases - 1)} className="press grid h-7 w-7 place-items-center rounded-full text-wine-800 ring-1 ring-cream-300">−</button>
-                  <span className="w-5 text-center text-sm font-bold tabular-nums">{l.cases}</span>
-                  <button aria-label="One more case" onClick={() => setCases(l.sku, l.cases + 1)} className="press grid h-7 w-7 place-items-center rounded-full bg-wine-800 text-white">+</button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {m.invoices.length > 0 && (
-        <div className="mt-3 space-y-1 border-t border-cream-200 pt-3 text-xs text-muted tabular-nums">
-          {m.invoices.map((i) => (
-            <p key={i.id} className="flex justify-between gap-2">
-              <span className="truncate">{i.supplier.replace(/ \(NY\)$/, "")} · due {day(i.due_on)}</span><b className="text-ink">{money(i.amount)}</b>
-            </p>
-          ))}
-          <p className="flex justify-between gap-2 pt-1 text-sm font-semibold text-ink"><span>Total</span><span>{money(m.bill)}</span></p>
+        <div className="no-scrollbar mt-3 min-h-0 flex-1 overflow-y-auto pr-1">
+          <ul className="space-y-1.5">
+            {lines.map((l) => {
+              const it = byId.get(l.sku);
+              const fully = l.sells_in_time >= l.units;
+              return (
+                <li key={l.sku} className="fade flex items-center gap-2 rounded-xl px-1 py-1 hover:bg-cream-100">
+                  <div className="grid h-10 w-7 shrink-0 place-items-center"><Bottle it={it} className="h-10" /></div>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[13px] font-semibold text-ink" title={l.name}>{l.name}</p>
+                    <p className="text-[11px] text-muted tabular-nums">
+                      {money(l.total)} · <span className={fully ? "text-emerald-700" : "text-amber-700"}>{l.sells_in_time}/{l.units} sell in time</span>
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button aria-label="One less case" onClick={() => setCases(l.sku, l.cases - 1)} className="press grid h-7 w-7 place-items-center rounded-full text-wine-800 ring-1 ring-cream-300">−</button>
+                    <span className="w-5 text-center text-sm font-bold tabular-nums">{l.cases}</span>
+                    <button aria-label="One more case" onClick={() => setCases(l.sku, l.cases + 1)} className="press grid h-7 w-7 place-items-center rounded-full bg-wine-800 text-white">+</button>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="mt-3 space-y-1 border-t border-cream-200 pt-3 text-xs text-muted tabular-nums">
+            {m.invoices.map((i) => (
+              <p key={i.id} className="flex justify-between gap-2">
+                <span className="truncate">{i.supplier.replace(/ \(NY\)$/, "")} · due {day(i.due_on)}</span><b className="text-ink">{money(i.amount)}</b>
+              </p>
+            ))}
+          </div>
         </div>
       )}
-      <button onClick={onApprove} disabled={!m.cases || m.state === "short" || approved}
-        className="press mt-3 h-11 w-full rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 disabled:bg-cream-300 disabled:text-muted">
-        {approved ? "Order approved ✓" : m.state === "short" ? "Trim to cover your bills" : "Approve order"}
-      </button>
-      <p className="mt-2 text-center text-[11px] text-muted">
-        {approved ? "Demo: nothing was sent to a distributor. Payments are mocked." : "Payments are mocked in this demo."}
-      </p>
+      <div className="shrink-0">
+        {lines.length > 0 && <p className="mt-2 flex justify-between gap-2 text-sm font-semibold text-ink tabular-nums"><span>Total</span><span>{money(m.bill)}</span></p>}
+        <button onClick={onApprove} disabled={!m.cases || m.state === "short"}
+          className="press mt-3 h-11 w-full rounded-full bg-emerald-700 text-sm font-bold text-white shadow-sm hover:bg-emerald-800 disabled:bg-cream-300 disabled:text-muted">
+          {m.state === "short" ? "Trim to cover your bills" : m.cases ? `Approve & place order · ${money(m.bill)}` : "Approve order"}
+        </button>
+        <p className="mt-2 text-center text-[11px] text-muted">Demo: approving places the order here only. Nothing goes to a distributor; payments are mocked.</p>
+      </div>
     </aside>
   );
 }
 
+function Placed({ o, className = "mt-3" }) {
+  const arrives = o.lines.reduce((a, l) => (l.arrives > a ? l.arrives : a), o.lines[0]?.arrives || o.placed_on);
+  const suppliers = [...new Set(o.lines.map((l) => l.supplier.replace(/ \(NY\)$/, "")))];
+  return (
+    <div className={`pop rounded-2xl bg-emerald-50 p-3 text-emerald-950 ring-1 ring-emerald-200 ${className}`}>
+      <p className="text-sm font-bold">✓ Order placed · {o.cases} case{o.cases === 1 ? "" : "s"} · {money(o.total)}</p>
+      <p className="mt-0.5 text-[12px] leading-snug">With {suppliers.slice(0, 2).join(", ")}{suppliers.length > 2 ? ` +${suppliers.length - 2}` : ""}. Arrives by {day(arrives)}; its bills are now on your Pay list.</p>
+      <button onClick={() => navigate("/orders")} className="mt-1.5 text-[12px] font-bold text-emerald-800 underline">View in Orders →</button>
+    </div>
+  );
+}
+
 export default function Order() {
-  const [ctx, setCtx] = useState(null);
+  const [raw, setRaw] = useState(null); // the server's picture of the shop
+  const [ordersV, setOrdersV] = useState(0); // bumps when an order is placed (here or in another tab)
+  const pay = usePay();
   const [cart, setCart] = useState({});
-  const [hover, setHover] = useState(null);
   const [q, setQ] = useState("");
   const [sort, setSort] = useState("best");
   const [cat, setCat] = useState("all");
   const [shown, setShown] = useState(PAGE);
-  const [approved, setApproved] = useState(false);
-  useEffect(() => { cellar.shop().then(setCtx); }, []);
+  const [placed, setPlaced] = useState(null); // the order just placed
+  const [why, setWhy] = useState(null); // sku whose "why" panel is open
+  useEffect(() => { cellar.shop().then(setRaw); }, []);
+  useEffect(() => {
+    const on = () => setOrdersV((v) => v + 1);
+    window.addEventListener(ORDERS_EVENT, on); window.addEventListener("storage", on);
+    return () => { window.removeEventListener(ORDERS_EVENT, on); window.removeEventListener("storage", on); };
+  }, []);
+  // bills already placed or paid in this app, and wine already on order, change what the next order can do
+  const ctx = useMemo(() => (raw && raw.items ? withPlaced(raw, pay.byInvoice) : raw), [raw, pay.byInvoice, ordersV]); // eslint-disable-line react-hooks/exhaustive-deps
+  const nPlaced = useMemo(() => placedOrders().length, [ordersV]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const ready = ctx && !ctx.empty && !ctx.offline && ctx.items;
   const best = useMemo(() => (ready ? bestOrder(ctx) : {}), [ctx]);
   const bestM = useMemo(() => (ready ? meter(ctx, best) : null), [best]);
   const emptyM = useMemo(() => (ready ? meter(ctx, {}) : null), [ctx]);
   const m = useMemo(() => (ready ? meter(ctx, cart) : null), [ctx, cart]);
-  const preview = useMemo(() => (ready && hover ? meter(ctx, { ...cart, [hover]: (cart[hover] || 0) + 1 }) : null), [ctx, cart, hover]);
 
   // Sort order is frozen while the pointer is over the grid, so a card doesn't jump away mid-click;
   // it re-sorts (with the cart's new values) when the pointer leaves, or the sort/search/filter changes.
@@ -173,7 +216,6 @@ export default function Order() {
     const key = {
       best: (it) => -nextCase(ctx, it, c[it.sku] || 0).value,
       soon: (it) => runsOutIn(ctx, it) ?? 999,
-      slow: (it) => { const w = perWeek(ctx, it); return w > 0 ? -(it.stock / w) : -999; },
       trend: (it) => -it.trend,
       az: () => 0,
     }[sort];
@@ -181,7 +223,8 @@ export default function Order() {
   }, [ctx, q, sort, cat, sortTick]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => setShown(PAGE), [q, sort, cat]);
 
-  const setCases = (sku, n) => { setApproved(false); setCart((c) => { const x = { ...c }; if (n > 0) x[sku] = n; else delete x[sku]; return x; }); };
+  const setCases = (sku, n) => { setPlaced(null); setCart((c) => { const x = { ...c }; if (n > 0) x[sku] = n; else delete x[sku]; return x; }); };
+  const fillBest = () => { setPlaced(null); setCart({ ...best }); setSort("best"); setSortTick((t) => t + 1); };
   const isBest = ready && JSON.stringify(Object.entries(cart).sort()) === JSON.stringify(Object.entries(best).sort());
 
   if (!ctx) return <main className="grid min-h-dvh place-items-center text-muted">Loading your shelf…</main>;
@@ -189,33 +232,53 @@ export default function Order() {
     return (
       <main className="mx-auto grid min-h-dvh max-w-md place-items-center p-6 text-center">
         <div>
-          <p className="text-ink">{ctx.offline ? "Can't reach the shop's numbers right now." : "Add your sales and supplier invoices to restock from here."}</p>
+          <p className="text-ink">{ctx.offline ? "Can't reach the shop's numbers right now." : "Add your sales and supplier invoices to stock up from here."}</p>
           <button onClick={() => navigate(ctx.offline ? "/home" : "/onboarding")} className="press mt-4 h-10 rounded-full bg-wine-800 px-5 text-sm font-semibold text-white">{ctx.offline ? "Back home" : "Add your files"}</button>
         </div>
       </main>
     );
   }
 
-  const scale = 1.08 * Math.max(bestM.bill, bestM.back, m.bill, m.back, preview?.bill || 0, preview?.back || 0, 1);
+  const approve = () => { const o = placeOrder(m); setCart({}); setPlaced(o); setSortTick((t) => t + 1); };
+  const owed = owedSummary(ctx.invoices);
+  const room = Math.round(emptyM.low.balance - ctx.cushion);
+  const scale = 1.08 * Math.max(bestM.bill, bestM.back, m.bill, m.back, 1);
   return (
-    <main className="mx-auto min-h-dvh max-w-7xl px-3 pb-16 pt-4 md:px-6">
-      <header className="mb-3 flex items-center justify-between gap-3">
+    <main className="mx-auto min-h-dvh max-w-7xl px-3 pb-28 pt-4 md:px-6 lg:pb-16">
+      <header className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <button onClick={() => navigate("/home")} aria-label="Back home" className="press grid h-9 w-9 place-items-center rounded-full text-wine-800 ring-1 ring-cream-300 hover:bg-cream-200">←</button>
-          <div>
-            <h1 className="font-display text-2xl font-bold tracking-tight text-wine-900">Restock</h1>
-            <p className="text-xs text-muted">Bills are due 30 days after delivery. Buy what sells before then.</p>
-          </div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-wine-900">Stock up</h1>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          {/* what's already owed: it doesn't change a case's own payback, it limits how much you can buy */}
+          <button onClick={() => navigate("/pay")} title="Every open bill, paid on its due date, is already in the cash line below"
+            className="press flex items-center gap-3 rounded-full bg-white px-4 py-1.5 text-left shadow-sm ring-1 ring-cream-300 hover:bg-cream-50">
+            <span className="text-[12px] leading-tight text-muted">
+              You owe <b className="text-ink tabular-nums">{money(owed.total)}</b> on {owed.count} bill{owed.count === 1 ? "" : "s"}
+              {owed.next && <><br />next <b className="text-ink tabular-nums">{money(owed.next.amount)}</b> due {day(owed.next.due_on)}</>}
+            </span>
+            <span className="h-7 w-px bg-cream-300" />
+            <span className="text-[12px] leading-tight text-muted">
+              {room >= 0 ? <>Room to buy <b className="text-emerald-700 tabular-nums">{money(room)}</b></> : <>Short <b className="text-red-700 tabular-nums">{money(-room)}</b></>}
+              <br />{room >= 0 ? `before cash bottoms out ${day(emptyM.low.date)}` : `on ${day(emptyM.low.date)}, before buying`}
+            </span>
+            <span className="text-sm font-bold text-wine-800">Pay →</span>
+          </button>
+          <button onClick={() => navigate("/orders")} className="press relative h-10 rounded-full bg-white px-4 text-sm font-semibold text-wine-800 shadow-sm ring-1 ring-cream-300 hover:bg-cream-50">
+            Orders
+            {nPlaced > 0 && <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-wine-800 px-1 text-[10px] font-bold text-white">{nPlaced}</span>}
+          </button>
         </div>
       </header>
 
       <div className="sticky top-0 z-20 -mx-3 bg-cream-100/90 px-3 pb-3 pt-1 backdrop-blur md:-mx-6 md:px-6">
-        <OrderMeter m={m} preview={preview} scale={scale} maxMissed={emptyM.missed} sample={ctx.sample}
-          onBest={() => { setApproved(false); setCart({ ...best }); setSortTick((t) => t + 1); }} onClear={() => { setCart({}); setSortTick((t) => t + 1); }} isBest={isBest} />
+        <OrderMeter m={m} preview={null} scale={scale} maxMissed={emptyM.missed} sample={ctx.sample}
+          onBest={fillBest} onClear={() => { setCart({}); setSortTick((t) => t + 1); }} isBest={isBest} />
       </div>
 
-      <div className="mt-2 grid gap-5 lg:grid-cols-[1fr_340px]">
-        <section>
+      <div className="mt-2 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <section className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
             <label className="relative min-w-[200px] flex-1">
               <span className="sr-only">Search wines</span>
@@ -231,18 +294,23 @@ export default function Order() {
             </div>
           </div>
           <div className="no-scrollbar mt-2 flex items-center gap-1 overflow-x-auto">
+            <button onClick={fillBest} disabled={isBest || !bestM.cases} title="Fill the cart with the agent's order: every case that sells before its bill, while cash stays above your cushion"
+              className="press mr-2 h-8 shrink-0 rounded-full bg-emerald-700 px-3 text-xs font-bold text-white shadow-sm hover:bg-emerald-800 disabled:bg-emerald-100 disabled:text-emerald-900">
+              {!bestM.cases ? "Agent's pick: nothing more pays off now" : isBest ? "✓ Agent's pick in cart" : `★ Add agent's pick · ${bestM.cases} cs`}
+            </button>
             <span className="mr-1 shrink-0 text-xs font-semibold text-muted">Sort</span>
             {SORTS.map((s) => (
               <button key={s.id} onClick={() => setSort(s.id)}
                 className={`press h-8 shrink-0 rounded-full px-3 text-xs font-semibold ${sort === s.id ? "bg-wine-800 text-white" : "text-ink ring-1 ring-cream-300 hover:bg-cream-200"}`}>{s.label}</button>
             ))}
-            <span className="ml-auto shrink-0 pl-2 text-[11px] text-muted">{order.length} wines · {ctx.matched} of {ctx.total} matched to sales</span>
+            <span className="ml-auto shrink-0 pl-2 text-[11px] text-muted">{order.length} wines · {ctx.matched} of {ctx.total} matched to sales{ctx.sample ? " · Sample data" : ""}</span>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4"
+          <div className="mt-3 grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4"
             onMouseLeave={() => { if (cartAtSort.current !== cart) setSortTick((t) => t + 1); }}>
             {order.slice(0, shown).map((it) => (
-              <Card key={it.sku} it={it} ctx={ctx} cases={cart[it.sku] || 0} onHover={setHover}
+              <Card key={it.sku} it={it} ctx={ctx} cases={cart[it.sku] || 0}
+                open={why === it.sku} onToggle={() => setWhy((w) => (w === it.sku ? null : it.sku))}
                 onAdd={() => setCases(it.sku, (cart[it.sku] || 0) + 1)} onRemove={() => setCases(it.sku, (cart[it.sku] || 0) - 1)} />
             ))}
           </div>
@@ -255,9 +323,27 @@ export default function Order() {
         </section>
 
         <div className="lg:sticky lg:top-[17rem] lg:self-start">
-          <Cart ctx={ctx} m={m} cart={cart} setCases={setCases} approved={approved} onApprove={() => setApproved(true)} />
+          <Cart ctx={ctx} m={m} setCases={setCases} placed={placed} onApprove={approve} />
         </div>
       </div>
+
+      {/* phones: the cart sits below 300 wines, so approve lives in a bar at the bottom */}
+      {(m.cases > 0 || placed) && (
+        <div className="fixed inset-x-0 bottom-0 z-30 border-t border-cream-300 bg-white/95 px-3 py-2 backdrop-blur lg:hidden">
+          {m.cases > 0 ? (
+            <div className="flex items-center gap-3">
+              <div className="min-w-0 flex-1 text-[12px] leading-tight text-muted">
+                <b className="text-sm text-ink tabular-nums">{m.cases} case{m.cases === 1 ? "" : "s"} · {money(m.bill)}</b>
+                <br />{m.state === "short" ? "Cash dips under your cushion" : m.net >= 0 ? "Pays for itself before its bills" : `${money(m.savings)} from savings`}
+              </div>
+              <button onClick={approve} disabled={m.state === "short"}
+                className="press h-11 shrink-0 rounded-full bg-emerald-700 px-5 text-sm font-bold text-white disabled:bg-cream-300 disabled:text-muted">
+                {m.state === "short" ? "Trim first" : "Approve & place"}
+              </button>
+            </div>
+          ) : <Placed o={placed} className="" />}
+        </div>
+      )}
     </main>
   );
 }
