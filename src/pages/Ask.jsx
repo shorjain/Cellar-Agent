@@ -18,7 +18,6 @@ const PHOTO = "Add a supplier invoice from a photo";
 const SUGGESTIONS = [
   "What should I order for next month?",
   "Which bills are due this week?",
-  "What sold best last December?",
   PHOTO,
   "What should I put on sale?",
 ];
