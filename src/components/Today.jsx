@@ -6,8 +6,7 @@ import { usd, fmtDay } from "../lib/format.js";
 import { stagger } from "../lib/anim.js";
 
 export const GOALS = {
-  trends: { label: "Trends", verb: "Reading the market", bg: "bg-emerald-700", border: "border-emerald-700", text: "text-emerald-800", soft: "bg-emerald-50", icon: "M3 17l5-5 4 4 8-8M15 8h5v5" },
-  buy: { label: "Buy", verb: "Picking bottles", bg: "bg-wine-800", border: "border-wine-800", text: "text-wine-800", soft: "bg-wine-50", icon: "M9 3h6M10 3v4l-2 3v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V10l-2-3V3" },
+  pour: { label: "Next Pour", verb: "Reading the market", bg: "bg-wine-800", border: "border-wine-800", text: "text-wine-800", soft: "bg-wine-50", icon: "M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8" },
   afford: { label: "Bills", verb: "Checking bills", bg: "bg-sky-800", border: "border-sky-800", text: "text-sky-800", soft: "bg-sky-50", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" },
 };
 export const kk = (n) => (Math.abs(n) >= 1000 ? `$${(n / 1000).toFixed(Math.abs(n) >= 100000 ? 0 : 1).replace(/\.0$/, "")}k` : usd(n));
@@ -27,18 +26,17 @@ export function GoalTabs({ data, sel, onSel, badges = {} }) {
   const [stage, setStage] = useState(0);
   useEffect(() => {
     if (!data) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setStage(3);
-    const t = [400, 900, 1400].map((ms, i) => setTimeout(() => setStage(i + 1), ms));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setStage(2);
+    const t = [500, 1100].map((ms, i) => setTimeout(() => setStage(i + 1), ms));
     return () => t.forEach(clearTimeout);
   }, [data]);
   const v = data && {
-    trends: { big: String(moves(data.trends).length), sub: "moves to make" },
-    buy: { big: String(data.buy.items), sub: "items to restock" },
+    pour: { big: String(data.buy.items), sub: `bottles · backed by ${data.trends.length + 1} trends` },
     afford: { big: data.afford.ok ? "Covered" : "Short", sub: data.afford.ok ? "every bill on time" : "trim the order" },
   };
   return (
-    <div role="tablist" className="grid grid-cols-3 gap-2.5 md:gap-4">
-      {["trends", "buy", "afford"].map((goal, i) => {
+    <div role="tablist" className="grid grid-cols-2 gap-2.5 md:gap-4">
+      {["pour", "afford"].map((goal, i) => {
         const g = GOALS[goal], done = data && stage > i, on = sel === goal;
         return (
           <button key={goal} role="tab" aria-selected={on} onClick={() => done && onSel(goal)}

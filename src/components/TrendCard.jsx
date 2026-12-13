@@ -1,6 +1,7 @@
 // One trend: name, one big number, who says so (chips), and the sources one tap away.
 import { useState } from "react";
 import { stagger } from "../lib/anim.js";
+import SourceCard from "./SourceCard.jsx";
 
 const KIND = {
   region: { label: "Nearby", tone: "bg-wine-800 text-cream-50", icon: "M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
@@ -61,28 +62,15 @@ export function EvidenceSheet({ trend, onClose }) {
           <div>
             <h2 className="font-display text-3xl leading-tight text-wine-950">{trend.name}</h2>
             <p className="mt-1 text-lg font-semibold text-wine-800">{trend.stat} <span className="text-sm font-medium text-muted">{trend.statLabel}</span></p>
+            {trend.advice && <p className="mt-2 text-[15px] leading-snug text-ink"><b>{trend.advice.verb}.</b> {trend.advice.text}</p>}
           </div>
           <button onClick={onClose} className="h-10 w-10 shrink-0 rounded-full bg-cream-200 text-xl text-ink" aria-label="Close">×</button>
         </div>
-        <h3 className="mt-6 text-xs font-semibold uppercase tracking-wide text-muted">Evidence</h3>
+        <h3 className="mt-6 text-xs font-semibold uppercase tracking-wide text-muted">{trend.sources.length} source{trend.sources.length === 1 ? "" : "s"}</h3>
         <ol className="mt-2 space-y-3">
-          {trend.sources.map((s, i) => {
-            const body = (
-              <>
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-wine-700">{s.publisher}</div>
-                <div className="mt-0.5 font-semibold leading-snug text-ink">{s.title}</div>
-                {s.quote && <p className="mt-1.5 border-l-2 border-wine-600 pl-3 text-sm italic leading-snug text-muted">“{s.quote}”</p>}
-                {s.url && <div className="mt-1.5 truncate text-xs text-wine-700 underline">{s.url.replace(/^https?:\/\/(www\.)?/, "")}</div>}
-              </>
-            );
-            return (
-              <li key={i} className="rise" style={stagger(i)}>
-                {s.url
-                  ? <a href={s.url} target="_blank" rel="noreferrer" className="press block rounded-2xl bg-white p-4 shadow-sm">{body}</a>
-                  : <div className="rounded-2xl bg-amber-50 p-4">{body}</div>}
-              </li>
-            );
-          })}
+          {trend.sources.map((s, i) => (
+            <li key={i} className="rise" style={stagger(i)}><SourceCard source={s} /></li>
+          ))}
         </ol>
         <button onClick={() => { navigator.clipboard?.writeText(trend.sources.filter((s) => s.url).map((s) => `${s.publisher}: ${s.title} ${s.url}`).join("\n")); setCopied(true); }}
           className="mt-5 w-full rounded-xl border border-cream-300 py-3 text-sm font-semibold text-wine-800">

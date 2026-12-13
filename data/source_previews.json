@@ -1,0 +1,639 @@
+{
+ "previews": {
+  "https://nyc.flatiron-wines.com/products/altesino-brunello-di-montalcino-montosoli-2016": {
+   "url": "https://nyc.flatiron-wines.com/products/altesino-brunello-di-montalcino-montosoli-2016",
+   "title": "Altesino, Brunello di Montalcino Montosoli, 2016 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Altesino-Brunello-di-Montalcino-Montosoli-2016-Red-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1794906103&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.501Z"
+  },
+  "https://nyc.flatiron-wines.com/products/salvioni-brunello-di-montalcino-1997": {
+   "url": "https://nyc.flatiron-wines.com/products/salvioni-brunello-di-montalcino-1997",
+   "title": "Salvioni, Brunello di Montalcino, 1997 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0895.jpg?v=1796935671&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.512Z"
+  },
+  "https://nyc.flatiron-wines.com/products/valdicava-brunello-di-montalcino-2015": {
+   "url": "https://nyc.flatiron-wines.com/products/valdicava-brunello-di-montalcino-2015",
+   "title": "Valdicava, Brunello di Montalcino, 2015 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0934.jpg?v=1796938622&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.514Z"
+  },
+  "https://nyc.flatiron-wines.com/products/il-poggione-brunello-di-montalcino-riserva-2007": {
+   "url": "https://nyc.flatiron-wines.com/products/il-poggione-brunello-di-montalcino-riserva-2007",
+   "title": "Il Poggione, Brunello di Montalcino Riserva, 2007 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0979.jpg?v=1796935954&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.507Z"
+  },
+  "https://nyc.flatiron-wines.com/products/domaine-jean-louis-chave-hermitage-1999": {
+   "url": "https://nyc.flatiron-wines.com/products/domaine-jean-louis-chave-hermitage-1999",
+   "title": "Domaine Jean-Louis Chave, Hermitage, 1999 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0924.jpg?v=1796939317&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.911Z"
+  },
+  "https://nyc.flatiron-wines.com/products/guigal-cote-rotie-chateau-dampuis-1998": {
+   "url": "https://nyc.flatiron-wines.com/products/guigal-cote-rotie-chateau-dampuis-1998",
+   "title": "Guigal, Cote-Rotie Chateau d'Ampuis, 1998 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0925.jpg?v=1796939273&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.887Z"
+  },
+  "https://nyc.flatiron-wines.com/products/domaine-jean-louis-chave-hermitage-2000-copy": {
+   "url": "https://nyc.flatiron-wines.com/products/domaine-jean-louis-chave-hermitage-2000-copy",
+   "title": "Domaine Jean-Louis Chave, Hermitage, 2000 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Domaine-Jean-Louis-Chave-Hermitage-2000-Red-Wine-Flatiron-Wines-Spirits-New-York_f14e949c.jpg?v=1796979663&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.860Z"
+  },
+  "https://nyc.flatiron-wines.com/products/guigal-cote-rotie-brune-et-blonde-1999": {
+   "url": "https://nyc.flatiron-wines.com/products/guigal-cote-rotie-brune-et-blonde-1999",
+   "title": "Guigal, Cote-Rotie Brune et Blonde, 1999 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0945.jpg?v=1796937992&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:42.908Z"
+  },
+  "https://nyc.flatiron-wines.com/products/chateau-haut-bailly-pessac-leognan-2005": {
+   "url": "https://nyc.flatiron-wines.com/products/chateau-haut-bailly-pessac-leognan-2005",
+   "title": "Chateau Haut-Bailly, Pessac-Leognan, 2005 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0932.jpg?v=1796938710&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.315Z"
+  },
+  "https://nyc.flatiron-wines.com/products/chateau-leoville-barton-saint-julien-2000": {
+   "url": "https://nyc.flatiron-wines.com/products/chateau-leoville-barton-saint-julien-2000",
+   "title": "Chateau Leoville-Barton, Saint-Julien, 2000 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0969.jpg?v=1796936374&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.327Z"
+  },
+  "https://nyc.flatiron-wines.com/products/chateau-beau-sejour-becot-saint-emilion-2009": {
+   "url": "https://nyc.flatiron-wines.com/products/chateau-beau-sejour-becot-saint-emilion-2009",
+   "title": "Chateau Beau-Sejour Becot, Saint-Emilion, 2009 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Chateau-Beau-Sejour-Becot-Saint-Emilion-2009-Red-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1789722051&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.300Z"
+  },
+  "https://nyc.flatiron-wines.com/products/chateau-pape-clement-pessac-leognan-1999": {
+   "url": "https://nyc.flatiron-wines.com/products/chateau-pape-clement-pessac-leognan-1999",
+   "title": "Chateau Pape Clement, Pessac-Leognan, 1999 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Chateau-Pape-Clement-Pessac-Leognan-1999-Red-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1793696488&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.319Z"
+  },
+  "https://nyc.flatiron-wines.com/products/raveneau-chablis-1er-cru-butteaux-2023-750ml": {
+   "url": "https://nyc.flatiron-wines.com/products/raveneau-chablis-1er-cru-butteaux-2023-750ml",
+   "title": "Raveneau, Chablis 1er Cru Butteaux, 2023 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Raveneau-Chablis-1er-Cru-Butteaux-2023-White-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1773519874&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.723Z"
+  },
+  "https://nyc.flatiron-wines.com/products/billaud-simon-chablis-montee-de-tonnerre-2018-lightly-damaged-labels": {
+   "url": "https://nyc.flatiron-wines.com/products/billaud-simon-chablis-montee-de-tonnerre-2018-lightly-damaged-labels",
+   "title": "Billaud-Simon, Chablis Montee de Tonnerre, 2018 (lightly damaged label – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Billaud-Simon-Chablis-Montee-de-Tonnerre-2018-lightly-damaged-labels-White-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1796374963&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.708Z"
+  },
+  "https://nyc.flatiron-wines.com/products/j-moreau-fils-chablis-grand-cru-valmur-2015": {
+   "url": "https://nyc.flatiron-wines.com/products/j-moreau-fils-chablis-grand-cru-valmur-2015",
+   "title": "J. Moreau & Fils, Chablis Grand Cru Valmur, 2015 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0753.jpg?v=1796423992&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.729Z"
+  },
+  "https://nyc.flatiron-wines.com/products/julien-brocard-chablis-1er-cru-vaudevey-2023": {
+   "url": "https://nyc.flatiron-wines.com/products/julien-brocard-chablis-1er-cru-vaudevey-2023",
+   "title": "Julien Brocard, Chablis 1er Cru Vaudevey, 2023 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Julien-Brocard-Chablis-1er-Cru-Vaudevey-2023-White-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1789722044&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:43.726Z"
+  },
+  "https://nyc.flatiron-wines.com/products/domaine-de-vernus-morgon-grand-cras-2023": {
+   "url": "https://nyc.flatiron-wines.com/products/domaine-de-vernus-morgon-grand-cras-2023",
+   "title": "Domaine de Vernus, Morgon Grand Cras, 2023 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-5195.jpg?v=1792529951&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.120Z"
+  },
+  "https://nyc.flatiron-wines.com/products/daniel-bouland-morgon-delys-vv-1926-2023-750ml": {
+   "url": "https://nyc.flatiron-wines.com/products/daniel-bouland-morgon-delys-vv-1926-2023-750ml",
+   "title": "Daniel Bouland, Morgon Delys VV 1926, 2023 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-0435.jpg?v=1795203153&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.199Z"
+  },
+  "https://nyc.flatiron-wines.com/products/thillardon-chenas-les-vibrations-2024-750ml": {
+   "url": "https://nyc.flatiron-wines.com/products/thillardon-chenas-les-vibrations-2024-750ml",
+   "title": "Thillardon, Chenas 'Les Vibrations', 2024 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Thillardon-Chenas-Les-Vibrations-2024-Red-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1781967244&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.132Z"
+  },
+  "https://nyc.flatiron-wines.com/products/anne-sophie-dubois-fleurie-les-labourons-2023-750ml": {
+   "url": "https://nyc.flatiron-wines.com/products/anne-sophie-dubois-fleurie-les-labourons-2023-750ml",
+   "title": "Anne-Sophie Dubois, Fleurie Les Labourons, 2023 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Anne-Sophie-Dubois-Fleurie-Les-Labourons-2023-Red-Wine-Flatiron-Wines-Spirits-New-York_e358b0c3.jpg?v=1768502510&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.116Z"
+  },
+  "https://nyc.flatiron-wines.com/products/amaro-nepeta-amaro-sicilia-750ml": {
+   "url": "https://nyc.flatiron-wines.com/products/amaro-nepeta-amaro-sicilia-750ml",
+   "title": "Amaro Nepeta, Amaro Sicilia, NV – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-5668.jpg?v=1793395100&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.537Z"
+  },
+  "https://nyc.flatiron-wines.com/products/arianna-occhipinti-frappato-igt-terre-siciliane-2024-750ml": {
+   "url": "https://nyc.flatiron-wines.com/products/arianna-occhipinti-frappato-igt-terre-siciliane-2024-750ml",
+   "title": "Arianna Occhipinti, Frappato IGT Terre Siciliane, 2024 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Arianna-Occhipinti-Frappato-IGT-Terre-Siciliane-2024-Red-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1788532709&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.533Z"
+  },
+  "https://nyc.flatiron-wines.com/products/benanti-etna-bianco-contrada-rinazzo-superiore-2022": {
+   "url": "https://nyc.flatiron-wines.com/products/benanti-etna-bianco-contrada-rinazzo-superiore-2022",
+   "title": "Benanti, Etna Bianco Contrada Rinazzo Superiore, 2022 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/IMG-5966.jpg?v=1794523709&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.528Z"
+  },
+  "https://nyc.flatiron-wines.com/products/eduardo-torres-acosta-terre-siciliane-bianco-versante-nord-2025": {
+   "url": "https://nyc.flatiron-wines.com/products/eduardo-torres-acosta-terre-siciliane-bianco-versante-nord-2025",
+   "title": "Eduardo Torres Acosta, Terre Siciliane Bianco \"Versante Nord\", 2025 – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Eduardo-Torres-Acosta-Terre-Siciliane-Bianco-Versante-Nord-2025-White-Wine-Flatiron-Wines-Spirits-New-York.jpg?v=1788273649&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:44.651Z"
+  },
+  "https://chambersstwines.com/products/tremblay-cecile-2023-vosne-romanee-1er-cru-les-rouges-de-dessus": {
+   "url": "https://chambersstwines.com/products/tremblay-cecile-2023-vosne-romanee-1er-cru-les-rouges-de-dessus",
+   "title": "Tremblay, Cecile 2023 Vosne-Romanee 1er Cru Les Rouges de Dessus – Chambers Street Wines",
+   "image": null,
+   "excerpt": "Tremblay, Cecile 2023 Vosne-Romanee 1er Cru Les Rouges de Dessus Tremblay, Cecile 2023 Vosne-Romanee 1er Cru Les Rouges de Dessus",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:44.743Z"
+  },
+  "https://chambersstwines.com/products/tremblay-cecile-2023-vosne-romanee-1er-cru-beaumonts": {
+   "url": "https://chambersstwines.com/products/tremblay-cecile-2023-vosne-romanee-1er-cru-beaumonts",
+   "title": "Tremblay, Cecile 2023 Vosne-Romanee 1er Cru Beaumonts – Chambers Street Wines",
+   "image": null,
+   "excerpt": "",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:44.762Z"
+  },
+  "https://chambersstwines.com/products/roulot-202014-meursault-1er-cru-clos-des-boucheres-15l": {
+   "url": "https://chambersstwines.com/products/roulot-202014-meursault-1er-cru-clos-des-boucheres-15l",
+   "title": "Roulot 2014 Meursault 1er Cru Clos des Boucheres 1.5L – Chambers Street Wines",
+   "image": "https://chambersstwines.com/cdn/shop/files/Roulot-14-clos-des-boucheres-1-5L.jpg?v=1796051918",
+   "excerpt": "",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:44.741Z"
+  },
+  "https://chambersstwines.com/products/tremblay-cecile-2023-chambolle-musigny-1er-cru-les-feusselottes": {
+   "url": "https://chambersstwines.com/products/tremblay-cecile-2023-chambolle-musigny-1er-cru-les-feusselottes",
+   "title": "Tremblay, Cecile 2023 Chambolle-Musigny 1er Cru Les Feusselottes – Chambers Street Wines",
+   "image": null,
+   "excerpt": "Tremblay, Cecile 2023 Chambolle-Musigny 1er Cru Les Feusselottes Tremblay, Cecile 2023 Chambolle-Musigny 1er Cru Les Feusselottes",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:44.884Z"
+  },
+  "https://chambersstwines.com/products/gaja-1989-barbaresco-arrives-1126": {
+   "url": "https://chambersstwines.com/products/gaja-1989-barbaresco-arrives-1126",
+   "title": "Gaja 1989 Barbaresco – Chambers Street Wines",
+   "image": "https://chambersstwines.com/cdn/shop/files/Gaja-89-barb.jpg?v=1796942705",
+   "excerpt": "",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:44.972Z"
+  },
+  "https://chambersstwines.com/products/cappellano-normal-bottles-1935-barolo-perfect-bottle-arrives-1126": {
+   "url": "https://chambersstwines.com/products/cappellano-normal-bottles-1935-barolo-perfect-bottle-arrives-1126",
+   "title": "Cappellano 1935 Barolo – Chambers Street Wines",
+   "image": "https://chambersstwines.com/cdn/shop/files/Cappellano-35.jpg?v=1796941917",
+   "excerpt": "",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:44.994Z"
+  },
+  "https://chambersstwines.com/products/borgogno-giacomo-1937-barolo-riserva-speciale-arrives-1126": {
+   "url": "https://chambersstwines.com/products/borgogno-giacomo-1937-barolo-riserva-speciale-arrives-1126",
+   "title": "Borgogno, Giacomo 1937 Barolo Riserva Speciale – Chambers Street Wines",
+   "image": "https://chambersstwines.com/cdn/shop/files/borgogno-37-barolo-rs.jpg?v=1796680517",
+   "excerpt": "",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:44.983Z"
+  },
+  "https://chambersstwines.com/products/borgogno-giacomo-1947-barolo-riserva-speciale-arrives-1126": {
+   "url": "https://chambersstwines.com/products/borgogno-giacomo-1947-barolo-riserva-speciale-arrives-1126",
+   "title": "Borgogno, Giacomo 1947 Barolo Riserva Speciale – Chambers Street Wines",
+   "image": "https://chambersstwines.com/cdn/shop/files/Borgogno-47-rs.jpg?v=1796680540",
+   "excerpt": "",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:45.098Z"
+  },
+  "https://chambersstwines.com/products/selosse-jacques-nv-champagne-carelles-le-mesnil-blanc-de-blancs-2026-release": {
+   "url": "https://chambersstwines.com/products/selosse-jacques-nv-champagne-carelles-le-mesnil-blanc-de-blancs-2026-release",
+   "title": "Selosse, Jacques NV Champagne Carelles Le Mesnil Blanc de Blancs 2026 – Chambers Street Wines",
+   "image": null,
+   "excerpt": "Selosse, Jacques NV Champagne Carelles Le Mesnil Blanc de Blancs 2026 release Selosse, Jacques NV Champagne Carelles Le Mesnil Blanc de Blancs 2026 release",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:45.181Z"
+  },
+  "https://chambersstwines.com/products/selosse-jacques-nv-champagne-grand-cru-rose-disg-72025": {
+   "url": "https://chambersstwines.com/products/selosse-jacques-nv-champagne-grand-cru-rose-disg-72025",
+   "title": "Selosse, Jacques NV Champagne Grand Cru Rose disg. 7/2025 – Chambers Street Wines",
+   "image": null,
+   "excerpt": "",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:45.205Z"
+  },
+  "https://chambersstwines.com/products/collin-ulysse-nv-les-enfers-blanc-de-blancs-extra-brut-base-18-72m": {
+   "url": "https://chambersstwines.com/products/collin-ulysse-nv-les-enfers-blanc-de-blancs-extra-brut-base-18-72m",
+   "title": "Collin, Ulysse NV Les Enfers Blanc de Blancs Extra Brut (Base '18 72m) – Chambers Street Wines",
+   "image": null,
+   "excerpt": "Collin, Ulysse NV Les Enfers Blanc de Blancs Extra Brut (Base '18 72m) Collin, Ulysse NV Les Enfers Blanc de Blancs Extra Brut (Base '18 72m)",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:45.327Z"
+  },
+  "https://chambersstwines.com/products/selosse-jacques-nv-champagne-grand-cru-blanc-de-blancs-substance-disg-022026": {
+   "url": "https://chambersstwines.com/products/selosse-jacques-nv-champagne-grand-cru-blanc-de-blancs-substance-disg-022026",
+   "title": "Selosse, Jacques NV Champagne Grand Cru Blanc de Blancs Substance dis – Chambers Street Wines",
+   "image": null,
+   "excerpt": "Selosse, Jacques NV Champagne Grand Cru Blanc de Blancs Substance disg. 02/2026 Selosse, Jacques NV Champagne Grand Cru Blanc de Blancs Substance disg. 02/2026",
+   "host": "chambersstwines.com",
+   "fetched_at": "2026-12-13T08:53:45.202Z"
+  },
+  "https://www.forbes.com/sites/katedingwall/2021/04/30/iwsr-reports-consumers-prefer-no-alcohol-to-low-alcohol/": {
+   "url": "https://www.forbes.com/sites/katedingwall/2021/04/30/iwsr-reports-consumers-prefer-no-alcohol-to-low-alcohol/",
+   "title": "IWSR Reports Consumers Prefer No-Alcohol To Low-Alcohol",
+   "image": "https://imageio.forbes.com/specials-images/imageserve/5ff5cee694a5bf37fdfdd120/Food-Section/0x0.jpg?width=960",
+   "excerpt": "The AI Economics Wall: Why Boardrooms Are Demanding Real-Time ROI On Autonomous Systems Celebrating 10 Years Of Student Visionaries And The 2027 Class That Will Carry The Campaign Forward The Enterprise AI Shortcut: Why Co-Innovation Is Setting A New Speed For Adopting and Operationalizing AI The Next AI Frontier: Inside LG Electronics’ Strategic…",
+   "host": "forbes.com",
+   "fetched_at": "2026-12-13T08:53:45.768Z"
+  },
+  "https://www.barandrestaurant.com/food-beverage/more-consumers-are-seeking-non-alcoholic-wines-giesen-0-experiences-high-demand": {
+   "url": "https://www.barandrestaurant.com/food-beverage/more-consumers-are-seeking-non-alcoholic-wines-giesen-0-experiences-high-demand",
+   "title": "Non-Alcoholic Wines are Experiencing High Demand from Consumers | Bar & Restaurant",
+   "image": "https://qtxasset.com/cdn-cgi/image/w=850,h=478,f=auto,fit=crop,g=0.5x0.5/https://qtxasset.com/quartz/qcloud1/media/image/3%20-%20Non-Alcoholic%20Wine%20-%20Giesen%200%25%20-%20Pic%201%20-%20Rose.jpg?VersionId=uqkAK0A00oq3xMkdhiZiVpjslI_EO.ux",
+   "excerpt": "More Consumers Are Seeking Non-Alcoholic Wines as Giesen 0% Is Experiencing High Demand “There aren’t many premium non-alcoholic wines to choose from, so honestly, we currently have the challenge of keeping up with demand across our range,” says Giesen 0% Chief Winemaker Duncan Shouler. Pictured: The Giesen 0% Rosé. Many consumers are embracing a more…",
+   "host": "barandrestaurant.com",
+   "fetched_at": "2026-12-13T08:53:45.413Z"
+  },
+  "https://thezeroproof.com/blogs/the-distiller/our-trend-predictions-for-non-alcoholic-beverages-in-2023?srsltid=AY6E962UTQuVbpevfGQbR37J1iF-9rooPcbuO4DA3E5MMvylesNv2rLf": {
+   "url": "https://thezeroproof.com/blogs/the-distiller/our-trend-predictions-for-non-alcoholic-beverages-in-2023?srsltid=AY6E962UTQuVbpevfGQbR37J1iF-9rooPcbuO4DA3E5MMvylesNv2rLf",
+   "title": "The Zero Proof's Non-Alcoholic Forecast 2023",
+   "image": "https://thezeroproof.com/cdn/shop/files/tzp-wine-club-quarterly-909504-346572.jpg?v=1762198289&width=1000",
+   "excerpt": "Gazing into our crystal balls to predict the major trends we'll see in non-alc this year. Wherever you looked at the end of 2022, end of the year articles mentioned the meteoric rise of non-alc. The market for no- and low-alcohol beverages hit $11 billion last year, and are projected to grow by 7% (a 2% increase over the growth of the last 4 years).",
+   "host": "thezeroproof.com",
+   "fetched_at": "2026-12-13T08:53:45.620Z"
+  },
+  "https://sharevino.co/resources/wine-industry-trends": {
+   "url": "https://sharevino.co/resources/wine-industry-trends",
+   "title": "Wine Industry Trends 2026–2027: 10 Signs of Real Growth",
+   "image": "https://sharevino.co/_next/image?url=https%3A%2F%2Fcdn.sanity.io%2Fimages%2Fxaczy1ex%2Fproduction%2F78dbafbeaa3cb0dbebd9f1d068009cfdbd83588d-1672x941.jpg%3Fw%3D1600%26q%3D85%26auto%3Dformat&w=3840&q=75",
+   "excerpt": "Wine is shrinking overall, but not everywhere. 10 verified numbers on where it still grows, and what to do about it. The headlines about wine in 2026 are mostly gloomy, and overall volume is still falling. But the market is shifting rather than shrinking, and the places where it still grows are easy to miss. We picked the 10 verified numbers that best…",
+   "host": "sharevino.co",
+   "fetched_at": "2026-12-13T08:53:45.894Z"
+  },
+  "https://www.vinetur.com/en/20261205112660/us-retail-sales-of-nonalcoholic-wine-rose-184-in-four-weeks.html": {
+   "url": "https://www.vinetur.com/en/20261205112660/us-retail-sales-of-nonalcoholic-wine-rose-184-in-four-weeks.html",
+   "title": "U.S. Retail Sales of Nonalcoholic Wine Rose 18.4% in Four Weeks",
+   "image": "https://www.vinetur.com/imagenes/pube/2026-W25/image29.jpg",
+   "excerpt": "The category accounts for less than 1% of the U.S. wine market, where overall retail sales fell 3.7% in dollar terms over the same period U.S. retail sales of non-alcoholic wine rose sharply in the four weeks ended November 21, but the category remained too small to offset the broader decline in wine consumption. According to NielsenIQ data released on…",
+   "host": "vinetur.com",
+   "fetched_at": "2026-12-13T08:53:45.774Z"
+  },
+  "https://www.tequilareport.com/the-6-trends-shaping-tequila-in-2026": {
+   "url": "https://www.tequilareport.com/the-6-trends-shaping-tequila-in-2026",
+   "title": "The 6 Trends Shaping Tequila in 2026 | The Tequila Report",
+   "image": null,
+   "excerpt": "A ranked list of our favorites, created by our reviews team. The best for every situation: buying guides for smart tequila choices NEW 41-page report including first-ever national survey of US tequila drinkers. Post-pandemic tequila in the United States has enjoyed an unprecedented increase in consumer attention, sales, and cultural awareness. But now,…",
+   "host": "tequilareport.com",
+   "fetched_at": "2026-12-13T08:53:45.979Z"
+  },
+  "https://www.vinetur.com/en/20261124111844/us-retail-wine-sales-fell-36-in-the-four-weeks-through-nov-14.html": {
+   "url": "https://www.vinetur.com/en/20261124111844/us-retail-wine-sales-fell-36-in-the-four-weeks-through-nov-14.html",
+   "title": "U.S. retail wine sales fell 3.6% in the four weeks through Nov. 14",
+   "image": "https://www.vinetur.com/imagenes/pube/2026-W35/image33.jpg",
+   "excerpt": "A preholiday weekly increase of 2.6% left the broader downturn intact, with still wine driving most losses U.S. retail wine sales weakened slightly further on a year-over-year basis in the four weeks ended November 14, even as the most recent week showed a modest rebound ahead of the holiday season, according to NielsenIQ data distributed by Wine…",
+   "host": "vinetur.com",
+   "fetched_at": "2026-12-13T08:53:46.493Z"
+  },
+  "https://www.wine-searcher.com/m/2025/10/fizz-flatlines-ahead-of-holiday-season?srsltid=AY6E960lWbiClOWJ_8EvwNeN_hL-W6wKmayyhN_Ry1B-lPyhB8vfgRDT": {
+   "url": "https://www.wine-searcher.com/m/2025/10/fizz-flatlines-ahead-of-holiday-season?srsltid=AY6E960lWbiClOWJ_8EvwNeN_hL-W6wKmayyhN_Ry1B-lPyhB8vfgRDT",
+   "title": "Fizz Flatlines Ahead of Holiday Season | Wine-Searcher News & Opinion",
+   "image": "https://www.wine-searcher.com/images/news/98/52/9852914058968f69ff5_Champmain_7_.jpg?width=734&format=auto&auto=compress&dpr=1&quality=70",
+   "excerpt": "Get the inside story with some of wine's most plugged-in people The latest updates, features & enhancements on Wine-Searcher In the run-up to the silly season, Champagne sales are feeling the effects of tariffs and a weak US dollar. © kirill guzhvinsky / Shutterstock | Retailers and producers alike are feeling the knock-on effect of the US tariffs.",
+   "host": "wine-searcher.com",
+   "fetched_at": "2026-12-13T08:53:46.377Z"
+  },
+  "https://www.parkstreet.com/the-tequila-boom-isnt-over-why-craft-tequila-is-growing-28-5/": {
+   "url": "https://www.parkstreet.com/the-tequila-boom-isnt-over-why-craft-tequila-is-growing-28-5/",
+   "title": "The Tequila Boom isn’t Over: Why Craft Tequila is Growing 28.5% - Park Street Imports",
+   "image": null,
+   "excerpt": "The Tequila Boom isn’t Over: Why Craft Tequila is Growing 28.5% The tequila boom isn’t declining. The category is simply bifurcating into two distinct markets with dramatically different trajectories, according to Jay Baer. In this Park Street University session, Baer, co-founder and editor of The Tequila Report, breaks down findings from The Tequila…",
+   "host": "parkstreet.com",
+   "fetched_at": "2026-12-13T08:53:46.373Z"
+  },
+  "https://www.forbes.com/sites/carissachesanek/2026/11/30/amaro-is-a-trendy-cocktail-ingredient-that-is-just-getting-started/": {
+   "url": "https://www.forbes.com/sites/carissachesanek/2026/11/30/amaro-is-a-trendy-cocktail-ingredient-that-is-just-getting-started/",
+   "title": "Industry Experts Explain Why Amaro Is A Trending Cocktail Ingredient",
+   "image": "https://imageio.forbes.com/specials-images/imageserve/6b0d9ab13520f3b0ed1e75a3/Local-Italian-restaurant-Sputino-offers-handcrafted-Amaro-made-by-hand-/0x0.jpg?width=960",
+   "excerpt": "The AI Economics Wall: Why Boardrooms Are Demanding Real-Time ROI On Autonomous Systems Celebrating 10 Years Of Student Visionaries And The 2027 Class That Will Carry The Campaign Forward The Enterprise AI Shortcut: Why Co-Innovation Is Setting A New Speed For Adopting and Operationalizing AI The Next AI Frontier: Inside LG Electronics’ Strategic…",
+   "host": "forbes.com",
+   "fetched_at": "2026-12-13T08:53:47.010Z"
+  },
+  "https://www.thedrinksbusiness.com/2026/07/tequila-growth-trend-fuelled-by-novelty-exoticism-provenance-and-millennials/": {
+   "url": "https://www.thedrinksbusiness.com/2026/07/tequila-growth-trend-fuelled-by-novelty-exoticism-provenance-and-millennials/",
+   "title": "Tequila growth trend fuelled by novelty, exoticism, provenance - and millennials",
+   "image": "https://www.thedrinksbusiness.com/content/uploads/2022/08/iStock-1339555351-1024x682.jpg",
+   "excerpt": "Tequila growth trend fuelled by novelty, exoticism, provenance – and millennials Tequila is outgrowing its reputation as a party drink and becoming a serious, collectible category, one expert has told the drinks business. The appeal, Callum Woodcock of WineFi told the drinks business, was coming from a combination of “several forces working together”.…",
+   "host": "thedrinksbusiness.com",
+   "fetched_at": "2026-12-13T08:53:45.974Z"
+  },
+  "https://www.theiwsr.com/insight/sparkling-wines-holiday-spike-in-the-us-seems-to-be-slowing/": {
+   "url": "https://www.theiwsr.com/insight/sparkling-wines-holiday-spike-in-the-us-seems-to-be-slowing/",
+   "title": "Sparkling wine’s holiday spike in the US seems to be slowing - IWSR",
+   "image": "https://www.theiwsr.com/wp-content/uploads/2024/05/iStock-526617659-768x512.jpg",
+   "excerpt": "Sparkling wine’s holiday spike in the US seems to be slowing IWSR analysis highlights the seasonality patterns for Prosecco and Champagne in the US Against a nationwide trend of declining wine volumes (except for no-alcohol wine), total sparkling wine decreased by -7% in Jan-Aug 2024 versus Jan-Aug 2023 in the US. As we approach the holiday season, what…",
+   "host": "theiwsr.com",
+   "fetched_at": "2026-12-13T08:53:46.712Z"
+  },
+  "https://www.mercurynews.com/2025/12/31/how-the-wine-world-is-set-to-change-in-2026/": {
+   "url": "https://www.mercurynews.com/2025/12/31/how-the-wine-world-is-set-to-change-in-2026/",
+   "title": "How the wine world is set to change in 2026 – The Mercury News",
+   "image": "https://www.mercurynews.com/wp-content/uploads/2025/11/MNG.png",
+   "excerpt": "News Based on facts, either observed and verified directly by the reporter, or reported and verified from knowledgeable sources. An informality and sense of adventure is taking over. Plus, bubbles! PUBLISHED: December 31, 2025 at 11:12 AM PST | UPDATED: December 31, 2025 at 11:47 AM PST As old ideas of fine wine rapidly shift, “make wine fun again” is…",
+   "host": "mercurynews.com",
+   "fetched_at": "2026-12-13T08:53:47.101Z"
+  },
+  "https://robbreport.com/food-drink/wine/trump-tariffs-wine-industry-effects-1236406670/": {
+   "url": "https://robbreport.com/food-drink/wine/trump-tariffs-wine-industry-effects-1236406670/",
+   "title": "How Trump's 200% Tariffs Could Be Disastrous for the Wine Industry",
+   "image": "https://robbreport.com/wp-content/uploads/2025/03/Shattered_wine_bottle.jpg?w=1024",
+   "excerpt": "Trump’s 200% Tariffs Could Devastate the American Wine Industry On March 18, the U.S. Wine Trade Alliance (USWTA), an industry group that represents thousands of family-owned businesses across the United States, posted a statement on Facebook and sent an email to its members to “halt all shipments of wine, spirits, & beer from the E.U.,” because the risk…",
+   "host": "robbreport.com",
+   "fetched_at": "2026-12-13T08:53:47.235Z"
+  },
+  "https://www.snsinsider.com/blogs/non-alcoholic-bitter-aperitifs-industry": {
+   "url": "https://www.snsinsider.com/blogs/non-alcoholic-bitter-aperitifs-industry",
+   "title": "Non-Alcoholic Bitter Aperitifs Market Growth, Trends and Forecast",
+   "image": "https://www.snsinsider.com/assets/images/orange-line.webp",
+   "excerpt": "Non-Alcoholic Bitter Aperitifs Market - Why Bars And Drinkers Are Choosing Zero-Proof Bitters More people want the aperitif ritual without the alcohol. They still order a spritz before dinner, but they want to drive home or work the next day. Bars have noticed. A good zero-proof drink now earns a place on the menu instead of a soda.",
+   "host": "snsinsider.com",
+   "fetched_at": "2026-12-13T08:53:47.176Z"
+  },
+  "https://www.mychamplainvalley.com/news/national-news/us-wine-shops-and-importers-say-trumps-threatened-200-tariff-on-european-wines-would-kill-demand/": {
+   "url": "https://www.mychamplainvalley.com/news/national-news/us-wine-shops-and-importers-say-trumps-threatened-200-tariff-on-european-wines-would-kill-demand/",
+   "title": "US wine shops and importers say Trump’s threatened 200% tariff on European wines would kill demand | ABC22 & FOX44",
+   "image": "https://www.mychamplainvalley.com/wp-content/uploads/sites/61/2025/03/67d39fa81a1a60.19424394.jpeg?w=2560&h=1440&crop=1",
+   "excerpt": "Carlos Olivares holds a bottle of Château du Cauze, Saint-Emilion Grand Cru, a French Bordeaux wine, before purchasing it at DECANTsf Bottle Shop and Bar in San Francisco, Thursday, March 13, 2025. (AP Photo/Jeff Chiu) US wine shops and importers say Trump’s threatened 200% tariff on European wines would kill demand This is an archived article and the…",
+   "host": "mychamplainvalley.com",
+   "fetched_at": "2026-12-13T08:53:47.356Z"
+  },
+  "https://www.thespiritsbusiness.com/2026/09/why-aperitifs-are-still-a-solid-bet/": {
+   "url": "https://www.thespiritsbusiness.com/2026/09/why-aperitifs-are-still-a-solid-bet/",
+   "title": "Why apéritifs are still a solid bet - The Spirits Business",
+   "image": "https://www.thespiritsbusiness.com/content/uploads/2026/09/Aperitifs-350x350.jpg",
+   "excerpt": "Apéritif producers have pushed their formerly low-key brands into the heart of drinking culture, and are now adapting to retain consumer interest. This feature was originally published in the July issue of The Spirits Business magazine. The past two decades have been marked by strong growth for the apéritifs category. Propelled by their success with a…",
+   "host": "thespiritsbusiness.com",
+   "fetched_at": "2026-12-13T08:53:47.034Z"
+  },
+  "https://www.vinetur.com/en/2026033098337/european-wine-left-out-of-new-us-tariff-cuts.html": {
+   "url": "https://www.vinetur.com/en/2026033098337/european-wine-left-out-of-new-us-tariff-cuts.html",
+   "title": "European Wine Left Out of New U.S. Tariff Cuts",
+   "image": "https://www.vinetur.com/imagenes/2026/march/30/20260330-224322-1731.jpg",
+   "excerpt": "New agreement stabilizes costs for European wine exporters but offers no tariff reductions before 2028 expiration date Negotiations between the European Union and the United States to set a new cap on trade tariffs have made progress after a meeting held on Saturday between Maros Sefcovic, the EU’s Trade Commissioner, and his U.S. counterpart, Jamieson…",
+   "host": "vinetur.com",
+   "fetched_at": "2026-12-13T08:53:47.398Z"
+  },
+  "https://www.reddit.com/r/wine/comments/1yf92z8/1974_chateau_montelena_cabernet_sauvignon/": {
+   "url": "https://www.reddit.com/r/wine/comments/1yf92z8/1974_chateau_montelena_cabernet_sauvignon/",
+   "title": "1974 Chateau Montelena Cabernet Sauvignon",
+   "image": "https://preview.redd.it/1974-chateau-montelena-cabernet-sauvignon-v0-gdf765rz966i1.jpeg?width=640&crop=smart&auto=webp&s=1b6a1a3b0cd27e0fd56aed1021ad27ff9a59de37",
+   "excerpt": "Notes in post below.",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:47.899Z",
+   "reddit": {
+    "sub": "r/wine",
+    "author": "u/DontLookBack88",
+    "age": "6d ago"
+   }
+  },
+  "https://wein-sammeln.de/en/blogs/our-wine-blog/us-tariffs-bordeaux-wine-2026?srsltid=AY6E9627Haq5nLuq2BEd21i5vtaQKEQctVpliZnaYjeMuRfRN0jAMenT": {
+   "url": "https://wein-sammeln.de/en/blogs/our-wine-blog/us-tariffs-bordeaux-wine-2026?srsltid=AY6E9627Haq5nLuq2BEd21i5vtaQKEQctVpliZnaYjeMuRfRN0jAMenT",
+   "title": "US Tariffs on Bordeaux Wine 2026: Customs Chaos for Collectors – wein-sammeln.de",
+   "image": "https://wein-sammeln.de/cdn/shop/articles/SEOon_us-zoelle-bordeaux-wein-zollkontrolle-chateau-margaux-lynch-bages-20260804bbb.jpg?v=1785866429&width=1100",
+   "excerpt": "3. US Tariffs on Bordeaux Wine 2026: The Tariff Chaos Explained for Collectors US Tariffs on Bordeaux Wine 2026: The Tariff Chaos Explained for Collectors US tariffs on Bordeaux wine – a回顾: First 200 percent tariffs due to a Middle East peace plan. Then 100 percent due to a digital tax. In between, a silent framework change in US customs law. Ultimately,…",
+   "host": "wein-sammeln.de",
+   "fetched_at": "2026-12-13T08:53:48.253Z"
+  },
+  "https://www.reddit.com/r/wine/comments/1yfchxq/italian_wine_journey_day_3_2014_tenuta_delle/": {
+   "url": "https://www.reddit.com/r/wine/comments/1yfchxq/italian_wine_journey_day_3_2014_tenuta_delle/",
+   "title": "Italian Wine Journey – Day 3: 2014 Tenuta delle Terre Nere Calderara Sottana",
+   "image": "https://preview.redd.it/italian-wine-journey-day-3-2014-tenuta-delle-terre-nere-v0-owgjcz3fx66i1.jpeg?width=640&crop=smart&auto=webp&s=3eb81af9886e1ba2210c49c61a6e23ff46cce036",
+   "excerpt": "My first experience with a mature single-vineyard Etna Rosso, and definitely not what I expected. The standout feature was the incredible stony minerality. Still very fruit-driven despite its age, with surprisingly little tertiary development. Much more powerful than I anticipated, especially on the mid-palate. There is serious concentration and depth here. ",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:48.676Z",
+   "reddit": {
+    "sub": "r/wine",
+    "author": "u/0xMatt8302",
+    "age": "6d ago"
+   }
+  },
+  "https://winenews.it/en/impact-of-duties-and-new-consumers-to-be-intercepted-2026-forecasts-of-us-wine-market_579517/": {
+   "url": "https://winenews.it/en/impact-of-duties-and-new-consumers-to-be-intercepted-2026-forecasts-of-us-wine-market_579517/",
+   "title": "Impact of duties and new consumers to be intercepted: 2026 forecasts of Us wine market - WineNews",
+   "image": null,
+   "excerpt": "Impact of duties and new consumers to be intercepted: 2026 forecasts of Us wine market The study carried out by OhBev analyzed commercial dynamics, generational trends, price ranges and overseas marketing of the sector Forecasts and trends of Us wine market for 2026 according to OhBev A detailed industry analysis which inevitably starts with the…",
+   "host": "winenews.it",
+   "fetched_at": "2026-12-13T08:53:48.308Z"
+  },
+  "https://www.reddit.com/r/wine/comments/1yj96ch/trimbach_riesling_cuvée_frédéric_émile_1992_magnum/": {
+   "url": "https://www.reddit.com/r/wine/comments/1yj96ch/trimbach_riesling_cuvée_frédéric_émile_1992_magnum/",
+   "title": "Trimbach - Riesling - Cuvée Frédéric Émile - 1992 - Magnum",
+   "image": "https://preview.redd.it/trimbach-riesling-cuv%C3%A9e-fr%C3%A9d%C3%A9ric-%C3%A9mile-1992-magnum-v0-a69buowzz57i1.jpeg?width=640&crop=smart&auto=webp&s=d14ea92c447bea54c1c571ebe50f0c1b5d96c388",
+   "excerpt": "Another old vintage today. This time, we're heading to Alsace with the legendary Domaine Trimbach, a true benchmark when it comes to french Riesling. The Frédéric Émile is one of the estate's finest cuvées, often seen as the little brother of the iconic Clos Sainte-Hune. The cork looks good, although it's slightly spongy. There's a faint smell of cellar, a s",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:48.789Z",
+   "reddit": {
+    "sub": "r/wine",
+    "author": "u/AcipenserSchrenckii",
+    "age": "15h ago"
+   }
+  },
+  "https://www.reddit.com/r/naturalwine/comments/1yfnsoq/little_fluffy_clouds/": {
+   "url": "https://www.reddit.com/r/naturalwine/comments/1yfnsoq/little_fluffy_clouds/",
+   "title": "Little Fluffy Clouds",
+   "image": "https://preview.redd.it/little-fluffy-clouds-v0-vbmpplpfg96i1.jpeg?width=640&crop=smart&auto=webp&s=1a2041347fec10ae7e8a5806665938fd562bfccd",
+   "excerpt": "A few years new to truly appreciating wine - I always was intrigued in it. Did my new du vin as a youngster and got the rare opportunity to stag with my sommelier at L-Espalier in Boston. My uncle's family owned a vineyard near Poulsboro WA, but it was honestly something out of reach for me and beyond what I'd admit I understand. Then I moved to the Rogue Va",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:49.161Z",
+   "reddit": {
+    "sub": "r/naturalwine",
+    "author": "u/MuchBenefit1041",
+    "age": "5d ago"
+   }
+  },
+  "https://www.reddit.com/r/wine/comments/1yjg4c7/sangiovese_saturdays/": {
+   "url": "https://www.reddit.com/r/wine/comments/1yjg4c7/sangiovese_saturdays/",
+   "title": "Sangiovese Saturdays",
+   "image": "https://preview.redd.it/sangiovese-saturdays-v0-g9n1tlool77i1.jpeg?width=640&crop=smart&auto=webp&s=b2c4264884ac0338282ca4eb913c80b5cd8568dc",
+   "excerpt": "Poggio di Sotto Rosso di Montalcino 2015 Sangiovese is my comfort. When all else fails or I can’t decide on what to get, you’ll generally see a bottle of Rosso or Chianti in front of me. This is that, but of course, so much better. Essentially declassified Brunello. It drinks like a Brunello whilst still retaining that simplicity of good Rosso. Really opulen",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:48.827Z",
+   "reddit": {
+    "sub": "r/wine",
+    "author": "u/PeerReviewedGobshite",
+    "age": "10h ago"
+   }
+  },
+  "https://www.reddit.com/r/naturalwine/comments/nlyt01/favorite_wine_stores_for_natural_wines/": {
+   "url": "https://www.reddit.com/r/naturalwine/comments/nlyt01/favorite_wine_stores_for_natural_wines/",
+   "title": "Favorite Wine Stores for Natural Wines",
+   "image": null,
+   "excerpt": "Hello r/naturalwine, this is SpicVanDyke. I am the new moderator here, you might know me for my long review posts here on the subreddit. I hope to help establish a warm, engaging and accepting community here :) With that said, I think having content on the sidebar would be great for newcomers in the natural wine space to reference if they make their way here",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:49.087Z",
+   "reddit": {
+    "sub": "r/naturalwine",
+    "author": "u/SpicVanDyke",
+    "age": "6y ago"
+   }
+  },
+  "https://www.reddit.com/r/naturalwine/comments/1yi96yk/jnk_vitovska_2018/": {
+   "url": "https://www.reddit.com/r/naturalwine/comments/1yi96yk/jnk_vitovska_2018/",
+   "title": "JNK Vitovska 2018",
+   "image": "https://preview.redd.it/jnk-vitovska-2018-v0-v75l33qe0x6i1.jpeg?width=640&crop=smart&auto=webp&s=24d0d6aa08695e58c289d732208682d39a9e32cb",
+   "excerpt": "Shared this with a friend at one of my favorite wine bars last night and was blown away. Vitovska (local variety from Slovenia’s Vipava Valley) macerated heavily (unsure exactly how long) and showcasing the beauty of the 2018 vintage. The most notable thing about the wine was its intensity. Immediately the wine presented a salty, briny core of olive-like ric",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:49.253Z",
+   "reddit": {
+    "sub": "r/naturalwine",
+    "author": "u/Vagimas",
+    "age": "2d ago"
+   }
+  },
+  "https://www.camparigroup.com/sites/default/files/downloads/2026%20H1_Investor%20Presentation.pdf": {
+   "url": "https://www.camparigroup.com/sites/default/files/downloads/2026%20H1_Investor%20Presentation.pdf",
+   "title": "H1 2026 RESULTS",
+   "image": null,
+   "excerpt": "Organic topline +2.7% in H1 (Q2 +2.5%), also supported by Outperformance aperitif innovation pipeline. Ongoing outperformance on sell-out across the board Solid gross +130bps organic accretion mainly driven by positive margin profile contribution of sales mix, input costs and tariff impact EBIT-adj. margin +130bps Focused brand A&P to sales at 17.4%,…",
+   "host": "camparigroup.com",
+   "fetched_at": "2026-12-13T08:53:49.928Z"
+  },
+  "https://www.reddit.com/r/Champagne/comments/1yihhms/gosset_champagne_grand_rosé_brut_non_vintage/": {
+   "url": "https://www.reddit.com/r/Champagne/comments/1yihhms/gosset_champagne_grand_rosé_brut_non_vintage/",
+   "title": "Gosset Champagne Grand Rosé Brut Non Vintage",
+   "image": "https://preview.redd.it/gosset-champagne-grand-ros%C3%A9-brut-non-vintage-v0-5ncoai7pvy6i1.jpeg?width=640&crop=smart&auto=webp&s=62b8cf28dfaff4e4d0271af256b29665929c5620",
+   "excerpt": "",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:49.543Z",
+   "reddit": {
+    "sub": "r/Champagne",
+    "author": "u/odedi1",
+    "age": "2d ago"
+   }
+  },
+  "https://www.reddit.com/r/naturalwine/comments/nmopih/favorite_natural_wine_producers/": {
+   "url": "https://www.reddit.com/r/naturalwine/comments/nmopih/favorite_natural_wine_producers/",
+   "title": "Favorite Natural Wine Producers",
+   "image": null,
+   "excerpt": "Hello again r/naturalwine, back again with another thread to further build up our resources sidebar which I just created for the subreddit. Thank you so much for the big contributions on the natural wine store thread, it was amazing! This time, we're going to look at producers. While finding shops that are natural wine focused is great, the mass collection o",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:49.788Z",
+   "reddit": {
+    "sub": "r/naturalwine",
+    "author": "u/SpicVanDyke",
+    "age": "6y ago"
+   }
+  },
+  "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide": {
+   "url": "https://flatiron-wines.com/blogs/the-latest/corporate-holiday-wine-gifts-guide",
+   "title": "Holiday Wine Gifts for Clients: 2026 Corporate Gifting Guide – Flatiron Wines & Spirits - Home",
+   "image": "https://flatiron-wines.com/cdn/shop/articles/flatiron-wine-gifts.webp?v=1795472781&width=1600",
+   "excerpt": "This guide is for anyone organizing wine gifts for clients and business partners this holiday season. It covers what a company needs to run a successful holiday gifting program: budget, choosing the wine, order deadlines and how to choose a wine store. We're Flatiron Wines & Spirits, and we compiled it from the hundreds of corporate gift orders placed…",
+   "host": "flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:49.755Z"
+  },
+  "https://www.reddit.com/r/Champagne/comments/1yf4tma/are_any_of_the_big_champagne_houses_still/": {
+   "url": "https://www.reddit.com/r/Champagne/comments/1yf4tma/are_any_of_the_big_champagne_houses_still/",
+   "title": "Are any of the big Champagne houses still family-owned?",
+   "image": null,
+   "excerpt": "I want to buy a bottle for my friend who is very into Champagne (I'm not that much of an expert myself) but I now he doesn't like the labels owned by huge conglomerates, he always say that, but I also can't remember any specific brand he likes the most etc. I was wondering if there any widely available Champagne houses that are still family-owned and that ar",
+   "host": "reddit.com",
+   "fetched_at": "2026-12-13T08:53:49.828Z",
+   "reddit": {
+    "sub": "r/Champagne",
+    "author": "u/Breizhest",
+    "age": "6d ago"
+   }
+  },
+  "https://nyc.flatiron-wines.com/products/pierre-peters-cuvee-de-reserve-blanc-de-blancs-nv-750ml": {
+   "url": "https://nyc.flatiron-wines.com/products/pierre-peters-cuvee-de-reserve-blanc-de-blancs-nv-750ml",
+   "title": "Pierre Peters, Champagne Brut Blanc de Blancs 'Cuvee de Reserve', NV – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Pierre-Peters-Champagne-Brut-Blanc-de-Blancs-Cuvee-de-Reserve-NV-Sparkling-Wine-Flatiron-Wines-Spirits-New-York_ac9b4da4.jpg?v=1768492477&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:50.186Z"
+  },
+  "https://nyc.flatiron-wines.com/products/aperol-aperitivo": {
+   "url": "https://nyc.flatiron-wines.com/products/aperol-aperitivo",
+   "title": "Aperol, Aperitivo – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Aperol-Aperitivo-Spirit-Flatiron-Wines-Spirits-New-York.jpg?v=1773931220&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:50.211Z"
+  },
+  "https://nyc.flatiron-wines.com/products/buffalo-trace-bourbon": {
+   "url": "https://nyc.flatiron-wines.com/products/buffalo-trace-bourbon",
+   "title": "Buffalo Trace, Bourbon – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Buffalo-Trace-Bourbon-Spirit-Flatiron-Wines-Spirits-New-York.jpg?v=1773759351&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:50.292Z"
+  },
+  "https://nyc.flatiron-wines.com/products/campari-bitter": {
+   "url": "https://nyc.flatiron-wines.com/products/campari-bitter",
+   "title": "Campari, Bitter – Flatiron Wines & Spirits NYC",
+   "image": "https://nyc.flatiron-wines.com/cdn/shop/files/Campari-Bitter-Spirit-Flatiron-Wines-Spirits-New-York.jpg?v=1773931247&width=1214",
+   "excerpt": "",
+   "host": "nyc.flatiron-wines.com",
+   "fetched_at": "2026-12-13T08:53:50.666Z"
+  },
+  "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY": {
+   "url": "https://www.yelp.com/search?find_desc=Wine+Bar+New+Years+Eve&find_loc=New+York%2C+NY",
+   "title": "TOP 10 BEST Wine Bar New Years Eve in New York, NY - (2026 Guide) - Yelp",
+   "image": "https://s3-media0.fl.yelpcdn.com/bphoto/30NO3uBUwTjeLenMCnuB0g/ls.jpg",
+   "excerpt": "Top 10 Best Wine Bar New Years Eve Near New York, New York (Updated 2026) Dine out with friends. Snap a picture of the receipt to split it in the chat. Terms apply. \"I don't usually write reviews, but I felt compelled to do so after my amazing experience with City Vineyard. I'll get the obvious out of the way…\" Award winning micro bar Specializes in…",
+   "host": "yelp.com",
+   "fetched_at": "2026-12-13T08:53:52.248Z"
+  }
+ },
+ "scraped_at": "2026-12-13T08:53:52.249Z"
+}
