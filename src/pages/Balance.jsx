@@ -26,8 +26,8 @@ export default function Balance() {
   ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0)) : [];
 
   return (
-    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
-      <button onClick={() => navigate("/feed")} className="text-sm font-semibold text-wine-700">‹ Feed</button>
+    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-12 pt-6">
+      <button onClick={() => navigate("/")} className="text-sm font-semibold text-wine-700">‹ Home</button>
       {blocked && <EmptyState data={blocked} />}
       {!data && <p className="mt-8 text-muted">Loading…</p>}
       {data && !blocked && (

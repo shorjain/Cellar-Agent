@@ -39,10 +39,10 @@ export default function Pay() {
   };
 
   return (
-    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
+    <main className="mx-auto min-h-dvh max-w-xl px-4 pb-12 pt-6">
       <header className="flex items-center justify-between gap-2">
         <div>
-          <button onClick={() => navigate("/feed")} className="text-sm font-semibold text-wine-700">‹ Feed</button>
+          <button onClick={() => navigate("/")} className="text-sm font-semibold text-wine-700">‹ Home</button>
           <h1 className="font-display text-3xl text-wine-950">Bills</h1>
         </div>
         <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">Sandbox · no money moves</span>
