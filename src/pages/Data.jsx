@@ -7,7 +7,7 @@ import { usd, fmtDay } from "../lib/format.js";
 import { readText, parseInvoices, parseSales, saveData, clearData, fetchDataStatus, forgetDataStatus } from "../lib/ownerData.js";
 import StoreSite from "../components/StoreSite.jsx";
 
-async function startOver() {
+export async function startOver() {
   await clearData();
   await fetch("/api/pay/reset", { method: "POST" }).catch(() => {});
   for (const k of ["cellar.feed.v1", "cellar.pay.v1", "cellar.chat.v1"]) localStorage.removeItem(k);
@@ -72,7 +72,7 @@ export default function Data() {
   );
 }
 
-function Importer({ kind, title, hint, current, currentLine, parse, example, onSaved, disabled, Preview }) {
+export function Importer({ kind, title, hint, current, currentLine, parse, example, onSaved, disabled, Preview }) {
   const [file, setFile] = useState(null);       // { name, text }
   const [result, setResult] = useState(null);
   const [overrides, setOverrides] = useState({});
@@ -203,7 +203,7 @@ function Rejected({ rows, warnings }) {
   );
 }
 
-function InvoicePreview({ p }) {
+export function InvoicePreview({ p }) {
   return (
     <>
       <p className="text-base"><strong>{p.count}</strong> invoices · <strong>{p.unpaid}</strong> unpaid to {p.suppliers} supplier{p.suppliers === 1 ? "" : "s"}</p>
@@ -225,7 +225,7 @@ function InvoicePreview({ p }) {
   );
 }
 
-function SalesPreview({ p }) {
+export function SalesPreview({ p }) {
   return (
     <>
       <p className="text-base"><strong>{p.days.toLocaleString()}</strong> days of sales · {p.skus.toLocaleString()} products</p>

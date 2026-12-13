@@ -118,6 +118,8 @@ export default function Feed() {
           <footer className="mt-12 space-y-1 text-center text-xs text-muted">
             <p>Payments are mocked. Trends: String scrapes of nearby shops, trade press and Reddit.</p>
             <button onClick={() => navigate("/activity")} className="underline">What the agent checked</button>
+            <span aria-hidden> · </span>
+            <button onClick={() => navigate("/onboarding")} className="underline">Your data</button>
           </footer>
         </>
       )}

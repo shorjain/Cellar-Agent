@@ -9,6 +9,7 @@ import PromoCard, { PromoEmail } from "../components/PromoCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
 import DateEditor from "../components/DateEditor.jsx";
 import { ask, TOOL_LABEL } from "../lib/chat.js";
+import { shrink } from "../lib/images.js";
 import { greeting, usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
@@ -17,7 +18,6 @@ const PHOTO = "Add a supplier invoice from a photo";
 const SUGGESTIONS = [
   "What should I order for next month?",
   "Which bills are due this week?",
-  "What sold best last December?",
   PHOTO,
   "What should I put on sale?",
 ];
@@ -137,11 +137,16 @@ export default function Ask() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-wine-800 font-display text-lg text-cream-50">C</span>
           <span className="font-display text-xl text-wine-900">Cellar Agent</span>
         </div>
-        {!empty && (
-          <button onClick={() => { setMessages([]); setMode(null); }} className="h-10 rounded-lg px-3 text-sm font-semibold text-wine-800 active:bg-cream-200">
-            New chat
+        <div className="flex items-center gap-1">
+          {!empty && (
+            <button onClick={() => { setMessages([]); setMode(null); }} className="h-10 rounded-lg px-3 text-sm font-semibold text-wine-800 active:bg-cream-200">
+              New chat
+            </button>
+          )}
+          <button onClick={() => navigate("/onboarding")} className="h-10 rounded-lg px-3 text-sm font-semibold text-muted active:bg-cream-200">
+            Your data
           </button>
-        )}
+        </div>
       </header>
 
       {waiting > 0 && (
@@ -257,7 +262,7 @@ export default function Ask() {
         <p className="mx-auto mt-1.5 max-w-xl text-center text-[11px] text-muted">
           {mode === "offline" ? "Quick answers from your store data (AI model not connected)" : ""}
           {(!dataStatus?.sales || !dataStatus?.invoices) && !dataStatus?.offline && dataStatus && (
-            <>{mode === "offline" ? " · " : ""}<button type="button" onClick={() => navigate("/upload")} className="underline">Upload your files first</button></>
+            <>{mode === "offline" ? " · " : ""}<button type="button" onClick={() => navigate("/onboarding")} className="underline">Add your files first</button></>
           )}
         </p>
       </form>
@@ -282,31 +287,6 @@ function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
   return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onSkip={onSkip} hideBody />;
 }
 
-/** Shrink a phone photo to a small JPEG (readable invoice text, under the gateway's size cap); also a bubble preview. */
-async function shrink(file) {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
-    const draw = (max, q) => {
-      const k = Math.min(1, max / Math.max(img.width, img.height));
-      const c = document.createElement("canvas");
-      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      return c.toDataURL("image/jpeg", q);
-    };
-    // AI Gateway caps request size on smaller plans: step quality, then size, down until the photo is ~90 KB.
-    const LIMIT = 120_000; // base64 characters
-    let max = 1280, q = 0.72, out = draw(max, q);
-    while (out.length > LIMIT && max >= 640) {
-      if (q > 0.45) q -= 0.1;
-      else { max = Math.round(max * 0.85); q = 0.6; }
-      out = draw(max, q);
-    }
-    return { media_type: "image/jpeg", data: out.split(",")[1], preview: draw(360, 0.7) };
-  } finally {
-    URL.revokeObjectURL(url);
-  }
-}
 
 /** An invoice the agent read from a photo: the owner checks the fields and approves before it joins their bills. */
 function InvoiceCard({ initial, missing = [] }) {

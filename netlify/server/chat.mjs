@@ -64,7 +64,7 @@ export async function answer(history, send) {
   if (!hasModel()) {
     if (hasPhoto) {
       send("text", { text: "Reading invoice photos needs the AI model, which isn't connected here. You can add invoices from a file on the Upload tab." });
-      send("link", { path: "/upload", label: "Upload invoices" });
+      send("link", { path: "/onboarding", label: "Add invoices" });
       return send("done", { mode: "offline" });
     }
     await streamCanned(question, send);

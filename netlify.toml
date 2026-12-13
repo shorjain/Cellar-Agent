@@ -47,6 +47,10 @@
   to = "/index.html"
   status = 200
 [[redirects]]
+  from = "/onboarding"
+  to = "/index.html"
+  status = 200
+[[redirects]]
   from = "/upload"
   to = "/index.html"
   status = 200

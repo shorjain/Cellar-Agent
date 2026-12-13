@@ -11,6 +11,7 @@ import { createTransfer, statusAt, MODE } from "./payments.mjs";
 import { answer, cleanHistory, hasModel } from "./chat.mjs";
 import { addInvoice, removeInvoice } from "./chat-ui.mjs";
 import { readStore } from "../../shared/store-profile.js";
+import { readInvoiceDoc } from "./read-invoice.mjs";
 import { saveOwnerData, getOwnerData } from "../../shared/owner-data.js";
 import { shopSimilarity } from "../../shared/brain/fit.js";
 import { storePriceChecks } from "../../shared/brain/pricecheck.js";
@@ -79,6 +80,15 @@ export default async (req) => {
   if (url.pathname === "/api/chat") return chat(req);
   if (url.pathname === "/api/chat/invoice") return invoice(req, url);
   if (url.pathname === "/api/onboard/site") return onboardSite(req);
+  if (url.pathname === "/api/onboard/read-invoice") {
+    if (req.method !== "POST") return json({ error: "POST {media_type, data, name}" }, 405);
+    try {
+      return json({ invoices: await readInvoiceDoc(await req.json().catch(() => ({}))) });
+    } catch (e) {
+      console.error("[read-invoice]", e?.status || "", e?.message);
+      return json({ error: e?.status ? "Couldn't read that document right now" : e.message }, e?.status ? 502 : 400);
+    }
+  }
   if (!url.pathname.startsWith("/api/pay/")) {
     // Local `netlify dev` doesn't apply config.path, so the server sees the app's own requests too:
     // hand them to the Vite dev server ([dev] targetPort in netlify.toml).
