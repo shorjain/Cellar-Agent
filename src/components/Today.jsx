@@ -123,7 +123,7 @@ export function SellChart({ sell }) {
 }
 
 /** Buy: the bottles, by when they run out. Prices live behind Edit. */
-export function BuyList({ order, onApprove, onEdit, done, note }) {
+export function BuyList({ order, onApprove, onEdit, done, note, listOnly = false }) {
   const [all, setAll] = useState(false);
   const lines = [...(order.payload?.lines || [])].filter((l) => l.cases > 0).sort((a, b) => ((a.runs_out || "9") < (b.runs_out || "9") ? -1 : 1));
   const shown = all ? lines : lines.slice(0, 5);
@@ -138,7 +138,7 @@ export function BuyList({ order, onApprove, onEdit, done, note }) {
         ))}
       </ul>
       {lines.length > 5 && <button onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-wine-800">{all ? "Show less" : `+ ${lines.length - 5} more`}</button>}
-      {done ? (
+      {listOnly ? null : done ? (
         <p className="mt-4 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-900">✓ {note || "Order approved"}</p>
       ) : (
         <div className="mt-4 flex gap-2">
