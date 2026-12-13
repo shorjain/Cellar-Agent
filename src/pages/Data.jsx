@@ -138,7 +138,7 @@ export function Importer({ kind, title, hint, current, currentLine, parse, examp
           {current ? "Replace file" : "Choose file"}
           <input type="file" accept=".csv,.json,.txt,.gz,text/csv,application/json" className="sr-only" onChange={choose} disabled={busy} />
         </label>
-        <a href={example} download className="text-sm font-medium text-wine-700 underline">Example file</a>
+        {example && <a href={example} download className="text-sm font-medium text-wine-700 underline">Example file</a>}
       </div>
 
       {busy && !result && <p className="mt-3 text-sm text-muted">Reading {file?.name || "file"}…</p>}
