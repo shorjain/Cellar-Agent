@@ -1,9 +1,16 @@
-// Your data: the two files Cellar Agent works from. Supplier invoices (what you owe) and sales (what comes in).
-// Files are read on this phone; only the parsed totals are saved. Until a file is imported, the sample is used.
+// Upload: the two files Cellar Agent works from. Sales (what comes in) and supplier invoices (what you owe).
+// Files are read on this phone; only the parsed totals are saved. Until both are in, the app is empty.
+// Start over clears the files plus this browser's approvals, payments and chat (to rerun the demo).
 import { useEffect, useState } from "react";
 import { navigate } from "../App.jsx";
 import { usd, fmtDay } from "../lib/format.js";
 import { readText, parseInvoices, parseSales, saveData, clearData, fetchDataStatus, forgetDataStatus } from "../lib/ownerData.js";
+
+async function startOver() {
+  await clearData();
+  await fetch("/api/pay/reset", { method: "POST" }).catch(() => {});
+  for (const k of ["cellar.feed.v1", "cellar.pay.v1", "cellar.chat.v1"]) localStorage.removeItem(k);
+}
 
 const FIELD_LABEL = {
   supplier: "Supplier", amount: "Amount owed", delivered_on: "Delivery date",
@@ -21,36 +28,41 @@ export default function Data() {
   return (
     <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
       <header className="flex items-center justify-between gap-2">
-        <h1 className="font-display text-3xl text-wine-950">Your data</h1>
-        <button onClick={() => navigate("/feed")} className="h-10 rounded-lg px-3 text-sm font-semibold text-wine-800 active:bg-cream-200">Done</button>
+        <h1 className="font-display text-3xl text-wine-950">Upload</h1>
       </header>
       <p className="mt-3 text-base text-muted">
-        Cellar Agent works from two files: <strong className="text-ink">what you owe suppliers</strong> and <strong className="text-ink">what you sell</strong>.
-        Files are read on this phone. Until you add yours, the app shows sample data.
+        Cellar Agent works from two files: <strong className="text-ink">what you sell</strong> and <strong className="text-ink">what you owe suppliers</strong>.
+        Files are read on this phone; only the totals are saved.
       </p>
       {offline && <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Can't reach the server, so files can be checked here but not saved.</p>}
 
       <Importer
-        kind="invoices" title="Supplier invoices" current={status?.invoices}
-        hint="A CSV or JSON export of your bills: QuickBooks “Unpaid bills”, Xero, your distributor portal, or a spreadsheet with supplier, amount and delivery date. Due dates past 30 days are moved to NY's 30-day limit."
-        parse={parseInvoices} example="/samples/invoices_example.csv"
-        currentLine={(c) => `${c.unpaid} unpaid · ${usd(c.owed)} owed`}
-        onSaved={refresh} disabled={offline}
-        Preview={InvoicePreview}
-      />
-      <Importer
         kind="sales" title="Sales" current={status?.sales}
-        hint="Your POS sales export (Square, Lightspeed, Clover, Shopify…), one row per item sold. A year or more of history makes the forecast much better. .csv or .csv.gz."
-        parse={parseSales} example="/samples/sales_example.csv.gz"
+        hint="Your POS sales export (Square, Lightspeed, Clover, Shopify…) as a CSV, one row per item sold. A year or more of history makes the forecast much better."
+        parse={parseSales} example="/samples/sales.csv"
         currentLine={(c) => `${c.days.toLocaleString()} days · ${fmtDay(c.first_day)} ${c.first_day.slice(0, 4)} to ${fmtDay(c.last_day)}`}
         onSaved={refresh} disabled={offline}
         Preview={SalesPreview}
       />
+      <Importer
+        kind="invoices" title="Supplier invoices" current={status?.invoices}
+        hint="A CSV or JSON export of your bills: QuickBooks “Unpaid bills”, Xero, your distributor portal, or a spreadsheet with supplier, amount and delivery date. Due dates past 30 days are moved to NY's 30-day limit."
+        parse={parseInvoices} example="/samples/invoices.csv"
+        currentLine={(c) => `${c.unpaid} unpaid · ${usd(c.owed)} owed`}
+        onSaved={refresh} disabled={offline}
+        Preview={InvoicePreview}
+      />
 
+      {status?.invoices && status?.sales && (
+        <button onClick={() => navigate("/")}
+          className="mt-8 h-14 w-full rounded-xl bg-wine-800 text-lg font-semibold text-cream-50 active:bg-wine-900">
+          See what the agent found
+        </button>
+      )}
       {(status?.invoices || status?.sales) && (
-        <button onClick={async () => refresh((await clearData()).status)}
-          className="mt-8 w-full rounded-xl border border-cream-300 py-3 text-base font-semibold text-wine-800 active:bg-cream-200">
-          Go back to sample data
+        <button onClick={async () => { if (!confirm("Clear both files, approvals, payments and chat?")) return; await startOver(); refresh({ invoices: null, sales: null }); }}
+          className="mt-4 w-full rounded-xl border border-cream-300 py-3 text-base font-semibold text-wine-800 active:bg-cream-200">
+          Start over
         </button>
       )}
     </main>
@@ -108,7 +120,7 @@ function Importer({ kind, title, hint, current, currentLine, parse, example, onS
         <h2 className="font-display text-xl text-wine-950">{title}</h2>
         {current
           ? <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-900">Your file</span>
-          : <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-900">Sample data</span>}
+          : <span className="rounded-full bg-stone-200 px-2.5 py-0.5 text-xs font-semibold text-stone-700">Not added yet</span>}
       </div>
       {current && (
         <p className="mt-1 text-sm text-ink">

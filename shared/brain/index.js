@@ -88,7 +88,22 @@ export async function brain(opts = {}) {
   return v;
 }
 
-/** Owner's imported data where present, the sample otherwise. */
+export const EMPTY_MESSAGE = "Add your sales and supplier invoices to get started.";
+
+/** Has the owner uploaded both files? The app (endpoints + chat) shows nothing until they have. */
+export async function ownerReady() {
+  const o = await getOwnerData();
+  const missing = [!o.sales && "sales", !o.invoices && "invoices"].filter(Boolean);
+  return { ready: !missing.length, missing };
+}
+
+/** Endpoint helper: null when ready, else the empty-state body. */
+export async function emptyState() {
+  const r = await ownerReady();
+  return r.ready ? null : { empty: true, missing: r.missing, message: EMPTY_MESSAGE, sample: false };
+}
+
+/** Owner's imported data where present, the sample otherwise (tests + snapshots; the app requires both files). */
 export function activeData(owner = {}) {
   const sales = owner.sales, inv = owner.invoices;
   return {

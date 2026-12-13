@@ -6,7 +6,8 @@ import { usePay, RAIL_LABEL, STEP_LABEL } from "../lib/pay.js";
 import { mergeInvoices } from "../lib/invoices.js";
 import { pickRail } from "../../netlify/server/payments.mjs";
 import { usd, fmtDay } from "../lib/format.js";
-import SampleBadge from "../components/SampleBadge.jsx";
+import EmptyState, { notReady } from "../components/EmptyState.jsx";
+import { navigate } from "../App.jsx";
 
 export default function Pay() {
   const [cash, setCash] = useState(null);
@@ -14,7 +15,8 @@ export default function Pay() {
   const [showLater, setShowLater] = useState(false);
   const [showPaid, setShowPaid] = useState(false);
   const pay = usePay();
-  useEffect(() => { cellar.cash().then(setCash); }, []);
+  const [blocked, setBlocked] = useState(null);
+  useEffect(() => { cellar.cash().then((c) => (notReady(c) ? setBlocked(c) : setCash(c))); }, []);
 
   const invoices = cash ? mergeInvoices(cash.invoices, loadFeedState(), pay.byInvoice) : [];
   const failed = invoices.filter((i) => i.status === "failed");
@@ -32,12 +34,13 @@ export default function Pay() {
   return (
     <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
       <header className="flex items-center justify-between gap-2">
-        <h1 className="font-display text-3xl text-wine-950">Pay</h1>
-        <div className="flex gap-1.5">
-          <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">Sandbox</span>
-          {cash && <SampleBadge sample={cash.sample !== false} />}
+        <div>
+          <button onClick={() => navigate("/")} className="text-sm font-semibold text-wine-700">‹ Feed</button>
+          <h1 className="font-display text-3xl text-wine-950">Payments</h1>
         </div>
+        <span className="rounded-full bg-sky-100 px-3 py-1 text-xs font-semibold text-sky-900">Sandbox · no money moves</span>
       </header>
+      {blocked && <EmptyState data={blocked} />}
 
       {cash && (
         <section className="mt-6">

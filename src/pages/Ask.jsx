@@ -6,7 +6,7 @@ import { loadFeedState } from "../lib/feedStore.js";
 import { ask, TOOL_LABEL } from "../lib/chat.js";
 import { greeting } from "../lib/format.js";
 import { navigate } from "../App.jsx";
-import { useDataStatus, usesSample } from "../lib/ownerData.js";
+import { useDataStatus } from "../lib/ownerData.js";
 
 const SUGGESTIONS = [
   "Can I afford a $20k Burgundy order?",
@@ -32,6 +32,7 @@ export default function Ask() {
 
   useEffect(() => {
     cellar.cash().then((c) => {
+      if (c.empty || c.offline) return;
       const decided = loadFeedState().cards || {};
       setWaiting((c.cards || []).filter((k) => NEEDS_YOU.includes(k.type) && !["approved", "skipped"].includes(decided[k.id]?.status)).length);
     });
@@ -164,8 +165,9 @@ export default function Ask() {
         </div>
         <p className="mx-auto mt-1.5 max-w-xl text-center text-[11px] text-muted">
           {mode === "offline" ? "Quick answers from your store data (AI model not connected)" : ""}
-          {mode === "offline" && usesSample(dataStatus) ? " · " : ""}
-          {usesSample(dataStatus) && <button type="button" onClick={() => navigate("/your-data")} className="underline">Using sample data · add your files</button>}
+          {(!dataStatus?.sales || !dataStatus?.invoices) && !dataStatus?.offline && dataStatus && (
+            <>{mode === "offline" ? " · " : ""}<button type="button" onClick={() => navigate("/upload")} className="underline">Upload your files first</button></>
+          )}
         </p>
       </form>
     </main>

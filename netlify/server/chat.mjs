@@ -3,6 +3,7 @@
 // Without credentials (or if the model call fails) it answers common questions straight from the tools.
 import Anthropic from "@anthropic-ai/sdk";
 import { TOOLS, runTool, SYSTEM_PROMPT } from "../../shared/agent-tools.js";
+import { ownerReady } from "../../shared/brain/index.js";
 import { cannedAnswer } from "./chat-fallback.mjs";
 
 const MODEL = "claude-sonnet-5-5";
@@ -33,6 +34,11 @@ export function cleanHistory(raw) {
  */
 export async function answer(history, send) {
   const question = history.at(-1).content;
+  const ready = await ownerReady();
+  if (!ready.ready) {
+    send("text", { text: `Upload your files first. I need your ${ready.missing.map((k) => (k === "sales" ? "sales export" : "supplier invoices")).join(" and ")} before I can answer. Tap Upload at the bottom.` });
+    return send("done", { mode: "empty" });
+  }
   if (!hasModel()) {
     await streamCanned(question, send);
     return send("done", { mode: "offline" });

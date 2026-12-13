@@ -2,11 +2,13 @@
 //   -> { sample, generated_at, today, starting_balance, cushion, days (today..+28 or to the low point:
 //        {date,inflow (sales received),outflow (invoices due),balance,invoices_due}), low_point, low_point_45, invoices (paid last 14 days + open through the window), later (open, due after), cards: AgentCard[] }
 // Every unpaid invoice is paid ON its due date (delivery + 30 days, NY SLA). cards = the owner's whole feed.
-import { brain, dataSources } from "../../shared/brain/index.js";
+import { brain, dataSources, emptyState } from "../../shared/brain/index.js";
 import { json } from "../../shared/http.js";
 import { addDays } from "../../shared/brain/util.js";
 
 export default async (req) => {
+  const empty = await emptyState();
+  if (empty) return json(empty);
   const today = new URL(req.url).searchParams.get("today") || undefined;
   const b = await brain({ today });
   const end = b.cash.end;
