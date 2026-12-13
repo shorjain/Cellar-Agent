@@ -24,7 +24,6 @@ export default function AgentCard({ card, onApprove, onEdit, onSkip, hideBody = 
     <article className={`rounded-2xl border border-cream-300 border-t-4 ${t.accent} bg-cream-50 p-5 shadow-sm`}>
       <div className="flex items-center justify-between gap-2">
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${t.chip}`}>{t.label}</span>
-        {card.edited && <span className="text-xs font-medium text-wine-700">Edited by you</span>}
       </div>
       <h2 className="mt-3 font-display text-2xl leading-tight text-wine-950">{card.title}</h2>
       {card.amount != null && (card.type !== "cash_warning" || card.payload?.retry) && (

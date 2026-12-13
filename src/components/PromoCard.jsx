@@ -51,12 +51,15 @@ export default function PromoCard({ card, onPush, onEdit, onSkip, i = 0 }) {
   const [open, setOpen] = useState(null);
   if (card.status === "approved") {
     return (
-      <section className="rise flex items-center gap-3 rounded-3xl bg-emerald-50 p-5 text-emerald-900" style={stagger(i, 80)}>
-        <span className="pop grid h-10 w-10 place-items-center rounded-full bg-emerald-600 text-xl font-bold text-white">✓</span>
-        <div>
-          <div className="text-lg font-semibold">Sale email queued</div>
-          <div className="text-sm">{p.lines.length} wines on sale through {fmtDay(p.until)} · demo, nothing was sent</div>
+      <section className="rise rounded-3xl bg-emerald-50 p-5 text-emerald-900" style={stagger(i, 80)}>
+        <div className="flex items-center justify-between">
+          <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-900">Promotions</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />Running
+          </span>
         </div>
+        <div className="mt-3 text-lg font-semibold">{p.lines.length} wine{p.lines.length === 1 ? "" : "s"} on sale through {fmtDay(p.until)}</div>
+        <div className="text-sm">Sale email queued · demo, nothing was sent</div>
       </section>
     );
   }
@@ -64,7 +67,7 @@ export default function PromoCard({ card, onPush, onEdit, onSkip, i = 0 }) {
     <section className="rise rounded-3xl border border-cream-300 bg-cream-50 p-5 shadow-sm" style={stagger(i, 80)}>
       <div className="flex items-center justify-between">
         <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-emerald-900">Promotions</span>
-        {card.edited && <span className="text-xs font-medium text-wine-700">Edited by you</span>}
+        <span className="rounded-full bg-cream-200 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-muted">Suggested</span>
       </div>
       <h2 className="mt-3 font-display text-2xl leading-tight text-wine-950">Put {p.lines.length} wine{p.lines.length === 1 ? "" : "s"} on sale</h2>
       <Impact p={p} />
