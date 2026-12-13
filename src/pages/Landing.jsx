@@ -152,22 +152,10 @@ export default function Landing() {
                     {m.sample && <span className="ml-2 rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-semibold text-muted">Sample data</span>}
                   </span>
                 </p>
-                {loading ? (
-                  <ul className="mt-4 space-y-1.5" aria-live="polite">
-                    {loading.slice(-5).map((x) => (
-                      <li key={x.text} className="fade flex items-center gap-2 text-sm text-ink">
-                        {x.done ? <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-600 text-[9px] font-bold text-white">✓</span>
-                          : <span className="h-4 w-4 animate-spin rounded-full border-2 border-wine-700 border-t-transparent" />}
-                        <span className={x.done ? "text-muted" : "font-semibold"}>{x.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
-                    <GetStarted onClick={loadSample} label="Load sample data" />
-                    <button onClick={start} className="mt-1 text-base font-semibold text-wine-800 underline sm:mt-6">Use my own files</button>
-                  </div>
-                )}
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+                  <GetStarted onClick={loading ? undefined : loadSample} label={loading ? "Loading…" : <>Upload <b className="font-extrabold">REAL</b> data</>} busy={!!loading} />
+                  {!loading && <button onClick={start} className="mt-1 text-base font-semibold text-wine-800 underline sm:mt-6">Use my own files</button>}
+                </div>
               </div>
             )}
           </div>
@@ -178,12 +166,12 @@ export default function Landing() {
 }
 
 /** The wine glass fills, then the button keeps a soft glow so it's the obvious next step. */
-function GetStarted({ onClick, label = "Get started" }) {
+function GetStarted({ onClick, label = "Get started", busy = false }) {
   return (
-    <button onClick={onClick} className="cta-glow press mt-4 flex h-16 w-full items-center justify-center sm:w-auto sm:justify-start lg:mt-6 gap-3 rounded-2xl bg-wine-800 pl-5 pr-7 text-xl font-semibold text-cream-50 hover:bg-wine-700">
-      <WineGlass />
+    <button onClick={onClick} disabled={busy} aria-busy={busy} className="cta-glow press disabled:cursor-wait mt-4 flex h-16 w-full items-center justify-center sm:w-auto sm:justify-start lg:mt-6 gap-3 rounded-2xl bg-wine-800 pl-5 pr-7 text-xl font-semibold text-cream-50 hover:bg-wine-700">
+      {busy ? <span className="h-7 w-7 animate-spin rounded-full border-[3px] border-cream-50 border-t-transparent" /> : <WineGlass />}
       {label}
-      <span aria-hidden="true" className="cta-arrow">→</span>
+      {!busy && <span aria-hidden="true" className="cta-arrow">→</span>}
     </button>
   );
 }

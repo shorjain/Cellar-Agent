@@ -150,24 +150,46 @@ export function BuyList({ order, onApprove, onEdit, done, note, listOnly = false
   );
 }
 
-/** Afford: one bar. Your money today, and how low it gets with every bill and this order paid on time. */
-export function AffordBar({ afford, billsPaid, onPayAll, onActivity }) {
-  const lw = afford.low_with_order;
-  const pct = lw ? Math.max(3, Math.min(100, (lw.balance / afford.balance) * 100)) : 100;
+/** Afford: this week's bills against NY's 30-day rule. Each bar is one bill: days since delivery, out of 30. */
+export function BillsList({ invoices = [], today, isPaid, onPayAll, onTrack }) {
+  const [all, setAll] = useState(false);
+  const days = (from, to) => Math.round((Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 864e5);
+  const open = invoices.filter((i) => !isPaid(i));
+  const total = open.reduce((s, i) => s + i.amount, 0);
+  const shown = all ? invoices : invoices.slice(0, 5);
   return (
     <div className="px-5 pb-5">
-      <div className="rounded-2xl bg-sky-50 p-4">
-        <div className="flex justify-between text-xs font-semibold text-sky-900"><span>Lowest point ahead</span><span>In the bank today</span></div>
-        <div className="relative mt-2 h-4 overflow-hidden rounded-full bg-sky-200">
-          <span className="grow-x absolute inset-y-0 left-0 rounded-full bg-emerald-500" style={{ width: `${pct}%` }} />
-        </div>
-        <div className="mt-2 flex justify-between text-sm font-bold text-ink"><span>{lw ? `${kk(lw.balance)} · ${fmtDay(lw.date).slice(5)}` : "–"}</span><span>{kk(afford.balance)}</span></div>
-      </div>
+      <ul className="space-y-2">
+        {shown.map((i) => {
+          const paid = isPaid(i);
+          const day = Math.min(30, Math.max(0, days(i.delivered_on, today)));
+          const left = days(today, i.due_on);
+          const tone = paid ? "bg-emerald-500" : left <= 1 ? "bg-red-500" : left <= 3 ? "bg-amber-400" : "bg-sky-600";
+          return (
+            <li key={i.id} className="rounded-2xl bg-cream-100 px-4 py-3">
+              <div className="flex items-baseline justify-between gap-3">
+                <span className="min-w-0 truncate font-semibold text-ink">{i.supplier}</span>
+                <span className="shrink-0 font-bold tabular-nums text-ink">{usd(i.amount)}</span>
+              </div>
+              <div className="mt-2 h-2 overflow-hidden rounded-full bg-cream-200">
+                <span className={`grow-x block h-full rounded-full ${tone}`} style={{ width: `${paid ? 100 : (day / 30) * 100}%` }} />
+              </div>
+              <div className="mt-1.5 flex justify-between text-xs font-medium text-muted">
+                <span>Day {day} of 30</span>
+                <span className={paid ? "font-semibold text-emerald-800" : left <= 1 ? "font-semibold text-red-700" : ""}>
+                  {paid ? "✓ Paid" : left <= 0 ? "Due today" : left === 1 ? "Due tomorrow" : `Due ${fmtDay(i.due_on).split(",")[0]}`}
+                </span>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      {invoices.length > 5 && <button onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-sky-800">{all ? "Show less" : `+ ${invoices.length - 5} more`}</button>}
       <div className="mt-4 flex gap-2">
-        {billsPaid || !afford.bills_this_week
-          ? <p className="flex h-12 flex-1 items-center justify-center rounded-2xl bg-emerald-50 font-semibold text-emerald-900">✓ This week's bills are paid</p>
-          : <button onClick={onPayAll} className="press h-12 flex-1 rounded-2xl bg-sky-800 font-bold text-white">Pay bills · {kk(afford.due7)}</button>}
-        <button onClick={onActivity} className="press h-12 rounded-2xl px-5 font-semibold text-sky-900 ring-1 ring-cream-300">Activity</button>
+        {open.length
+          ? <button onClick={onPayAll} className="press h-12 flex-1 rounded-2xl bg-sky-800 font-bold text-white">Pay all {open.length} · {usd(total)}</button>
+          : <p className="flex h-12 flex-1 items-center justify-center rounded-2xl bg-emerald-50 font-semibold text-emerald-900">✓ Every bill paid on time</p>}
+        <button onClick={onTrack} className="press h-12 rounded-2xl px-5 font-semibold text-sky-900 ring-1 ring-cream-300">Track</button>
       </div>
       <p className="mt-2 text-center text-[11px] text-muted">NY 30-day rule · payments are simulated</p>
     </div>
