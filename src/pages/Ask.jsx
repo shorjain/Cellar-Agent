@@ -14,7 +14,7 @@ import { shrink } from "../lib/images.js";
 import { usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
-import { GoalTabs, GoalPanel, Finding, BuyList, AffordBar, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
+import { GoalTabs, GoalPanel, Finding, BuyList, BillsList, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
 import { shopName } from "../lib/shop.js";
 import { EvidenceSheet } from "../components/TrendCard.jsx";
 import Logo, { LogoMark } from "../components/Logo.jsx";
@@ -478,7 +478,7 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
           )}
           {(open === "afford" || (open === "buy" && detail)) && <div className={open === "buy" ? "fade border-t border-cream-200" : ""}>
           <ul className="divide-y divide-cream-200">
-            {today.findings.filter((f) => f.goal === open).map((f, i) => {
+            {today.findings.filter((f) => f.goal === open && f.id !== "after").map((f, i) => {
               const card = f.card_id ? find(f.card_id) : null;
               const t = f.trend_id ? today.trends.find((x) => x.id === f.trend_id) : null;
               let action = null;
@@ -491,12 +491,11 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
           </ul>
           <div className="border-t border-cream-200 pt-4">
             {open === "buy" && order && <BuyList order={order} listOnly />}
-            {open === "afford" && <AffordBar afford={today.afford} billsPaid={billsPaid} onPayAll={() => bills && onApprove(bills)} onActivity={() => navigate("/balance")} />}
+            {open === "afford" && <BillsList invoices={bills?.payload?.invoices || []} today={today.today} isPaid={(i) => isPaid(i) || bills?.status === "approved"} onPayAll={() => bills && onApprove(bills)} onTrack={() => navigate("/pay")} />}
           </div>
           </div>}
           <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
             <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`text-sm font-semibold ${g.text} disabled:opacity-40`}>Ask: {GOAL_Q[open]} →</button>
-            {open === "afford" && <button onClick={() => navigate("/pay")} className="shrink-0 text-sm font-semibold text-muted">All bills</button>}
           </div>
         </GoalPanel>
       )}

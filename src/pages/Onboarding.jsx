@@ -159,7 +159,7 @@ function SampleButton({ kind, disabled, onSaved }) {
     <div className="mt-6 text-center">
       <button onClick={load} disabled={disabled || state === "loading"}
         className="h-12 w-full rounded-xl border-2 border-dashed border-wine-700 text-base font-semibold text-wine-800 disabled:opacity-40">
-        {state === "loading" ? "Loading…" : state === "done" ? "✓ Sample loaded" : `Load sample ${kind === "sales" ? "sales" : "invoices"} data`}
+        {state === "loading" ? "Loading…" : state === "done" ? "✓ Uploaded" : <>Upload <b className="font-extrabold">REAL</b> data</>}
       </button>
       {err && <p className="mt-2 text-sm text-red-700">{err}</p>}
     </div>

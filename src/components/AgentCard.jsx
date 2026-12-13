@@ -26,7 +26,7 @@ export default function AgentCard({ card, onApprove, onEdit, onSkip, hideBody = 
         <span className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${t.chip}`}>{t.label}</span>
       </div>
       <h2 className="mt-3 font-display text-2xl leading-tight text-wine-950">{card.title}</h2>
-      {card.amount != null && (card.type !== "cash_warning" || card.payload?.retry) && (
+      {card.amount != null && card.type !== "order" && (card.type !== "cash_warning" || card.payload?.retry) && (
         <p className="mt-1 text-3xl font-bold tabular-nums text-ink">{usd(card.amount)}</p>
       )}
       <Details card={card} />
@@ -73,7 +73,6 @@ function OrderLines({ p }) {
   return (
     <div className="mt-4">
       <OrderMeta meta={p.meta} cutoff={p.cutoff_time} />
-      <WhySummary s={p.why_summary} />
       <ul className="mt-3 divide-y divide-cream-200 rounded-xl bg-cream-100">
         {shown.map((l) => (
           <li key={l.sku}>
