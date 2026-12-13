@@ -16,6 +16,7 @@ import { buildForecast, lastYearWindow } from "./forecast.js";
 import { projectCash, orderInvoices } from "./cash.js";
 import { suggestOrder } from "./order.js";
 import { buildCards } from "./cards.js";
+import { explainOrder } from "./why.js";
 import { getOwnerData, dataVersion } from "../owner-data.js";
 
 export const DATA = { salesDaily, weatherHist, skuVelocity, catalog, supplierPrices, invoicesFile, trendSignals, competitor, settingsFile };
@@ -81,6 +82,7 @@ export async function brain(opts = {}) {
       return { ok: worst.balance >= store.cash_floor, worst };
     },
   });
+  explainOrder(order, { data, catalog: products, signals: trendSignals, today, nowMin, termsDays: store.payment_terms_days });
   const now = new Date().toISOString();
   const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash, order, invoices, signals: trendSignals, competitor, store });
   const v = { today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
