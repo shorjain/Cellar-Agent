@@ -18,6 +18,7 @@ import { useDataStatus } from "../lib/ownerData.js";
 import { GoalTabs, GoalPanel, Finding, BillsList, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
 import { shopName } from "../lib/shop.js";
 import { EvidenceSheet } from "../components/TrendCard.jsx";
+import NextPour from "../components/NextPour.jsx";
 import Logo, { LogoMark } from "../components/Logo.jsx";
 import ShopHeader from "../components/ShopHeader.jsx";
 
@@ -29,7 +30,7 @@ const SUGGESTIONS = [
   PHOTO,
   "What should I put on sale?",
 ];
-const GOAL_Q = { trends: "What's trending that I should stock?", buy: "What should I order, and why?", afford: "Can I afford a $20k order?" };
+const GOAL_Q = { pour: "What's trending that I should stock?", afford: "Can I afford a $20k order?" };
 const KEY = "cellar.chat.v1";
 
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
@@ -59,7 +60,7 @@ export default function Ask() {
   const [notes, setNotes] = useState({}); // card id -> what approving did
   const chatCards = messages.flatMap((m) => (m.cards || []).map((c) => c.card));
   const [today, setToday] = useState(null);
-  const [open, setOpen] = useState("trends"); // which job tab is open
+  const [open, setOpen] = useState("pour"); // which job tab is open
   const [trend, setTrend] = useState(null); // evidence sheet
   useEffect(() => { cellar.today().then((t) => setToday(t.empty || t.offline ? { blocked: t } : t)); }, []);
   const feed = useFeed([...(today?.cards || []), ...chatCards]);
@@ -451,7 +452,7 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
   const isPaid = (inv) => !!pay.byInvoice[inv.id] && pay.byInvoice[inv.id].invoice_status !== "failed";
   const billsPaid = !!bills && (bills.status === "approved" || bills.payload.invoices.every(isPaid));
   const order = feed.cards.find((c) => c.type === "order");
-  const badges = { buy: order && order.status !== "approved" ? 1 : 0, afford: bills && !billsPaid ? 1 : 0 };
+  const badges = { pour: order && order.status !== "approved" ? 1 : 0, afford: bills && !billsPaid ? 1 : 0 };
   const g = GOALS[open];
 
   return (
@@ -461,23 +462,19 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
 
       {today && (
         <GoalPanel goal={open}>
-          {open === "trends" && (
-            <TrendSuggestions trends={today.trends} onSources={onTrend} onAsk={onAsk} busy={busy} onAll={() => navigate("/trends")}
-              Avatar={() => <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-wine-900 text-cream-50"><LogoMark className="h-5 w-5" /></span>} />
+          {open === "pour" && (
+            <NextPour today={today} order={order} notes={notes} onApprove={onApprove} onUpdate={feed.edit} onUndo={feed.undo} onTrend={onTrend} />
           )}
-          {open === "buy" && order && (
-            <ChatCard card={order} note={notes[order.id]} onApprove={onApprove} onEdit={onEdit} onUpdate={feed.edit} onSkip={feed.skip} onUndo={feed.undo} embedded />
-          )}
-          {open === "buy" && today.findings.some((f) => f.goal === "buy") && (
+          {open === "pour" && today.findings.some((f) => f.goal === "buy") && (
             <button onClick={() => setDetail(!detail)} aria-expanded={detail}
               className="flex w-full items-center justify-between border-t border-cream-200 px-5 py-3.5 text-sm font-semibold text-wine-800 hover:bg-cream-100">
               {detail ? "Hide restock notes & price checks" : "See restock notes & price checks"}
               <span className={`transition-transform ${detail ? "rotate-180" : ""}`}>▾</span>
             </button>
           )}
-          {(open === "afford" || (open === "buy" && detail)) && <div className={open === "buy" ? "fade border-t border-cream-200" : ""}>
+          {(open === "afford" || (open === "pour" && detail)) && <div className={open === "pour" ? "fade border-t border-cream-200" : ""}>
           <ul className="divide-y divide-cream-200">
-            {today.findings.filter((f) => f.goal === open && f.id !== "after").map((f, i) => {
+            {today.findings.filter((f) => f.goal === (open === "pour" ? "buy" : open) && f.id !== "after").map((f, i) => {
               const card = f.card_id ? find(f.card_id) : null;
               const t = f.trend_id ? today.trends.find((x) => x.id === f.trend_id) : null;
               let action = null;

@@ -3,7 +3,7 @@
 import { addDays, dueOn } from "../../shared/schema.js";
 import suppliers from "../../data/suppliers.json";
 import supplierPrices from "../../data/supplier_prices.json";
-import { round2, todayNY, nowHHMM } from "./format.js";
+import { round2, todayNY, nowHHMM, usd } from "./format.js";
 
 export const supplierMeta = (name) => suppliers.find((s) => s.supplier === name);
 
