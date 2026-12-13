@@ -5,12 +5,12 @@ import { cellar } from "../lib/cellar.js";
 import { loadFeedState, useFeed } from "../lib/feedStore.js";
 import { usePay } from "../lib/pay.js";
 import AgentCard from "../components/AgentCard.jsx";
-import PromoCard, { PromoEmail } from "../components/PromoCard.jsx";
+import PromoCard, { PromoEmail, PromoEditor } from "../components/PromoCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
 import DateEditor from "../components/DateEditor.jsx";
 import { ask, TOOL_LABEL } from "../lib/chat.js";
 import { shrink } from "../lib/images.js";
-import { greeting, usd, fmtDay } from "../lib/format.js";
+import { usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
 
@@ -159,8 +159,7 @@ export default function Ask() {
 
       {empty ? (
         <section className="mt-10">
-          <h1 className="font-display text-4xl leading-tight text-wine-950">{greeting()}.<br /><span className="text-wine-700">What do you want to know?</span></h1>
-          <p className="mt-3 text-base text-muted">I can see your sales, bills, supplier prices, competitors and trends, and pull up anything you need to approve.</p>
+          <h1 className="font-display text-4xl leading-tight text-wine-950">Hi Jeremy</h1>
           <ul className="mt-6 space-y-2">
             {SUGGESTIONS.map((s) => (
               <li key={s}>
@@ -234,6 +233,9 @@ export default function Ask() {
             setEmailing(null);
           }} />
       )}
+      {editing?.type === "promo" && (
+        <PromoEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
+      )}
       {editing?.type === "order" && (
         <OrderEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
       )}
@@ -283,7 +285,7 @@ function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
       </div>
     );
   }
-  if (card.type === "promo") return <PromoCard card={card} onPush={onApprove} onSkip={onSkip} />;
+  if (card.type === "promo") return <PromoCard card={card} onPush={onApprove} onEdit={onEdit} onSkip={onSkip} />;
   return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onSkip={onSkip} hideBody />;
 }
 

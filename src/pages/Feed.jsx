@@ -7,7 +7,7 @@ import { usd, greeting } from "../lib/format.js";
 import { useCountUp, stagger } from "../lib/anim.js";
 import TrendCard, { EvidenceSheet } from "../components/TrendCard.jsx";
 import { BillsCard, RainCard, PriceCard } from "../components/FeedCards.jsx";
-import PromoCard, { PromoEmail } from "../components/PromoCard.jsx";
+import PromoCard, { PromoEmail, PromoEditor } from "../components/PromoCard.jsx";
 import EmptyState, { notReady } from "../components/EmptyState.jsx";
 import { navigate } from "../App.jsx";
 
@@ -37,6 +37,7 @@ export default function Feed() {
   const price = feed.cards.find((c) => c.payload?.match && c.status === "pending");
   const promo = feed.cards.find((c) => c.type === "promo" && c.status !== "skipped");
   const [emailing, setEmailing] = useState(null);
+  const [editingPromo, setEditingPromo] = useState(null);
   const bounced = Object.values(pay.byInvoice).filter((t) => t.invoice_status === "failed");
   const spent = Object.values(pay.byInvoice).filter((t) => t.invoice_status !== "failed").reduce((s, t) => s + t.amount, 0);
   const balance = useCountUp(data && !blocked ? data.starting_balance - spent : null);
@@ -85,7 +86,7 @@ export default function Feed() {
               </div>
             )}
             {rain && <RainCard card={rain} onDismiss={() => feed.skip(rain)} i={1} />}
-            {promo && <PromoCard card={promo} onPush={setEmailing} onSkip={feed.skip} i={2} />}
+            {promo && <PromoCard card={promo} onPush={setEmailing} onEdit={setEditingPromo} onSkip={feed.skip} i={2} />}
           </div>
 
           <section className="mt-10">
@@ -125,6 +126,10 @@ export default function Feed() {
       )}
 
       <EvidenceSheet trend={open} onClose={() => setOpen(null)} />
+      {editingPromo && (
+        <PromoEditor card={editingPromo} onClose={() => setEditingPromo(null)}
+          onSave={(changes) => { feed.edit(editingPromo, changes); setEditingPromo(null); setToast("Discounts updated"); }} />
+      )}
       {emailing && (
         <PromoEmail card={emailing} onClose={() => setEmailing(null)}
           onSend={() => { feed.approve(emailing); setEmailing(null); setToast("Sale email queued · demo, nothing was sent"); }} />

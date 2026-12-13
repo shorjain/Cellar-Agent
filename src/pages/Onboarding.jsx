@@ -59,14 +59,14 @@ export default function Onboarding() {
       </ol>
       {offline && <p className="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">Can't reach the server, so nothing can be saved right now.</p>}
 
-      {step === 0 && <StoreSite disabled={offline} />}
+      {step === 0 && <StoreSite disabled={offline} onSaved={() => fetchDataStatus({ fresh: true }).then(setStatus)} />}
 
       {step === 1 && (
         <>
           <Importer
             kind="sales" title="Upload a sales export" current={status?.sales}
             hint="A CSV from your POS, one row per item sold. A year or more of history makes the forecast much better."
-            parse={parseSales} example="/samples/sales.csv"
+            parse={parseSales}
             currentLine={(c) => `${c.days.toLocaleString()} days · ${fmtDay(c.first_day)} ${c.first_day.slice(0, 4)} to ${fmtDay(c.last_day)}`}
             onSaved={saved} disabled={offline} Preview={SalesPreview}
           />
@@ -81,7 +81,7 @@ export default function Onboarding() {
           <Importer
             kind="invoices" title="Or upload a bills export" current={status?.invoices}
             hint="CSV or JSON from QuickBooks “Unpaid bills”, Xero, your distributor portal, or a spreadsheet with supplier, amount and delivery date."
-            parse={parseInvoices} example="/samples/invoices.csv"
+            parse={parseInvoices}
             currentLine={(c) => `${c.unpaid} unpaid · ${usd(c.owed)} owed`}
             onSaved={saved} disabled={offline} Preview={InvoicePreview}
           />
@@ -94,7 +94,7 @@ export default function Onboarding() {
         {step > 0 && <button onClick={() => setStep(step - 1)} className="h-14 rounded-xl px-5 text-lg font-medium text-muted">Back</button>}
         {step < 2 ? (
           <button onClick={() => setStep(step + 1)} className="h-14 flex-1 rounded-xl bg-wine-800 text-lg font-semibold text-cream-50">
-            {step === 0 && !status?.profile ? "Skip for now" : `Next: ${STEPS[step + 1]}`}
+            {`Next: ${STEPS[step + 1]}`}
           </button>
         ) : (
           <button onClick={() => { announce(); navigate("/"); }} disabled={!done}

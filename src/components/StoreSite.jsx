@@ -45,7 +45,7 @@ function Counts({ title, items, total }) {
   );
 }
 
-export default function StoreSite({ disabled }) {
+export default function StoreSite({ disabled, onSaved }) {
   const [url, setUrl] = useState("");
   const [profile, setProfile] = useState(null);
   const [steps, setSteps] = useState([]);
@@ -65,7 +65,7 @@ export default function StoreSite({ disabled }) {
     try {
       await stream("/api/onboard/site", { url }, (ev, d) => {
         if (ev === "step") setSteps((s) => [...s, d.text]);
-        if (ev === "profile") setProfile(d);
+        if (ev === "profile") { setProfile(d); onSaved?.(d); }
         if (ev === "error") setError(d.message);
       });
     } catch (err) {
