@@ -1,16 +1,11 @@
 // Run the built site + functions locally without the Netlify CLI:
 //   npm run build && npm run serve   → http://localhost:8888
-// Data lives in memory (resets on restart). Use `netlify dev` for real Blobs storage.
 import http from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 
 const root = new URL("../", import.meta.url).pathname;
 const routes = {};
-for (const f of ["state", "orders", "member", "checkout", "whop-webhook", "vendor"]) {
-  const m = await import(join(root, "netlify/functions", f + ".js"));
-  routes[m.config.path] = m.default;
-}
 // Cellar Agent endpoints (no config.path -> served at the Netlify default URL)
 for (const f of ["forecast", "suggest-order", "cash", "string-progress", "string-competitors"]) {
   const m = await import(join(root, "netlify/functions", f + ".js"));
@@ -40,4 +35,4 @@ http.createServer(async (req, res) => {
     res.writeHead(200, { "content-type": "text/html" });
     res.end(await readFile(join(root, "dist/index.html")));
   }
-}).listen(process.env.PORT || 8888, () => console.log("http://localhost:" + (process.env.PORT || 8888) + "  (vendor PIN: " + (process.env.VENDOR_PIN || "1234") + ")"));
+}).listen(process.env.PORT || 8888, () => console.log("http://localhost:" + (process.env.PORT || 8888)));

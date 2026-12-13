@@ -27,7 +27,6 @@
     "@netlify/blobs": "^10.0.0",
     "@netlify/server": "^0.2.1",
     "playwright-core": "^1.66.0",
-    "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "standardwebhooks": "^1.0.0"
