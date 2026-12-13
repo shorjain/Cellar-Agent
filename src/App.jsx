@@ -33,10 +33,11 @@ export default function App() {
   if (path.startsWith("/debug")) return <Debug />;
   const needsSetup = status && !status.offline && (!status.sales || !status.invoices);
   if (/^\/(onboarding|upload|your-data)/.test(path)) return <Onboarding />;
-  // New owners start on the landing page (Find your shop -> Get started -> onboarding); /welcome always shows it
-  if (path.startsWith("/welcome") || needsSetup) return <Landing />;
+  // Everyone starts on the landing page: find your shop, then load sample data (or your own files) -> /home.
+  // The app's screens stay behind it until both files are in.
+  if (path === "/" || path.startsWith("/welcome") || needsSetup) return <Landing />;
   if (!status) return null;
   const page = path.startsWith("/cash") || path.startsWith("/balance") ? <Balance /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
-    : path.startsWith("/trends") ? <Trends /> : <Ask />; // one screen: home (Ask) covers /, /feed, /ask
+    : path.startsWith("/trends") ? <Trends /> : <Ask />; // one screen: home (Ask) covers /home, /feed, /ask
   return page;
 }

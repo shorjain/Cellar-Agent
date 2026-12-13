@@ -102,7 +102,7 @@ export default function Onboarding() {
             {`Next: ${STEPS[step + 1]}`}
           </button>
         ) : (
-          <button onClick={() => { announce(); navigate("/"); }} disabled={!done}
+          <button onClick={() => { announce(); navigate("/home"); }} disabled={!done}
             className="h-14 flex-1 rounded-xl bg-wine-800 text-lg font-semibold text-cream-50 disabled:opacity-40">
             {done ? "Finish: open Cellar Agent" : "Add sales and invoices to finish"}
           </button>

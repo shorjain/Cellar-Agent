@@ -12,7 +12,7 @@ export const SCREENS = {
   agent: { path: "/activity", label: "Watch the agent check prices" },
   cash: { path: "/balance", label: "Open balance" },
   pay: { path: "/pay", label: "Open bills" },
-  feed: { path: "/", label: "Back to today" },
+  feed: { path: "/home", label: "Back to today" },
   upload: { path: "/onboarding", label: "Add invoices or sales" },
 };
 

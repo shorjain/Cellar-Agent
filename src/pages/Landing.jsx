@@ -6,6 +6,9 @@ import { navigate } from "../App.jsx";
 import { stream } from "../components/StoreSite.jsx";
 import Logo from "../components/Logo.jsx";
 import { getMap, kindOf, nearbyFromBrowser, setMap, setPendingSite, useShopMap } from "../lib/shopMap.js";
+import { parseInvoices, parseSales, saveData, forgetDataStatus } from "../lib/ownerData.js";
+import { startOver } from "./Data.jsx";
+import { rememberShop } from "../lib/shop.js";
 
 const ShopMap = lazy(() => import("../components/ShopMap.jsx"));
 const toUrl = (s) => (/^https?:\/\//i.test(s) ? s : `https://${s}`);
@@ -59,6 +62,47 @@ export default function Landing() {
 
   const start = () => { setPendingSite(getMap().site); navigate("/onboarding"); };
 
+  // Demo path: read the shop's website with String (its name + what it carries), load the sample sales and
+  // bills, then open the app. Nothing loads before this click.
+  const [loading, setLoading] = useState(null); // null | [{text, done}]
+  const loadSample = async () => {
+    const steps = [];
+    const step = (text) => { steps.forEach((x) => (x.done = true)); steps.push({ text, done: false }); setLoading([...steps]); };
+    const shop = getMap().shop;
+    rememberShop(shop?.name);
+    try {
+      step("Clearing the last demo");
+      await startOver().catch(() => {});
+      const site = getMap().site || (!shop?.sample && shop?.website) || null;
+      const reading = site
+        ? Promise.race([
+            stream("/api/onboard/site", { url: site }, (ev, d) => {
+              if (ev === "step") step(d.text);
+              if (ev === "profile" && d.name && !/^[\w.-]+\.[a-z]{2,}$/i.test(d.name)) rememberShop(d.name);
+            }).catch(() => {}),
+            new Promise((r) => setTimeout(r, 25000)), // don't hold the demo hostage to a slow site
+          ])
+        : Promise.resolve();
+      const files = (async () => {
+        for (const kind of ["sales", "invoices"]) {
+          const text = await (await fetch(`/samples/${kind}.csv`)).text();
+          const r = kind === "sales" ? parseSales(text, "Sample sales") : parseInvoices(text, "Sample invoices");
+          if (!r.ok) throw new Error(r.error || "sample didn't parse");
+          await saveData(kind, r.payload);
+        }
+      })();
+      if (!site) step("Loading sample sales and bills");
+      await Promise.all([reading, files]);
+      step("Opening your agent");
+      forgetDataStatus();
+      window.dispatchEvent(new Event("cellar:data"));
+      navigate("/home");
+    } catch (e) {
+      setError(`Couldn't load the sample data (${e.message}).`);
+      setLoading(null);
+    }
+  };
+
   return (
     <main className="flex min-h-svh flex-col bg-cream-100 lg:grid lg:h-svh lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <section className="relative h-[36svh] shrink-0 overflow-hidden bg-[radial-gradient(ellipse_at_60%_40%,#f3ebdd,#e2d3b9)] lg:order-2 lg:h-auto">
@@ -108,7 +152,22 @@ export default function Landing() {
                     {m.sample && <span className="ml-2 rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-semibold text-muted">Sample data</span>}
                   </span>
                 </p>
-                <GetStarted onClick={start} />
+                {loading ? (
+                  <ul className="mt-4 space-y-1.5" aria-live="polite">
+                    {loading.slice(-5).map((x) => (
+                      <li key={x.text} className="fade flex items-center gap-2 text-sm text-ink">
+                        {x.done ? <span className="grid h-4 w-4 place-items-center rounded-full bg-emerald-600 text-[9px] font-bold text-white">✓</span>
+                          : <span className="h-4 w-4 animate-spin rounded-full border-2 border-wine-700 border-t-transparent" />}
+                        <span className={x.done ? "text-muted" : "font-semibold"}>{x.text}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
+                    <GetStarted onClick={loadSample} label="Load sample data" />
+                    <button onClick={start} className="mt-1 text-base font-semibold text-wine-800 underline sm:mt-6">Use my own files</button>
+                  </div>
+                )}
               </div>
             )}
           </div>
@@ -119,11 +178,11 @@ export default function Landing() {
 }
 
 /** The wine glass fills, then the button keeps a soft glow so it's the obvious next step. */
-function GetStarted({ onClick }) {
+function GetStarted({ onClick, label = "Get started" }) {
   return (
     <button onClick={onClick} className="cta-glow press mt-4 flex h-16 w-full items-center justify-center sm:w-auto sm:justify-start lg:mt-6 gap-3 rounded-2xl bg-wine-800 pl-5 pr-7 text-xl font-semibold text-cream-50 hover:bg-wine-700">
       <WineGlass />
-      Get started
+      {label}
       <span aria-hidden="true" className="cta-arrow">→</span>
     </button>
   );

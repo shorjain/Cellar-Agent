@@ -6,11 +6,16 @@ import { usd, fmtDay } from "../lib/format.js";
 import { stagger } from "../lib/anim.js";
 
 export const GOALS = {
-  sell: { label: "Sell", verb: "Predicting sales", bg: "bg-emerald-700", border: "border-emerald-700", text: "text-emerald-800", soft: "bg-emerald-50", icon: "M3 17l5-5 4 4 8-8M15 8h5v5" },
+  trends: { label: "Trends", verb: "Reading the market", bg: "bg-emerald-700", border: "border-emerald-700", text: "text-emerald-800", soft: "bg-emerald-50", icon: "M3 17l5-5 4 4 8-8M15 8h5v5" },
   buy: { label: "Buy", verb: "Picking bottles", bg: "bg-wine-800", border: "border-wine-800", text: "text-wine-800", soft: "bg-wine-50", icon: "M9 3h6M10 3v4l-2 3v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V10l-2-3V3" },
   afford: { label: "Afford", verb: "Checking bills", bg: "bg-sky-800", border: "border-sky-800", text: "text-sky-800", soft: "bg-sky-50", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" },
 };
 export const kk = (n) => (Math.abs(n) >= 1000 ? `$${(n / 1000).toFixed(Math.abs(n) >= 100000 ? 0 : 1).replace(/\.0$/, "")}k` : usd(n));
+const ACT = ["Stock up", "Win it back", "Try it", "Lean in", "Heads up"];
+const RANK = [...ACT, "Keep it stocked", "Listen in", "Watch"];
+/** Trends the agent would act on, most urgent first. */
+export const moves = (trends = []) => trends.filter((t) => ACT.includes(t.advice?.verb));
+const ranked = (trends = []) => [...trends].filter((t) => t.advice).sort((a, b) => RANK.indexOf(a.advice.verb) - RANK.indexOf(b.advice.verb));
 const weekday = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", timeZone: "UTC" });
 
 export function GoalIcon({ goal, className = "h-4 w-4" }) {
@@ -27,13 +32,13 @@ export function GoalTabs({ data, sel, onSel, badges = {} }) {
     return () => t.forEach(clearTimeout);
   }, [data]);
   const v = data && {
-    sell: { big: kk(data.sell.next7), sub: "sales next 7 days" },
+    trends: { big: String(moves(data.trends).length), sub: "moves to make" },
     buy: { big: String(data.buy.items), sub: "items to restock" },
     afford: { big: data.afford.ok ? "Covered" : "Short", sub: data.afford.ok ? "every bill on time" : "trim the order" },
   };
   return (
     <div role="tablist" className="grid grid-cols-3 gap-2.5 md:gap-4">
-      {["sell", "buy", "afford"].map((goal, i) => {
+      {["trends", "buy", "afford"].map((goal, i) => {
         const g = GOALS[goal], done = data && stage > i, on = sel === goal;
         return (
           <button key={goal} role="tab" aria-selected={on} onClick={() => done && onSel(goal)}
@@ -165,6 +170,65 @@ export function AffordBar({ afford, billsPaid, onPayAll, onActivity }) {
         <button onClick={onActivity} className="press h-12 rounded-2xl px-5 font-semibold text-sky-900 ring-1 ring-cream-300">Activity</button>
       </div>
       <p className="mt-2 text-center text-[11px] text-muted">NY 30-day rule · payments are simulated</p>
+    </div>
+  );
+}
+
+const VERB_TONE = { "Stock up": "bg-emerald-700 text-white", "Win it back": "bg-amber-400 text-ink", "Try it": "bg-sky-700 text-white", "Lean in": "bg-sky-700 text-white", "Heads up": "bg-wine-800 text-cream-50" };
+const KIND_LABEL = { region: "Nearby shops", press: "Trade press", social: "Reddit" };
+
+/** Trends, as the agent talks: what it read, then one suggestion per trend, each with its citations inline. */
+export function TrendSuggestions({ trends, onSources, onAsk, onAll, busy, Avatar }) {
+  const list = ranked(trends);
+  const sources = new Set(trends.flatMap((t) => t.sources.filter((x) => x.url).map((x) => x.url)));
+  const outlets = new Set(trends.flatMap((t) => t.sources.filter((x) => x.publisher !== "You").map((x) => x.publisher)));
+  const [all, setAll] = useState(false);
+  const shown = all ? list : list.slice(0, 5);
+  return (
+    <div>
+      <div className="flex items-center gap-3 border-b border-cream-200 bg-emerald-50/60 px-5 py-3.5">
+        <Avatar />
+        <p className="text-sm font-semibold text-emerald-950">
+          Read {sources.size} pages from {outlets.size} sources this week
+          <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-emerald-800"><span className="live-dot h-1.5 w-1.5 rounded-full bg-emerald-500" />live</span>
+        </p>
+      </div>
+      <ol className="divide-y divide-cream-200">
+        {shown.map((t, i) => {
+          const pubs = [];
+          for (const x of t.sources) if (x.publisher !== "You" && x.url && !pubs.some((p) => p.publisher === x.publisher)) pubs.push(x);
+          return (
+            <li key={t.id} className="rise px-5 py-5" style={stagger(i, 80)}>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider ${VERB_TONE[t.advice.verb] || "bg-cream-200 text-ink"}`}>{t.advice.verb}</span>
+                <span className="text-lg font-bold leading-tight text-wine-950">{t.name}</span>
+                <span className="text-xs font-medium text-muted">{KIND_LABEL[t.kind]}</span>
+              </div>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink md:text-base">{t.advice.text}</p>
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                {pubs.slice(0, 3).map((x, j) => (
+                  <a key={x.publisher} href={x.url} target="_blank" rel="noreferrer" title={x.title}
+                    className="press inline-flex max-w-[12rem] items-center gap-1.5 rounded-full bg-cream-100 py-1 pl-1 pr-2.5 text-xs font-semibold text-ink ring-1 ring-cream-300 hover:bg-cream-200">
+                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-[10px] font-bold text-wine-800">{j + 1}</span>
+                    <span className="truncate">{x.publisher}</span>
+                  </a>
+                ))}
+                <button onClick={() => onSources(t)} className="press rounded-full px-2.5 py-1 text-xs font-semibold text-wine-800 hover:bg-wine-50">
+                  {pubs.length > 3 ? `+${pubs.length - 3} more · ` : ""}See quotes
+                </button>
+                <button onClick={() => onAsk(`Tell me more about ${t.name}. What should I do?`)} disabled={busy}
+                  className="press ml-auto rounded-full bg-wine-900 px-3 py-1.5 text-xs font-semibold text-cream-50 disabled:opacity-40">Ask agent →</button>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {list.length > 5 && (
+        <div className="flex justify-between border-t border-cream-200 px-5 py-3">
+          <button onClick={() => setAll(!all)} className="text-sm font-semibold text-emerald-800">{all ? "Show fewer" : `Show all ${list.length}`}</button>
+          <button onClick={onAll} className="text-sm font-semibold text-muted">Browse by source →</button>
+        </div>
+      )}
     </div>
   );
 }
