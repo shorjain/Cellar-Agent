@@ -1,6 +1,6 @@
-// Home, the whole app on one screen. Top: the agent's three jobs as tiles (Sell / Buy / Afford) that fill in
-// as it works; tap one for the detail. Then what the agent noticed today, tagged by job, with the cards to
-// approve inline. Then the chat: ask anything, watch the steps it takes, get cards back.
+// Home, the whole app on one screen. Left: the agent's three jobs as tabs (Sell / Buy / Afford) that fill in
+// as it works; the open tab shows what it found for that job and the one action. Right (below on phones):
+// the agent itself on a wine panel. Ask anything, watch the steps it takes, get cards back.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { cellar } from "../lib/cellar.js";
 import { loadFeedState, useFeed } from "../lib/feedStore.js";
@@ -14,9 +14,9 @@ import { shrink } from "../lib/images.js";
 import { usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
-import { GoalTiles, ForecastCard, AffordCard, AgentSays, GOALS } from "../components/Today.jsx";
-import TrendCard, { EvidenceSheet } from "../components/TrendCard.jsx";
-import { RainCard, PriceCard } from "../components/FeedCards.jsx";
+import { GoalTabs, GoalPanel, Finding, SellChart, BuyList, AffordBar, GOALS, smallBtn } from "../components/Today.jsx";
+import { EvidenceSheet } from "../components/TrendCard.jsx";
+import Logo, { LogoMark } from "../components/Logo.jsx";
 import { greeting } from "../lib/format.js";
 
 const PHOTO = "Add a supplier invoice from a photo";
@@ -57,7 +57,7 @@ export default function Ask() {
   const [notes, setNotes] = useState({}); // card id -> what approving did
   const chatCards = messages.flatMap((m) => (m.cards || []).map((c) => c.card));
   const [today, setToday] = useState(null);
-  const [open, setOpen] = useState(null); // which job tile is expanded
+  const [open, setOpen] = useState("sell"); // which job tab is open
   const [trend, setTrend] = useState(null); // evidence sheet
   useEffect(() => { cellar.today().then((t) => setToday(t.empty || t.offline ? { blocked: t } : t)); }, []);
   const feed = useFeed([...(today?.cards || []), ...chatCards]);
@@ -82,7 +82,11 @@ export default function Ask() {
   };
 
   useEffect(() => { save(messages.filter((m) => !m.pending).map(({ photo, ...m }) => (photo ? { ...m, hadPhoto: true } : m))); }, [messages]);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [messages]);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; } // don't jump past the tabs on open
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [messages]);
 
   const send = async (text, image = null) => {
     const q = text.trim();
@@ -133,88 +137,135 @@ export default function Ask() {
   const empty = messages.length === 0;
 
   return (
-    <main className="mx-auto flex min-h-dvh max-w-xl flex-col px-4 pb-32 pt-6">
-      <header className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="relative grid h-9 w-9 place-items-center rounded-full bg-wine-800 font-display text-lg text-cream-50">
-            C<span className={`live-dot absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-cream-100 ${busy || (today && !today.blocked) ? "bg-emerald-500" : "bg-cream-300"}`} />
-          </span>
-          <span className="font-display text-xl text-wine-900">Cellar Agent</span>
-        </div>
-        <div className="flex items-center gap-1">
-          {!empty && (
-            <button onClick={() => { setMessages([]); setMode(null); }} className="h-10 rounded-lg px-3 text-sm font-semibold text-wine-800 active:bg-cream-200">
-              New chat
-            </button>
-          )}
-          <button onClick={() => navigate("/onboarding")} className="h-10 rounded-lg px-3 text-sm font-semibold text-muted active:bg-cream-200">
+    <main className="mx-auto min-h-dvh max-w-2xl px-4 pb-28 pt-5 md:px-8 md:pt-8 lg:grid lg:max-w-7xl lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-10 lg:pb-8 xl:grid-cols-[minmax(0,1fr)_460px]">
+      <div className="min-w-0">
+        <header className="flex items-center justify-between text-wine-900">
+          <Logo />
+          <button onClick={() => navigate("/onboarding")} className="h-10 rounded-full px-4 text-sm font-semibold text-wine-800 ring-1 ring-cream-300 active:bg-cream-200">
             Upload
           </button>
-        </div>
-      </header>
+        </header>
 
-      <TodaySection today={today} feed={feed} pay={pay} open={open} setOpen={setOpen} onTrend={setTrend}
-        onApprove={approveCard} onEdit={setEditing} notes={notes} onAsk={(q) => send(q)} busy={busy} />
+        <TodaySection today={today} feed={feed} pay={pay} open={open} setOpen={setOpen} onTrend={setTrend}
+          onApprove={approveCard} onEdit={setEditing} notes={notes} onAsk={(q) => send(q)} busy={busy} />
+      </div>
 
-      {empty ? (
-        <div className="mt-8 flex flex-wrap gap-2">
-          {SUGGESTIONS.map((s) => (
-            <button key={s} onClick={() => pick(s)} className="press rounded-full border border-cream-300 bg-cream-50 px-3.5 py-2 text-sm font-medium text-ink shadow-sm">{s}</button>
-          ))}
-        </div>
-      ) : (
-        <section className="mt-8 space-y-4" aria-live="polite">
-          <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-muted"><span className="h-px flex-1 bg-cream-300" />Your questions<span className="h-px flex-1 bg-cream-300" /></div>
-          {messages.map((m, i) => (m.role === "user" ? (
-            <div key={i} className="rise ml-10 rounded-2xl rounded-br-md bg-wine-800 px-4 py-3 text-base text-cream-50">
-              {m.photo && <img src={m.photo} alt="Invoice photo" className="mb-2 max-h-40 rounded-lg" />}
-              {m.photo === undefined && m.hadPhoto && <div className="mb-1 text-sm opacity-80">📷 Photo</div>}
-              {m.content}
-            </div>
-          ) : (
-            <Fragment key={i}>
-            {(m.tools?.length > 0) && <Steps tools={m.tools} pending={m.pending && !m.content} />}
-            {(m.cards || []).map(({ card }) => (
-              <ChatCard key={card.id} card={feed.cards.find((c) => c.id === card.id) || card} note={notes[card.id]}
-                onApprove={approveCard} onEdit={setEditing} onSkip={feed.skip} onUndo={feed.undo} />
-            ))}
-            {(m.invoices || []).map(({ invoice, missing }, j) => <InvoiceCard key={`${i}-${j}`} initial={invoice} missing={missing} />)}
-            {(m.content || (m.pending && !m.tools?.length)) && (
-              <AgentSays>
-                {m.content ? <span className={m.error ? "text-red-800" : ""}><Rich text={m.content} /></span> : (
-                  <span className="inline-flex gap-1 py-1" aria-label="Thinking">
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-wine-700" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-wine-700 [animation-delay:120ms]" />
-                    <span className="h-2 w-2 animate-bounce rounded-full bg-wine-700 [animation-delay:240ms]" />
-                  </span>
+      <aside className="-mx-4 mt-10 md:mx-0 lg:sticky lg:top-8 lg:mt-0 lg:h-[calc(100dvh-4rem)]">
+        <div className="flex min-h-[28rem] flex-col bg-wine-900 text-cream-50 shadow-xl md:rounded-[28px] lg:h-full">
+          <div className="flex items-center justify-between px-5 pb-2 pt-5">
+            <span className="flex items-center gap-2.5">
+              <span className="relative grid h-10 w-10 place-items-center rounded-full bg-cream-50 text-wine-900">
+                <LogoMark className="h-6 w-6" />
+                <span className={`live-dot absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-wine-900 ${busy ? "bg-amber-300" : "bg-emerald-400"}`} />
+              </span>
+              <span>
+                <span className="block text-base font-bold leading-tight">Your agent</span>
+                <span className="block text-xs text-cream-50/60">{busy ? "Working…" : "Knows your sales, stock and bills"}</span>
+              </span>
+            </span>
+            {!empty && (
+              <button onClick={() => { setMessages([]); setMode(null); }} className="h-9 rounded-full px-3 text-sm font-semibold text-cream-50/80 ring-1 ring-white/20 active:bg-white/10">New chat</button>
+            )}
+          </div>
+
+          <div className="no-scrollbar flex-1 space-y-4 overflow-y-auto px-5 pb-6 pt-3" aria-live="polite">
+            {empty ? (
+              <div className="pt-4">
+                <p className="text-2xl font-bold leading-snug tracking-tight">What do you want to know?</p>
+                <div className="mt-5 space-y-2">
+                  {SUGGESTIONS.map((s, i) => (
+                    <button key={s} onClick={() => pick(s)} style={{ animationDelay: `${i * 60}ms` }}
+                      className="rise press flex w-full items-center justify-between gap-3 rounded-2xl bg-white/10 px-4 py-3.5 text-left text-[15px] font-medium text-cream-50 hover:bg-white/15">
+                      {s}<span className="text-cream-50/50">→</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : messages.map((m, i) => (m.role === "user" ? (
+              <div key={i} className="rise flex justify-end">
+                <div className="max-w-[85%] rounded-2xl rounded-br-md bg-cream-50 px-4 py-3 text-[15px] font-medium text-wine-950">
+                  {m.photo && <img src={m.photo} alt="Invoice photo" className="mb-2 max-h-40 rounded-lg" />}
+                  {m.photo === undefined && m.hadPhoto && <div className="mb-1 text-sm opacity-70">📷 Photo</div>}
+                  {m.content}
+                </div>
+              </div>
+            ) : (
+              <Fragment key={i}>
+                {(m.tools?.length > 0) && <Steps tools={m.tools} pending={m.pending && !m.content} />}
+                {(m.content || (m.pending && !m.tools?.length)) && (
+                  <div className="rise flex items-start gap-2.5">
+                    <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full bg-cream-50 text-wine-900"><LogoMark className="h-5 w-5" /></span>
+                    <div className="min-w-0 flex-1 rounded-2xl rounded-tl-md bg-white/10 px-4 py-3 text-[15px] leading-relaxed">
+                      {m.content ? <span className={m.error ? "text-red-200" : ""}><Rich text={m.content} /></span> : (
+                        <span className="inline-flex gap-1 py-1" aria-label="Thinking">
+                          <span className="h-2 w-2 animate-bounce rounded-full bg-cream-50" />
+                          <span className="h-2 w-2 animate-bounce rounded-full bg-cream-50 [animation-delay:120ms]" />
+                          <span className="h-2 w-2 animate-bounce rounded-full bg-cream-50 [animation-delay:240ms]" />
+                        </span>
+                      )}
+                    </div>
+                  </div>
                 )}
-              </AgentSays>
-            )}
-            {(m.cards || []).flatMap((c) => c.sources || []).length > 0 && (
-              <Sources items={[...new Set((m.cards || []).flatMap((c) => c.sources || []))]} />
-            )}
-            {m.links?.length > 0 && (
-              <div className="flex flex-wrap gap-2 pl-10">
-                {m.links.map((l) => (
-                  <button key={l.path} onClick={() => navigate(l.path)}
-                    className="press h-10 rounded-full border-2 border-wine-800 px-4 text-sm font-semibold text-wine-800">
-                    {l.label} →
-                  </button>
+                {(m.cards || []).map(({ card }) => (
+                  <div key={card.id} className="rise text-ink">
+                    <ChatCard card={feed.cards.find((c) => c.id === card.id) || card} note={notes[card.id]}
+                      onApprove={approveCard} onEdit={setEditing} onSkip={feed.skip} onUndo={feed.undo} />
+                  </div>
+                ))}
+                {(m.invoices || []).map(({ invoice, missing }, j) => <div key={`${i}-${j}`} className="text-ink"><InvoiceCard initial={invoice} missing={missing} /></div>)}
+                {(m.cards || []).flatMap((c) => c.sources || []).length > 0 && (
+                  <Sources items={[...new Set((m.cards || []).flatMap((c) => c.sources || []))]} />
+                )}
+                {m.links?.length > 0 && (
+                  <div className="flex flex-wrap gap-2 pl-10">
+                    {m.links.map((l) => (
+                      <button key={l.path} onClick={() => navigate(l.path)} className="press h-10 rounded-full bg-cream-50 px-4 text-sm font-semibold text-wine-900">
+                        {l.label} →
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </Fragment>
+            )))}
+            {!busy && messages.at(-1)?.role === "assistant" && (
+              <div className="flex flex-wrap gap-2 pl-10 pt-1">
+                {SUGGESTIONS.filter((s) => !messages.some((m) => m.content === s)).slice(0, 3).map((s) => (
+                  <button key={s} onClick={() => pick(s)} className="press rounded-full px-3.5 py-2 text-left text-sm font-medium text-cream-50 ring-1 ring-white/25 hover:bg-white/10">{s}</button>
                 ))}
               </div>
             )}
-            </Fragment>
-          )))}
-          {!busy && messages.at(-1)?.role === "assistant" && (
-            <div className="flex flex-wrap gap-2 pl-10 pt-1">
-              {SUGGESTIONS.filter((s) => !messages.some((m) => m.content === s)).slice(0, 3).map((s) => (
-                <button key={s} onClick={() => pick(s)} className="press rounded-full border border-cream-300 bg-cream-50 px-3 py-2 text-sm text-ink">{s}</button>
-              ))}
+            <div ref={endRef} />
+          </div>
+
+          <form onSubmit={(e) => { e.preventDefault(); send(draft); }}
+            className="fixed inset-x-0 bottom-0 z-20 bg-wine-950/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 backdrop-blur lg:static lg:rounded-b-[28px] lg:bg-black/15 lg:pb-4">
+            <div className="mx-auto flex max-w-2xl items-end gap-2">
+              <input ref={photoRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPhoto} />
+              <button type="button" onClick={() => photoRef.current?.click()} disabled={busy} aria-label="Add an invoice photo"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-white/10 text-cream-50 disabled:opacity-40">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
+              </button>
+              <label htmlFor="ask" className="sr-only">Ask your agent</label>
+              <textarea id="ask" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(draft); } }}
+                placeholder="Ask your agent…" disabled={busy}
+                className="max-h-32 min-h-12 flex-1 resize-none rounded-2xl bg-white/10 px-4 py-3 text-base text-cream-50 outline-none placeholder:text-cream-50/50 focus:bg-white/15 focus:ring-2 focus:ring-cream-50/30" />
+              <button type="submit" disabled={busy || !draft.trim()} aria-label="Send"
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-cream-50 text-wine-900 disabled:opacity-40">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </button>
             </div>
-          )}
-          <div ref={endRef} />
-        </section>
-      )}
+            {(mode === "offline" || (dataStatus && !dataStatus.offline && (!dataStatus.sales || !dataStatus.invoices))) && (
+              <p className="mx-auto mt-1.5 max-w-2xl text-center text-[11px] text-cream-50/60">
+                {mode === "offline" ? "Quick answers from your store data (AI model not connected)" : ""}
+                {dataStatus && !dataStatus.offline && (!dataStatus.sales || !dataStatus.invoices) && (
+                  <>{mode === "offline" ? " · " : ""}<button type="button" onClick={() => navigate("/onboarding")} className="underline">Upload your files first</button></>
+                )}
+              </p>
+            )}
+          </form>
+        </div>
+      </aside>
 
       <EvidenceSheet trend={trend} onClose={() => setTrend(null)} />
       {emailing && (
@@ -234,32 +285,6 @@ export default function Ask() {
       {(editing?.type === "payment" || editing?.type === "cash_warning") && (
         <DateEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
       )}
-
-      <form onSubmit={(e) => { e.preventDefault(); send(draft); }}
-        className="fixed inset-x-0 bottom-0 z-20 pb-[env(safe-area-inset-bottom)] border-t border-cream-300 bg-cream-100/95 px-4 py-3 backdrop-blur">
-        <div className="mx-auto flex max-w-xl items-end gap-2">
-          <input ref={photoRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPhoto} />
-          <button type="button" onClick={() => photoRef.current?.click()} disabled={busy} aria-label="Add an invoice photo"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-cream-300 bg-white text-wine-800 disabled:opacity-40">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></svg>
-          </button>
-          <label htmlFor="ask" className="sr-only">Ask your agent</label>
-          <textarea id="ask" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(draft); } }}
-            placeholder="Ask your agent…" disabled={busy}
-            className="max-h-32 min-h-12 flex-1 resize-none rounded-2xl border border-cream-300 bg-white px-4 py-3 text-base outline-none focus:border-wine-700" />
-          <button type="submit" disabled={busy || !draft.trim()} aria-label="Send"
-            className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-wine-800 text-cream-50 disabled:opacity-40">
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </button>
-        </div>
-        <p className="mx-auto mt-1.5 max-w-xl text-center text-[11px] text-muted">
-          {mode === "offline" ? "Quick answers from your store data (AI model not connected)" : ""}
-          {(!dataStatus?.sales || !dataStatus?.invoices) && !dataStatus?.offline && dataStatus && (
-            <>{mode === "offline" ? " · " : ""}<button type="button" onClick={() => navigate("/onboarding")} className="underline">Upload your files first</button></>
-          )}
-        </p>
-      </form>
     </main>
   );
 }
@@ -357,8 +382,8 @@ function InvoiceCard({ initial, missing = [] }) {
 
 function Sources({ items }) {
   return (
-    <div className="rounded-xl bg-cream-200/70 px-4 py-3 text-sm text-muted">
-      <div className="font-semibold text-ink">Where these numbers come from</div>
+    <div className="ml-10 rounded-xl bg-white/5 px-4 py-3 text-sm text-cream-50/70">
+      <div className="font-semibold text-cream-50">Where these numbers come from</div>
       <ul className="mt-1 list-disc space-y-0.5 pl-5">{items.map((s) => <li key={s}>{s}</li>)}</ul>
     </div>
   );
@@ -399,15 +424,15 @@ function Inline({ text }) {
 function Steps({ tools, pending }) {
   const list = tools.filter((t, i) => tools.indexOf(t) === i);
   return (
-    <div className="rise ml-10 space-y-1 rounded-2xl bg-cream-200/60 px-4 py-2.5 text-sm">
+    <div className="rise ml-10 space-y-1.5 rounded-2xl bg-black/15 px-4 py-3 text-sm">
       {list.map((t, i) => {
         const live = pending && i === list.length - 1;
         return (
-          <div key={t} className="fade flex items-center gap-2">
+          <div key={t} className="fade flex items-center gap-2.5">
             {live
-              ? <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-wine-700 border-t-transparent" />
-              : <span className="pop grid h-3.5 w-3.5 place-items-center rounded-full bg-emerald-600 text-[9px] font-bold text-white">✓</span>}
-            <span className={live ? "font-semibold text-ink" : "text-muted"}>{TOOL_LABEL[t] || "Working"}</span>
+              ? <span className="h-4 w-4 animate-spin rounded-full border-2 border-cream-50 border-t-transparent" />
+              : <span className="pop grid h-4 w-4 place-items-center rounded-full bg-emerald-400 text-[10px] font-bold text-wine-950">✓</span>}
+            <span className={live ? "font-semibold text-cream-50" : "text-cream-50/60"}>{TOOL_LABEL[t] || "Working"}</span>
           </div>
         );
       })}
@@ -415,66 +440,47 @@ function Steps({ tools, pending }) {
   );
 }
 
-/** Greeting, the three job tiles, the open tile's detail, and what the agent noticed today (by job). */
+/** Greeting, the three job tabs, and the open job's panel: what the agent found, one picture, one action. */
 function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onEdit, notes, onAsk, busy }) {
-  const [shown, setShown] = useState({}); // finding id -> expanded
   if (today?.blocked) return null; // App shows onboarding until both files are in
   const find = (id) => feed.cards.find((c) => c.id === id);
   const bills = feed.cards.find((c) => c.type === "payment" && c.payload?.invoices);
   const isPaid = (inv) => !!pay.byInvoice[inv.id] && pay.byInvoice[inv.id].invoice_status !== "failed";
   const billsPaid = !!bills && (bills.status === "approved" || bills.payload.invoices.every(isPaid));
-  const spent = Object.values(pay.byInvoice).filter((t) => t.invoice_status !== "failed").reduce((s, t) => s + t.amount, 0);
   const order = feed.cards.find((c) => c.type === "order");
-  const toggle = (id) => setShown((s) => ({ ...s, [id]: !s[id] }));
-  const chip = "press mt-2 mr-2 inline-flex h-9 items-center rounded-full border border-cream-300 bg-white px-3.5 text-sm font-semibold text-wine-800";
+  const badges = { buy: order && order.status !== "approved" ? 1 : 0, afford: bills && !billsPaid ? 1 : 0 };
+  const g = GOALS[open];
 
   return (
-    <section className="mt-5">
-      <h1 className="rise font-display text-4xl leading-tight text-wine-950">{greeting()}, Jeremy</h1>
-      <div className="mt-4"><GoalTiles data={today} open={open} onOpen={setOpen} /></div>
-
-      {today && open && (
-        <div className="mt-3" key={open}>
-          {open === "sell" && <ForecastCard sell={today.sell} />}
-          {open === "buy" && order && <ChatCard card={order} note={notes[order.id]} onApprove={onApprove} onEdit={onEdit} onSkip={feed.skip} onUndo={feed.undo} />}
-          {open === "afford" && <AffordCard afford={today.afford} spent={spent} billsPaid={billsPaid} onPayAll={() => bills && onApprove(bills)} onActivity={() => navigate("/balance")} />}
-          <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`${chip} ${GOALS[open].text}`}>Ask: {GOAL_Q[open]}</button>
-        </div>
-      )}
+    <section className="mt-8 md:mt-12">
+      <h1 className="rise font-display text-[34px] leading-tight text-wine-950 md:text-5xl">{greeting()}, Jeremy</h1>
+      <div className="mt-6 md:mt-8"><GoalTabs data={today} sel={open} onSel={setOpen} badges={badges} /></div>
 
       {today && (
-        <div className="mt-7 space-y-3">
-          <div className="rise flex items-center gap-3 text-xs font-semibold uppercase tracking-wide text-muted" style={{ animationDelay: "1.8s" }}>
-            <span className="h-px flex-1 bg-cream-300" />What I found today<span className="h-px flex-1 bg-cream-300" />
+        <GoalPanel goal={open}>
+          <ul className="divide-y divide-cream-200">
+            {today.findings.filter((f) => f.goal === open).map((f, i) => {
+              const card = f.card_id ? find(f.card_id) : null;
+              const t = f.trend_id ? today.trends.find((x) => x.id === f.trend_id) : null;
+              let action = null;
+              if (t) action = <button className={`${smallBtn} bg-emerald-50 text-emerald-900`} onClick={() => onTrend(t)}>{t.sources.length} sources</button>;
+              else if (card?.payload?.match) action = card.status === "approved"
+                ? <span className="text-sm font-semibold text-emerald-800">✓ Matched</span>
+                : <button className={`${smallBtn} bg-wine-50 text-wine-900`} onClick={() => feed.approve(card)}>Match price</button>;
+              return <Finding key={f.id} goal={f.goal} i={i} action={action}>{f.text}</Finding>;
+            })}
+          </ul>
+          <div className="border-t border-cream-200 pt-4">
+            {open === "sell" && <SellChart sell={today.sell} />}
+            {open === "buy" && order && <BuyList order={order} done={order.status === "approved"} note={notes[order.id]} onApprove={() => onApprove(order)} onEdit={() => onEdit(order)} />}
+            {open === "afford" && <AffordBar afford={today.afford} billsPaid={billsPaid} onPayAll={() => bills && onApprove(bills)} onActivity={() => navigate("/balance")} />}
           </div>
-          {today.findings.map((f, i) => {
-            const card = f.card_id ? find(f.card_id) : null;
-            const t = f.trend_id ? today.trends.find((x) => x.id === f.trend_id) : null;
-            const done = card && (card.status === "approved" || card.status === "skipped");
-            let action = null;
-            if (f.show === "forecast") action = <button className={chip} onClick={() => toggle(f.id)}>{shown[f.id] ? "Hide" : "See forecast"}</button>;
-            else if (f.show === "balance") action = <button className={chip} onClick={() => navigate("/balance")}>Balance & activity</button>;
-            else if (t) action = <><button className={chip} onClick={() => onTrend(t)}>{t.sources.length} sources</button><button className={chip} onClick={() => navigate("/trends")}>All trends</button></>;
-            else if (card?.type === "payment") action = billsPaid
-              ? <span className="mt-2 inline-flex h-9 items-center gap-2 rounded-full bg-emerald-50 px-3.5 text-sm font-semibold text-emerald-800">✓ Paying all · <button className="underline" onClick={() => navigate("/pay")}>track</button></span>
-              : <><button className="press mt-2 mr-2 inline-flex h-10 items-center rounded-full bg-sky-700 px-4 text-sm font-bold text-white" onClick={() => onApprove(card)}>Pay all · {usd(card.amount)}</button><button className={chip} onClick={() => navigate("/pay")}>See bills</button></>;
-            else if (card?.type === "order") action = done ? <span className="mt-2 inline-block text-sm font-semibold text-emerald-800">✓ {card.status === "approved" ? "Ordered" : "Skipped"}</span> : <button className={chip} onClick={() => toggle(f.id)}>{shown[f.id] ? "Hide order" : "Review order"}</button>;
-            else if (card && !done) action = <button className={chip} onClick={() => toggle(f.id)}>{shown[f.id] ? "Hide" : "Show"}</button>;
-            return (
-              <div key={f.id} className="rise" style={{ animationDelay: `${1.9 + i * 0.25}s` }}>
-                <AgentSays goal={f.goal} action={action}>{f.text}</AgentSays>
-                {shown[f.id] && (
-                  <div className="mt-2 pl-10">
-                    {f.show === "forecast" && <ForecastCard sell={today.sell} />}
-                    {card?.type === "order" && <ChatCard card={card} note={notes[card.id]} onApprove={onApprove} onEdit={onEdit} onSkip={feed.skip} onUndo={feed.undo} />}
-                    {card?.payload?.forecast_day && <RainCard card={card} onDismiss={() => { feed.skip(card); toggle(f.id); }} />}
-                    {card?.payload?.match && <PriceCard card={card} onMatch={() => { feed.approve(card); toggle(f.id); }} onSkip={() => { feed.skip(card); toggle(f.id); }} />}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+          <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
+            <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`text-sm font-semibold ${g.text} disabled:opacity-40`}>Ask: {GOAL_Q[open]} →</button>
+            {open === "sell" && <button onClick={() => navigate("/trends")} className="shrink-0 text-sm font-semibold text-muted">All trends</button>}
+            {open === "afford" && <button onClick={() => navigate("/pay")} className="shrink-0 text-sm font-semibold text-muted">All bills</button>}
+          </div>
+        </GoalPanel>
       )}
     </section>
   );
