@@ -20,6 +20,7 @@ import { buildCards } from "./cards.js";
 import { explainOrder } from "./why.js";
 import { buildPromo, promoCard } from "./promos.js";
 import { buildTrends } from "./trends.js";
+import { fitOf, shopSimilarity } from "./fit.js";
 import { getOwnerData, dataVersion } from "../owner-data.js";
 
 export const DATA = { salesDaily, weatherHist, skuVelocity, catalog, supplierPrices, invoicesFile, trendSignals, competitor, settingsFile };
@@ -85,12 +86,13 @@ export async function brain(opts = {}) {
       return { ok: worst.balance >= store.cash_floor, worst };
     },
   });
-  explainOrder(order, { data, catalog: products, signals: trendSignals, today, nowMin, termsDays: store.payment_terms_days });
+  explainOrder(order, { data, catalog: products, signals: trendSignals, today, nowMin, termsDays: store.payment_terms_days, profile: owner.profile });
   const now = new Date().toISOString();
   const cards = buildCards({ today, now, forecast: { days: fc.days.slice(0, horizon) }, cash, order, invoices, signals: trendSignals, competitor, store });
   const promo = promoCard(buildPromo({ catalog: products, data, signals: trendSignals, competitor, order, today }), { today, now });
   if (promo) cards.push(promo);
   const trends = buildTrends({ market: marketTrends, skus: data.skus, daily: data.daily, catalog, salesFile: data.from.sales?.file_name });
+  fitTrends(trends, owner.profile);
   const v = { trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });
   return v;
@@ -133,3 +135,18 @@ export const dataSources = (b) => ({
   trends: "String scrape",
 });
 export { r2 };
+
+/** With a store profile: tag each trend with how well it fits the shop, mark the most similar nearby shop,
+ *  and put fitting trends first and off-focus ones last (order otherwise unchanged). */
+function fitTrends(trends, profile) {
+  if (!profile || !trends?.length) return trends;
+  const top = shopSimilarity(profile)[0];
+  const short = top?.store?.startsWith("Flatiron") ? "Flatiron" : top?.store?.startsWith("Chambers") ? "Chambers St." : null;
+  for (const t of trends) {
+    t.fit = fitOf(profile, t.name);
+    if (short) for (const e of t.evidence || []) if (e.who === short) e.similar = true;
+  }
+  const rank = (t) => (t.fit?.level === "fits" ? 0 : t.fit?.level === "off" ? 2 : 1);
+  trends.sort((a, b) => rank(a) - rank(b));
+  return trends;
+}

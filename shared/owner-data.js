@@ -7,7 +7,7 @@ import { getStore } from "@netlify/blobs";
 import { validateAll } from "./schema.js";
 
 const STORE = "cellar-data";
-const KINDS = ["invoices", "sales"];
+const KINDS = ["invoices", "sales", "profile"]; // profile: what the store carries, read from its website at onboarding
 const mem = new Map();
 let cache = { at: 0, v: null };
 const TTL = 3000;
@@ -37,16 +37,21 @@ async function write(kind, value) {
 /** { invoices, sales } as imported by the owner (null = using the sample). Cached for a few seconds. */
 export async function getOwnerData({ fresh = false } = {}) {
   if (!fresh && cache.v && Date.now() - cache.at < TTL) return cache.v;
-  const [invoices, sales] = await Promise.all(KINDS.map(read));
-  cache = { at: Date.now(), v: { invoices, sales } };
+  const [invoices, sales, profile] = await Promise.all(KINDS.map(read));
+  cache = { at: Date.now(), v: { invoices, sales, ...(profile && { profile }) } };
   return cache.v;
 }
 
 /** Version string that changes whenever the owner's data changes (for memo keys). */
-export const dataVersion = (d) => `${d?.invoices?.imported_at || "sample"}|${d?.sales?.imported_at || "sample"}`;
+export const dataVersion = (d) => `${d?.invoices?.imported_at || "sample"}|${d?.sales?.imported_at || "sample"}|${d?.profile?.imported_at || "-"}`;
 
 export function checkPayload(kind, body) {
   if (!KINDS.includes(kind)) return `unknown data kind "${kind}"`;
+  if (kind === "profile") {
+    if (!body?.url) return "profile needs the store's website";
+    if (!body.app_regions || typeof body.app_regions !== "object") return "profile has no regions";
+    return null;
+  }
   if (kind === "invoices") {
     if (!Array.isArray(body?.list) || !body.list.length) return "no invoices in the file";
     if (body.list.length > 20000) return "too many invoices (max 20,000)";
@@ -81,5 +86,6 @@ export async function ownerDataStatus() {
   return {
     invoices: inv ? { file_name: inv.file_name, imported_at: inv.imported_at, count: inv.list.length, unpaid: inv.list.filter((i) => i.status !== "paid").length, owed: Math.round(inv.list.filter((i) => i.status !== "paid").reduce((a, i) => a + i.amount, 0)) } : null,
     sales: s ? { file_name: s.file_name, imported_at: s.imported_at, days: s.daily.length, first_day: s.first_day, last_day: s.last_day, skus: s.skus.length } : null,
+    ...(d.profile && { profile: { url: d.profile.url, name: d.profile.name, imported_at: d.profile.imported_at, total_wines: d.profile.total_wines } }),
   };
 }
