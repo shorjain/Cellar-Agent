@@ -1,4 +1,4 @@
-// Projected bank balance, one line. Wine above the cushion, red below it. Tap/hover a day for details.
+// Projected money for suppliers, one line. Wine above the cushion, red below it. Tap/hover a day for details.
 import { useWidth } from "../lib/useWidth.js";
 import { kusd } from "../lib/cashView.js";
 import { fmtDay } from "../lib/format.js";
@@ -34,7 +34,7 @@ export default function CashChart({ days, cushion, selected, onSelect }) {
 
   return (
     <div ref={ref} className="relative select-none">
-      <svg width={W} height={H} role="img" aria-label="Projected bank balance by day">
+      <svg width={W} height={H} role="img" aria-label="Projected money for suppliers by day">
         <defs>
           <clipPath id="above"><rect x="0" y="0" width={W} height={Math.max(0, cy)} /></clipPath>
           <clipPath id="below"><rect x="0" y={cy} width={W} height={Math.max(0, H - cy)} /></clipPath>

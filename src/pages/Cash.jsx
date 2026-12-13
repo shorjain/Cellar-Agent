@@ -1,4 +1,4 @@
-// Cash: when money goes out vs what's in the bank, the sales forecast, and supplier prices.
+// Cash: money set aside for suppliers (sales in, invoices out), the sales forecast, and supplier prices.
 import { useEffect, useMemo, useState } from "react";
 import { cellar } from "../lib/cellar.js";
 import { loadFeedState } from "../lib/feedStore.js";
@@ -40,7 +40,7 @@ export default function Cash() {
       {view && (
         <>
           <section className="mt-6">
-            <div className="text-sm font-medium text-muted">Lowest balance, next {view.days.length} days</div>
+            <div className="text-sm font-medium text-muted">Lowest money for suppliers, next {view.days.length} days</div>
             <div className={`text-5xl font-bold ${view.low.balance < view.cushion ? "text-red-700" : "text-ink"}`}>{usd(view.low.balance)}</div>
             <div className="mt-1 text-base text-muted">
               {fmtDay(view.low.date)}
@@ -48,9 +48,9 @@ export default function Cash() {
             </div>
           </section>
 
-          <Card title="Bank balance">
+          <Card title="Money for suppliers">
             <CashChart days={view.days} cushion={view.cushion} selected={day} onSelect={setDay} />
-            <p className="mt-1 text-xs text-muted">Cushion = {cash.daily_opex ? `${Math.round(view.cushion / cash.daily_opex)} days of expenses` : "safety buffer"} ({usd(view.cushion)}).</p>
+            <p className="mt-1 text-xs text-muted">Sales coming in (the part you keep for suppliers) minus bills on their due dates. Cushion = safety buffer ({usd(view.cushion)}).</p>
           </Card>
 
           <Card title="Bills">
@@ -105,7 +105,7 @@ function DayDetail({ day, cushion }) {
     <div className={`mt-3 rounded-xl p-3 ${short ? "bg-red-50" : "bg-cream-100"}`}>
       <div className="flex items-baseline justify-between">
         <span className="font-semibold">{fmtDay(day.date)}</span>
-        <span className={`text-lg font-bold tabular-nums ${short ? "text-red-700" : ""}`}>{usd(day.balance)} in bank</span>
+        <span className={`text-lg font-bold tabular-nums ${short ? "text-red-700" : ""}`}>{usd(day.balance)} for suppliers</span>
       </div>
       {day.payments.length === 0 ? (
         <p className="mt-1 text-sm text-muted">Nothing due. Sales in: {kusd(day.inflow)}.</p>
