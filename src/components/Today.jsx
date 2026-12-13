@@ -1,12 +1,14 @@
 // The home screen's left side: the agent's three jobs as tabs (Trends / Buy / Bills). Each tab fills in as
 // the agent works; the open tab's panel sits right under it and holds what the agent found for that job,
 // one picture, and the one button that matters. Few numbers: the words carry it.
+import { scorePlan } from "../../shared/brain/planner.js";
 import { useEffect, useState } from "react";
 import { usd, fmtDay } from "../lib/format.js";
 import { stagger } from "../lib/anim.js";
 
 export const GOALS = {
   pour: { label: "Next Pour", verb: "Reading the market", bg: "bg-wine-800", border: "border-wine-800", text: "text-wine-800", soft: "bg-wine-50", icon: "M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8" },
+  plan: { label: "Planner", verb: "Running your numbers", bg: "bg-emerald-800", border: "border-emerald-800", text: "text-emerald-800", soft: "bg-emerald-50", icon: "M4 19h16M7 16V9M12 16V5M17 16v-4" },
   afford: { label: "Bills", verb: "Checking bills", bg: "bg-sky-800", border: "border-sky-800", text: "text-sky-800", soft: "bg-sky-50", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" },
 };
 export const kk = (n) => (Math.abs(n) >= 1000 ? `$${(n / 1000).toFixed(Math.abs(n) >= 100000 ? 0 : 1).replace(/\.0$/, "")}k` : usd(n));
@@ -26,29 +28,30 @@ export function GoalTabs({ data, sel, onSel, badges = {} }) {
   const [stage, setStage] = useState(0);
   useEffect(() => {
     if (!data) return;
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setStage(2);
-    const t = [500, 1100].map((ms, i) => setTimeout(() => setStage(i + 1), ms));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setStage(3);
+    const t = [400, 800, 1200].map((ms, i) => setTimeout(() => setStage(i + 1), ms));
     return () => t.forEach(clearTimeout);
   }, [data]);
   const v = data && {
-    pour: { big: String(data.buy.items), sub: `bottles · backed by ${data.trends.length + 1} trends` },
+    pour: { big: String(data.buy.items), sub: `bottles · ${data.trends.length + 1} trends` },
+    plan: { big: data.planner ? `${planScore(data.planner)}` : "—", sub: "plan health" },
     afford: { big: data.afford.ok ? "Covered" : "Short", sub: data.afford.ok ? "every bill on time" : "trim the order" },
   };
   return (
-    <div role="tablist" className="grid grid-cols-2 gap-2.5 md:gap-4">
-      {["pour", "afford"].map((goal, i) => {
+    <div role="tablist" className="grid grid-cols-3 gap-2 md:gap-4">
+      {["pour", "plan", "afford"].map((goal, i) => {
         const g = GOALS[goal], done = data && stage > i, on = sel === goal;
         return (
           <button key={goal} role="tab" aria-selected={on} onClick={() => done && onSel(goal)}
-            className={`rise press relative flex h-32 flex-col rounded-3xl p-3.5 text-left transition-colors md:h-40 md:p-5 ${on && done ? `${g.bg} text-white shadow-lg` : "bg-white text-ink shadow-sm ring-1 ring-cream-300"}`}
+            className={`rise press relative flex h-32 min-w-0 flex-col rounded-3xl p-3 text-left transition-colors md:h-40 md:p-5 ${on && done ? `${g.bg} text-white shadow-lg` : "bg-white text-ink shadow-sm ring-1 ring-cream-300"}`}
             style={stagger(i, 90)}>
-            <span className={`flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.14em] ${on && done ? "text-white/90" : g.text}`}>
-              <GoalIcon goal={goal} className="h-4 w-4" />{g.label}
+            <span className={`flex items-center gap-1.5 text-[10.5px] font-bold uppercase tracking-[0.1em] sm:text-xs sm:tracking-[0.14em] ${on && done ? "text-white/90" : g.text}`}>
+              <GoalIcon goal={goal} className="hidden h-4 w-4 shrink-0 sm:block" /><span className="truncate">{g.label}</span>
             </span>
             {done ? (
               <span className="mt-auto">
                 <span className={`pop block font-extrabold leading-none tracking-tight tabular-nums md:text-4xl ${goal === "afford" ? "text-[21px]" : "text-[26px]"}`}>{v[goal].big}</span>
-                <span className={`mt-1.5 block text-xs font-medium leading-tight md:text-sm ${on ? "text-white/85" : "text-muted"}`}>{v[goal].sub}</span>
+                <span className={`mt-1.5 line-clamp-2 text-[11px] font-medium leading-tight sm:text-xs md:text-sm ${on ? "text-white/85" : "text-muted"}`}>{v[goal].sub}</span>
               </span>
             ) : (
               <span className="mt-auto">
@@ -243,4 +246,11 @@ export function TrendSuggestions({ trends, onSources, onAsk, onAll, busy, Avatar
       )}
     </div>
   );
+}
+
+const planScores = new WeakMap();
+/** The recommended plan's health, for the tab tile. */
+function planScore(ctx) {
+  if (!planScores.has(ctx)) planScores.set(ctx, scorePlan(ctx, ctx.recommended).score);
+  return planScores.get(ctx);
 }

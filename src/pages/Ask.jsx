@@ -19,6 +19,7 @@ import { GoalTabs, GoalPanel, Finding, BillsList, TrendSuggestions, GOALS, small
 import { shopName } from "../lib/shop.js";
 import { EvidenceSheet } from "../components/TrendCard.jsx";
 import NextPour from "../components/NextPour.jsx";
+import Planner from "../components/Planner.jsx";
 import Logo, { LogoMark } from "../components/Logo.jsx";
 import ShopHeader from "../components/ShopHeader.jsx";
 
@@ -30,7 +31,7 @@ const SUGGESTIONS = [
   PHOTO,
   "What should I put on sale?",
 ];
-const GOAL_Q = { pour: "What's trending that I should stock?", afford: "Can I afford a $20k order?" };
+const GOAL_Q = { pour: "What's trending that I should stock?", plan: "What should I order, and why?", afford: "Can I afford a $20k order?" };
 const KEY = "cellar.chat.v1";
 
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
@@ -515,6 +516,7 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
             <BillsList invoices={bills?.payload?.invoices || []} today={today.today} isPaid={(i) => isPaid(i) || bills?.status === "approved"} onPayAll={() => bills && onApprove(bills)} onTrack={() => navigate("/pay")} />
           </div>}
           </div>}
+          {open === "plan" && (today.planner ? <Planner ctx={today.planner} /> : <p className="p-5 text-muted">The planner needs your sales and supplier prices.</p>)}
           {open === "afford" && <BillsCalendar today={today.today} invoices={bills?.payload?.invoices || []} feed={feed} byInvoice={pay.byInvoice} />}
           <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
             <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`text-sm font-semibold ${g.text} disabled:opacity-40`}>Ask: {GOAL_Q[open]} →</button>

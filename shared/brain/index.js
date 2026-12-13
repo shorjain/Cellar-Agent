@@ -16,6 +16,7 @@ import { fetchWeatherForecast } from "./weather.js";
 import { buildForecast, lastYearWindow } from "./forecast.js";
 import { projectCash, orderInvoices } from "./cash.js";
 import { suggestOrder } from "./order.js";
+import { plannerContext } from "./planner.js";
 import { buildCards } from "./cards.js";
 import { explainOrder } from "./why.js";
 import { buildPromo, promoCard } from "./promos.js";
@@ -98,7 +99,17 @@ export async function brain(opts = {}) {
     cards.push(...priceCheckCards(owner.profile, { now }));
   }
   const trends = fitTrends(buildTrends({ market: marketTrends, skus: data.skus, daily: data.daily, catalog, salesFile: data.from.sales?.file_name }), owner.profile);
-  const v = { trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
+  // the order planner's picture of the shop (the browser scores the owner's plans against it)
+  const planner = plannerContext({
+    today, nowMin, store, startingCash, forecastDays: fc.days, invoices, products, skuVelocity: data.skus, supplierPrices, signals: trendSignals,
+    lyRevenue: (n) => lastYearWindow(data.daily, addDays(today, 1), n),
+    cashCheck: (lines) => {
+      const arrivals = Object.fromEntries(lines.map((l) => [l.supplier, l.arrives]));
+      const proj = projectCash({ ...base, horizon: EXTENDED, extraInvoices: orderInvoices(lines, arrivals, store.payment_terms_days) });
+      return { ok: proj.low_point.balance >= store.cash_floor, worst: proj.low_point };
+    },
+  });
+  const v = { planner, trends, today, store, forecast: { ...fc, days: fc.days.slice(0, HORIZON), extended: fc.days }, cash, order, cards, invoices, weatherSource, startingCash, data };
   memo.set(key, { at: Date.now(), v });
   return v;
 }
