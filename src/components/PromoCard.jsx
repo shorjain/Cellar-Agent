@@ -14,12 +14,18 @@ const TAG = {
 };
 
 // Same math as shared/brain/promos.js (kept in sync): .99 shelf prices, weighted margin, cash tied up
-const toShelf = (n) => { const f = Math.floor(n); return Math.round((n - f >= 0.99 ? f + 0.99 : f - 0.01) * 100) / 100; };
+export const toShelf = (n) => { const f = Math.floor(n); return Math.round((n - f >= 0.99 ? f + 0.99 : f - 0.01) * 100) / 100; };
 export function promoImpact(lines) {
   let cost = 0, regular = 0, sale = 0;
   for (const l of lines) { cost += l.stock * (l.cost || 0); regular += l.stock * l.price; sale += l.stock * l.sale_price; }
   const pct = (rev) => (rev > 0 ? Math.round(((rev - cost) / rev) * 1000) / 10 : null);
   return { cash_tied: Math.round(cost), margin_before: pct(regular), margin_after: pct(sale) };
+}
+/** Largest % off (in 5% steps) that keeps a wine's margin at or above the floor. */
+export function maxPctOff(l, minMargin = 0.2) {
+  let pct = 50;
+  while (pct > 0 && toShelf(l.price * (1 - pct / 100)) < (l.cost || 0) / (1 - minMargin)) pct -= 5;
+  return pct;
 }
 const pctLabel = (n) => (n == null ? "–" : `${Math.round(n)}%`);
 
@@ -130,11 +136,7 @@ export function PromoEditor({ card, onSave, onClose }) {
   const p = card.payload;
   const minMargin = p.min_margin ?? 0.2;
   const [rows, setRows] = useState(p.lines.map((l) => ({ ...l, on: true })));
-  const floorPct = (l) => { // largest % off that keeps the margin floor
-    let pct = 50;
-    while (pct > 0 && toShelf(l.price * (1 - pct / 100)) < (l.cost || 0) / (1 - minMargin)) pct -= 5;
-    return pct;
-  };
+  const floorPct = (l) => maxPctOff(l, minMargin);
   const setPct = (sku, pct) => setRows((rs) => rs.map((r) => {
     if (r.sku !== sku) return r;
     const capped = Math.max(5, Math.min(pct, floorPct(r)));

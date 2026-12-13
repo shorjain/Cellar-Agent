@@ -54,6 +54,14 @@ body {
 .live-dot { animation: blink 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .grow-bar, .ring-fill, .live-dot { animation: none !important; } }
 
+/* Finances: the staircase draws itself, the range fades in, bottles fill up */
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes bottle-fill { from { transform: translateY(100%); } }
+.draw { stroke-dasharray: 1; animation: draw 1.3s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+.fade-slow { animation: fade 0.8s 0.4s ease-out both; }
+.bottle-fill { transform-box: fill-box; animation: bottle-fill 1.2s cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+@media (prefers-reduced-motion: reduce) { .draw, .fade-slow, .bottle-fill { animation: none !important; } .draw { stroke-dasharray: none; } }
+
 /* one typeface (the logo's): headings are the same family, just heavier and tighter */
 @layer base { .font-display { font-weight: 700; letter-spacing: -0.025em; } }
 .no-scrollbar::-webkit-scrollbar { display: none; }

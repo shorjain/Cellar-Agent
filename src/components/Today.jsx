@@ -1,4 +1,4 @@
-// The home screen's left side: the agent's three jobs as tabs (Trends / Buy / Bills). Each tab fills in as
+// The home screen's left side: the agent's three jobs as tabs (Next Pour / Planner / Finances). Each tab fills in as
 // the agent works; the open tab's panel sits right under it and holds what the agent found for that job,
 // one picture, and the one button that matters. Few numbers: the words carry it.
 import { scorePlan } from "../../shared/brain/planner.js";
@@ -9,7 +9,7 @@ import { stagger } from "../lib/anim.js";
 export const GOALS = {
   pour: { label: "Next Pour", verb: "Reading the market", bg: "bg-wine-800", border: "border-wine-800", text: "text-wine-800", soft: "bg-wine-50", icon: "M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8 21h8" },
   plan: { label: "Planner", verb: "Running your numbers", bg: "bg-emerald-800", border: "border-emerald-800", text: "text-emerald-800", soft: "bg-emerald-50", icon: "M4 19h16M7 16V9M12 16V5M17 16v-4" },
-  afford: { label: "Bills", verb: "Checking bills", bg: "bg-sky-800", border: "border-sky-800", text: "text-sky-800", soft: "bg-sky-50", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" },
+  afford: { label: "Finances", verb: "Checking finances", bg: "bg-sky-800", border: "border-sky-800", text: "text-sky-800", soft: "bg-sky-50", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" },
 };
 export const kk = (n) => (Math.abs(n) >= 1000 ? `$${(n / 1000).toFixed(Math.abs(n) >= 100000 ? 0 : 1).replace(/\.0$/, "")}k` : usd(n));
 const ACT = ["Stock up", "Win it back", "Try it", "Lean in", "Heads up"];
@@ -147,44 +147,6 @@ export function BuyList({ order, onApprove, onEdit, done, note, listOnly = false
           <button onClick={onEdit} className="press h-12 rounded-2xl px-5 font-semibold text-wine-800 ring-1 ring-cream-300">Edit</button>
         </div>
       )}
-    </div>
-  );
-}
-
-/** Bills due this week, with four cards shown before expanding. */
-export function BillsList({ invoices = [], today, isPaid, onPayAll, onTrack }) {
-  const [all, setAll] = useState(false);
-  const days = (from, to) => Math.round((Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 864e5);
-  const open = invoices.filter((i) => !isPaid(i));
-  const total = open.reduce((s, i) => s + i.amount, 0);
-  const shown = all ? invoices : invoices.slice(0, 4);
-  return (
-    <div className="px-5 pb-5">
-      <ul className="grid grid-cols-2 gap-3">
-        {shown.map((i) => {
-          const paid = isPaid(i);
-          const left = days(today, i.due_on);
-          return (
-            <li key={i.id} className="rounded-2xl bg-cream-100 px-4 py-3">
-              <div className="text-sm font-semibold text-ink break-words">{i.supplier}</div>
-              <div className="mt-2 text-xl font-bold tabular-nums text-ink">{usd(i.amount)}</div>
-              <div className="mt-3 text-xs font-medium text-muted">
-                <span className={paid ? "font-semibold text-emerald-800" : left <= 1 ? "font-semibold text-red-700" : ""}>
-                  {paid ? "✓ Paid" : left < 0 ? `${-left}d overdue` : left === 0 ? "Due today" : left === 1 ? "Due tomorrow" : `Due ${fmtDay(i.due_on).split(",")[0]}`}
-                </span>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-      {invoices.length > 4 && <button aria-expanded={all} onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-sky-800">{all ? "Show less" : `+ ${invoices.length - 4} more`}</button>}
-      <div className="mt-4 flex gap-2">
-        {open.length
-          ? <button onClick={onPayAll} className="press h-12 flex-1 rounded-2xl bg-sky-800 font-bold text-white">Pay all {open.length} · {usd(total)}</button>
-          : <p className="flex h-12 flex-1 items-center justify-center rounded-2xl bg-emerald-50 font-semibold text-emerald-900">✓ Every bill paid on time</p>}
-        <button onClick={onTrack} className="press h-12 rounded-2xl px-5 font-semibold text-sky-900 ring-1 ring-cream-300">Track</button>
-      </div>
-      <p className="mt-2 text-center text-[11px] text-muted">NY 30-day rule · payments are simulated</p>
     </div>
   );
 }

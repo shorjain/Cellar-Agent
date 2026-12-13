@@ -99,9 +99,9 @@ function OrderLines({ p, onQuantity }) {
               {onQuantity && <div className="mt-2">
                 {l.cases > 0 ? <div className="flex h-10 items-center rounded-full bg-white text-wine-900 ring-1 ring-cream-300">
                   <button type="button" onClick={() => onQuantity(l.sku, l.cases - 1)} aria-label={`One case fewer of ${l.name}`} className="h-10 w-9 shrink-0 rounded-full text-xl hover:bg-cream-200">−</button>
-                  <input aria-label={`Cases of ${l.name}`} type="number" min="0" step="1" value={l.cases}
-                    onChange={(e) => onQuantity(l.sku, e.target.valueAsNumber)}
-                    className="h-10 w-full min-w-0 appearance-none bg-transparent text-center text-sm font-bold tabular-nums outline-none focus:ring-2 focus:ring-inset focus:ring-wine-700 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [appearance:textfield]" />
+                  <input aria-label={`Cases of ${l.name}`} type="text" inputMode="numeric" pattern="[0-9]*" value={l.cases}
+                    onChange={(e) => onQuantity(l.sku, e.target.value.trim() === "" ? NaN : Number(e.target.value))}
+                    className="h-10 w-full min-w-0 bg-transparent text-center text-sm font-bold tabular-nums outline-none focus:ring-2 focus:ring-inset focus:ring-wine-700" />
                   <button type="button" onClick={() => onQuantity(l.sku, l.cases + 1)} aria-label={`One case more of ${l.name}`} className="h-10 w-9 shrink-0 rounded-full text-xl hover:bg-cream-200">+</button>
                 </div> : <button type="button" onClick={() => onQuantity(l.sku, 1)} aria-label={`Add ${l.name} to cart`} className="h-10 w-full rounded-full bg-wine-800 text-sm font-semibold text-white">+ Add to cart</button>}
               </div>}

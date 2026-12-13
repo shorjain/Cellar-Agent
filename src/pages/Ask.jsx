@@ -1,11 +1,11 @@
-// Home, the whole app on one screen. Left: the agent's three jobs as tabs (Trends / Buy / Bills) that fill in
+// Home, the whole app on one screen. Left: the agent's three jobs as tabs (Next Pour / Planner / Finances) that fill in
 // as it works; the open tab shows what it found for that job and the one action. Right (below on phones):
 // the agent itself on a wine panel. Ask anything, watch the steps it takes, get cards back.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { cellar } from "../lib/cellar.js";
 import { loadFeedState, useFeed } from "../lib/feedStore.js";
 import { usePay } from "../lib/pay.js";
-import BillsCalendar from "../components/BillsCalendar.jsx";
+import Finances from "../components/Finances.jsx";
 import AgentCard from "../components/AgentCard.jsx";
 import PromoCard, { PromoEmail, PromoEditor } from "../components/PromoCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
@@ -15,7 +15,7 @@ import { shrink } from "../lib/images.js";
 import { usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
-import { GoalTabs, GoalPanel, Finding, BillsList, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
+import { GoalTabs, GoalPanel, Finding, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
 import { shopName } from "../lib/shop.js";
 import { EvidenceSheet } from "../components/TrendCard.jsx";
 import NextPour from "../components/NextPour.jsx";
@@ -499,7 +499,7 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
               <span className={`transition-transform ${detail ? "rotate-180" : ""}`}>▾</span>
             </button>
           )}
-          {(open === "afford" || (open === "pour" && detail)) && <div className={open === "pour" ? "fade border-t border-cream-200" : ""}>
+          {open === "pour" && detail && <div className="fade border-t border-cream-200">
           <ul className="divide-y divide-cream-200">
             {today.findings.filter((f) => f.goal === (open === "pour" ? "buy" : open) && f.id !== "after").map((f, i) => {
               const card = f.card_id ? find(f.card_id) : null;
@@ -512,12 +512,10 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
               return <Finding key={f.id} goal={f.goal} i={i} action={action}>{f.text}</Finding>;
             })}
           </ul>
-          {open === "afford" && <div className="border-t border-cream-200 pt-4">
-            <BillsList invoices={bills?.payload?.invoices || []} today={today.today} isPaid={(i) => isPaid(i) || bills?.status === "approved"} onPayAll={() => bills && onApprove(bills)} onTrack={() => navigate("/pay")} />
-          </div>}
           </div>}
           {open === "plan" && (today.planner ? <Planner ctx={today.planner} /> : <p className="p-5 text-muted">The planner needs your sales and supplier prices.</p>)}
-          {open === "afford" && <BillsCalendar today={today.today} invoices={bills?.payload?.invoices || []} feed={feed} byInvoice={pay.byInvoice} />}
+          {open === "afford" && <Finances today={today} feed={feed} bills={bills} billsPaid={billsPaid}
+            onPayBills={() => bills && onApprove(bills)} onAllBills={() => navigate("/pay")} onOpenBuy={() => setOpen("pour")} />}
           <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
             <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`text-sm font-semibold ${g.text} disabled:opacity-40`}>Ask: {GOAL_Q[open]} →</button>
           </div>

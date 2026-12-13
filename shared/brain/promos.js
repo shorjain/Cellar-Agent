@@ -91,7 +91,7 @@ export function promoCard(promo, { today, now }) {
     id: `promo-${today}-${promo.lines.map((l) => l.sku).join(".")}`,
     type: "promo",
     title: `Put ${n} wine${n === 1 ? "" : "s"} on sale`,
-    body: "",
+    body: `${n} slow wine${n === 1 ? "" : "s"}, $${Math.round(promo.cash_tied || 0).toLocaleString("en-US")} tied up in stock.`,
     amount: promo.cash_tied,
     actions: ["approve", "skip"],
     payload: promo,
