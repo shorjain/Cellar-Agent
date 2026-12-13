@@ -86,6 +86,6 @@ export async function ownerDataStatus() {
   return {
     invoices: inv ? { file_name: inv.file_name, imported_at: inv.imported_at, count: inv.list.length, unpaid: inv.list.filter((i) => i.status !== "paid").length, owed: Math.round(inv.list.filter((i) => i.status !== "paid").reduce((a, i) => a + i.amount, 0)) } : null,
     sales: s ? { file_name: s.file_name, imported_at: s.imported_at, days: s.daily.length, first_day: s.first_day, last_day: s.last_day, skus: s.skus.length } : null,
-    ...(d.profile && { profile: { url: d.profile.url, name: d.profile.name, imported_at: d.profile.imported_at, total_wines: d.profile.total_wines } }),
+    ...(d.profile && { profile: { url: d.profile.url, name: d.profile.name, image: d.profile.image, imported_at: d.profile.imported_at, total_wines: d.profile.total_wines } }),
   };
 }

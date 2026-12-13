@@ -1,10 +1,11 @@
-// Home, the whole app on one screen. Left: the agent's three jobs as tabs (Sell / Buy / Afford) that fill in
+// Home, the whole app on one screen. Left: the agent's three jobs as tabs (Trends / Buy / Bills) that fill in
 // as it works; the open tab shows what it found for that job and the one action. Right (below on phones):
 // the agent itself on a wine panel. Ask anything, watch the steps it takes, get cards back.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { cellar } from "../lib/cellar.js";
 import { loadFeedState, useFeed } from "../lib/feedStore.js";
 import { usePay } from "../lib/pay.js";
+import BillsCalendar from "../components/BillsCalendar.jsx";
 import AgentCard from "../components/AgentCard.jsx";
 import PromoCard, { PromoEmail, PromoEditor } from "../components/PromoCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
@@ -14,11 +15,11 @@ import { shrink } from "../lib/images.js";
 import { usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
-import { GoalTabs, GoalPanel, Finding, BuyList, BillsList, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
+import { GoalTabs, GoalPanel, Finding, BillsList, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
 import { shopName } from "../lib/shop.js";
 import { EvidenceSheet } from "../components/TrendCard.jsx";
 import Logo, { LogoMark } from "../components/Logo.jsx";
-import { greeting } from "../lib/format.js";
+import ShopHeader from "../components/ShopHeader.jsx";
 
 const PHOTO = "Add a supplier invoice from a photo";
 const SUGGESTIONS = [
@@ -148,7 +149,7 @@ export default function Ask() {
         </header>
 
         <TodaySection today={today} feed={feed} pay={pay} open={open} setOpen={setOpen} onTrend={setTrend}
-          onApprove={approveCard} onEdit={setEditing} notes={notes} onAsk={(q) => send(q)} busy={busy} name={shopName(dataStatus)} />
+          onApprove={approveCard} onEdit={setEditing} notes={notes} onAsk={(q) => send(q)} busy={busy} name={shopName(dataStatus)} profile={dataStatus?.profile} />
       </div>
 
       <aside className="-mx-4 mt-10 md:mx-0 lg:sticky lg:top-8 lg:mt-0 lg:h-[calc(100dvh-4rem)]">
@@ -210,7 +211,7 @@ export default function Ask() {
                 {(m.cards || []).map(({ card }) => (
                   <div key={card.id} className="rise text-ink">
                     <ChatCard card={feed.cards.find((c) => c.id === card.id) || card} note={notes[card.id]}
-                      onApprove={approveCard} onEdit={setEditing} onSkip={feed.skip} onUndo={feed.undo} />
+                      onApprove={approveCard} onEdit={setEditing} onUpdate={feed.edit} onSkip={feed.skip} onUndo={feed.undo} />
                   </div>
                 ))}
                 {(m.invoices || []).map(({ invoice, missing }, j) => <div key={`${i}-${j}`} className="text-ink"><InvoiceCard initial={invoice} missing={missing} /></div>)}
@@ -291,7 +292,7 @@ export default function Ask() {
 }
 
 /** A real app card inside the chat: same Approve / Edit / Skip as the Feed, plus where the numbers come from. */
-function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
+function ChatCard({ card, note, onApprove, onEdit, onUpdate, onSkip, onUndo, embedded = false }) {
   if (card.status === "approved" || card.status === "skipped") {
     return (
       <div className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ${card.status === "approved" ? "bg-emerald-50 text-emerald-900" : "bg-cream-200 text-muted"}`}>
@@ -304,7 +305,7 @@ function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
     );
   }
   if (card.type === "promo") return <PromoCard card={card} onPush={onApprove} onEdit={onEdit} onSkip={onSkip} />;
-  return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onSkip={onSkip} hideBody />;
+  return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onUpdate={onUpdate} onSkip={onSkip} hideBody embedded={embedded} />;
 }
 
 
@@ -442,8 +443,8 @@ function Steps({ tools, pending }) {
 }
 
 /** Greeting, the three job tabs, and the open job's panel: what the agent found, one picture, one action. */
-function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onEdit, notes, onAsk, busy, name }) {
-  const [detail, setDetail] = useState(false); // Buy: bottles + price checks behind a link
+function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onEdit, notes, onAsk, busy, name, profile }) {
+  const [detail, setDetail] = useState(false); // Buy: restock notes and price checks behind a link
   if (today?.blocked) return null; // App shows onboarding until both files are in
   const find = (id) => feed.cards.find((c) => c.id === id);
   const bills = feed.cards.find((c) => c.type === "payment" && c.payload?.invoices);
@@ -455,7 +456,7 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
 
   return (
     <section className="mt-8 md:mt-12">
-      <h1 className="rise font-display text-[34px] leading-tight text-wine-950 md:text-5xl">{greeting()}{name ? <>, <span className="text-wine-800">{name}</span></> : ""}</h1>
+      <ShopHeader name={name} profile={profile} />
       <div className="mt-6 md:mt-8"><GoalTabs data={today} sel={open} onSel={setOpen} badges={badges} /></div>
 
       {today && (
@@ -465,14 +466,12 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
               Avatar={() => <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-wine-900 text-cream-50"><LogoMark className="h-5 w-5" /></span>} />
           )}
           {open === "buy" && order && (
-            <div className="p-4 md:p-5">
-              <ChatCard card={order} note={notes[order.id]} onApprove={onApprove} onEdit={onEdit} onSkip={feed.skip} onUndo={feed.undo} />
-            </div>
+            <ChatCard card={order} note={notes[order.id]} onApprove={onApprove} onEdit={onEdit} onUpdate={feed.edit} onSkip={feed.skip} onUndo={feed.undo} embedded />
           )}
-          {open === "buy" && (
+          {open === "buy" && today.findings.some((f) => f.goal === "buy") && (
             <button onClick={() => setDetail(!detail)} aria-expanded={detail}
               className="flex w-full items-center justify-between border-t border-cream-200 px-5 py-3.5 text-sm font-semibold text-wine-800 hover:bg-cream-100">
-              {detail ? "Hide bottles & price checks" : "See bottles & price checks"}
+              {detail ? "Hide restock notes & price checks" : "See restock notes & price checks"}
               <span className={`transition-transform ${detail ? "rotate-180" : ""}`}>▾</span>
             </button>
           )}
@@ -489,11 +488,11 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
               return <Finding key={f.id} goal={f.goal} i={i} action={action}>{f.text}</Finding>;
             })}
           </ul>
-          <div className="border-t border-cream-200 pt-4">
-            {open === "buy" && order && <BuyList order={order} listOnly />}
-            {open === "afford" && <BillsList invoices={bills?.payload?.invoices || []} today={today.today} isPaid={(i) => isPaid(i) || bills?.status === "approved"} onPayAll={() => bills && onApprove(bills)} onTrack={() => navigate("/pay")} />}
-          </div>
+          {open === "afford" && <div className="border-t border-cream-200 pt-4">
+            <BillsList invoices={bills?.payload?.invoices || []} today={today.today} isPaid={(i) => isPaid(i) || bills?.status === "approved"} onPayAll={() => bills && onApprove(bills)} onTrack={() => navigate("/pay")} />
           </div>}
+          </div>}
+          {open === "afford" && <BillsCalendar today={today.today} invoices={bills?.payload?.invoices || []} feed={feed} byInvoice={pay.byInvoice} />}
           <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
             <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`text-sm font-semibold ${g.text} disabled:opacity-40`}>Ask: {GOAL_Q[open]} →</button>
           </div>

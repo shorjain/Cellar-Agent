@@ -1,6 +1,6 @@
 // Landing-page map (flat 2D). Turns slowly over Manhattan; when "Find your shop" pins the shop it zooms in,
 // then slowly pulls back to a 0.5 mi ring, dropping each wine & liquor shop in as the ring reaches it.
-// When the pull-back ends it sets done, and the landing page shows Get started.
+// When the pull-back ends it sets done to update the map caption.
 // MapLibre + OpenFreeMap tiles: no API key. Driven by lib/shopMap.js.
 import { useEffect, useRef, useState } from "react";
 import maplibregl from "maplibre-gl";

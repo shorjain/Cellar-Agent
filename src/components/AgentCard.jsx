@@ -1,6 +1,8 @@
 // One agent card: what the agent wants to do, why, and big Approve / Edit / Skip buttons.
 import { useState } from "react";
 import { usd, fmtDay, daysBetween, todayNY, nowHHMM } from "../lib/format.js";
+import BottlePhoto from "./BottlePhoto.jsx";
+import { editOrderQuantity } from "../lib/orders.js";
 
 const FIRST = 5;
 
@@ -16,33 +18,49 @@ const approveLabel = (card) =>
   card.payload?.retry ? "Retry by wire" : card.payload?.headlines ? "Got it" : APPROVE_LABEL[card.type] || "Approve";
 const EDITABLE = new Set(["order", "payment", "cash_warning"]);
 
-export default function AgentCard({ card, onApprove, onEdit, onSkip, hideBody = false }) {
+export default function AgentCard({ card, onApprove, onEdit, onUpdate, onSkip, hideBody = false, embedded = false }) {
   const base = TYPE[card.type] || TYPE.info;
   const t = card.payload?.retry ? { ...base, label: "Payment failed" } : card.payload?.headlines ? { ...base, label: "Competitors" } : base;
   const canEdit = card.actions.includes("edit") && EDITABLE.has(card.type);
+  const cart = card.type === "order" && card.payload?.lines;
+  const cartLines = cart ? cart.filter((line) => line.cases > 0) : [];
+  const cartTotal = cartLines.reduce((sum, line) => sum + line.total, 0);
+  const setQuantity = (sku, cases) => {
+    const changes = editOrderQuantity(card, sku, cases);
+    if (changes) onUpdate?.(card, changes);
+  };
   return (
-    <article className={`rounded-2xl border border-cream-300 border-t-4 ${t.accent} bg-cream-50 p-5 shadow-sm`}>
+    <article className={embedded ? "p-5" : `rounded-2xl border border-cream-300 border-t-4 ${t.accent} bg-cream-50 p-5 shadow-sm`}>
       <div className="flex items-center justify-between gap-2">
-        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${t.chip}`}>{t.label}</span>
+        <span className={`rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-wide ${t.chip}`}>{cart ? "Prepared for you" : t.label}</span>
+        {cart && <span className="text-sm text-muted">{cartLines.length} items</span>}
       </div>
-      <h2 className="mt-3 font-display text-2xl leading-tight text-wine-950">{card.title}</h2>
+      <h2 className="mt-3 font-display text-2xl leading-tight text-wine-950">{cart ? "Your suggested cart" : card.title}</h2>
+      {cart && <p className="mt-1 text-sm text-muted">Picked for your shelves. Review, edit, then approve.</p>}
       {card.amount != null && card.type !== "order" && (card.type !== "cash_warning" || card.payload?.retry) && (
         <p className="mt-1 text-3xl font-bold tabular-nums text-ink">{usd(card.amount)}</p>
       )}
-      <Details card={card} />
+      <Details card={card} onQuantity={canEdit && onUpdate ? setQuantity : undefined} />
       {!hideBody && card.body && card.type !== "order" && <p className="mt-3 text-base leading-relaxed text-muted">{card.body}</p>}
+      {cart && <div className="mt-5 border-t border-cream-300 pt-4">
+        <div className="flex items-baseline justify-between gap-3 text-ink">
+          <div><p className="text-base font-semibold">Order total</p><p className="mt-1 text-xs text-muted">{cartLines.reduce((sum, line) => sum + line.cases, 0)} cases · {cartLines.reduce((sum, line) => sum + line.cases * line.case_size, 0)} bottles</p></div>
+          <span className="text-2xl font-bold tabular-nums">{usd(cartTotal, true)}</span>
+        </div>
+        <p className="mt-2 text-xs text-muted">Supplier cost · payments are simulated</p>
+      </div>}
 
       <div className="mt-5 flex gap-2">
         {card.actions.includes("approve") && (
-          <button onClick={() => onApprove(card)}
-            className="h-14 flex-1 whitespace-nowrap rounded-xl bg-wine-800 px-4 text-lg font-semibold text-cream-50 shadow-sm active:bg-wine-900">
-            {approveLabel(card)}
+          <button onClick={() => onApprove(card)} disabled={!!cart && cartLines.length === 0}
+            className="h-14 min-w-0 flex-1 rounded-xl bg-wine-800 px-3 text-base font-semibold text-cream-50 shadow-sm active:bg-wine-900 disabled:opacity-40 sm:text-lg">
+            {cart ? "Approve order" : approveLabel(card)}
           </button>
         )}
-        {canEdit && (
+        {canEdit && !cart && (
           <button onClick={() => onEdit(card)}
-            className="h-14 rounded-xl border-2 border-wine-800 px-5 text-lg font-semibold text-wine-800 active:bg-wine-50">
-            Edit
+            className="h-14 rounded-xl border border-cream-300 px-3 text-base font-semibold text-wine-800 active:bg-wine-50 sm:px-5">
+            {cart ? "Edit cart" : "Edit"}
           </button>
         )}
         {card.actions.includes("skip") && (
@@ -56,46 +74,60 @@ export default function AgentCard({ card, onApprove, onEdit, onSkip, hideBody = 
   );
 }
 
-function Details({ card }) {
+function Details({ card, onQuantity }) {
   const p = card.payload || {};
-  if (card.type === "order" && p.lines) return <OrderLines p={p} />;
+  if (card.type === "order" && p.lines) return <OrderLines p={p} onQuantity={onQuantity} />;
   if (card.type === "payment" && p.invoices) return <BillList invoices={p.invoices} />;
   return <OtherDetails card={card} />;
 }
 
-function OrderLines({ p }) {
+function OrderLines({ p, onQuantity }) {
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState(null);
-  const lines = p.lines.filter((l) => l.cases > 0);
-  // New picks first so they're seen, then the rest in the agent's order
+  const lines = p.lines;
+  // New picks first so they're seen, then the rest in the agent's order.
   const sorted = [...lines.filter((l) => l.why?.pace === "new"), ...lines.filter((l) => l.why?.pace !== "new")];
-  const shown = all ? sorted : sorted.slice(0, FIRST);
+  const shown = all ? sorted : sorted.slice(0, 4);
   return (
     <div className="mt-4">
       <OrderMeta meta={p.meta} cutoff={p.cutoff_time} />
-      <ul className="mt-3 divide-y divide-cream-200 rounded-xl bg-cream-100">
+      <ul aria-label="Items in your suggested cart" className="mt-4 grid grid-cols-2 items-start gap-3">
         {shown.map((l) => (
-          <li key={l.sku}>
+          <li key={l.sku} className={`flex min-w-0 flex-col overflow-hidden rounded-2xl bg-cream-100 ${l.cases === 0 ? "opacity-70" : ""}`}>
+            <div className="p-2.5 sm:p-4">
+              <BottlePhoto name={l.name} className="h-36 w-full sm:h-44" />
+              {onQuantity && <div className="mt-2">
+                {l.cases > 0 ? <div className="flex h-10 items-center rounded-full bg-white text-wine-900 ring-1 ring-cream-300">
+                  <button type="button" onClick={() => onQuantity(l.sku, l.cases - 1)} aria-label={`One case fewer of ${l.name}`} className="h-10 w-9 shrink-0 rounded-full text-xl hover:bg-cream-200">−</button>
+                  <input aria-label={`Cases of ${l.name}`} type="number" min="0" step="1" value={l.cases}
+                    onChange={(e) => onQuantity(l.sku, e.target.valueAsNumber)}
+                    className="h-10 w-full min-w-0 appearance-none bg-transparent text-center text-sm font-bold tabular-nums outline-none focus:ring-2 focus:ring-inset focus:ring-wine-700 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none [appearance:textfield]" />
+                  <button type="button" onClick={() => onQuantity(l.sku, l.cases + 1)} aria-label={`One case more of ${l.name}`} className="h-10 w-9 shrink-0 rounded-full text-xl hover:bg-cream-200">+</button>
+                </div> : <button type="button" onClick={() => onQuantity(l.sku, 1)} aria-label={`Add ${l.name} to cart`} className="h-10 w-full rounded-full bg-wine-800 text-sm font-semibold text-white">+ Add to cart</button>}
+              </div>}
+              <p className="mt-2 text-center text-[11px] text-muted">{l.cases} {l.cases === 1 ? "case" : "cases"} · {l.case_size} bottles / case</p>
+              <p className="mt-3 text-lg font-bold tabular-nums text-wine-950">{usd(l.total, true)}</p>
+              <p className="text-[11px] text-muted">{usd(l.unit_price, true)} / bottle</p>
+              <h3 className="mt-2 min-h-12 text-sm font-bold leading-snug text-ink">{l.name}</h3>
+              <p className="mt-1 text-xs text-muted">{l.supplier}</p>
+              {onQuantity && l.cases > 0 && <button type="button" onClick={() => onQuantity(l.sku, 0)} aria-label={`Remove ${l.name} from cart`} className="mt-2 py-1 text-xs font-medium text-muted underline underline-offset-2 hover:text-wine-800">Remove</button>}
+            </div>
             <button onClick={() => setOpen(open === l.sku ? null : l.sku)} aria-expanded={open === l.sku}
-              className="w-full px-3 py-2.5 text-left">
-              <div className="flex items-baseline justify-between gap-3">
-                <div className="min-w-0">
-                  <div className="truncate font-medium">{l.name}</div>
-                  <div className="text-sm text-muted">{l.cases} × {l.case_size} btl · {l.supplier}</div>
-                </div>
-                <div className="shrink-0 font-semibold tabular-nums">{usd(l.total)}</div>
-              </div>
-              <LineTag l={l} />
+              aria-label={`${open === l.sku ? "Hide" : "Show"} insights for ${l.name}`}
+              className="mt-auto w-full border-t border-cream-200 px-3 py-2.5 text-left hover:bg-cream-200">
+              <LineTag l={l} expanded={open === l.sku} />
             </button>
             {open === l.sku && <LineWhy l={l} />}
           </li>
         ))}
       </ul>
-      {lines.length > FIRST && (
-        <button onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-wine-700 underline">
-          {all ? "Show fewer" : `Show all ${lines.length} items`}
+      {!lines.some((l) => l.cases > 0) && <p className="py-4 text-center text-sm text-muted">Your cart is empty. Add an item above to start again.</p>}
+      {lines.length > 4 && (
+        <button onClick={() => setAll(!all)} aria-expanded={all} className="mt-3 w-full rounded-xl py-3 text-sm font-semibold text-wine-700 hover:bg-cream-100">
+          {all ? "Show fewer items" : `Show all ${lines.length} items in your cart ↓`}
         </button>
       )}
+      <p className="mt-3 text-[11px] text-muted">Bottle photos from Some Good Wine.</p>
     </div>
   );
 }
@@ -129,25 +161,8 @@ function OrderMeta({ meta, cutoff }) {
   );
 }
 
-function WhySummary({ s }) {
-  if (!s) return null;
-  const items = [
-    s.last_year_ratio >= 1.1 && <><span className="text-emerald-700">▲</span> These weeks sold {s.last_year_ratio.toFixed(1)}× more last year</>,
-    s.runs_out_within_week > 0 && `${s.runs_out_within_week} item${s.runs_out_within_week === 1 ? "" : "s"} run out within a week`,
-    s.new_count > 0 && `${s.new_count} new pick${s.new_count === 1 ? "" : "s"} selling at stores nearby`,
-  ].filter(Boolean);
-  if (!items.length) return null;
-  return (
-    <div className="mt-3">
-      <div className="text-xs font-semibold uppercase tracking-wide text-muted">Why this order</div>
-      <ul className="mt-1 space-y-0.5 text-base">{items.map((t, i) => <li key={i}>{t}</li>)}</ul>
-    </div>
-  );
-}
-
-function LineTag({ l }) {
-  const w = l.why;
-  if (!w) return null;
+function LineTag({ l, expanded }) {
+  const w = l.why || {};
   const trending = w.pace !== "new" && w.trend?.length > 0;
   let main;
   if (w.pace === "new") main = <span className="font-semibold text-emerald-800">New · selling at {w.new?.store?.replace(/ Wines.*$/, "")}</span>;
@@ -157,13 +172,13 @@ function LineTag({ l }) {
     <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
       {main}
       {trending && <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-900">Trending</span>}
-      <span className="ml-auto text-xs text-muted" aria-hidden>Why ›</span>
+      <span className="ml-auto shrink-0 text-xs font-semibold text-wine-800" aria-hidden>{expanded ? "Less ↑" : "Why this item ↓"}</span>
     </div>
   );
 }
 
 function Src({ children, href }) {
-  const cls = "ml-1 whitespace-nowrap rounded bg-white px-1.5 py-0.5 text-[11px] font-medium text-muted ring-1 ring-cream-300";
+  const cls = "ml-1 inline-block max-w-full break-words rounded bg-white px-1.5 py-0.5 text-[11px] font-medium text-muted ring-1 ring-cream-300";
   return href ? <a href={href} target="_blank" rel="noreferrer" className={`${cls} underline-offset-2 hover:underline`}>{children} ↗</a> : <span className={cls}>{children}</span>;
 }
 const per = (n) => (n == null ? "–" : n >= 10 ? Math.round(n) : n.toFixed(1));
@@ -180,6 +195,7 @@ function LineWhy({ l }) {
     if (w.last_year_per_day != null) rows.push(<>Last year: {per(w.last_year_per_day * 7)} bottles a week in these weeks, vs {per(w.recent_per_day * 7)} a week lately <Src>Your sales file</Src></>);
     if (l.runs_out) rows.push(<>{l.stock} on hand: runs out {fmtDay(l.runs_out)}, new stock arrives {fmtDay(l.arrives)}</>);
   }
+  if (!rows.length && l.reason) rows.push(l.reason);
   for (const t of w.trend || []) rows.push(<>{t.reason} <Src href={t.source_url}>String · {t.host || host(t.source_url)}</Src></>);
   return (
     <ul className="space-y-1.5 border-t border-cream-200 bg-cream-50 px-3 py-2.5 text-sm text-ink">

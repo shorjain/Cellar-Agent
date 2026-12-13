@@ -30,6 +30,19 @@ export function bySupplier(lines) {
 
 export const orderTotal = (lines) => round2(lines.reduce((s, l) => s + (l.cases ? l.total : 0), 0));
 
+/** Persist an inline cart edit with the same totals used for approval and supplier invoices. */
+export function editOrderQuantity(card, sku, cases) {
+  if (!Number.isSafeInteger(cases) || cases < 0) return null;
+  const lines = card.payload.lines.map((line) => line.sku === sku ? withTotal({ ...line, cases }) : line);
+  const total = orderTotal(lines);
+  const count = lines.filter((line) => line.cases > 0).length;
+  return {
+    payload: { ...card.payload, lines, total, by_supplier: bySupplier(lines) },
+    amount: total,
+    title: card.title.replace(/\d+ items?/, `${count} item${count === 1 ? "" : "s"}`).replace(/\$[\d,]+(\.\d+)?(?!.*\$)/, usd(total)),
+  };
+}
+
 /**
  * One invoice per supplier. Orders placed after a supplier's cutoff go out the next day.
  * @returns {import("../../shared/schema.js").Invoice[]}

@@ -1,5 +1,5 @@
 // Landing page state: what "Find your shop" found, and what the map shows.
-// phase: idle (map turns slowly over Manhattan) -> locating -> shop (zoom in) -> nearby (zoom out to 0.5 mi) ; done = show Get started.
+// phase: idle (map turns slowly over Manhattan) -> locating -> shop (zoom in) -> nearby (zoom out to 0.5 mi) ; done = map animation finished.
 // The shop's website is handed to onboarding, which starts reading it straight away.
 import { useSyncExternalStore } from "react";
 
