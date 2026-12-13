@@ -1,4 +1,4 @@
-// The home screen's left side: the agent's three jobs as tabs (Sell / Buy / Afford). Each tab fills in as
+// The home screen's left side: the agent's three jobs as tabs (Trends / Buy / Bills). Each tab fills in as
 // the agent works; the open tab's panel sits right under it and holds what the agent found for that job,
 // one picture, and the one button that matters. Few numbers: the words carry it.
 import { useEffect, useState } from "react";
@@ -8,7 +8,7 @@ import { stagger } from "../lib/anim.js";
 export const GOALS = {
   trends: { label: "Trends", verb: "Reading the market", bg: "bg-emerald-700", border: "border-emerald-700", text: "text-emerald-800", soft: "bg-emerald-50", icon: "M3 17l5-5 4 4 8-8M15 8h5v5" },
   buy: { label: "Buy", verb: "Picking bottles", bg: "bg-wine-800", border: "border-wine-800", text: "text-wine-800", soft: "bg-wine-50", icon: "M9 3h6M10 3v4l-2 3v10a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V10l-2-3V3" },
-  afford: { label: "Afford", verb: "Checking bills", bg: "bg-sky-800", border: "border-sky-800", text: "text-sky-800", soft: "bg-sky-50", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" },
+  afford: { label: "Bills", verb: "Checking bills", bg: "bg-sky-800", border: "border-sky-800", text: "text-sky-800", soft: "bg-sky-50", icon: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5" },
 };
 export const kk = (n) => (Math.abs(n) >= 1000 ? `$${(n / 1000).toFixed(Math.abs(n) >= 100000 ? 0 : 1).replace(/\.0$/, "")}k` : usd(n));
 const ACT = ["Stock up", "Win it back", "Try it", "Lean in", "Heads up"];
@@ -150,41 +150,33 @@ export function BuyList({ order, onApprove, onEdit, done, note, listOnly = false
   );
 }
 
-/** Afford: this week's bills against NY's 30-day rule. Each bar is one bill: days since delivery, out of 30. */
+/** Bills due this week, with four cards shown before expanding. */
 export function BillsList({ invoices = [], today, isPaid, onPayAll, onTrack }) {
   const [all, setAll] = useState(false);
   const days = (from, to) => Math.round((Date.parse(to + "T00:00:00Z") - Date.parse(from + "T00:00:00Z")) / 864e5);
   const open = invoices.filter((i) => !isPaid(i));
   const total = open.reduce((s, i) => s + i.amount, 0);
-  const shown = all ? invoices : invoices.slice(0, 5);
+  const shown = all ? invoices : invoices.slice(0, 4);
   return (
     <div className="px-5 pb-5">
-      <ul className="space-y-2">
+      <ul className="grid grid-cols-2 gap-3">
         {shown.map((i) => {
           const paid = isPaid(i);
-          const day = Math.min(30, Math.max(0, days(i.delivered_on, today)));
           const left = days(today, i.due_on);
-          const tone = paid ? "bg-emerald-500" : left <= 1 ? "bg-red-500" : left <= 3 ? "bg-amber-400" : "bg-sky-600";
           return (
             <li key={i.id} className="rounded-2xl bg-cream-100 px-4 py-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="min-w-0 truncate font-semibold text-ink">{i.supplier}</span>
-                <span className="shrink-0 font-bold tabular-nums text-ink">{usd(i.amount)}</span>
-              </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-cream-200">
-                <span className={`grow-x block h-full rounded-full ${tone}`} style={{ width: `${paid ? 100 : (day / 30) * 100}%` }} />
-              </div>
-              <div className="mt-1.5 flex justify-between text-xs font-medium text-muted">
-                <span>Day {day} of 30</span>
+              <div className="text-sm font-semibold text-ink break-words">{i.supplier}</div>
+              <div className="mt-2 text-xl font-bold tabular-nums text-ink">{usd(i.amount)}</div>
+              <div className="mt-3 text-xs font-medium text-muted">
                 <span className={paid ? "font-semibold text-emerald-800" : left <= 1 ? "font-semibold text-red-700" : ""}>
-                  {paid ? "✓ Paid" : left <= 0 ? "Due today" : left === 1 ? "Due tomorrow" : `Due ${fmtDay(i.due_on).split(",")[0]}`}
+                  {paid ? "✓ Paid" : left < 0 ? `${-left}d overdue` : left === 0 ? "Due today" : left === 1 ? "Due tomorrow" : `Due ${fmtDay(i.due_on).split(",")[0]}`}
                 </span>
               </div>
             </li>
           );
         })}
       </ul>
-      {invoices.length > 5 && <button onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-sky-800">{all ? "Show less" : `+ ${invoices.length - 5} more`}</button>}
+      {invoices.length > 4 && <button aria-expanded={all} onClick={() => setAll(!all)} className="mt-2 text-sm font-semibold text-sky-800">{all ? "Show less" : `+ ${invoices.length - 4} more`}</button>}
       <div className="mt-4 flex gap-2">
         {open.length
           ? <button onClick={onPayAll} className="press h-12 flex-1 rounded-2xl bg-sky-800 font-bold text-white">Pay all {open.length} · {usd(total)}</button>

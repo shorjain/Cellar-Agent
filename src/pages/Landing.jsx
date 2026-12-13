@@ -1,6 +1,6 @@
 // Landing page: "Meet Cellar Agent", the tagline, and one box: your shop's website or Maps link -> Find your shop.
 // On the right a map turns slowly over Manhattan, zooms in to the shop, then pulls back to every wine & liquor shop
-// within half a mile. Once that's done, Get started opens the usual 3-step onboarding, already reading the website.
+// within half a mile. Get started is available as soon as the shop is located, while nearby shops load.
 import { lazy, Suspense, useState } from "react";
 import { navigate } from "../App.jsx";
 import { stream } from "../components/StoreSite.jsx";
@@ -138,22 +138,22 @@ export default function Landing() {
 
           <div className="mt-4 min-h-[6rem] lg:mt-5" aria-live="polite">
             {error && <p className="text-sm font-semibold text-red-700">{error}</p>}
-            {!error && m.phase !== "idle" && !done && (
-              <p className="fade flex items-start gap-2 text-base text-ink" key={m.caption}>
-                <span className="mt-2 h-2 w-2 shrink-0 animate-pulse rounded-full bg-wine-700" />{m.caption || "Finding your shop"}
+            {!error && m.phase !== "idle" && !m.shop && (
+              <p className="fade flex items-start gap-2 text-base text-ink">
+                <span className="mt-2 h-2 w-2 shrink-0 animate-pulse rounded-full bg-wine-700" />Finding your shop
               </p>
             )}
-            {done && m.shop && (
+            {m.shop && (
               <div className="rise">
                 <p className="flex items-start gap-2 text-base text-ink">
                   <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
                   <span>
-                    {m.nearby?.error || `Found ${m.shop.name && m.shop.name !== "Your shop" ? m.shop.name : "your shop"} and ${plural(m.nearby?.shops?.length || 0, "wine shop")} within ${m.nearby?.radius_mi || 0.5} mi`}
+                    {`Found ${m.shop.name && m.shop.name !== "Your shop" ? m.shop.name : "your shop"}`}
                     {m.sample && <span className="ml-2 rounded-full bg-cream-200 px-2 py-0.5 text-[11px] font-semibold text-muted">Sample data</span>}
                   </span>
                 </p>
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
-                  <GetStarted onClick={loading ? undefined : loadSample} label={loading ? "Loading…" : <>Upload <b className="font-extrabold">REAL</b> data</>} busy={!!loading} />
+                  <GetStarted onClick={loading ? undefined : loadSample} label={loading ? "Loading…" : "Get started"} busy={!!loading} />
                   {!loading && <button onClick={start} className="mt-1 text-base font-semibold text-wine-800 underline sm:mt-6">Use my own files</button>}
                 </div>
               </div>

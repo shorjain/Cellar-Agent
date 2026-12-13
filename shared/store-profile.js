@@ -6,6 +6,7 @@
 // The profile is mapped onto the app's region names (shared/regions.js) so trends and picks can be scored by fit.
 import { fetchMarkdown, fetchExtract, hostOf } from "./string-client.js";
 import { regionOf } from "./regions.js";
+import { imageFromMarkdown } from "./shop-identity.js";
 
 const FACET_RE = /\[\s*\n?\s*([^\]\n]+?)\s*\n\s*(\d[\d,]*)\s*\n\s*\]\((https?:\/\/[^)\s]+)\)/g;
 const PRODUCT_RE = /#{2,4}\s*\[([^\]]+)\]\(([^)\s]*)\)[\s\S]{0,160}?\$(\d+(?:\.\d{2})?)/g;
@@ -179,6 +180,7 @@ export async function readStore(input, step = () => {}) {
     url: base, host,
     name: extracted?.store_name || (tagline.includes(":") ? tagline.split(":")[0].trim() : "") || host,
     tagline: tagline || extracted?.tagline || "",
+    image: imageFromMarkdown(home.text, home.finalUrl || base),
     total_wines: total,
     specialties, island, sections: sections.slice(0, 20),
     countries: countries.slice(0, 12), regions: regions.slice(0, 15), styles: styles.slice(0, 12), grapes: grapes.slice(0, 12),
