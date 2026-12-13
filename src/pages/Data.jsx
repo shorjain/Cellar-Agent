@@ -57,7 +57,7 @@ export default function Data() {
       />
 
       {status?.invoices && status?.sales && (
-        <button onClick={() => navigate("/")}
+        <button onClick={() => navigate("/home")}
           className="mt-8 h-14 w-full rounded-xl bg-wine-800 text-lg font-semibold text-cream-50 active:bg-wine-900">
           See what the agent found
         </button>

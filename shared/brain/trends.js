@@ -87,5 +87,25 @@ export function buildTrends({ market, skus, daily, catalog, salesFile }) {
   const mixed = [];
   while (reg.length || press.length) { if (reg.length) mixed.push(reg.shift()); if (reg.length) mixed.push(reg.shift()); if (press.length) mixed.push(press.shift()); }
   mixed.splice(3, 0, ...soc);
-  return mixed.map(({ weight, ...t }) => t);
+  return mixed.map(({ weight, ...t }) => ({ ...t, advice: adviceFor(t) }));
+}
+
+/**
+ * What the agent would tell the owner to do about one trend: a short verb (the action) and one sentence
+ * in plain words. The numbers behind it stay on the trend's evidence and sources.
+ */
+export function adviceFor(t) {
+  const who = (t.statLabel?.replace(/^at /, "").split(",")[0] || "nearby shops").replace(/\.$/, "");
+  const carry = t.you?.carry, change = t.you?.change;
+  if (t.kind === "region") {
+    if (carry != null && carry <= 3) return { verb: "Stock up", text: `${t.name} is flying off the shelf at ${who}. You only carry ${carry}. Add a few bottles before the weekend.` };
+    if (change != null && change <= -10) return { verb: "Win it back", text: `Shops nearby can't keep ${t.name} in stock, but yours is down ${Math.abs(change)}% on last year. Put one on the counter this week.` };
+    if (change != null && change >= 10) return { verb: "Keep it stocked", text: `${t.name} is hot nearby and up ${change}% for you too. Don't run out.` };
+    return { verb: "Watch", text: `${t.name} is moving at ${who}. You're in line with last year, so hold steady.` };
+  }
+  if (t.kind === "social") return { verb: "Listen in", text: "Collectors on Reddit are sharing what they're opening this week. Worth a look before your next order." };
+  if (t.direction === "news") return { verb: "Heads up", text: /tariff/i.test(t.name) ? "The trade press is covering tariffs on European wine. Stock your best-selling imports before prices move." : `The trade press is covering ${t.name.toLowerCase()}.` };
+  if (t.direction === "down") return { verb: "Go easy", text: `${t.name} is slowing across the industry. Order lean.` };
+  if (change != null && change > 0) return { verb: "Lean in", text: `${t.name} is growing across the industry and up ${change}% for you too. Give it more shelf.` };
+  return { verb: "Try it", text: `${t.name} is growing across the industry${change != null && change < 0 ? `, but yours is down ${Math.abs(change)}%` : ""}. Worth a small shelf.` };
 }

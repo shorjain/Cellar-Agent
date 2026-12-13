@@ -16,7 +16,7 @@ export default function Trends() {
   const list = useMemo(() => (data?.trends || []).filter((t) => filter === "all" || t.kind === filter), [data, filter]);
   return (
     <main className="mx-auto min-h-dvh max-w-xl px-4 pb-16 pt-6">
-      <button onClick={() => navigate("/")} className="text-sm font-semibold text-wine-700">‹ Home</button>
+      <button onClick={() => navigate("/home")} className="text-sm font-semibold text-wine-700">‹ Home</button>
       <h1 className="rise mt-2 font-display text-4xl text-wine-950">What's moving</h1>
       {blocked && <EmptyState data={blocked} />}
       {!data && <p className="mt-8 text-muted">Loading…</p>}

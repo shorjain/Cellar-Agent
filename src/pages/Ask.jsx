@@ -14,20 +14,21 @@ import { shrink } from "../lib/images.js";
 import { usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
-import { GoalTabs, GoalPanel, Finding, SellChart, BuyList, AffordBar, GOALS, smallBtn } from "../components/Today.jsx";
+import { GoalTabs, GoalPanel, Finding, BuyList, AffordBar, TrendSuggestions, GOALS, smallBtn } from "../components/Today.jsx";
+import { shopName } from "../lib/shop.js";
 import { EvidenceSheet } from "../components/TrendCard.jsx";
 import Logo, { LogoMark } from "../components/Logo.jsx";
 import { greeting } from "../lib/format.js";
 
 const PHOTO = "Add a supplier invoice from a photo";
 const SUGGESTIONS = [
-  "Why is next week different from last year?",
+  "What's trending that I should stock?",
   "What should I order, and why?",
   "Can I afford a $20k order?",
   PHOTO,
   "What should I put on sale?",
 ];
-const GOAL_Q = { sell: "Why is next week different from last year?", buy: "What should I order, and why?", afford: "Can I afford a $20k order?" };
+const GOAL_Q = { trends: "What's trending that I should stock?", buy: "What should I order, and why?", afford: "Can I afford a $20k order?" };
 const KEY = "cellar.chat.v1";
 
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
@@ -57,7 +58,7 @@ export default function Ask() {
   const [notes, setNotes] = useState({}); // card id -> what approving did
   const chatCards = messages.flatMap((m) => (m.cards || []).map((c) => c.card));
   const [today, setToday] = useState(null);
-  const [open, setOpen] = useState("sell"); // which job tab is open
+  const [open, setOpen] = useState("trends"); // which job tab is open
   const [trend, setTrend] = useState(null); // evidence sheet
   useEffect(() => { cellar.today().then((t) => setToday(t.empty || t.offline ? { blocked: t } : t)); }, []);
   const feed = useFeed([...(today?.cards || []), ...chatCards]);
@@ -147,7 +148,7 @@ export default function Ask() {
         </header>
 
         <TodaySection today={today} feed={feed} pay={pay} open={open} setOpen={setOpen} onTrend={setTrend}
-          onApprove={approveCard} onEdit={setEditing} notes={notes} onAsk={(q) => send(q)} busy={busy} />
+          onApprove={approveCard} onEdit={setEditing} notes={notes} onAsk={(q) => send(q)} busy={busy} name={shopName(dataStatus)} />
       </div>
 
       <aside className="-mx-4 mt-10 md:mx-0 lg:sticky lg:top-8 lg:mt-0 lg:h-[calc(100dvh-4rem)]">
@@ -441,7 +442,7 @@ function Steps({ tools, pending }) {
 }
 
 /** Greeting, the three job tabs, and the open job's panel: what the agent found, one picture, one action. */
-function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onEdit, notes, onAsk, busy }) {
+function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onEdit, notes, onAsk, busy, name }) {
   if (today?.blocked) return null; // App shows onboarding until both files are in
   const find = (id) => feed.cards.find((c) => c.id === id);
   const bills = feed.cards.find((c) => c.type === "payment" && c.payload?.invoices);
@@ -453,11 +454,16 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
 
   return (
     <section className="mt-8 md:mt-12">
-      <h1 className="rise font-display text-[34px] leading-tight text-wine-950 md:text-5xl">{greeting()}, Jeremy</h1>
+      <h1 className="rise font-display text-[34px] leading-tight text-wine-950 md:text-5xl">{greeting()}{name ? <>, <span className="text-wine-800">{name}</span></> : ""}</h1>
       <div className="mt-6 md:mt-8"><GoalTabs data={today} sel={open} onSel={setOpen} badges={badges} /></div>
 
       {today && (
         <GoalPanel goal={open}>
+          {open === "trends" && (
+            <TrendSuggestions trends={today.trends} onSources={onTrend} onAsk={onAsk} busy={busy} onAll={() => navigate("/trends")}
+              Avatar={() => <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-wine-900 text-cream-50"><LogoMark className="h-5 w-5" /></span>} />
+          )}
+          {open !== "trends" && <>
           <ul className="divide-y divide-cream-200">
             {today.findings.filter((f) => f.goal === open).map((f, i) => {
               const card = f.card_id ? find(f.card_id) : null;
@@ -471,13 +477,12 @@ function TodaySection({ today, feed, pay, open, setOpen, onTrend, onApprove, onE
             })}
           </ul>
           <div className="border-t border-cream-200 pt-4">
-            {open === "sell" && <SellChart sell={today.sell} />}
             {open === "buy" && order && <BuyList order={order} done={order.status === "approved"} note={notes[order.id]} onApprove={() => onApprove(order)} onEdit={() => onEdit(order)} />}
             {open === "afford" && <AffordBar afford={today.afford} billsPaid={billsPaid} onPayAll={() => bills && onApprove(bills)} onActivity={() => navigate("/balance")} />}
           </div>
+          </>}
           <div className="flex items-center justify-between gap-2 border-t border-cream-200 px-5 py-3">
             <button onClick={() => onAsk(GOAL_Q[open])} disabled={busy} className={`text-sm font-semibold ${g.text} disabled:opacity-40`}>Ask: {GOAL_Q[open]} →</button>
-            {open === "sell" && <button onClick={() => navigate("/trends")} className="shrink-0 text-sm font-semibold text-muted">All trends</button>}
             {open === "afford" && <button onClick={() => navigate("/pay")} className="shrink-0 text-sm font-semibold text-muted">All bills</button>}
           </div>
         </GoalPanel>
