@@ -1,12 +1,11 @@
 // Bottom navigation, phone-first. Add a tab here when its screen lands.
 import { navigate } from "../App.jsx";
 
+// Three tabs. Cash, Pay and the agent log are opened from the feed, not from here.
 export const TABS = [
-  { path: "/", label: "Ask", icon: "M4 5h16v11H8l-4 4z" },
-  { path: "/feed", label: "Feed", icon: "M4 6h16M4 12h16M4 18h10" },
-  { path: "/cash", label: "Cash", icon: "M3 17l5-5 4 4 8-8M15 8h5v5" },
-  { path: "/pay", label: "Pay", icon: "M3 7h18v10H3zM3 11h18M7 15h3" },
-  { path: "/activity", label: "Agent", icon: "M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" },
+  { path: "/", label: "Feed", icon: "M4 6h16M4 12h16M4 18h10", match: ["/", "/feed", "/cash", "/pay", "/activity"] },
+  { path: "/ask", label: "Ask", icon: "M4 5h16v11H8l-4 4z", match: ["/ask"] },
+  { path: "/upload", label: "Upload", icon: "M12 16V4M7 9l5-5 5 5M4 20h16", match: ["/upload", "/your-data"] },
 ];
 
 export default function TabBar({ path }) {
@@ -14,7 +13,7 @@ export default function TabBar({ path }) {
     <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-cream-300 bg-cream-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
       <ul className="mx-auto flex max-w-xl">
         {TABS.map((t) => {
-          const active = t.path === "/" ? path === "/" : path.startsWith(t.path);
+          const active = t.match.some((m) => (m === "/" ? path === "/" : path.startsWith(m)));
           return (
             <li key={t.path} className="flex-1">
               <a href={t.path}

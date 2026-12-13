@@ -1,18 +1,15 @@
-// Cellar Agent data access for the UI. Tries the live endpoint, falls back to the /data mock
-// (same JSON shape), so the UI works with `npm run dev:ui` and zero API keys.
-// Shapes: see shared/schema.js. Anything with sample:true must be labeled "Sample data".
-import forecastMock from "../../data/forecast.json";
-import suggestMock from "../../data/suggest_order.json";
-import cashMock from "../../data/cash.json";
+// Cellar Agent data access for the UI. Sales, invoices, cash, forecast and order come ONLY from the server
+// (built from the owner's uploads): { empty:true } until both files are in, { offline:true } if unreachable.
+// Never a bundled sample, so sample numbers can't show up by accident. Built-in reference data (catalog,
+// supplier prices, competitor scrape) still has a local fallback. Shapes: see shared/schema.js.
 import progressMock from "../../data/string_progress.json";
-import cardsMock from "../../data/agent_cards.json";
 import productsMock from "../../data/products.json";
-import invoicesMock from "../../data/invoices.json";
 import supplierPricesMock from "../../data/supplier_prices.json";
 import trendsMock from "../../data/trend_signals.json";
 import competitorsMock from "../../data/competitor_insights.json";
 
 const FN = "/.netlify/functions/";
+const OFFLINE = { offline: true };
 async function get(path, fallback, init) {
   try {
     const r = await fetch(FN + path, init);
@@ -23,15 +20,13 @@ async function get(path, fallback, init) {
   }
 }
 export const cellar = {
-  forecast: () => get("forecast", forecastMock),
-  suggestOrder: (body = {}) => get("suggest-order", suggestMock, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
-  cash: () => get("cash", cashMock),
+  forecast: () => get("forecast", OFFLINE),
+  suggestOrder: (body = {}) => get("suggest-order", OFFLINE, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }),
+  cash: () => get("cash", OFFLINE),
   competitors: () => get("string-competitors", competitorsMock),
   stringProgress: (since = 0) => get(`string-progress?since=${since}`, { ...progressMock, events: progressMock.events.filter((e) => e.seq > since) }),
   // static mocks (no endpoint yet)
-  cards: () => cardsMock,
   products: () => productsMock,
-  invoices: () => invoicesMock,
   supplierPrices: () => supplierPricesMock,
   trends: () => trendsMock,
 };

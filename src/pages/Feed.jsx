@@ -7,7 +7,7 @@ import { usd, fmtDay, greeting, daysBetween, todayNY } from "../lib/format.js";
 import AgentCard from "../components/AgentCard.jsx";
 import OrderEditor from "../components/OrderEditor.jsx";
 import DateEditor from "../components/DateEditor.jsx";
-import SampleBadge from "../components/SampleBadge.jsx";
+import EmptyState, { notReady } from "../components/EmptyState.jsx";
 import { navigate } from "../App.jsx";
 
 const NEEDS_YOU = ["cash_warning", "order", "payment"];
@@ -32,7 +32,7 @@ export default function Feed() {
     }));
   }, []);
   useEffect(() => {
-    cellar.cash().then((c) => setSource({ cards: c.cards?.length ? c.cards : cellar.cards(), sample: c.sample !== false, status: c.status }));
+    cellar.cash().then((c) => setSource(notReady(c) ? { blocked: c, cards: [] } : { cards: c.cards || [], status: c.status }));
   }, []);
   const pay = usePay();
   // A bounced supplier payment becomes a red card at the top of the feed.
@@ -50,7 +50,7 @@ export default function Feed() {
       status: "pending",
     }));
   const hasComp = source?.cards.some((c) => c.id.startsWith("comp-"));
-  const feed = useFeed(source ? [...bounced, ...source.cards, ...(competitors && !hasComp ? [competitors] : [])] : null);
+  const feed = useFeed(source && !source.blocked ? [...bounced, ...source.cards, ...(competitors && !hasComp ? [competitors] : [])] : null);
 
   useEffect(() => {
     if (!toast) return;
@@ -96,13 +96,13 @@ export default function Feed() {
           <span className="grid h-9 w-9 place-items-center rounded-full bg-wine-800 font-display text-lg text-cream-50">C</span>
           <span className="font-display text-xl text-wine-900">Cellar Agent</span>
         </div>
-        {source && <SampleBadge sample={source.sample} />}
+
       </header>
 
       <section className="mt-8">
         <h1 className="font-display text-4xl leading-tight text-wine-950">
           {greeting()}
-          {source && (
+          {source && !source.blocked && (
             <>
               :{" "}
               <span className="text-wine-700">
@@ -112,12 +112,13 @@ export default function Feed() {
           )}
         </h1>
         {source?.status && <StatusLine status={source.status} />}
-        {source && needs.length === 0 && (
+        {source && !source.blocked && needs.length === 0 && (
           <p className="mt-2 text-lg text-muted">I'll keep watching prices, weather and cash, and ping you when something needs a yes.</p>
         )}
       </section>
 
       {!source && <p className="mt-8 text-muted">Loading what the agent found…</p>}
+      {source?.blocked && <EmptyState data={source.blocked} />}
 
       <div className="mt-6 space-y-4">
         {needs.map((c) => (
@@ -159,10 +160,16 @@ export default function Feed() {
         </section>
       )}
 
-      <footer className="mt-12 space-y-2 text-center text-sm text-muted">
+      {source && !source.blocked && (
+        <nav className="mt-10 grid grid-cols-2 gap-3">
+          <button onClick={() => navigate("/cash")} className="h-12 rounded-xl border border-cream-300 bg-cream-50 font-semibold text-wine-800">Cash by day</button>
+          <button onClick={() => navigate("/pay")} className="h-12 rounded-xl border border-cream-300 bg-cream-50 font-semibold text-wine-800">Track payments</button>
+        </nav>
+      )}
+
+      <footer className="mt-10 space-y-2 text-center text-sm text-muted">
         <p>Payments are mocked in this demo. No money moves.</p>
-        <button onClick={() => navigate("/your-data")} className="block w-full underline">Your invoices & sales files</button>
-        <button onClick={feed.reset} className="underline">Reset demo</button>
+        <button onClick={() => navigate("/activity")} className="underline">What the agent checked</button>
       </footer>
 
       {editing?.type === "order" && (

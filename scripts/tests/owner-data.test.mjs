@@ -33,3 +33,19 @@ test("brain uses the owner's invoices once imported, and the sample flag follows
   assert.notDeepEqual(sampleOnly.invoices.map((i) => i.id), ["MY-1"]);
   await clearOwnerData();
 });
+
+test("app is empty until both files are uploaded", async () => {
+  const { clearOwnerData, saveOwnerData } = await import("../../shared/owner-data.js");
+  const { ownerReady, emptyState } = await import("../../shared/brain/index.js");
+  const { runTool } = await import("../../shared/agent-tools.js");
+  await clearOwnerData();
+  assert.deepEqual(await ownerReady(), { ready: false, missing: ["sales", "invoices"] });
+  const e = await emptyState();
+  assert.equal(e.empty, true);
+  const r = await runTool("get_cash_projection", {});
+  assert.equal(r.is_error, true);
+  assert.match(r.result.error, /Upload/);
+  await saveOwnerData("invoices", { list: [{ id: "X1", supplier: "A", amount: 10, delivered_on: "2026-12-01", due_on: "2026-12-31", status: "scheduled" }], file_name: "i.csv" });
+  assert.deepEqual((await ownerReady()).missing, ["sales"]);
+  await clearOwnerData();
+});

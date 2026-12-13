@@ -22,10 +22,12 @@ export default function App() {
     return () => window.removeEventListener("popstate", on);
   }, []);
   if (path.startsWith("/debug")) return <Debug />;
-  if (path.startsWith("/your-data")) return <><Data /><TabBar path={path} /></>;
+  const page = path.startsWith("/upload") || path.startsWith("/your-data") ? <Data />
+    : path.startsWith("/cash") ? <Cash /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent />
+    : path.startsWith("/ask") ? <Ask /> : <Feed />;
   return (
     <>
-      {path.startsWith("/cash") ? <Cash /> : path.startsWith("/pay") ? <Pay /> : path.startsWith("/activity") ? <Agent /> : path.startsWith("/feed") ? <Feed /> : <Ask />}
+      {page}
       <TabBar path={path} />
     </>
   );

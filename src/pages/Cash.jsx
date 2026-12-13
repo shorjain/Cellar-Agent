@@ -8,16 +8,18 @@ import CashChart from "../components/CashChart.jsx";
 import BillCalendar from "../components/BillCalendar.jsx";
 import ForecastChart, { RAINY } from "../components/ForecastChart.jsx";
 import PriceList from "../components/PriceList.jsx";
-import SampleBadge from "../components/SampleBadge.jsx";
+import EmptyState, { notReady } from "../components/EmptyState.jsx";
+import { navigate } from "../App.jsx";
 
 export default function Cash() {
   const [cash, setCash] = useState(null);
+  const [blocked, setBlocked] = useState(null);
   const [forecast, setForecast] = useState(null);
   const [day, setDay] = useState(null);
   const [fday, setFday] = useState(null);
   useEffect(() => {
-    cellar.cash().then(setCash);
-    cellar.forecast().then(setForecast);
+    cellar.cash().then((c) => (notReady(c) ? setBlocked(c) : setCash(c)));
+    cellar.forecast().then((f) => !notReady(f) && setForecast(f));
   }, []);
   const view = useMemo(() => (cash ? projectCash(cash, loadFeedState()) : null), [cash]);
   useEffect(() => { if (view && !day) setDay(view.low.date); }, [view, day]);
@@ -25,18 +27,20 @@ export default function Cash() {
     if (forecast && !fday) setFday((forecast.days.find((d) => d.weather.precip_prob >= RAINY) || forecast.days[0]).date);
   }, [forecast, fday]);
 
-  const sample = cash?.sample !== false || forecast?.sample !== false;
   const sel = view?.days.find((d) => d.date === day);
   const fsel = forecast?.days.find((d) => d.date === fday);
 
   return (
     <main className="mx-auto min-h-dvh max-w-xl px-4 pb-28 pt-6">
       <header className="flex items-center justify-between">
-        <h1 className="font-display text-3xl text-wine-950">Cash</h1>
-        {(cash || forecast) && <SampleBadge sample={sample} />}
+        <div>
+          <button onClick={() => navigate("/")} className="text-sm font-semibold text-wine-700">‹ Feed</button>
+          <h1 className="font-display text-3xl text-wine-950">Cash by day</h1>
+        </div>
       </header>
 
-      {!view && <p className="mt-8 text-muted">Loading…</p>}
+      {blocked && <EmptyState data={blocked} />}
+      {!view && !blocked && <p className="mt-8 text-muted">Loading…</p>}
       {view && (
         <>
           <section className="mt-6">

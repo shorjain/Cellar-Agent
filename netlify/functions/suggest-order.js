@@ -3,10 +3,12 @@
 //        total, by_supplier:[{supplier,total,min_order_usd,meets_min,arrives}], deferred[], capped_by_cash, cash_after, cutoff_time, card }
 // demand - stock -> whole cases -> cheapest distributor that delivers before the shelf runs out (cutoff aware)
 // -> distributor minimums -> trimmed so projected cash never goes below $0, including when these invoices come due.
-import { brain } from "../../shared/brain/index.js";
+import { brain, emptyState } from "../../shared/brain/index.js";
 import { json } from "../../shared/http.js";
 
 export default async (req) => {
+  const empty = await emptyState();
+  if (empty) return json(empty);
   const url = new URL(req.url);
   let body = {};
   if (req.method === "POST") body = await req.json().catch(() => ({}));

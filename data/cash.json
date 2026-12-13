@@ -1,8 +1,8 @@
 {
   "sample": true,
-  "generated_at": "2026-12-13T00:10:14.982Z",
+  "generated_at": "2026-12-13T00:24:15.546Z",
   "today": "2026-12-12",
-  "starting_balance": 39000,
+  "starting_balance": 36000,
   "daily_opex": 0,
   "cushion": 5000,
   "fixed_outflows": [],
@@ -12,9 +12,9 @@
     "short_on": "2027-01-10",
     "low": {
       "date": "2027-01-10",
-      "balance": 4458.44
+      "balance": 1458.44
     },
-    "short_by": 542,
+    "short_by": 3542,
     "cushion": 5000
   },
   "days": [
@@ -22,7 +22,7 @@
       "date": "2026-12-12",
       "inflow": 0,
       "outflow": 6794.24,
-      "balance": 32205.76,
+      "balance": 29205.76,
       "invoices_due": [
         "INV-25044",
         "INV-25045"
@@ -33,7 +33,7 @@
       "date": "2026-12-13",
       "inflow": 9531,
       "outflow": 5391.69,
-      "balance": 36345.34,
+      "balance": 33345.34,
       "invoices_due": [
         "INV-25046",
         "INV-25047"
@@ -44,7 +44,7 @@
       "date": "2026-12-14",
       "inflow": 4173,
       "outflow": 0,
-      "balance": 40518.62,
+      "balance": 37518.62,
       "invoices_due": [],
       "fixed": []
     },
@@ -52,7 +52,7 @@
       "date": "2026-12-15",
       "inflow": 6247,
       "outflow": 0,
-      "balance": 46765.61,
+      "balance": 43765.61,
       "invoices_due": [],
       "fixed": []
     },
@@ -60,7 +60,7 @@
       "date": "2026-12-16",
       "inflow": 6847,
       "outflow": 7392.86,
-      "balance": 46219.98,
+      "balance": 43219.98,
       "invoices_due": [
         "INV-25048",
         "INV-25049"
@@ -71,7 +71,7 @@
       "date": "2026-12-17",
       "inflow": 9363,
       "outflow": 12998.34,
-      "balance": 42584.57,
+      "balance": 39584.57,
       "invoices_due": [
         "INV-25050",
         "INV-25051"
@@ -82,7 +82,7 @@
       "date": "2026-12-18",
       "inflow": 12827,
       "outflow": 10951,
-      "balance": 44460.46,
+      "balance": 41460.46,
       "invoices_due": [
         "INV-25052",
         "INV-25053"
@@ -93,7 +93,7 @@
       "date": "2026-12-19",
       "inflow": 18718,
       "outflow": 10580.12,
-      "balance": 52598.62,
+      "balance": 49598.62,
       "invoices_due": [
         "INV-25054",
         "INV-25055"
@@ -104,7 +104,7 @@
       "date": "2026-12-20",
       "inflow": 10879,
       "outflow": 5685.33,
-      "balance": 57792.57,
+      "balance": 54792.57,
       "invoices_due": [
         "INV-25056",
         "INV-25057"
@@ -115,7 +115,7 @@
       "date": "2026-12-21",
       "inflow": 5851,
       "outflow": 0,
-      "balance": 63643.61,
+      "balance": 60643.61,
       "invoices_due": [],
       "fixed": []
     },
@@ -123,7 +123,7 @@
       "date": "2026-12-22",
       "inflow": 6463,
       "outflow": 0,
-      "balance": 70106.87,
+      "balance": 67106.87,
       "invoices_due": [],
       "fixed": []
     },
@@ -131,7 +131,7 @@
       "date": "2026-12-23",
       "inflow": 6185,
       "outflow": 7118.5,
-      "balance": 69173.58,
+      "balance": 66173.58,
       "invoices_due": [
         "INV-25058",
         "INV-25059"
@@ -142,7 +142,7 @@
       "date": "2026-12-24",
       "inflow": 8996,
       "outflow": 14641.35,
-      "balance": 63528.2,
+      "balance": 60528.2,
       "invoices_due": [
         "INV-25060",
         "INV-25061"
@@ -153,7 +153,7 @@
       "date": "2026-12-25",
       "inflow": 0,
       "outflow": 6990.07,
-      "balance": 56538.13,
+      "balance": 53538.13,
       "invoices_due": [
         "INV-25062",
         "INV-25063"
@@ -164,7 +164,7 @@
       "date": "2026-12-26",
       "inflow": 6357,
       "outflow": 8898.1,
-      "balance": 53996.73,
+      "balance": 50996.73,
       "invoices_due": [
         "INV-25064",
         "INV-25065"
@@ -175,7 +175,7 @@
       "date": "2026-12-27",
       "inflow": 4746,
       "outflow": 4959.11,
-      "balance": 53783.39,
+      "balance": 50783.39,
       "invoices_due": [
         "INV-25066",
         "INV-25067"
@@ -186,7 +186,7 @@
       "date": "2026-12-28",
       "inflow": 3615,
       "outflow": 0,
-      "balance": 57398.05,
+      "balance": 54398.05,
       "invoices_due": [],
       "fixed": []
     },
@@ -194,7 +194,7 @@
       "date": "2026-12-29",
       "inflow": 2862,
       "outflow": 0,
-      "balance": 60259.89,
+      "balance": 57259.89,
       "invoices_due": [],
       "fixed": []
     },
@@ -202,7 +202,7 @@
       "date": "2026-12-30",
       "inflow": 9926,
       "outflow": 8270.13,
-      "balance": 61915.72,
+      "balance": 58915.72,
       "invoices_due": [
         "INV-25068",
         "INV-25069"
@@ -213,7 +213,7 @@
       "date": "2026-12-31",
       "inflow": 22912,
       "outflow": 13373.97,
-      "balance": 71454.12,
+      "balance": 68454.12,
       "invoices_due": [
         "INV-25070",
         "INV-25071"
@@ -224,7 +224,7 @@
       "date": "2027-01-01",
       "inflow": 944,
       "outflow": 10785.7,
-      "balance": 61612.28,
+      "balance": 58612.28,
       "invoices_due": [
         "INV-25072",
         "INV-25073"
@@ -235,7 +235,7 @@
       "date": "2027-01-02",
       "inflow": 3452,
       "outflow": 9758.14,
-      "balance": 55306.13,
+      "balance": 52306.13,
       "invoices_due": [
         "INV-25074",
         "INV-25075"
@@ -246,7 +246,7 @@
       "date": "2027-01-03",
       "inflow": 2276,
       "outflow": 5884.4,
-      "balance": 51697.84,
+      "balance": 48697.84,
       "invoices_due": [
         "INV-25076",
         "INV-25077"
@@ -257,7 +257,7 @@
       "date": "2027-01-04",
       "inflow": 1359,
       "outflow": 0,
-      "balance": 53056.57,
+      "balance": 50056.57,
       "invoices_due": [],
       "fixed": []
     },
@@ -265,7 +265,7 @@
       "date": "2027-01-05",
       "inflow": 1615,
       "outflow": 0,
-      "balance": 54671.91,
+      "balance": 51671.91,
       "invoices_due": [],
       "fixed": []
     },
@@ -273,7 +273,7 @@
       "date": "2027-01-06",
       "inflow": 1955,
       "outflow": 12149.14,
-      "balance": 44477.32,
+      "balance": 41477.32,
       "invoices_due": [
         "INV-25078",
         "INV-25079"
@@ -284,7 +284,7 @@
       "date": "2027-01-07",
       "inflow": 3023,
       "outflow": 18410.53,
-      "balance": 29089.41,
+      "balance": 26089.41,
       "invoices_due": [
         "INV-25080",
         "INV-25081"
@@ -295,7 +295,7 @@
       "date": "2027-01-08",
       "inflow": 3312,
       "outflow": 14206.17,
-      "balance": 18195.26,
+      "balance": 15195.26,
       "invoices_due": [
         "INV-25082",
         "INV-25083"
@@ -306,7 +306,7 @@
       "date": "2027-01-09",
       "inflow": 5817,
       "outflow": 13626.55,
-      "balance": 10385.7,
+      "balance": 7385.7,
       "invoices_due": [
         "INV-25084",
         "INV-25085"
@@ -317,7 +317,7 @@
       "date": "2027-01-10",
       "inflow": 2169,
       "outflow": 8096.18,
-      "balance": 4458.44,
+      "balance": 1458.44,
       "invoices_due": [
         "INV-25086",
         "INV-25087"
@@ -328,7 +328,7 @@
       "date": "2027-01-11",
       "inflow": 1540,
       "outflow": 0,
-      "balance": 5998.75,
+      "balance": 2998.75,
       "invoices_due": [],
       "fixed": []
     },
@@ -336,18 +336,18 @@
       "date": "2027-01-12",
       "inflow": 1931,
       "outflow": 0,
-      "balance": 7929.97,
+      "balance": 4929.97,
       "invoices_due": [],
       "fixed": []
     }
   ],
   "low_point": {
     "date": "2027-01-10",
-    "balance": 4458.44
+    "balance": 1458.44
   },
   "low_point_45": {
     "date": "2027-01-10",
-    "balance": 4458.44
+    "balance": 1458.44
   },
   "invoices": [
     {
@@ -871,17 +871,17 @@
         "edit",
         "skip"
       ],
-      "created_at": "2026-12-13T00:10:14.981Z",
+      "created_at": "2026-12-13T00:24:15.545Z",
       "status": "pending",
       "id": "cash-2027-01-10",
       "type": "cash_warning",
       "title": "Cash gets tight on Sun, Jan 10",
       "body": "10 bills ($66,489) come due the week of Mon, Jan 4, but that week's sales leave only ~$19,250 for suppliers. Approve and I'll pay each bill on its due date (not early) and hold non-urgent reorders until Tue, Jan 12.",
-      "amount": 4458.44,
+      "amount": 1458.44,
       "payload": {
         "low_point": {
           "date": "2027-01-10",
-          "balance": 4458.44
+          "balance": 1458.44
         },
         "invoices_due": [
           "INV-25078",
@@ -906,23 +906,23 @@
         "edit",
         "skip"
       ],
-      "created_at": "2026-12-13T00:10:14.981Z",
+      "created_at": "2026-12-13T00:24:15.545Z",
       "status": "pending",
-      "id": "order-2026-12-12-20-9627",
+      "id": "order-2026-12-12-9-5774",
       "type": "order",
-      "title": "Holiday + NYE order: 20 items, $9,627",
-      "body": "Cheapest distributor for each item that still arrives before it runs out. Approve before 4pm for delivery Mon, Dec 14. Kept small enough that supplier money stays above $0 when these bills come due. 4 items held back until cash frees up.",
-      "amount": 9626.94,
+      "title": "Holiday + NYE order: 9 items, $5,774",
+      "body": "Cheapest distributor for each item that still arrives before it runs out. Approve before 4pm for delivery Mon, Dec 14. Kept small enough that supplier money stays above $0 when these bills come due. 15 items held back until cash frees up.",
+      "amount": 5774.22,
       "payload": {
         "lines": [
           {
             "sku": "SPK-004",
             "name": "Billecart-Salmon Brut Rosé NV",
             "supplier": "Opici Wines & Spirits",
-            "cases": 5,
+            "cases": 4,
             "case_size": 6,
             "unit_price": 63.09,
-            "total": 1892.7,
+            "total": 1514.16,
             "reason": "Sells ~72 btl in the next 17 days, 7 on hand, runs out Mon, Dec 14. Opici Wines & Spirits is cheapest that delivers in time ($63.09 vs $66.3), arrives Mon, Dec 14 · Billecart-Salmon Brut Rosé NV mentioned 2x on NYC pages this week · trimmed to protect cash",
             "arrives": "2026-12-14",
             "runs_out": "2026-12-14",
@@ -948,22 +948,6 @@
             "price_basis": "est_from_nyc_retail"
           },
           {
-            "sku": "RED-007",
-            "name": "Domaine Tempier Bandol Rouge 2020",
-            "supplier": "Southern Glazer's (NY)",
-            "cases": 1,
-            "case_size": 12,
-            "unit_price": 47.26,
-            "total": 567.12,
-            "reason": "Sells ~26 btl in the next 16 days, 4 on hand, runs out Tue, Dec 15. Southern Glazer's (NY) is cheapest that delivers in time ($47.26 vs $47.92), arrives Mon, Dec 14 · trimmed to protect cash",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-15",
-            "needed_btl": 28,
-            "stock": 4,
-            "demand_per_day": 1.64,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
             "sku": "SPR-004",
             "name": "Lagavulin 16 Year 750ml",
             "supplier": "Opici Wines & Spirits",
@@ -977,22 +961,6 @@
             "needed_btl": 49,
             "stock": 6,
             "demand_per_day": 2.71,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
-            "sku": "SPR-005",
-            "name": "Del Maguey Vida Mezcal 750ml",
-            "supplier": "Southern Glazer's (NY)",
-            "cases": 2,
-            "case_size": 12,
-            "unit_price": 24.89,
-            "total": 597.36,
-            "reason": "Sells ~65 btl in the next 17 days, 11 on hand, runs out Wed, Dec 16. Southern Glazer's (NY) is cheapest that delivers in time ($24.89 vs $27.37), arrives Mon, Dec 14 · trimmed to protect cash",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-16",
-            "needed_btl": 66,
-            "stock": 11,
-            "demand_per_day": 3.81,
             "price_basis": "est_from_nyc_retail"
           },
           {
@@ -1044,22 +1012,6 @@
             "price_basis": "est_from_nyc_retail"
           },
           {
-            "sku": "SPR-003",
-            "name": "Casamigos Blanco Tequila 750ml",
-            "supplier": "Winebow",
-            "cases": 3,
-            "case_size": 6,
-            "unit_price": 31.32,
-            "total": 563.76,
-            "reason": "Sells ~58 btl in the next 17 days, 14 on hand, runs out Thu, Dec 17. Winebow is cheapest that delivers in time ($31.32 vs $32.31), arrives Mon, Dec 14 · trimmed to protect cash",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-17",
-            "needed_btl": 55,
-            "stock": 14,
-            "demand_per_day": 3.4,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
             "sku": "SPK-005",
             "name": "Raventós i Blanc de Nit 2021",
             "supplier": "Opici Wines & Spirits",
@@ -1092,38 +1044,6 @@
             "price_basis": "est_from_nyc_retail"
           },
           {
-            "sku": "APR-001",
-            "name": "Aperol 750ml",
-            "supplier": "Southern Glazer's (NY)",
-            "cases": 1,
-            "case_size": 6,
-            "unit_price": 20.45,
-            "total": 122.7,
-            "reason": "Sells ~23 btl in the next 17 days, 9 on hand, runs out Fri, Dec 18. Southern Glazer's (NY) is cheapest that delivers in time ($20.45 vs $19.73), arrives Mon, Dec 14 · Aperol 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-18",
-            "needed_btl": 19,
-            "stock": 9,
-            "demand_per_day": 1.36,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
-            "sku": "WHT-005",
-            "name": "Txomin Etxaniz Getariako Txakolina 2023",
-            "supplier": "T. Edward Wines",
-            "cases": 1,
-            "case_size": 12,
-            "unit_price": 14.37,
-            "total": 172.44,
-            "reason": "Sells ~27 btl in the next 16 days, 15 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($14.37 vs $14.42), arrives Mon, Dec 14 · trimmed to protect cash",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-19",
-            "needed_btl": 17,
-            "stock": 15,
-            "demand_per_day": 1.68,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
             "sku": "SPR-001",
             "name": "Buffalo Trace Bourbon 750ml",
             "supplier": "Skurnik Wines & Spirits",
@@ -1138,144 +1058,27 @@
             "stock": 28,
             "demand_per_day": 3.2,
             "price_basis": "est_from_nyc_retail"
-          },
-          {
-            "sku": "APR-003",
-            "name": "Cocchi Americano 750ml",
-            "supplier": "T. Edward Wines",
-            "cases": 1,
-            "case_size": 12,
-            "unit_price": 17.32,
-            "total": 207.84,
-            "reason": "Sells ~16 btl in the next 16 days, 8 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($17.32 vs $18.18), arrives Mon, Dec 14",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-19",
-            "needed_btl": 11,
-            "stock": 8,
-            "demand_per_day": 1,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
-            "sku": "OTH-001",
-            "name": "Gift Box, 2-bottle (kraft)",
-            "supplier": "Breakthru Beverage NY",
-            "cases": 1,
-            "case_size": 25,
-            "unit_price": 2.16,
-            "total": 54,
-            "reason": "Sells ~108 btl in the next 17 days, 60 on hand, runs out Sun, Dec 20. Breakthru Beverage NY is cheapest that delivers in time ($2.16 vs $2.08), arrives Mon, Dec 14 · trimmed to protect cash",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-20",
-            "needed_btl": 68,
-            "stock": 60,
-            "demand_per_day": 6.37,
-            "price_basis": "sample"
-          },
-          {
-            "sku": "ROS-002",
-            "name": "Domaine Tempier Bandol Rosé 2024",
-            "supplier": "Skurnik Wines & Spirits",
-            "cases": 1,
-            "case_size": 12,
-            "unit_price": 36.4,
-            "total": 436.8,
-            "reason": "Sells ~7 btl in the next 17 days, 5 on hand, runs out Tue, Dec 22. Skurnik Wines & Spirits is cheapest that delivers in time ($36.4 vs $36.65), arrives Mon, Dec 14",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-22",
-            "needed_btl": 4,
-            "stock": 5,
-            "demand_per_day": 0.4,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
-            "sku": "SPK-003",
-            "name": "Bisol Crede Prosecco Superiore 2023",
-            "supplier": "Winebow",
-            "cases": 1,
-            "case_size": 12,
-            "unit_price": 15.71,
-            "total": 188.52,
-            "reason": "Sells ~54 btl in the next 17 days, 44 on hand, runs out Thu, Dec 24. Winebow is cheapest that delivers in time ($15.71 vs $16.2), arrives Mon, Dec 14 · trimmed to protect cash",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-24",
-            "needed_btl": 20,
-            "stock": 44,
-            "demand_per_day": 3.16,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
-            "sku": "RED-001",
-            "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
-            "supplier": "Southern Glazer's (NY)",
-            "cases": 1,
-            "case_size": 12,
-            "unit_price": 26.37,
-            "total": 316.44,
-            "reason": "Sells ~22 btl in the next 17 days, 22 on hand, runs out Tue, Dec 29. Southern Glazer's (NY) is cheapest that delivers in time ($26.37 vs $27.23), arrives Mon, Dec 14",
-            "arrives": "2026-12-14",
-            "runs_out": "2026-12-29",
-            "needed_btl": 5,
-            "stock": 22,
-            "demand_per_day": 1.3,
-            "price_basis": "est_from_nyc_retail"
-          },
-          {
-            "sku": "RED-003",
-            "name": "Ridge Three Valleys Zinfandel 2022",
-            "supplier": "T. Edward Wines",
-            "cases": 1,
-            "case_size": 12,
-            "unit_price": 20.6,
-            "total": 247.2,
-            "reason": "Sells ~29 btl in the next 16 days, 31 on hand. T. Edward Wines is cheapest that delivers in time ($20.6 vs $20.82), arrives Mon, Dec 14",
-            "arrives": "2026-12-14",
-            "runs_out": null,
-            "needed_btl": 4,
-            "stock": 31,
-            "demand_per_day": 1.79,
-            "price_basis": "est_from_nyc_retail"
           }
         ],
         "by_supplier": [
           {
-            "supplier": "Southern Glazer's (NY)",
-            "total": 1603.62,
-            "min_order_usd": 1500,
-            "meets_min": true,
-            "arrives": "2026-12-14"
-          },
-          {
             "supplier": "Skurnik Wines & Spirits",
-            "total": 1168.56,
+            "total": 731.76,
             "min_order_usd": 600,
             "meets_min": true,
             "arrives": "2026-12-14"
           },
           {
-            "supplier": "T. Edward Wines",
-            "total": 627.48,
-            "min_order_usd": 400,
-            "meets_min": true,
-            "arrives": "2026-12-14"
-          },
-          {
             "supplier": "Opici Wines & Spirits",
-            "total": 3918.48,
+            "total": 3539.94,
             "min_order_usd": 800,
             "meets_min": true,
             "arrives": "2026-12-14"
           },
           {
             "supplier": "Breakthru Beverage NY",
-            "total": 1556.52,
+            "total": 1502.52,
             "min_order_usd": 1000,
-            "meets_min": true,
-            "arrives": "2026-12-14"
-          },
-          {
-            "supplier": "Winebow",
-            "total": 752.28,
-            "min_order_usd": 750,
             "meets_min": true,
             "arrives": "2026-12-14"
           }
@@ -1297,41 +1100,75 @@
             "stock": 40,
             "demand_per_day": 2.44,
             "price_basis": "est_from_nyc_retail",
-            "why": "below Empire Merchants's $1,200 minimum after the cash cap"
+            "why": "held back so cash stays above $0 (lowest -$2,276 on Wed, Jan 13)"
           },
           {
-            "sku": "SPK-001",
-            "name": "Veuve Clicquot Yellow Label Brut NV",
-            "supplier": "Empire Merchants",
+            "sku": "RED-003",
+            "name": "Ridge Three Valleys Zinfandel 2022",
+            "supplier": "T. Edward Wines",
             "cases": 1,
             "case_size": 12,
-            "unit_price": 43.97,
-            "total": 527.64,
-            "reason": "Sells ~65 btl in the next 17 days, 30 on hand, runs out Sat, Dec 19. Empire Merchants is cheapest that delivers in time ($43.97 vs $45.26), arrives Mon, Dec 14 · Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week · trimmed to protect cash",
+            "unit_price": 20.6,
+            "total": 247.2,
+            "reason": "Sells ~29 btl in the next 16 days, 31 on hand. T. Edward Wines is cheapest that delivers in time ($20.6 vs $20.82), arrives Mon, Dec 14",
             "arrives": "2026-12-14",
-            "runs_out": "2026-12-19",
-            "needed_btl": 47,
-            "stock": 30,
-            "demand_per_day": 3.81,
+            "runs_out": null,
+            "needed_btl": 4,
+            "stock": 31,
+            "demand_per_day": 1.79,
             "price_basis": "est_from_nyc_retail",
-            "why": "below Empire Merchants's $1,200 minimum after the cash cap"
+            "why": "held back so cash stays above $0 (lowest -$2,021 on Wed, Jan 13)"
           },
           {
-            "sku": "APR-002",
-            "name": "Campari 750ml",
-            "supplier": "Empire Merchants",
+            "sku": "RED-001",
+            "name": "Domaine Faiveley Bourgogne Pinot Noir 2022",
+            "supplier": "Southern Glazer's (NY)",
             "cases": 1,
-            "case_size": 6,
-            "unit_price": 22.13,
-            "total": 132.78,
-            "reason": "Sells ~19 btl in the next 16 days, 12 on hand, runs out Sun, Dec 20. Empire Merchants is cheapest that delivers in time ($22.13 vs $23.42), arrives Mon, Dec 14 · Campari 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
+            "case_size": 12,
+            "unit_price": 26.37,
+            "total": 316.44,
+            "reason": "Sells ~22 btl in the next 17 days, 22 on hand, runs out Tue, Dec 29. Southern Glazer's (NY) is cheapest that delivers in time ($26.37 vs $27.23), arrives Mon, Dec 14",
             "arrives": "2026-12-14",
-            "runs_out": "2026-12-20",
-            "needed_btl": 12,
-            "stock": 12,
-            "demand_per_day": 1.21,
+            "runs_out": "2026-12-29",
+            "needed_btl": 5,
+            "stock": 22,
+            "demand_per_day": 1.3,
             "price_basis": "est_from_nyc_retail",
-            "why": "below Empire Merchants's $1,200 minimum after the cash cap"
+            "why": "held back so cash stays above $0 (lowest -$1,774 on Wed, Jan 13)"
+          },
+          {
+            "sku": "SPK-003",
+            "name": "Bisol Crede Prosecco Superiore 2023",
+            "supplier": "Winebow",
+            "cases": 1,
+            "case_size": 12,
+            "unit_price": 15.71,
+            "total": 188.52,
+            "reason": "Sells ~54 btl in the next 17 days, 44 on hand, runs out Thu, Dec 24. Winebow is cheapest that delivers in time ($15.71 vs $16.2), arrives Mon, Dec 14 · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-24",
+            "needed_btl": 20,
+            "stock": 44,
+            "demand_per_day": 3.16,
+            "price_basis": "est_from_nyc_retail",
+            "why": "held back so cash stays above $0 (lowest -$1,457 on Wed, Jan 13)"
+          },
+          {
+            "sku": "ROS-002",
+            "name": "Domaine Tempier Bandol Rosé 2024",
+            "supplier": "Skurnik Wines & Spirits",
+            "cases": 1,
+            "case_size": 12,
+            "unit_price": 36.4,
+            "total": 436.8,
+            "reason": "Sells ~7 btl in the next 17 days, 5 on hand, runs out Tue, Dec 22. Skurnik Wines & Spirits is cheapest that delivers in time ($36.4 vs $36.65), arrives Mon, Dec 14",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-22",
+            "needed_btl": 4,
+            "stock": 5,
+            "demand_per_day": 0.4,
+            "price_basis": "est_from_nyc_retail",
+            "why": "held back so cash stays above $0 (lowest -$1,269 on Wed, Jan 13)"
           },
           {
             "sku": "WHT-002",
@@ -1348,13 +1185,166 @@
             "stock": 35,
             "demand_per_day": 3.4,
             "price_basis": "est_from_nyc_retail",
-            "why": "below Lauber Imports's $500 minimum after the cash cap"
+            "why": "held back so cash stays above $0 (lowest -$832 on Wed, Jan 13)"
+          },
+          {
+            "sku": "APR-002",
+            "name": "Campari 750ml",
+            "supplier": "Empire Merchants",
+            "cases": 1,
+            "case_size": 6,
+            "unit_price": 22.13,
+            "total": 132.78,
+            "reason": "Sells ~19 btl in the next 16 days, 12 on hand, runs out Sun, Dec 20. Empire Merchants is cheapest that delivers in time ($22.13 vs $23.42), arrives Mon, Dec 14 · Campari 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-20",
+            "needed_btl": 12,
+            "stock": 12,
+            "demand_per_day": 1.21,
+            "price_basis": "est_from_nyc_retail",
+            "why": "held back so cash stays above $0 (lowest -$579 on Wed, Jan 13)"
+          },
+          {
+            "sku": "OTH-001",
+            "name": "Gift Box, 2-bottle (kraft)",
+            "supplier": "Breakthru Beverage NY",
+            "cases": 1,
+            "case_size": 25,
+            "unit_price": 2.16,
+            "total": 54,
+            "reason": "Sells ~108 btl in the next 17 days, 60 on hand, runs out Sun, Dec 20. Breakthru Beverage NY is cheapest that delivers in time ($2.16 vs $2.08), arrives Mon, Dec 14 · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-20",
+            "needed_btl": 68,
+            "stock": 60,
+            "demand_per_day": 6.37,
+            "price_basis": "sample",
+            "why": "held back so cash stays above $0 (lowest -$447 on Wed, Jan 13)"
+          },
+          {
+            "sku": "SPK-001",
+            "name": "Veuve Clicquot Yellow Label Brut NV",
+            "supplier": "Empire Merchants",
+            "cases": 1,
+            "case_size": 12,
+            "unit_price": 43.97,
+            "total": 527.64,
+            "reason": "Sells ~65 btl in the next 17 days, 30 on hand, runs out Sat, Dec 19. Empire Merchants is cheapest that delivers in time ($43.97 vs $45.26), arrives Mon, Dec 14 · Veuve Clicquot Yellow Label mentioned 4x on NYC pages this week · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-19",
+            "needed_btl": 47,
+            "stock": 30,
+            "demand_per_day": 3.81,
+            "price_basis": "est_from_nyc_retail",
+            "why": "held back so cash stays above $0 (lowest -$393 on Wed, Jan 13)"
+          },
+          {
+            "sku": "RED-007",
+            "name": "Domaine Tempier Bandol Rouge 2020",
+            "supplier": "Southern Glazer's (NY)",
+            "cases": 1,
+            "case_size": 12,
+            "unit_price": 47.26,
+            "total": 567.12,
+            "reason": "Sells ~26 btl in the next 16 days, 4 on hand, runs out Tue, Dec 15. Southern Glazer's (NY) is cheapest that delivers in time ($47.26 vs $47.92), arrives Mon, Dec 14 · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-15",
+            "needed_btl": 28,
+            "stock": 4,
+            "demand_per_day": 1.64,
+            "price_basis": "est_from_nyc_retail",
+            "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+          },
+          {
+            "sku": "SPR-005",
+            "name": "Del Maguey Vida Mezcal 750ml",
+            "supplier": "Southern Glazer's (NY)",
+            "cases": 2,
+            "case_size": 12,
+            "unit_price": 24.89,
+            "total": 597.36,
+            "reason": "Sells ~65 btl in the next 17 days, 11 on hand, runs out Wed, Dec 16. Southern Glazer's (NY) is cheapest that delivers in time ($24.89 vs $27.37), arrives Mon, Dec 14 · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-16",
+            "needed_btl": 66,
+            "stock": 11,
+            "demand_per_day": 3.81,
+            "price_basis": "est_from_nyc_retail",
+            "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+          },
+          {
+            "sku": "APR-001",
+            "name": "Aperol 750ml",
+            "supplier": "Southern Glazer's (NY)",
+            "cases": 1,
+            "case_size": 6,
+            "unit_price": 20.45,
+            "total": 122.7,
+            "reason": "Sells ~23 btl in the next 17 days, 9 on hand, runs out Fri, Dec 18. Southern Glazer's (NY) is cheapest that delivers in time ($20.45 vs $19.73), arrives Mon, Dec 14 · Aperol 750ml mentioned 2x on NYC pages this week · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-18",
+            "needed_btl": 19,
+            "stock": 9,
+            "demand_per_day": 1.36,
+            "price_basis": "est_from_nyc_retail",
+            "why": "below Southern Glazer's (NY)'s $1,500 minimum after the cash cap"
+          },
+          {
+            "sku": "WHT-005",
+            "name": "Txomin Etxaniz Getariako Txakolina 2023",
+            "supplier": "T. Edward Wines",
+            "cases": 1,
+            "case_size": 12,
+            "unit_price": 14.37,
+            "total": 172.44,
+            "reason": "Sells ~27 btl in the next 16 days, 15 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($14.37 vs $14.42), arrives Mon, Dec 14 · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-19",
+            "needed_btl": 17,
+            "stock": 15,
+            "demand_per_day": 1.68,
+            "price_basis": "est_from_nyc_retail",
+            "why": "below T. Edward Wines's $400 minimum after the cash cap"
+          },
+          {
+            "sku": "APR-003",
+            "name": "Cocchi Americano 750ml",
+            "supplier": "T. Edward Wines",
+            "cases": 1,
+            "case_size": 12,
+            "unit_price": 17.32,
+            "total": 207.84,
+            "reason": "Sells ~16 btl in the next 16 days, 8 on hand, runs out Sat, Dec 19. T. Edward Wines is cheapest that delivers in time ($17.32 vs $18.18), arrives Mon, Dec 14",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-19",
+            "needed_btl": 11,
+            "stock": 8,
+            "demand_per_day": 1,
+            "price_basis": "est_from_nyc_retail",
+            "why": "below T. Edward Wines's $400 minimum after the cash cap"
+          },
+          {
+            "sku": "SPR-003",
+            "name": "Casamigos Blanco Tequila 750ml",
+            "supplier": "Winebow",
+            "cases": 2,
+            "case_size": 6,
+            "unit_price": 31.32,
+            "total": 375.84,
+            "reason": "Sells ~58 btl in the next 17 days, 14 on hand, runs out Thu, Dec 17. Winebow is cheapest that delivers in time ($31.32 vs $32.31), arrives Mon, Dec 14 · trimmed to protect cash",
+            "arrives": "2026-12-14",
+            "runs_out": "2026-12-17",
+            "needed_btl": 55,
+            "stock": 14,
+            "demand_per_day": 3.4,
+            "price_basis": "est_from_nyc_retail",
+            "why": "below Winebow's $750 minimum after the cash cap"
           }
         ],
         "capped_by_cash": true,
         "cash_after": {
-          "date": "2027-01-13",
-          "balance": 1325.65
+          "date": "2027-01-10",
+          "balance": 1458.44
         }
       }
     },
@@ -1363,7 +1353,7 @@
         "approve",
         "skip"
       ],
-      "created_at": "2026-12-13T00:10:14.981Z",
+      "created_at": "2026-12-13T00:24:15.545Z",
       "status": "pending",
       "id": "bills-2026-12-12-12-54108",
       "type": "payment",
@@ -1477,7 +1467,7 @@
         "approve",
         "skip"
       ],
-      "created_at": "2026-12-13T00:10:14.981Z",
+      "created_at": "2026-12-13T00:24:15.545Z",
       "status": "pending",
       "id": "comp-SPR-004-104.99",
       "type": "trend",
@@ -1510,7 +1500,7 @@
         "approve",
         "skip"
       ],
-      "created_at": "2026-12-13T00:10:14.981Z",
+      "created_at": "2026-12-13T00:24:15.545Z",
       "status": "pending",
       "id": "rain-2026-12-14",
       "type": "info",
