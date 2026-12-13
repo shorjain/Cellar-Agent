@@ -134,7 +134,7 @@ function OrderMeta({ meta, cutoff }) {
 function WhySummary({ s }) {
   if (!s) return null;
   const items = [
-    s.last_year_ratio >= 1.1 && `↑ These weeks sold ${s.last_year_ratio.toFixed(1)}× more last year`,
+    s.last_year_ratio >= 1.1 && <><span className="text-emerald-700">▲</span> These weeks sold {s.last_year_ratio.toFixed(1)}× more last year</>,
     s.runs_out_within_week > 0 && `${s.runs_out_within_week} item${s.runs_out_within_week === 1 ? "" : "s"} run out within a week`,
     s.new_count > 0 && `${s.new_count} new pick${s.new_count === 1 ? "" : "s"} selling at stores nearby`,
   ].filter(Boolean);
@@ -142,7 +142,7 @@ function WhySummary({ s }) {
   return (
     <div className="mt-3">
       <div className="text-xs font-semibold uppercase tracking-wide text-muted">Why this order</div>
-      <ul className="mt-1 space-y-0.5 text-base">{items.map((t) => <li key={t}>{t}</li>)}</ul>
+      <ul className="mt-1 space-y-0.5 text-base">{items.map((t, i) => <li key={i}>{t}</li>)}</ul>
     </div>
   );
 }
@@ -153,7 +153,7 @@ function LineTag({ l }) {
   const trending = w.pace !== "new" && w.trend?.length > 0;
   let main;
   if (w.pace === "new") main = <span className="font-semibold text-emerald-800">New · selling at {w.new?.store?.replace(/ Wines.*$/, "")}</span>;
-  else if (w.pace === "up") main = <span className="font-semibold text-wine-700">↑ More than usual · based on last year's trends</span>;
+  else if (w.pace === "up") main = <span className="inline-flex items-center gap-1 font-semibold text-emerald-700"><span aria-label="More than usual">▲</span> last year's trends</span>;
   else main = <span className="text-muted">{l.runs_out ? `Runs out ${fmtDay(l.runs_out).split(",")[0]} · ` : ""}usual pace</span>;
   return (
     <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
