@@ -1,6 +1,7 @@
 // Answers without a language model: match the question to one of the store's tools and phrase the result.
 // Covers the suggested questions on the Ask screen so the demo works with zero keys.
 import { runTool } from "../../shared/agent-tools.js";
+import { showInApp } from "./chat-ui.mjs";
 
 const usd = (n) => `${n < 0 ? "−" : ""}$${Math.round(Math.abs(n)).toLocaleString("en-US")}`;
 const day = (iso) => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
@@ -22,22 +23,35 @@ const RULES = [
     },
   },
   {
-    test: (q) => /cash|tight|money|balance|owe|bills?/i.test(q),
+    test: (q) => /bills?|pay|invoices?|owe/i.test(q) && /week|due|pay|owe/i.test(q),
+    tool: "list_invoices",
+    run: async () => {
+      const ui = await showInApp({ view: "bills" });
+      return { text: ui.result.title ? `${ui.result.title}, ${usd(ui.result.total)} in total. Tap Pay to send them (sandbox).` : "No supplier bills are due this week.", ui: ui.events };
+    },
+  },
+  {
+    test: (q) => /cash|tight|money|balance/i.test(q),
     tool: "get_cash_projection",
     run: async () => {
       const { result: r } = await runTool("get_cash_projection", { days: 28 });
       const low = r.low_point_45d || r.low_point_28d;
       const fixed = (r.fixed || []).slice().sort((a, b) => a.date.localeCompare(b.date)).map((f) => `- ${f.label}: ${usd(f.amount)} on ${day(f.date)}`).join("\n");
-      return `Cash is tightest on **${day(low.date)}**: about ${usd(low.balance)} in the bank${low.balance < r.cushion ? `, under your ${usd(r.cushion)} cushion` : ""}.\n\nBig payments coming:\n${fixed}`;
+      return `Money for suppliers is tightest on **${day(low.date)}**: about ${usd(low.balance)}${low.balance < r.cushion ? `, under your ${usd(r.cushion)} cushion` : ""}.${fixed ? `\n\nBig payments coming:\n${fixed}` : ""}`;
     },
   },
   {
     test: (q) => /order|buy|stock|new year|nye|reorder/i.test(q),
     tool: "get_suggested_order",
-    run: async () => {
-      const { result: r } = await runTool("get_suggested_order", {});
-      const lines = (r.lines || []).slice(0, 5).map((l) => `- ${l.cases} × ${l.name} (${l.supplier})`).join("\n");
-      return `I'd order **${usd(r.total)}** today from ${r.by_supplier.length} distributors:\n${lines}${r.lines.length > 5 ? `\n- …and ${r.lines.length - 5} more` : ""}\n\n${r.capped_by_cash ? `I trimmed it so cash stays positive (low point ${usd(r.cash_low_after.balance)} on ${day(r.cash_low_after.date)}). ` : ""}Order by ${r.cutoff_time} for the next delivery. It's waiting for your OK in the Feed.`;
+    run: async (q) => {
+      const month = /month|30 days|4 weeks/i.test(q);
+      const ui = await showInApp({ view: "order", ...(month && { coverage_days: 28 }) });
+      const r = ui.result;
+      if (!r.title) return "Nothing needs ordering right now.";
+      return {
+        text: `Here's what I'd order${month ? " to cover the next month" : ""}: **${usd(r.total)}**, ${r.items} items.${r.capped_by_cash ? ` I held ${r.held_back} items back so bills stay covered.` : ""} Based on your sales history, distributor prices and trends the agent scraped with String.`,
+        ui: ui.events,
+      };
     },
   },
   {
@@ -72,7 +86,8 @@ export async function cannedAnswer(question) {
     };
   }
   try {
-    return { tool: rule.tool, text: await rule.run(q) };
+    const out = await rule.run(q);
+    return typeof out === "string" ? { tool: rule.tool, text: out } : { tool: rule.tool, ...out };
   } catch (e) {
     return { tool: rule.tool, text: `I couldn't pull that up just now (${e.message}).` };
   }

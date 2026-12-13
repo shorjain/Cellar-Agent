@@ -16,7 +16,7 @@ const approveLabel = (card) =>
   card.payload?.retry ? "Retry by wire" : card.payload?.headlines ? "Got it" : APPROVE_LABEL[card.type] || "Approve";
 const EDITABLE = new Set(["order", "payment", "cash_warning"]);
 
-export default function AgentCard({ card, onApprove, onEdit, onSkip }) {
+export default function AgentCard({ card, onApprove, onEdit, onSkip, hideBody = false }) {
   const base = TYPE[card.type] || TYPE.info;
   const t = card.payload?.retry ? { ...base, label: "Payment failed" } : card.payload?.headlines ? { ...base, label: "Competitors" } : base;
   const canEdit = card.actions.includes("edit") && EDITABLE.has(card.type);
@@ -31,7 +31,7 @@ export default function AgentCard({ card, onApprove, onEdit, onSkip }) {
         <p className="mt-1 text-3xl font-bold tabular-nums text-ink">{usd(card.amount)}</p>
       )}
       <Details card={card} />
-      <p className="mt-3 text-base leading-relaxed text-muted">{card.body}</p>
+      {!hideBody && card.body && <p className="mt-3 text-base leading-relaxed text-muted">{card.body}</p>}
 
       <div className="mt-5 flex gap-2">
         {card.actions.includes("approve") && (

@@ -2,18 +2,22 @@
 // and a link to the feed when cards are waiting for approval.
 import { Fragment, useEffect, useRef, useState } from "react";
 import { cellar } from "../lib/cellar.js";
-import { loadFeedState } from "../lib/feedStore.js";
+import { loadFeedState, useFeed } from "../lib/feedStore.js";
+import { usePay } from "../lib/pay.js";
+import AgentCard from "../components/AgentCard.jsx";
+import OrderEditor from "../components/OrderEditor.jsx";
+import DateEditor from "../components/DateEditor.jsx";
 import { ask, TOOL_LABEL } from "../lib/chat.js";
-import { greeting } from "../lib/format.js";
+import { greeting, usd, fmtDay } from "../lib/format.js";
 import { navigate } from "../App.jsx";
 import { useDataStatus } from "../lib/ownerData.js";
 
 const SUGGESTIONS = [
+  "What should I order for next month?",
+  "Which bills are due this week?",
   "Can I afford a $20k Burgundy order?",
-  "When does cash get tight?",
-  "What should I order for New Year's Eve?",
-  "Will rain hurt sales this week?",
   "Where are competitors cheaper than me?",
+  "When does cash get tight?",
 ];
 const NEEDS_YOU = ["cash_warning", "order", "payment"];
 const KEY = "cellar.chat.v1";
@@ -29,6 +33,27 @@ export default function Ask() {
   const [mode, setMode] = useState(null);
   const endRef = useRef(null);
   const dataStatus = useDataStatus();
+  const [editing, setEditing] = useState(null);
+  const [notes, setNotes] = useState({}); // card id -> what approving did
+  const chatCards = messages.flatMap((m) => (m.cards || []).map((c) => c.card));
+  const feed = useFeed(chatCards);
+  const pay = usePay();
+
+  const approveCard = async (card) => {
+    if (card.type === "payment") {
+      const invs = card.payload?.invoices || (card.payload?.invoice ? [card.payload.invoice] : []);
+      const open = invs.filter((i) => pay.byInvoice[i.id]?.invoice_status !== "paid");
+      for (const inv of open) await pay.approve(inv).catch(() => null);
+      feed.approve(card);
+      setNotes((n) => ({ ...n, [card.id]: `Paying ${open.length} bill${open.length === 1 ? "" : "s"}, ${usd(open.reduce((s, i) => s + i.amount, 0))} (sandbox). Track them in Pay.` }));
+      return;
+    }
+    const invoices = feed.approve(card);
+    const last = invoices.map((i) => i.due_on).sort().at(-1);
+    setNotes((n) => ({ ...n, [card.id]: card.type === "order" && invoices.length
+      ? `Order sent to ${invoices.length} distributor${invoices.length === 1 ? "" : "s"} (sandbox). Bills due by ${fmtDay(last)}.`
+      : "Done." }));
+  };
 
   useEffect(() => {
     cellar.cash().then((c) => {
@@ -72,6 +97,8 @@ export default function Ask() {
         if (event === "text") type(data.text);
         if (event === "done") setMode(data.mode);
         if (event === "error") patch((m) => ({ ...m, content: m.content || data.message, error: !m.content }));
+        if (event === "card") patch((m) => ({ ...m, cards: [...(m.cards || []), data] }));
+        if (event === "link") patch((m) => ({ ...m, links: [...(m.links || []).filter((l) => l.path !== data.path), data] }));
       });
       await drained();
     } catch {
@@ -108,7 +135,7 @@ export default function Ask() {
       {empty ? (
         <section className="mt-10">
           <h1 className="font-display text-4xl leading-tight text-wine-950">{greeting()}.<br /><span className="text-wine-700">What do you want to know?</span></h1>
-          <p className="mt-3 text-base text-muted">I can see your sales, cash, invoices, supplier prices, competitors and the weather.</p>
+          <p className="mt-3 text-base text-muted">I can see your sales, bills, supplier prices, competitors and trends, and pull up anything you need to approve.</p>
           <ul className="mt-6 space-y-2">
             {SUGGESTIONS.map((s) => (
               <li key={s}>
@@ -125,7 +152,12 @@ export default function Ask() {
           {messages.map((m, i) => (m.role === "user" ? (
             <div key={i} className="ml-10 rounded-2xl rounded-br-md bg-wine-800 px-4 py-3 text-base text-cream-50">{m.content}</div>
           ) : (
-            <div key={i} className={`mr-6 rounded-2xl rounded-bl-md border px-4 py-3 text-base leading-relaxed ${m.error ? "border-red-200 bg-red-50 text-red-900" : "border-cream-300 bg-cream-50 text-ink"}`}>
+            <Fragment key={i}>
+            {(m.cards || []).map(({ card }) => (
+              <ChatCard key={card.id} card={feed.cards.find((c) => c.id === card.id) || card} note={notes[card.id]}
+                onApprove={approveCard} onEdit={setEditing} onSkip={feed.skip} onUndo={feed.undo} />
+            ))}
+            {(m.content || m.pending) && <div className={`mr-6 rounded-2xl rounded-bl-md border px-4 py-3 text-base leading-relaxed ${m.error ? "border-red-200 bg-red-50 text-red-900" : "border-cream-300 bg-cream-50 text-ink"}`}>
               {m.content ? <Rich text={m.content} /> : null}
               {m.pending && (
                 <div className="flex items-center gap-2 text-sm text-muted">
@@ -137,7 +169,21 @@ export default function Ask() {
                   {m.tool ? `${TOOL_LABEL[m.tool] || "Working"}…` : m.content ? "" : "Thinking…"}
                 </div>
               )}
-            </div>
+            </div>}
+            {(m.cards || []).flatMap((c) => c.sources || []).length > 0 && (
+              <Sources items={[...new Set((m.cards || []).flatMap((c) => c.sources || []))]} />
+            )}
+            {m.links?.length > 0 && (
+              <div className="flex flex-wrap gap-2">
+                {m.links.map((l) => (
+                  <button key={l.path} onClick={() => navigate(l.path)}
+                    className="h-11 rounded-full border-2 border-wine-800 px-4 text-sm font-semibold text-wine-800 active:bg-wine-50">
+                    {l.label} →
+                  </button>
+                ))}
+              </div>
+            )}
+            </Fragment>
           )))}
           {!busy && messages.at(-1)?.role === "assistant" && (
             <div className="flex flex-wrap gap-2 pt-1">
@@ -148,6 +194,13 @@ export default function Ask() {
           )}
           <div ref={endRef} />
         </section>
+      )}
+
+      {editing?.type === "order" && (
+        <OrderEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
+      )}
+      {(editing?.type === "payment" || editing?.type === "cash_warning") && (
+        <DateEditor card={editing} onClose={() => setEditing(null)} onSave={(changes) => { feed.edit(editing, changes); setEditing(null); }} />
       )}
 
       <form onSubmit={(e) => { e.preventDefault(); send(draft); }}
@@ -171,6 +224,31 @@ export default function Ask() {
         </p>
       </form>
     </main>
+  );
+}
+
+/** A real app card inside the chat: same Approve / Edit / Skip as the Feed, plus where the numbers come from. */
+function ChatCard({ card, note, onApprove, onEdit, onSkip, onUndo }) {
+  if (card.status === "approved" || card.status === "skipped") {
+    return (
+      <div className={`flex items-center justify-between gap-3 rounded-2xl px-4 py-3 ${card.status === "approved" ? "bg-emerald-50 text-emerald-900" : "bg-cream-200 text-muted"}`}>
+        <div className="min-w-0">
+          <div className="truncate font-semibold">{card.status === "approved" ? "✓ Approved" : "Skipped"} · {card.title}</div>
+          {card.status === "approved" && note && <div className="text-sm">{note}</div>}
+        </div>
+        <button onClick={() => onUndo(card)} className="h-10 shrink-0 rounded-lg px-3 text-sm font-semibold text-wine-800 active:bg-cream-100">Undo</button>
+      </div>
+    );
+  }
+  return <AgentCard card={card} onApprove={onApprove} onEdit={onEdit} onSkip={onSkip} hideBody />;
+}
+
+function Sources({ items }) {
+  return (
+    <div className="rounded-xl bg-cream-200/70 px-4 py-3 text-sm text-muted">
+      <div className="font-semibold text-ink">Where these numbers come from</div>
+      <ul className="mt-1 list-disc space-y-0.5 pl-5">{items.map((s) => <li key={s}>{s}</li>)}</ul>
+    </div>
   );
 }
 

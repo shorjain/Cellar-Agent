@@ -5,11 +5,13 @@ import Anthropic from "@anthropic-ai/sdk";
 import { TOOLS, runTool, SYSTEM_PROMPT } from "../../shared/agent-tools.js";
 import { ownerReady } from "../../shared/brain/index.js";
 import { cannedAnswer } from "./chat-fallback.mjs";
+import { SHOW_TOOL, showInApp } from "./chat-ui.mjs";
 
 const MODEL = "claude-sonnet-5-5";
 const MAX_TURNS = 8; // tool round-trips per question
 // Shown on a phone, read by a busy shop owner: keep it short. Kept separate from ENG1's SYSTEM_PROMPT.
-const PHONE = `Your reply is read on a phone in the shop. Keep it under about 80 words: the answer first in one sentence, then at most 3 short bullets with the key numbers. Skip background the owner already knows (they know the 30-day rule). Offer one follow-up only if it is clearly useful.`;
+const PHONE = `Your reply is read on a phone in the shop. Keep it under about 80 words: the answer first in one sentence, then at most 3 short bullets with the key numbers. Skip background the owner already knows (they know the 30-day rule). Offer one follow-up only if it is clearly useful.
+When the owner asks what to order (for any period), call show_in_app with view "order" so the real order card appears (coverage_days 28 for "next month"); then write ONE plain sentence under 30 words (no bullets, no item names): the main reason for the order. The app shows the card first and lists the data sources under your text, so don't describe the card, don't say where it is, and don't list sources. When they ask about bills to pay this week, show view "bills". Add a link with show_in_app when a screen would help. Never repeat the card's line items in text.`;
 
 export const hasModel = () => !!(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
 
@@ -53,7 +55,7 @@ export async function answer(history, send) {
         max_tokens: 64000,
         cache_control: { type: "ephemeral" }, // system + tools are identical on every request
         system: [{ type: "text", text: SYSTEM_PROMPT }, { type: "text", text: PHONE }],
-        tools: TOOLS,
+        tools: [...TOOLS, SHOW_TOOL],
         messages,
       });
       for await (const ev of stream) {
@@ -72,6 +74,15 @@ export async function answer(history, send) {
       if (msg.stop_reason !== "tool_use") break; // end_turn, or max_tokens: never run a cut-off tool call
       const calls = msg.content.filter((b) => b.type === "tool_use");
       const results = await Promise.all(calls.map(async (b) => {
+        if (b.name === SHOW_TOOL.name) {
+          try {
+            const ui = await showInApp(b.input);
+            for (const [event, data] of ui.events) send(event, data);
+            return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify(ui.result) };
+          } catch (e) {
+            return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify({ error: e.message }), is_error: true };
+          }
+        }
         const r = await runTool(b.name, b.input);
         return { type: "tool_result", tool_use_id: b.id, content: JSON.stringify(r.result), is_error: r.is_error };
       }));
@@ -90,7 +101,8 @@ export async function answer(history, send) {
 }
 
 async function streamCanned(question, send) {
-  const { tool, text } = await cannedAnswer(question);
+  const { tool, text, ui = [] } = await cannedAnswer(question);
   if (tool) send("tool", { name: tool });
   send("text", { text });
+  for (const [event, data] of ui) send(event, data);
 }

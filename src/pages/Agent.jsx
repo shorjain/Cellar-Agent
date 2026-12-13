@@ -21,6 +21,14 @@ export default function Agent() {
     setTrends([...cellar.trends()].sort((a, b) => Math.abs(b.score) - Math.abs(a.score)).slice(0, 6));
   }, []);
 
+  // Deep links from the chat (/activity#trends, #competitors): scroll once the section has rendered.
+  useEffect(() => {
+    const id = location.hash.slice(1);
+    if (!id) return;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }), 150);
+    return () => clearTimeout(t);
+  }, [comp, trends.length]);
+
   const lastStats = agent.last ? summarize(agent.last.events || []) : null;
   const liveStats = summarize(agent.events);
   const current = agent.events[0];
@@ -87,7 +95,7 @@ export default function Agent() {
       )}
 
       {comp?.headlines?.length > 0 && (
-        <section className="mt-8">
+        <section id="competitors" className="mt-8 scroll-mt-4">
           <h2 className="font-display text-xl text-wine-950">What nearby shops are doing</h2>
           <p className="mt-1 text-sm text-muted">
             {Object.values(comp.stores || {}).map((s) => s.store).join(", ")}
@@ -103,7 +111,7 @@ export default function Agent() {
       )}
 
       {trends.length > 0 && (
-        <section className="mt-8">
+        <section id="trends" className="mt-8 scroll-mt-4">
           <h2 className="font-display text-xl text-wine-950">Trends the agent found</h2>
           <ul className="mt-3 space-y-2">
             {trends.map((t, i) => (
