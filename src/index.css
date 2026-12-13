@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* Cellar Agent palette: deep wine red + cream */
@@ -16,8 +16,8 @@
   --color-cream-300: #e7d8bc;
   --color-ink: #2b1d17;
   --color-muted: #6f5d52;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
@@ -53,3 +53,11 @@ body {
 .ring-fill { animation: ringfill 1s ease-out both; }
 .live-dot { animation: blink 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .grow-bar, .ring-fill, .live-dot { animation: none !important; } }
+
+/* one typeface (the logo's): headings are the same family, just heavier and tighter */
+@layer base { .font-display { font-weight: 700; letter-spacing: -0.025em; } }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+@keyframes growx { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.grow-x { transform-origin: left; animation: growx 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) { .grow-x { animation: none !important; } }

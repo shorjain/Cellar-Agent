@@ -8,7 +8,6 @@ import { brain, emptyState } from "../../shared/brain/index.js";
 import { json } from "../../shared/http.js";
 import { addDays, fmtDay } from "../../shared/brain/util.js";
 
-const k = (n) => (Math.abs(n) >= 1000 ? `$${(n / 1000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, "")}k` : `$${Math.round(n)}`);
 
 export default async (req) => {
   const empty = await emptyState();
@@ -59,18 +58,19 @@ export default async (req) => {
   const card = (pred) => b.cards.find(pred);
   const findings = [];
   const rain = card((c) => c.type === "info" && c.payload?.forecast_day);
-  if (sell.peak?.revenue) findings.push({ goal: "sell", id: "peak", text: `Biggest day ahead: ${fmtDay(sell.peak.date)}${sell.peak.holiday ? ` (${sell.peak.holiday})` : ""}, ~${k(sell.peak.revenue)}.`, show: "forecast" });
-  if (rain) findings.push({ goal: "sell", id: rain.id, text: `${rain.title.replace("Walk-ins ", "Walk-ins ")} on ${fmtDay(rain.payload.forecast_day.date)} (rain).`, card_id: rain.id });
+  const wd = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" });
+  if (sell.peak?.revenue) findings.push({ goal: "sell", id: "peak", text: `${wd(sell.peak.date)} ${fmtDay(sell.peak.date).slice(5)} will be your busiest day${sell.peak.holiday ? ` (${sell.peak.holiday})` : ""}.` });
+  if (rain) findings.push({ goal: "sell", id: rain.id, text: `Rain ${wd(rain.payload.forecast_day.date)}: fewer walk-ins, more online orders.`, card_id: rain.id });
   const hot = b.trends.find((t) => t.kind === "region" && t.you?.carry <= 3) || b.trends.find((t) => t.kind === "region");
-  if (hot) findings.push({ goal: "sell", id: hot.id, text: `${hot.name}: ${hot.stat} ${hot.statLabel}. You carry ${hot.you?.carry ?? 0}.`, trend_id: hot.id });
+  if (hot) findings.push({ goal: "sell", id: hot.id, text: `${hot.name} is selling fast nearby. You only carry ${hot.you?.carry ?? 0}.`, trend_id: hot.id });
   const orderCard = card((c) => c.type === "order");
-  if (orderCard) findings.push({ goal: "buy", id: orderCard.id, text: `${buy.items} items run low${buy.runs_out_this_week ? `, ${buy.runs_out_this_week} this week` : ""}. Order by ${buy.cutoff_time?.replace(/^(\d+):00$/, (_, h) => `${h % 12 || 12}${h >= 12 ? "pm" : "am"}`)}.`, card_id: orderCard.id });
+  if (orderCard) findings.push({ goal: "buy", id: orderCard.id, text: buy.runs_out_this_week ? `${buy.runs_out_this_week} items run out this week. Order before ${buy.cutoff_time?.replace(/^(\d+):00$/, (_, h) => `${h % 12 || 12}${h >= 12 ? "pm" : "am"}`)} to restock tomorrow.` : `${buy.items} items are running low.`, card_id: orderCard.id });
   const price = card((c) => c.payload?.match);
-  if (price) findings.push({ goal: "buy", id: price.id, text: price.title, card_id: price.id });
+  if (price) findings.push({ goal: "buy", id: price.id, text: `${price.payload.match.name.replace(/ 750ml$/, "")} is cheaper at ${price.payload.match.store.split(" ")[0]}.`, card_id: price.id });
   const bills = card((c) => c.type === "payment" && c.payload?.invoices);
-  if (bills) findings.push({ goal: "afford", id: bills.id, text: `${bills.payload.invoices.length} bills due this week. Paying them keeps you off the SLA late list.`, card_id: bills.id });
+  if (bills) findings.push({ goal: "afford", id: bills.id, text: `${bills.payload.invoices.length} bills are due this week. Paying now keeps you off the state's late list.`, card_id: bills.id });
   const lw = afford.low_with_order;
-  if (lw) findings.push({ goal: "afford", id: "after", text: lw.balance >= 0 ? `With every bill and this order paid on time, your lowest point is ${k(lw.balance)} on ${fmtDay(lw.date)}. You can afford it.` : `This order would leave you ${k(-lw.balance)} short on ${fmtDay(lw.date)}. Trim it.`, show: "balance" });
+  if (lw) findings.push({ goal: "afford", id: "after", text: lw.balance >= 0 ? "You can pay every bill on time, even with this order." : "This order would leave you short next month. Trim it.", show: "balance" });
 
   return json({ sample: false, generated_at: new Date().toISOString(), today: b.today, sell, buy, afford, findings, cards: b.cards, trends: b.trends, starting_balance: balance });
 };
