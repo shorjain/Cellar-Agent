@@ -113,3 +113,12 @@ body {
 .web-orbit { transform-box: fill-box; transform-origin: center; animation: spin 90s linear infinite; }
 .web-orbit-rev { animation-direction: reverse; animation-duration: 60s; }
 @media (prefers-reduced-motion: reduce) { .web-pulse, .edge-flow, .web-orbit { animation: none !important; } }
+/* ---- trend web, default view: calm entrance, hover lift ---- */
+@keyframes twin { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+.tw-node { transform-box: fill-box; transform-origin: center; cursor: pointer; outline: none; animation: twin 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.22s ease; }
+.tw-node:hover, .tw-node:focus-visible, .tw-lit { transform: translateY(-3px) scale(1.07); filter: drop-shadow(0 8px 14px rgba(74, 11, 28, 0.22)); }
+.tw-node:hover .tw-disc, .tw-lit .tw-disc { stroke: #fbbf24; }
+@keyframes twhalo { 0%, 100% { transform: scale(1); opacity: 0.08; } 50% { transform: scale(1.06); opacity: 0.14; } }
+.tw-halo { transform-box: fill-box; transform-origin: center; animation: twhalo 3.2s ease-in-out infinite; }
+.tw-arc { animation: fade 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .tw-node, .tw-halo, .tw-arc { animation: none !important; } }

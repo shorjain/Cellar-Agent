@@ -37,27 +37,14 @@ export default function NextPour({ today, order, notes, onApprove, onUpdate, onU
   const list = [...live, ...removed];
   const shown = all ? list : list.slice(0, FIRST);
   const total = live.reduce((s, p) => s + p.total, 0);
-  const backing = new Set(live.flatMap((p) => p.trendIds)).size;
 
   const setCases = (p, cases) => { const c = editOrderQuantity(order, p.sku, Math.max(0, cases)); if (c) onUpdate(order, c); };
-  const openPick = (p) => {
-    setAll(true); setOpen(p.sku);
-    setTimeout(() => cardRefs.current[p.sku]?.scrollIntoView({ behavior: "smooth", block: "center" }), 60);
-  };
   const litPick = (p) => hot && (hot === "p:" + p.sku || p.trendIds.includes(hot));
 
   if (!order) return <p className="p-5 text-muted">No order to suggest right now.</p>;
   return (
     <div>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream-200 bg-cream-50/60 px-5 py-3">
-        <p className="text-sm font-semibold text-ink">
-          <span className="mr-1.5 inline-block h-2 w-2 rounded-full bg-emerald-500 live-dot" />
-          {backing} trends behind {live.length} bottles
-        </p>
-        <p className="text-xs font-medium text-muted">Drag the web · tap a trend for its sources</p>
-      </div>
-
-      <TrendWeb trends={trends} picks={picks} hot={hot} onHot={setHot} onTrend={onTrend} onPick={openPick} />
+      <TrendWeb trends={trends} picks={picks} hot={hot} onHot={setHot} onTrend={onTrend} />
 
       <div className="grid grid-cols-2 gap-3 px-4 pb-4 pt-2 md:grid-cols-3 md:px-5">
         {shown.map((p, i) => {
